@@ -1,0 +1,248 @@
+% ============================================================================
+% solutions/sol-ch03.tex — Complete standalone solutions for Chapter 3
+% ============================================================================
+
+\section*{Chapter 3: Divisibility, Primes, and the Euclidean Algorithm}
+
+\begin{solblock}{ch03-01}{3.1}{\diff{1}\enspace\origtag}
+  \noindent{\sffamily\bfseries\small\color{olympNavy}Proof.}\enspace
+  Since $d \mid a$ and $d \mid b$, there exist integers $k_1, k_2 \in \Z$ such that $a = dk_1$ and $b = dk_2$. For any $x, y \in \Z$,
+  \[
+    ax + by = dk_1 x + dk_2 y = d(k_1 x + k_2 y).
+  \]
+  Since $k_1 x + k_2 y \in \Z$, we have $d \mid (ax + by)$.
+
+  Now let $d = \gcd(a, a+1)$. Because $d \mid a$ and $d \mid (a+1)$, taking $x = -1, y = 1$ yields $d \mid ((a+1) - a) = 1$. Since $d > 0$, we must have $d = 1$.
+  \hfill\qedsymbol
+\end{solblock}
+
+\begin{solblock}{ch03-02}{3.2}{\diff{1}\enspace\origtag}
+  \noindent{\sffamily\bfseries\small\color{olympNavy}Proof.}\enspace
+  Running the Euclidean algorithm:
+  \begin{align*}
+    2028 &= 1 \cdot 1287 + 741, \\
+    1287 &= 1 \cdot 741 + 546, \\
+    741  &= 1 \cdot 546 + 195, \\
+    546  &= 2 \cdot 195 + 156, \\
+    195  &= 1 \cdot 156 + 39, \\
+    156  &= 4 \cdot 39 + 0.
+  \end{align*}
+  The last nonzero remainder is $\gcd(2028, 1287) = 39$. Back-substituting:
+  \begin{align*}
+    39 &= 195 - 156 = 195 - (546 - 2\cdot 195) = 3\cdot 195 - 546 \\
+       &= 3(741 - 546) - 546 = 3\cdot 741 - 4\cdot 546 \\
+       &= 3\cdot 741 - 4(1287 - 741) = 7\cdot 741 - 4\cdot 1287 \\
+       &= 7(2028 - 1287) - 4\cdot 1287 = 7 \cdot 2028 + (-11) \cdot 1287.
+  \end{align*}
+  Check: $7 \cdot 2028 - 11 \cdot 1287 = 14196 - 14157 = 39$. Thus $(x, y) = (7, -11)$ works.
+  \hfill\qedsymbol
+\end{solblock}
+
+\begin{solblock}{ch03-03}{3.3}{\diff{2}\enspace\origtag}
+  \noindent{\sffamily\bfseries\small\color{olympNavy}Proof.}\enspace
+  Let $d = \gcd(5n + 3, 7n + 4) \ge 1$. Since $d$ divides both $5n+3$ and $7n+4$, it divides the linear combination
+  \[
+    7(5n + 3) - 5(7n + 4) = (35n + 21) - (35n + 20) = 1.
+  \]
+  The only positive divisor of $1$ is $1$, so $\gcd(5n+3, 7n+4) = 1$.
+  \hfill\qedsymbol
+\end{solblock}
+
+\begin{solblock}{ch03-04}{3.4}{\diff{2}\enspace\origtag}
+  \noindent{\sffamily\bfseries\small\color{olympNavy}Proof.}\enspace
+  Prime factorize $360 = 36 \cdot 10 = 2^3 \cdot 3^2 \cdot 5^1$. Hence
+  \[
+    \tau(360) = (3+1)(2+1)(1+1) = 4 \cdot 3 \cdot 2 = 24,
+  \]
+  \[
+    \sigma(360) = (1 + 2 + 4 + 8)(1 + 3 + 9)(1 + 5) = 15 \cdot 13 \cdot 6 = 1170.
+  \]
+  For $\tau(n) = 4$, write $n = \prod_{i=1}^k p_i^{e_i}$ with $e_i \ge 1$, so $\prod_{i=1}^k (e_i + 1) = 4$ with each factor $e_i + 1 \ge 2$. The only ways to factor $4$ into integers $\ge 2$ are $4$ and $2 \cdot 2$. Thus either:
+  \begin{itemize}[leftmargin=1.5em, itemsep=1pt]
+    \item $k = 1$, $e_1 = 3$, giving $n = p^3$ for a prime $p$; or
+    \item $k = 2$, $e_1 = e_2 = 1$, giving $n = pq$ for distinct primes $p, q$.
+  \end{itemize}
+  \hfill\qedsymbol
+\end{solblock}
+
+\begin{solblock}{ch03-05}{3.5}{\diff{2}\enspace\exsource{Classical}}
+  \noindent{\sffamily\bfseries\small\color{olympNavy}Proof.}\enspace
+  Suppose for contradiction that there are only finitely many primes of the form $6m + 5$, say $p_1, p_2, \dots, p_k$ (note $k \ge 1$ since $5$ is such a prime). Consider
+  \[
+    N = 6p_1 p_2 \cdots p_k - 1 = 6(p_1 \cdots p_k - 1) + 5 > 1.
+  \]
+  Since $N$ leaves remainder $5$ upon division by $6$, neither $2$ nor $3$ divides $N$. Thus every prime divisor $q$ of $N$ must leave remainder $1$ or $5$ upon division by $6$. If every prime factor of $N$ had the form $6m + 1$, then their product $N$ would also have the form $6m + 1$ (since $(6a+1)(6b+1) = 6(6ab+a+b)+1$), contradicting that $N$ has remainder $5$ modulo $6$.
+
+  Therefore $N$ has at least one prime factor $q$ of the form $6m + 5$. Then $q = p_i$ for some $i$, so $q \mid 6p_1\cdots p_k$ and $q \mid N$, forcing $q \mid (6p_1\cdots p_k - N) = 1$, a contradiction.
+  \hfill\qedsymbol
+\end{solblock}
+
+\begin{solblock}{ch03-06}{3.6}{\diff{2}\enspace\origtag}
+  \noindent{\sffamily\bfseries\small\color{olympNavy}Proof.}\enspace
+  Since $a \mid c$, write $c = ak$ for some $k \in \Z$. Then $b \mid ak$. Because $\gcd(a, b) = 1$, Euclid's Lemma (Volume~I, Corollary~3.2.2) implies $b \mid k$, so $k = bm$ for some $m \in \Z$. Thus $c = a(bm) = abm$, proving $ab \mid c$.
+
+  \emph{Counterexample when $\gcd(a, b) > 1$:} Take $a = 4$, $b = 6$, and $c = 12$. Then $4 \mid 12$ and $6 \mid 12$, yet $ab = 24 \nmid 12$.
+  \hfill\qedsymbol
+\end{solblock}
+
+\begin{solblock}{ch03-07}{3.7}{\diff{3}\enspace\exsource{Classical}}
+  \noindent{\sffamily\bfseries\small\color{olympNavy}Proof.}\enspace
+  Suppose $\sqrt[k]{m}$ is rational. Write $\sqrt[k]{m} = \frac{a}{b}$ in lowest terms, with $a, b \in \N$ and $\gcd(a, b) = 1$. Raising both sides to the $k$-th power and clearing denominators yields
+  \[
+    a^k = m b^k.
+  \]
+  We claim $b = 1$. Suppose for contradiction that $b > 1$. By the Fundamental Theorem of Arithmetic (Volume~I, Theorem~3.3.1), $b$ has some prime divisor $p$. Then $p \mid b \implies p \mid mb^k = a^k$. By repeated application of Euclid's Lemma, $p \mid a$. Thus $p$ divides both $a$ and $b$, contradicting $\gcd(a, b) = 1$. Hence $b = 1$, so $\sqrt[k]{m} = a \in \N$ is an integer.
+  \hfill\qedsymbol
+\end{solblock}
+
+\begin{solblock}{ch03-08}{3.8}{\diff{3}\enspace\origtag}
+  \noindent{\sffamily\bfseries\small\color{olympNavy}Proof.}\enspace
+  \textbf{Answer:} $1$ and $13$.
+
+  Let $d = \gcd(n^2 + 3, (n+1)^2 + 3) \ge 1$. Subtracting the first from the second gives
+  \[
+    d \mid \bigl((n+1)^2 + 3\bigr) - (n^2 + 3) = 2n + 1.
+  \]
+  Now eliminate $n^2$ again using $n^2 + 3$ and $(2n+1)^2$:
+  \[
+    d \mid (2n+1)^2 - 4(n^2 + 3) = (4n^2 + 4n + 1) - (4n^2 + 12) = 4n - 11.
+  \]
+  Finally, eliminate $n$:
+  \[
+    d \mid 2(2n+1) - (4n - 11) = (4n + 2) - (4n - 11) = 13.
+  \]
+  Since $13$ is prime, $d \in \{1, 13\}$. Both values actually occur:
+  \begin{itemize}[leftmargin=1.5em, itemsep=1pt]
+    \item For $n = 1$: $\gcd(1^2 + 3, 2^2 + 3) = \gcd(4, 7) = 1$.
+    \item For $n = 6$: $\gcd(6^2 + 3, 7^2 + 3) = \gcd(39, 52) = 13$.
+  \end{itemize}
+  \hfill\qedsymbol
+\end{solblock}
+
+\begin{solblock}{ch03-09}{3.9}{\diff{3}\enspace\exsource{Classical}}
+  \noindent{\sffamily\bfseries\small\color{olympNavy}Proof.}\enspace
+  List all positive divisors of $n$ in strictly increasing order:
+  \[
+    1 = d_1 < d_2 < \dots < d_t = n,
+  \]
+  where $t = \tau(n)$. As $d$ runs over all positive divisors of $n$, so does $n/d$, in strictly decreasing order; hence $d_{t+1-i} = n / d_i$ for every $i = 1, 2, \dots, t$. Letting $P = \prod_{i=1}^t d_i$, we multiply $P$ by itself with the second copy reversed:
+  \[
+    P^2 = \left(\prod_{i=1}^t d_i\right)\left(\prod_{i=1}^t d_{t+1-i}\right) = \prod_{i=1}^t (d_i \cdot d_{t+1-i}) = \prod_{i=1}^t n = n^t.
+  \]
+  Taking the positive square root of both sides gives $P = n^{t/2} = n^{\tau(n)/2}$.
+  \hfill\qedsymbol
+\end{solblock}
+
+\begin{solblock}{ch03-10}{3.10}{\diff{3}\enspace\exsource{Classical}}
+  \noindent{\sffamily\bfseries\small\color{olympNavy}Proof.}\enspace
+  Consider the $k$ consecutive positive integers
+  \[
+    (k+1)! + 2,\quad (k+1)! + 3,\quad \dots,\quad (k+1)! + (k+1).
+  \]
+  For each $j \in \{2, 3, \dots, k+1\}$, the integer $j$ divides $(k+1)!$ and obviously divides $j$, so $j \mid \bigl((k+1)! + j\bigr)$. Moreover, $(k+1)! + j > j \ge 2$, so $j$ is a proper divisor strictly between $1$ and $(k+1)! + j$. Therefore every one of these $k$ consecutive integers is composite.
+  \hfill\qedsymbol
+\end{solblock}
+
+\begin{solblock}{ch03-11}{3.11}{\diff{3}\enspace\exsource{Classical}}
+  \noindent{\sffamily\bfseries\small\color{olympNavy}Proof.}\enspace
+  We prove the contrapositive. Suppose $m \ge 2$ is composite, so $m = uv$ for integers $u, v \ge 2$. Setting $x = 2^u$ in the algebraic identity $x^v - 1 = (x - 1)(x^{v-1} + x^{v-2} + \dots + 1)$ gives
+  \[
+    2^m - 1 = (2^u)^v - 1 = (2^u - 1)\bigl(2^{u(v-1)} + 2^{u(v-2)} + \dots + 1\bigr).
+  \]
+  Because $u \ge 2$, we have $2^u - 1 \ge 3 > 1$, and because $v \ge 2$, we have $2^u - 1 < 2^{uv} - 1 = 2^m - 1$. Thus $2^u - 1$ is a proper divisor of $2^m - 1$, proving $2^m - 1$ is composite.
+
+  \emph{Counterexample to the converse:} Take the prime $m = 11$. Then $2^{11} - 1 = 2047 = 23 \cdot 89$, which is composite.
+  \hfill\qedsymbol
+\end{solblock}
+
+\begin{solblock}{ch03-12}{3.12}{\diff{4}\enspace\exsource{Classical}}
+  \noindent{\sffamily\bfseries\small\color{olympNavy}Proof.}\enspace
+  \textbf{Answer:} Let $d = \gcd(m, n)$. Then
+  \[
+    \gcd(a^m + 1, a^n - 1) =
+    \begin{cases}
+      a^d + 1 & \text{if } n/d \text{ is even}, \\[2pt]
+      1 & \text{if } n/d \text{ is odd and } a \text{ is even}, \\[2pt]
+      2 & \text{if } n/d \text{ is odd and } a \text{ is odd}.
+    \end{cases}
+  \]
+  (The last two cases combine concisely as $\gcd(2, a - 1)$.)
+
+  Let $g = \gcd(a^m + 1, a^n - 1)$. Since $(a^m + 1) \mid (a^{2m} - 1)$, we have
+  \[
+    g \mid \gcd(a^{2m} - 1, a^n - 1) = a^{\gcd(2m, n)} - 1,
+  \]
+  using Example~3.2 from Volume~I. Notice that $\gcd(2m, n) = d \cdot \gcd(2(m/d), n/d)$, where $\gcd(m/d, n/d) = 1$.
+
+  \textbf{Case 1: $n/d$ is even.} Since $\gcd(m/d, n/d) = 1$, $m/d$ must be \emph{odd}. Then $\gcd(2(m/d), n/d) = 2$, so $g \mid (a^{2d} - 1)$. Writing $m/d = 2t + 1$ ($t \in \Znn$), observe that
+  \[
+    (a^m + 1) - a^d(a^{2td} - 1) = a^d + 1.
+  \]
+  Since $(a^{2d} - 1) \mid (a^{2td} - 1)$, we get $g \mid (a^{2d} - 1)$ and $g \mid (a^m + 1)$, hence $g \mid (a^d + 1)$! Conversely, $m/d$ odd implies $(a^d + 1) \mid (a^m + 1)$ (since $x^{2t+1} + 1$ is divisible by $x + 1$), and $n/d$ even implies $(a^{2d} - 1) \mid (a^n - 1)$, so $(a^d + 1) \mid (a^n - 1)$. Thus $(a^d + 1) \mid g$. Combining both divisibilities gives $g = a^d + 1$.
+
+  \textbf{Case 2: $n/d$ is odd.} Then $\gcd(2(m/d), n/d) = 1$, so $g \mid (a^d - 1)$. Since $(a^d - 1) \mid (a^m - 1)$, we get $g \mid (a^m - 1)$ as well as $g \mid (a^m + 1)$. Subtracting yields
+  \[
+    g \mid (a^m + 1) - (a^m - 1) = 2.
+  \]
+  So $g \in \{1, 2\}$. If $a$ is even, then $a^m + 1$ is odd, forcing $g = 1$. If $a$ is odd, then both $a^m + 1$ and $a^n - 1$ are even, forcing $g = 2$.
+  \hfill\qedsymbol
+\end{solblock}
+
+\begin{solblock}{ch03-13}{3.13}{\diff{4}\enspace\exsource{Classical}}
+  \noindent{\sffamily\bfseries\small\color{olympNavy}Proof.}\enspace
+  Let $P(x) = a_d x^d + a_{d-1} x^{d-1} + \dots + a_0$ with $a_i \in \Z$, $d \ge 1$, and $a_d \neq 0$. Because $P$ is non-constant, $\lim_{x \to \infty} \abs{P(x)} = \infty$. In particular, we can choose $x_0 \in \N$ large enough that $c = \abs{P(x_0)} \ge 2$.
+
+  Now consider any integer $k \in \N$ and evaluate $P(x_0 + kc)$. Expanding each power by the binomial theorem,
+  \[
+    (x_0 + kc)^j = x_0^j + c \cdot (\text{integer}) \qquad \text{for every } j \ge 1.
+  \]
+  Summing across all terms of $P$ yields $P(x_0 + kc) = P(x_0) + c \cdot M_k$ for some $M_k \in \Z$. Since $c = \abs{P(x_0)}$, we have $c \mid P(x_0)$, and therefore $c \mid \abs{P(x_0 + kc)}$ for every $k \in \N$.
+
+  Finally, because $\lim_{k \to \infty} \abs{P(x_0 + kc)} = \infty$, there exists $K \in \N$ such that $\abs{P(x_0 + kc)} > c \ge 2$ for all $k \ge K$. For every such $k$, $c$ is a proper divisor of $\abs{P(x_0 + kc)}$ strictly between $1$ and $\abs{P(x_0 + kc)}$, so $\abs{P(x_0 + kc)}$ is composite. This gives infinitely many positive integers $n = x_0 + kc$ with $\abs{P(n)}$ composite.
+  \hfill\qedsymbol
+\end{solblock}
+
+\begin{solblock}{ch03-14}{3.14}{\diff{4}\enspace\exsource{Classical}}
+  \noindent{\sffamily\bfseries\small\color{olympNavy}Proof.}\enspace
+  \textbf{Answer:} All pairs $(a, a)$ with $a \in \N$.
+
+  Clearly every pair $(a, a)$ works, since $a^{2k-1} \mid a^{2k} \mid a^{2k+1}$.
+
+  Conversely, let $(a, b)$ satisfy all divisibilities, and let $p$ be any prime number. Let $\alpha \ge 0$ be the exponent of $p$ in the prime factorization of $a$, and $\beta \ge 0$ be the exponent of $p$ in $b$. By the Fundamental Theorem of Arithmetic, for every $k \in \N$:
+  \[
+    a^{2k-1} \mid b^{2k} \implies (2k - 1)\alpha \le 2k\beta,
+  \]
+  \[
+    b^{2k} \mid a^{2k+1} \implies 2k\beta \le (2k + 1)\alpha.
+  \]
+  Combining both inequalities and rewriting gives
+  \[
+    -\alpha \le 2k(\beta - \alpha) \le \alpha \qquad \text{for every } k \in \N.
+  \]
+  If $\beta \neq \alpha$, then $\abs{\beta - \alpha} \ge 1$, so choosing $k = \alpha + 1$ yields $2k\abs{\beta - \alpha} \ge 2(\alpha + 1) > \alpha$, contradicting $\abs{2k(\beta - \alpha)} \le \alpha$! (Notice we didn't even need a limit—pure finite arithmetic!) Therefore $\beta = \alpha$ for every prime $p$. By unique prime factorization, $a = b$.
+  \hfill\qedsymbol
+\end{solblock}
+
+\begin{solblock}{ch03-15}{3.15}{\diff{5}\enspace\exsource{Classical}}
+  \noindent{\sffamily\bfseries\small\color{olympTeal}Discovery Note.}\enspace
+  If $n + 1 = (m + 1)^2$, then $n + 1$ and $m + 1$ automatically share the exact same set of prime divisors! Expanding gives $n = m^2 + 2m = m(m + 2)$. Now we only need $m + 2$ to contain \emph{no new prime factors} beyond those of $m$—which happens effortlessly if $m$ is even and $m + 2 = 2^k$!
+
+  \medskip
+  \noindent{\sffamily\bfseries\small\color{olympNavy}Proof.}\enspace
+  For every integer $k \ge 2$, define
+  \[
+    m = 2^k - 2, \qquad n = m(m + 2) = 2^k(2^k - 2).
+  \]
+  Clearly $m$ and $n$ are distinct positive integers (since $k \ge 2 \implies m \ge 2$ and $2^k \ge 4$, so $n > m$). Since $k$ can be arbitrarily large, this produces infinitely many distinct pairs $(m, n)$.
+
+  We verify both conditions:
+  \begin{enumerate}[leftmargin=1.6em, itemsep=2pt]
+    \item \emph{Prime divisors of $m$ and $n$:} Since $m = 2(2^{k-1} - 1)$ is even, $2$ is a prime divisor of $m$. Then $n = 2^k \cdot m$ is obtained from $m$ solely by multiplying by a power of $2$, a prime already dividing $m$. Therefore $m$ and $n$ have the exact same set of prime divisors.
+    \item \emph{Prime divisors of $m+1$ and $n+1$:} Compute
+    \[
+      n + 1 = 2^k(2^k - 2) + 1 = 2^{2k} - 2^{k+1} + 1 = (2^k - 1)^2 = (m + 1)^2.
+    \]
+    Squaring a positive integer preserves its exact set of prime divisors. Hence $m + 1$ and $n + 1$ have the exact same set of prime divisors.
+  \end{enumerate}
+  \hfill\qedsymbol
+\end{solblock}

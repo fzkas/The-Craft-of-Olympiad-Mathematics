@@ -1,0 +1,6 @@
+headings_flag 1
+heading_prefix "{\\sffamily\\bfseries\\color{olympNavy}"
+heading_suffix "}\\nopagebreak\\par\\vspace{2pt}"
+delim_0 ", "
+delim_1 ", "
+delim_2 ", "

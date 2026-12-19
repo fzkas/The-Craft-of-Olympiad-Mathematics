@@ -1,0 +1,59 @@
+% ============================================================================
+% hints/hints-ch10.tex — Three-tier progressive hints for Chapter 10
+% ============================================================================
+
+\section*{Chapter 10: Foundational Inequalities}
+
+\subsection*{Tier 1 Hints (Direction)}
+\hintentry{1}{ch10-01}{10.1}{Multiply $a^2 + b^2 + c^2 - ab - bc - ca$ by $2$ and group into squares.}
+\hintentry{1}{ch10-02}{10.2}{Split $\frac{16}{x}$ into two equal pieces so the $x$'s cancel in AM--GM.}
+\hintentry{1}{ch10-03}{10.3}{Apply two-variable AM--GM to each of the three factors.}
+\hintentry{1}{ch10-04}{10.4}{Rewrite each term as $\frac{a^4}{abc}$ and compare with Cauchy--Schwarz, or pair $\frac{a^3}{bc}$ with $b$ and $c$ in AM--GM.}
+\hintentry{1}{ch10-05}{10.5}{Use Titu's Lemma (or AM--HM) for (a), and QM--AM for (b).}
+\hintentry{1}{ch10-06}{10.6}{Add $\frac{1}{a}$ to $\frac{a}{b^2}$? Check $\sqrt{\frac{a}{b^2} \cdot \frac{1}{a}} = \frac{1}{b}$!}
+\hintentry{1}{ch10-07}{10.7}{Use QM--AM on each fraction individually!}
+\hintentry{1}{ch10-08}{10.8}{For (a), apply Titu directly. For (b), first notice that $\cyc \frac{a^3 - b^3}{a^2 + ab + b^2} = 0$!}
+\hintentry{1}{ch10-09}{10.9}{Substitute $a = x^3, b = y^3, c = z^3$ with $xyz = 1$, and use $x^3 + y^3 \ge xy(x + y)$.}
+\hintentry{1}{ch10-10}{10.10}{Apply AM--GM to $\sqrt{\frac{b+c}{a} \cdot 1}$ to bound $\sqrt{\frac{a}{b+c}}$ from \emph{below}!}
+\hintentry{1}{ch10-11}{10.11}{Apply the Ravi substitution $a = y + z, b = z + x, c = x + y$ ($x, y, z > 0$).}
+\hintentry{1}{ch10-12}{10.12}{Write $1 = 1^2$, $4 = 2^2$, $16 = 4^2$, and apply Titu's Lemma!}
+\hintentry{1}{ch10-13}{10.13}{Substitute $x = 1/a, y = 1/b, z = 1/c$ (so $xyz = 1$).}
+\hintentry{1}{ch10-14}{10.14}{Multiply numerator and denominator of the first term by $a^2$ (and cyclically) to prepare for Titu's Lemma.}
+\hintentry{1}{ch10-15}{10.15}{Look at the three numbers $a - 1, b - 1, c - 1$: by Pigeonhole, two have the same sign!}
+\hintentry{1}{ch10-16}{10.16}{Substitute $a = x/y$, $b = y/z$, $c = z/x$ with $x, y, z > 0$ to eliminate $abc = 1$!}
+
+\subsection*{Tier 2 Hints (Technique)}
+\hintentry{2}{ch10-01}{10.1}{$2(a^2+b^2+c^2-ab-bc-ca) = (a-b)^2+(b-c)^2+(c-a)^2 \ge 0$; add $2(ab+bc+ca)$ to both sides of the original inequality.}
+\hintentry{2}{ch10-02}{10.2}{$x^2 + \frac{8}{x} + \frac{8}{x} \ge 3\sqrt[3]{x^2 \cdot \frac{8}{x} \cdot \frac{8}{x}}$.}
+\hintentry{2}{ch10-03}{10.3}{$a + b \ge 2\sqrt{ab}$, $b + c \ge 2\sqrt{bc}$, $c + a \ge 2\sqrt{ca}$; multiply all three.}
+\hintentry{2}{ch10-04}{10.4}{By 3-variable AM--GM, $\frac{a^3}{bc} + b + c \ge 3\sqrt[3]{\frac{a^3}{bc}\cdot bc} = 3a$. Sum cyclically!}
+\hintentry{2}{ch10-05}{10.5}{For (b), $\sum (a + \frac{1}{a})^2 \ge \frac{1}{3}\bigl(\sum (a + \frac{1}{a})\bigr)^2 = \frac{1}{3}\bigl(1 + \sum \frac{1}{a}\bigr)^2$, then plug in part (a)!}
+\hintentry{2}{ch10-06}{10.6}{By AM--GM, $\frac{a}{b^2} + \frac{1}{a} \ge 2\sqrt{\frac{a}{b^2}\cdot\frac{1}{a}} = \frac{2}{b}$. Sum cyclically!}
+\hintentry{2}{ch10-07}{10.7}{Since $a^2 + b^2 \ge \frac{(a+b)^2}{2}$, we have $\frac{a^2+b^2}{a+b} \ge \frac{a+b}{2}$. Sum cyclically!}
+\hintentry{2}{ch10-08}{10.8}{For (b), averaging gives $\mathrm{LHS} = \frac{1}{2}\cyc \frac{a^3 + b^3}{a^2 + ab + b^2}$. Compare $\frac{a^3+b^3}{a^2+ab+b^2}$ with $\frac{a+b}{3}$!}
+\hintentry{2}{ch10-09}{10.9}{Since $xyz = 1$, $a + b + 1 = x^3 + y^3 + xyz \ge xy(x + y + z) = \frac{x+y+z}{z}$. Take reciprocals!}
+\hintentry{2}{ch10-10}{10.10}{By AM--GM, $\sqrt{\frac{b+c}{a}} \le \frac{\frac{b+c}{a} + 1}{2} = \frac{a+b+c}{2a}$, so $\sqrt{\frac{a}{b+c}} \ge \frac{2a}{a+b+c}$. Sum cyclically and check equality!}
+\hintentry{2}{ch10-11}{10.11}{Under Ravi, (a) becomes $(y+z)(z+x)(x+y) \ge 8xyz$ (\cref{exmp:ch10-ravi}/Ex.~10.3), and (b) becomes $\frac{1}{x}+\frac{1}{y}+\frac{1}{z} \ge \frac{2}{y+z}+\frac{2}{z+x}+\frac{2}{x+y}$ (use AM--HM on pairs!).}
+\hintentry{2}{ch10-12}{10.12}{$\frac{1^2}{a} + \frac{1^2}{b} + \frac{2^2}{c} + \frac{4^2}{d} \ge \frac{(1 + 1 + 2 + 4)^2}{a + b + c + d}$.}
+\hintentry{2}{ch10-13}{10.13}{With $x = 1/a, y = 1/b, z = 1/c$, $b + c = \frac{y+z}{yz} = x(y+z)$, so $\frac{1}{a^3(b+c)} = \frac{x^2}{y+z}$. Now apply Exercise~10.8(a) and AM--GM!}
+\hintentry{2}{ch10-14}{10.14}{By Titu, $\mathrm{LHS} = \cyc \frac{a^4}{a^2b^2+a^2bc+a^2c^2} \ge \frac{(a^2+b^2+c^2)^2}{2(a^2b^2+b^2c^2+c^2a^2)+abc(a+b+c)}$. Compare numerator and denominator!}
+\hintentry{2}{ch10-15}{10.15}{WLOG $(a - 1)(b - 1) \ge 0$, so $ab \ge a + b - 1 = 2 - c$, hence $abc \ge c(2 - c)$. Also use $a^2 + b^2 \ge \frac{(a+b)^2}{2} = \frac{(3-c)^2}{2}$.}
+\hintentry{2}{ch10-16}{10.16}{The inequality becomes $(x + z - y)(x + y - z)(y + z - x) \le xyz$. Check how many of the three factors can be negative!}
+
+\subsection*{Tier 3 Hints (Key Insight)}
+\hintentry{3}{ch10-01}{10.1}{Equality holds iff $a = b = c$.}
+\hintentry{3}{ch10-02}{10.2}{Minimum is $3\sqrt[3]{64} = 12$, attained uniquely at $x^2 = \frac{8}{x} \iff x = 2$.}
+\hintentry{3}{ch10-03}{10.3}{Multiplying gives $8\sqrt{a^2b^2c^2} = 8abc$, with equality iff $a = b = c$.}
+\hintentry{3}{ch10-04}{10.4}{Summing yields $\sum \frac{a^3}{bc} + 2(a+b+c) \ge 3(a+b+c)$, so subtract $2(a+b+c)$.}
+\hintentry{3}{ch10-05}{10.5}{From $\sum \frac{1}{a} \ge 9$, $\frac{1}{3}(1 + 9)^2 = \frac{100}{3}$. Equality iff $a = b = c = \frac{1}{3}$.}
+\hintentry{3}{ch10-06}{10.6}{Summing gives $\sum \frac{a}{b^2} + \sum \frac{1}{a} \ge 2\sum \frac{1}{a}$; subtract $\sum \frac{1}{a}$.}
+\hintentry{3}{ch10-07}{10.7}{Summing $\frac{a+b}{2} + \frac{b+c}{2} + \frac{c+a}{2} = a + b + c$.}
+\hintentry{3}{ch10-08}{10.8}{$\frac{a^3+b^3}{a^2+ab+b^2} - \frac{a+b}{3} = \frac{(a+b)\bigl(3(a^2-ab+b^2)-(a^2+ab+b^2)\bigr)}{3(a^2+ab+b^2)} = \frac{2(a+b)(a-b)^2}{3(a^2+ab+b^2)} \ge 0$.}
+\hintentry{3}{ch10-09}{10.9}{$\frac{1}{a+b+1} \le \frac{z}{x+y+z}$; summing cyclically gives $\frac{x+y+z}{x+y+z} = 1$.}
+\hintentry{3}{ch10-10}{10.10}{Summing gives $\ge 2$; equality would force $b+c = a$, $c+a = b$, and $a+b = c$, implying $a = b = c = 0$, impossible since $a, b, c > 0$!}
+\hintentry{3}{ch10-11}{10.11}{For (b), $\frac{1}{2}\bigl(\frac{1}{x}+\frac{1}{y}\bigr) \ge \frac{2}{x+y}$ by AM--HM; sum cyclically.}
+\hintentry{3}{ch10-12}{10.12}{$(1+1+2+4)^2 = 64$; equality holds iff $\frac{1}{a} = \frac{1}{b} = \frac{2}{c} = \frac{4}{d}$, i.e., $a : b : c : d = 1 : 1 : 2 : 4$.}
+\hintentry{3}{ch10-13}{10.13}{$\cyc \frac{x^2}{y+z} \ge \frac{x+y+z}{2} \ge \frac{3\sqrt[3]{xyz}}{2} = \frac{3}{2}$.}
+\hintentry{3}{ch10-14}{10.14}{We need $a^4+b^4+c^4 \ge abc(a+b+c)$, which holds by applying $u^2+v^2+w^2 \ge uv+vw+wu$ twice: $a^4+b^4+c^4 \ge a^2b^2+b^2c^2+c^2a^2 \ge abc(a+b+c)$!}
+\hintentry{3}{ch10-15}{10.15}{$a^2+b^2+c^2+abc \ge \frac{(3-c)^2}{2} + c^2 + c(2-c) = \frac{c^2 - 2c + 9}{2} = \frac{(c-1)^2}{2} + 4 \ge 4$.}
+\hintentry{3}{ch10-16}{10.16}{Since any two of $x+z-y, x+y-z, y+z-x$ sum to a positive number, at most one is negative (making LHS $< 0 < xyz$). If all three are $\ge 0$, apply AM--GM pairwise: $\sqrt{(x+y-z)(x+z-y)} \le x$, and multiply all three!}

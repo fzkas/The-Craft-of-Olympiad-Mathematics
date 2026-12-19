@@ -1,0 +1,67 @@
+% ============================================================================
+% frontmatter/cover.tex — Restrained academic textbook cover page
+% ============================================================================
+
+\begin{titlepage}
+  \thispagestyle{empty}
+  \begin{tikzpicture}[remember picture, overlay]
+    % Subtle left spine accent band (navy)
+    \fill[olympNavy] (current page.north west) rectangle ([xshift=14mm]current page.south west);
+    % Thin teal companion hairline
+    \fill[olympTeal] ([xshift=14mm]current page.north west) rectangle ([xshift=15.4mm]current page.south west);
+
+    % Subtle mathematical geometric motif (lower right, very light tint — exact Fact 5!)
+    \begin{scope}[shift={([xshift=-54mm,yshift=78mm]current page.south east)}, scale=1.28]
+      \tkzDefPoint(108:2.2){cA}
+      \tkzDefPoint(215:2.2){cB}
+      \tkzDefPoint(325:2.2){cC}
+      \tkzDefPoint(270:2.2){cM}
+      \tkzDefCircle[circum](cA,cB,cC) \tkzGetPoint{cO}
+      \tkzDefCircle[in](cA,cB,cC)     \tkzGetPoint{cI}
+      \tkzDrawCircle[olympRule, line width=0.55pt](cO,cA)
+      \tkzDrawCircle[olympTeal!32, line width=0.6pt, densely dashed](cM,cB)
+      \tkzDrawPolygon[olympNavy!28, line width=0.7pt](cA,cB,cC)
+      \tkzDrawSegments[olympSlate!24, line width=0.5pt](cA,cM cB,cI cC,cI)
+      \tkzDrawPoints[size=2.6, fill=olympNavy!30, draw=none](cA,cB,cC,cM,cI)
+    \end{scope}
+
+    % Subtle top rule aligned with text block
+    \draw[olympNavy, line width=1.1pt]
+      ([xshift=32mm,yshift=-30mm]current page.north west) --
+      ([xshift=-22mm,yshift=-30mm]current page.north east);
+  \end{tikzpicture}
+
+  \vspace*{28mm}
+  \noindent\hspace{12mm}\begin{minipage}{0.84\textwidth}
+    {\sffamily\footnotesize\bfseries\color{olympTeal}%
+      VOLUME I \enspace$\cdot$\enspace TEXTBOOK, PROGRESSIVE HINTS \& APPENDICES}
+
+    \vspace{16mm}
+
+    {\sffamily\bfseries\fontsize{36}{42}\selectfont\color{olympNavy}%
+      The Craft of\\
+      Olympiad\\
+      Mathematics\par}
+
+    \vspace{8mm}
+
+    {\color{olympTeal}\rule{38mm}{2pt}}
+
+    \vspace{8mm}
+
+    {\large\color{olympSlate}%
+      A Self-Contained, Discovery-Oriented Course in\\
+      Number Theory, Algebra, Combinatorics, and Euclidean Geometry\par}
+
+    \vspace{14mm}
+
+    {\sffamily\small\color{olympSlate}%
+      Aligned with Evan Chen's \emph{Unofficial Syllabus for Math Olympiads}\\
+      20 Chapters $\cdot$ 6 Parts $\cdot$ 330 Graded Exercises $\cdot$ Three-Tier Progressive Hints\par}
+
+    \vspace{48mm}
+
+    {\sffamily\small\bfseries\color{olympNavy}FIRST EDITION}\\[4pt]
+    {\sffamily\footnotesize\color{olympSlate}Complete Volume I \enspace$\cdot$\enspace December 2026}
+  \end{minipage}
+\end{titlepage}

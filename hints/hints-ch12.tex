@@ -1,0 +1,59 @@
+% ============================================================================
+% hints/hints-ch12.tex — Three-tier progressive hints for Chapter 12
+% ============================================================================
+
+\section*{Chapter 12: Counting, Pigeonhole, and Probability}
+
+\subsection*{Tier 1 Hints (Direction)}
+\hintentry{1}{ch12-01}{12.1}{Apply Stars and Bars (\cref{thm:stars-bars}) with $n = 12$ and $k = 4$.}
+\hintentry{1}{ch12-02}{12.2}{Apply PIE (\cref{thm:pie}) to the sets $A_2, A_3, A_5$ of multiples of $2, 3, 5$ in $\{1, \dots, 1000\}$.}
+\hintentry{1}{ch12-03}{12.3}{Partition a $2n$-element set into $n$ boys and $n$ girls, and choose a team of $n$ people.}
+\hintentry{1}{ch12-04}{12.4}{Count repeated letters in $\text{COMBINATORICS}$ (13 letters: C, O, I repeat twice each). For the second part, place consonants first, then vowels in the gaps!}
+\hintentry{1}{ch12-05}{12.5}{Write every integer $m \in \{1, \dots, 2n\}$ in the form $m = 2^a \cdot b$ where $b$ is \emph{odd}.}
+\hintentry{1}{ch12-06}{12.6}{Count pairs $(S, c)$ where $S \subseteq \{1, \dots, n\}$ and $c \in S$ in two ways.}
+\hintentry{1}{ch12-07}{12.7}{Define indicator $X_i = 1$ if rolls $i$ and $i+1$ are both $6$ ($i = 1, \dots, n - 1$).}
+\hintentry{1}{ch12-08}{12.8}{Count all functions $k^n$, then subtract those missing at least one element of the codomain using PIE.}
+\hintentry{1}{ch12-09}{12.9}{Divide the $2 \times 2$ square into $4$ congruent unit squares ($1 \times 1$).}
+\hintentry{1}{ch12-10}{12.10}{How many non-empty subsets does a $10$-element set have, and what is the maximum possible sum of any subset?}
+\hintentry{1}{ch12-11}{12.11}{Define an indicator $X_i$ for each of the $5$ couples and apply linearity of expectation.}
+\hintentry{1}{ch12-12}{12.12}{Count interior vertices ($V_{\text{int}} = \binom{n}{4}$) and interior edges when adding chords, or induct on adding the $(n+1)$-st point!}
+\hintentry{1}{ch12-13}{12.13}{Note $w_i + \ell_i = n - 1$ and $\sum w_i = \sum \ell_i = \binom{n}{2}$. For the second part, count triples of teams with a unique winner who beats the other two.}
+\hintentry{1}{ch12-14}{12.14}{Pick a random real number $\theta \in (0, 1)$ and take $A = \{s \in S : \fracpart{\theta s} \in (\frac{1}{3}, \frac{2}{3})\}$!}
+\hintentry{1}{ch12-15}{12.15}{Let $d_r$ be the number of $1$'s in row $r$. Double count pairs of $1$'s in the same row sharing two columns!}
+\hintentry{1}{ch12-16}{12.16}{Color each edge of $K_n$ red or blue independently with probability $\frac{1}{2}$, and let $X$ be the number of monochromatic copies of $K_k$.}
+
+\subsection*{Tier 2 Hints (Technique)}
+\hintentry{2}{ch12-01}{12.1}{Non-negative: $\binom{12+4-1}{4-1} = \binom{15}{3}$. Positive: $\binom{12-1}{4-1} = \binom{11}{3}$.}
+\hintentry{2}{ch12-02}{12.2}{$\abs{A_2} = 500$, $\abs{A_3} = 333$, $\abs{A_5} = 200$; pairwise: $166, 100, 66$; triple: $\abs{A_{30}} = 33$.}
+\hintentry{2}{ch12-03}{12.3}{Picking $k$ boys and $n - k$ girls gives $\binom{n}{k}\binom{n}{n-k} = \binom{n}{k}^2$. Sum over $k = 0, \dots, n$.}
+\hintentry{2}{ch12-04}{12.4}{Total: $\frac{13!}{2!2!2!}$. Consonants (8 letters: C twice, others once): $\frac{8!}{2!}$ orders create $9$ gaps; choose $5$ gaps for the $5$ vowels (O, O, I, I, A) in $\binom{9}{5} \cdot \frac{5!}{2!2!}$ ways.}
+\hintentry{2}{ch12-05}{12.5}{There are only $n$ possible odd parts $b \in \{1, 3, 5, \dots, 2n - 1\}$! Two chosen numbers share the same $b$.}
+\hintentry{2}{ch12-06}{12.6}{By committee size $k$: $\sum_{k=1}^n k\binom{n}{k}$. By choosing captain first ($n$ ways) then remaining subset ($2^{n-1}$ ways): $n \cdot 2^{n-1}$.}
+\hintentry{2}{ch12-07}{12.7}{$\EE[X_i] = \frac{1}{6} \cdot \frac{1}{6} = \frac{1}{36}$ for each of the $n - 1$ consecutive pairs (linearity needs no independence!).}
+\hintentry{2}{ch12-08}{12.8}{Surjections $= \sum_{j=0}^k (-1)^j \binom{k}{j}(k - j)^n$. Evaluate for $n = 5, k = 3$.}
+\hintentry{2}{ch12-09}{12.9}{By Pigeonhole, some unit square contains at least $\ceil{9/4} = 3$ points. Any triangle inside a unit square has area at most $\frac{1}{2}$ (prove why!).}
+\hintentry{2}{ch12-10}{12.10}{There are $2^{10} - 1 = 1023$ non-empty subsets. Max sum is $90 + 91 + \dots + 99 = 945$, so at least two distinct subsets have the same sum—delete their common elements!}
+\hintentry{2}{ch12-11}{12.11}{Fix partner A of couple $i$: out of the $9$ remaining seats, exactly $2$ are adjacent to A, so $\PP(X_i = 1) = \frac{2}{9}$.}
+\hintentry{2}{ch12-12}{12.12}{Adding point $n + 1$: each of the $n$ new chords starts with $1$ new region, and each intersection with an old chord adds $1$ more new region! How many old chords does the chord to vertex $j$ cross?}
+\hintentry{2}{ch12-13}{12.13}{Expand $\sum w_i^2 - \sum \ell_i^2 = \sum (w_i - \ell_i)(w_i + \ell_i) = (n-1)\sum(w_i - \ell_i) = 0$. For triangles: every non-cyclic triple has a unique team beating the other two ($\sum \binom{w_i}{2}$).}
+\hintentry{2}{ch12-14}{12.14}{If $x, y \in A$, then $\fracpart{\theta x}, \fracpart{\theta y} \in (\frac{1}{3}, \frac{2}{3})$, so $\fracpart{\theta(x+y)} \in (\frac{2}{3}, 1) \cup [0, \frac{1}{3})$—impossible for $x+y \in A$! Compute $\EE[\abs{A}]$.}
+\hintentry{2}{ch12-15}{12.15}{$\sum_{r=1}^{10} \binom{d_r}{2} \le \binom{10}{2} = 45$. Rewrite as $\sum d_r^2 - \sum d_r \le 90$ and apply Cauchy--Schwarz $\sum d_r^2 \ge \frac{1}{10}(\sum d_r)^2$!}
+\hintentry{2}{ch12-16}{12.16}{Each of the $\binom{n}{k}$ subsets of size $k$ is monochromatic with probability $2 \cdot 2^{-\binom{k}{2}} = 2^{1-\binom{k}{2}}$, so $\EE[X] = \binom{n}{k} 2^{1-\binom{k}{2}} < 1$.}
+
+\subsection*{Tier 3 Hints (Key Insight)}
+\hintentry{3}{ch12-01}{12.1}{Non-negative: $\binom{15}{3} = 455$. Positive: $\binom{11}{3} = 165$.}
+\hintentry{3}{ch12-02}{12.2}{Divisible by $2, 3,$ or $5$: $500+333+200-166-100-66+33 = 734$. Coprime to $30$: $1000 - 734 = 266$.}
+\hintentry{3}{ch12-03}{12.3}{Both sides count $n$-element subsets of a $2n$-element set.}
+\hintentry{3}{ch12-04}{12.4}{Total: $\frac{13!}{8} = 778{,}377{,}600$. No adjacent vowels: $\frac{8!}{2} \cdot \binom{9}{5} \cdot \frac{5!}{4} = 20160 \cdot 126 \cdot 30 = 76{,}204{,}800$.}
+\hintentry{3}{ch12-05}{12.5}{If $2^a b$ and $2^{a'} b$ are chosen with $a < a'$, then $2^a b \mid 2^{a'} b$.}
+\hintentry{3}{ch12-06}{12.6}{Differentiate $(1+x)^n = \sum \binom{n}{k} x^k$ and plug in $x = 1$ to confirm $n \cdot 2^{n-1}$.}
+\hintentry{3}{ch12-07}{12.7}{$\EE[X] = \frac{n - 1}{36}$ (for $n \ge 1$; $0$ for $n = 0$).}
+\hintentry{3}{ch12-08}{12.8}{$3^5 - 3 \cdot 2^5 + 3 \cdot 1^5 = 243 - 96 + 3 = 150$.}
+\hintentry{3}{ch12-09}{12.9}{Put the triangle inside its axis-aligned bounding box inside the unit square; splitting the box at the middle vertex (or checking all cases) bounds the area by $\le \frac{1}{2}\text{area}(\text{box}) \le \frac{1}{2}$.}
+\hintentry{3}{ch12-10}{12.10}{Since $1023 > 945$, two distinct subsets $A \neq B$ satisfy $\sum A = \sum B$; then $A \setminus B$ and $B \setminus A$ are disjoint, non-empty (neither can be contained in the other since elements $> 0$), and have equal sum!}
+\hintentry{3}{ch12-11}{12.11}{$\EE[X] = 5 \cdot \frac{2}{9} = \frac{10}{9}$.}
+\hintentry{3}{ch12-12}{12.12}{Adding point $n+1$ adds $n + \sum_{k=0}^{n-1} k(n-1-k) = \binom{n}{1} + \binom{n}{3}$ new regions, and by Pascal's identity $\bigl(1 + \binom{n}{2} + \binom{n}{4}\bigr) + \bigl(\binom{n}{1} + \binom{n}{3}\bigr) = 1 + \binom{n+1}{2} + \binom{n+1}{4}$!}
+\hintentry{3}{ch12-13}{12.13}{Every triple of teams is either cyclic or transitive (unique winner beats both), so cyclic triangles $= \binom{n}{3} - \sum_{i=1}^n \binom{w_i}{2}$.}
+\hintentry{3}{ch12-14}{12.14}{For each nonzero $s \in S$, $\theta \mapsto \fracpart{\theta s}$ is uniform on $(0, 1)$, so $\PP(s \in A) = \frac{1}{3}$! Thus $\EE[\abs{A}] = \frac{n}{3}$, and because $\abs{A} = 0$ has positive probability (take $\theta$ tiny, close to $0$), the maximum of $\abs{A}$ must be \emph{strictly} greater than $\frac{n}{3}$!}
+\hintentry{3}{ch12-15}{12.15}{Let $S = \sum d_r$: then $\frac{S^2}{10} - S \le 90 \implies S^2 - 10S - 900 \le 0 \implies S \le 5 + \sqrt{925} \approx 35.41$, hence $S \le 35$ (as $S \in \Z$).}
+\hintentry{3}{ch12-16}{12.16}{Since $\EE[X] < 1$ and $X \in \Znn$, some coloring has $X = 0$. For $n = \floor{2^{k/2}}$, $\binom{n}{k} 2^{1-\binom{k}{2}} < \frac{n^k}{k!} \cdot \frac{2^{k/2+1}}{2^{k^2/2}} \le \frac{2^{k/2 + 1}}{k!} < 1$ for all $k \ge 3$!}

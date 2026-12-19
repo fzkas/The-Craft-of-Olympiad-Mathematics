@@ -1,0 +1,115 @@
+% ============================================================================
+% appendices/app-a-theorem-summary.tex — Master Theorem & Formula Reference
+% ============================================================================
+
+\chapter{Master Theorem and Formula Reference}
+\label{app:theorems}
+
+This compact reference collects the principal theorems, identities, and formulas developed in Parts~I--V, linked directly to their full proofs. Use it for rapid review before contests and while working through Part~VI.
+
+\section*{Part I: Foundations}
+\begin{center}
+  \small
+  \renewcommand{\arraystretch}{1.28}
+  \begin{tabularx}{\textwidth}{@{}p{0.31\textwidth} X p{0.19\textwidth}@{}}
+    \toprule
+    \textbf{Result} & \textbf{Key Statement / Formula} & \textbf{Reference} \\
+    \midrule
+    Mathematical Induction & Base case $P(n_0)$ plus $P(k) \implies P(k+1)$ (or strong form $\forall j \le k,\, P(j) \implies P(k+1)$) yields $\forall n \ge n_0,\, P(n)$. & \cref{thm:induction} \\
+    Well-Ordering Principle & Every non-empty subset of $\Znn$ has a least element (foundation of infinite descent). & \cref{thm:wop} \\
+    Pigeonhole Principle & Placing $> kn$ objects into $n$ boxes puts at least $k + 1$ objects in some box. & \cref{thm:php} \\
+    \bottomrule
+  \end{tabularx}
+\end{center}
+
+\section*{Part II: Number Theory}
+\begin{center}
+  \small
+  \renewcommand{\arraystretch}{1.28}
+  \begin{tabularx}{\textwidth}{@{}p{0.31\textwidth} X p{0.19\textwidth}@{}}
+    \toprule
+    \textbf{Result} & \textbf{Key Statement / Formula} & \textbf{Reference} \\
+    \midrule
+    B\'ezout's Identity & For $a, b \in \Z$ not both $0$, there exist $x, y \in \Z$ with $ax + by = \gcd(a, b)$; linear combinations hit exact multiples of $\gcd(a, b)$. & \cref{thm:bezout} \\
+    Fundamental Thm.\ of Arith. & Every integer $n \ge 2$ factors uniquely (up to order) into primes $n = \prod p_i^{e_i}$. & \cref{thm:fta} \\
+    Euler / FLT & If $\gcd(a, m) = 1$, $a^{\varphi(m)} \equiv 1 \pmod{m}$; for prime $p \nmid a$, $a^{p-1} \equiv 1 \pmod{p}$. & \cref{thm:euler-flt} \\
+    Wilson's Theorem & For every prime $p$, $(p - 1)! \equiv -1 \pmod{p}$ (and conversely for $n \ge 2$). & \cref{thm:wilson} \\
+    Chinese Remainder Thm. & For pairwise coprime $m_i$, $x \equiv a_i \pmod{m_i}$ has a unique solution modulo $\prod m_i$. & \cref{thm:crt} \\
+    Order Divisibility & $a^n \equiv 1 \pmod{m} \iff \ord_m(a) \mid n$; in particular $\ord_m(a) \mid \varphi(m)$. & \cref{thm:order-div} \\
+    Legendre's Formula & $\vp{p}{n!} = \sum_{k \ge 1} \floor{n/p^k} = \frac{n - s_p(n)}{p - 1}$. & \cref{thm:legendre} \\
+    Lifting the Exponent (LTE) & Odd prime $p \mid x - y$, $p \nmid xy$: $\vp{p}{x^n - y^n} = \vp{p}{x - y} + \vp{p}{n}$. (Plus odd $n$ for $x^n + y^n$ and $p=2$ case.) & \cref{thm:lte} \\
+    Sums of Two Squares & $n = x^2 + y^2$ in $\Z$ iff $\vp{q}{n}$ is even for every prime $q \equiv 3 \pmod{4}$. & \cref{thm:two-squares} \\
+    Quadratic Reciprocity & For distinct odd primes $p, q$: $\leg{p}{q}\leg{q}{p} = (-1)^{\frac{p-1}{2}\cdot\frac{q-1}{2}}$; $\leg{-1}{p} = (-1)^{\frac{p-1}{2}}$; $\leg{2}{p} = (-1)^{\frac{p^2-1}{8}}$. & \cref{thm:qr} \\
+    Primitive Pythagorean & Coprime $a^2 + b^2 = c^2$ ($a$ odd, $b$ even): $(m^2 - n^2, 2mn, m^2 + n^2)$, $\gcd(m,n)=1$, opposite parity. & \cref{thm:ppt} \\
+    \bottomrule
+  \end{tabularx}
+\end{center}
+
+\section*{Part III: Algebra}
+\begin{center}
+  \small
+  \renewcommand{\arraystretch}{1.28}
+  \begin{tabularx}{\textwidth}{@{}p{0.31\textwidth} X p{0.19\textwidth}@{}}
+    \toprule
+    \textbf{Result} & \textbf{Key Statement / Formula} & \textbf{Reference} \\
+    \midrule
+    Roots of Unity Filter & With $\zeta = e^{2\pi i/m}$, $\frac{1}{m}\sum_{j=0}^{m-1} \zeta^{-jr} P(\zeta^j)$ extracts terms of degree $\equiv r \pmod{m}$. & \cref{thm:roots-of-unity} \\
+    Cauchy's Functional Eq. & $f(x+y)=f(x)+f(y)$ gives $f(x)=cx$ on $\Q$, and on $\R$ under continuity, boundedness on an interval, or monotonicity. & \cref{thm:cauchy-q,thm:cauchy-r} \\
+    Vieta \& Newton Sums & Relates elementary symmetric polynomials $e_k$ of roots to coefficients, and power sums $p_k$ recursively to $e_k$. & \cref{thm:vieta,thm:newton-sums} \\
+    Rational Root Theorem & If $p/q$ (reduced) is a root of $\sum a_i x^i \in \Z[x]$, then $p \mid a_0$ and $q \mid a_n$. & \cref{thm:rat-root} \\
+    Lagrange Interpolation & Unique degree-$\le n$ polynomial through $n+1$ distinct nodes $(x_i, y_i)$: $\sum y_i \prod_{j\neq i} \frac{x-x_j}{x_i-x_j}$. & \cref{thm:lagrange} \\
+    AM--GM & For $x_i \ge 0$, $\frac{x_1+\dots+x_n}{n} \ge \sqrt[n]{x_1 \cdots x_n}$ (eq.\ iff all $x_i$ equal). & \cref{thm:am-gm} \\
+    Cauchy--Schwarz \& Titu & $\bigl(\sum a_i^2\bigr)\bigl(\sum b_i^2\bigr) \ge \bigl(\sum a_i b_i\bigr)^2$; for $b_i > 0$, $\sum \frac{a_i^2}{b_i} \ge \frac{(\sum a_i)^2}{\sum b_i}$. & \cref{thm:cauchy-schwarz,cor:titu} \\
+    Rearrangement & For sorted $a_i, b_i$, $\sum a_i b_{\sigma(i)}$ is maximized when similarly sorted, minimized when oppositely sorted. & \cref{thm:rearrangement} \\
+    H\"older \advanced & $\prod_{k=1}^m \bigl(\sum_i a_{ki}^{1/\lambda_k}\bigr)^{\lambda_k} \ge \sum_i \prod_{k=1}^m a_{ki}$ for $\lambda_k > 0$, $\sum \lambda_k = 1$. & \cref{thm:holder} \\
+    Jensen \advanced & Convex $f$: $\sum w_i f(x_i) \ge f\bigl(\sum w_i x_i\bigr)$ ($w_i \ge 0$, $\sum w_i = 1$); tangent line $f(x) \ge f(x_0) + f'(x_0)(x - x_0)$. & \cref{thm:jensen} \\
+    Schur's Inequality \advanced & For $a,b,c \ge 0$, $r > 0$: $\sum_{\mathrm{cyc}} a^r(a-b)(a-c) \ge 0$. & \cref{thm:schur} \\
+    \bottomrule
+  \end{tabularx}
+\end{center}
+
+\section*{Part IV: Combinatorics}
+\begin{center}
+  \small
+  \renewcommand{\arraystretch}{1.28}
+  \begin{tabularx}{\textwidth}{@{}p{0.31\textwidth} X p{0.19\textwidth}@{}}
+    \toprule
+    \textbf{Result} & \textbf{Key Statement / Formula} & \textbf{Reference} \\
+    \midrule
+    Stars and Bars & Non-negative integer solutions to $x_1+\dots+x_k = n$: $\binom{n+k-1}{k-1}$. & \cref{thm:stars-bars} \\
+    Inclusion--Exclusion & $\abs{\bigcup A_i} = \sum \abs{A_i} - \sum \abs{A_i \cap A_j} + \dots + (-1)^{n-1}\abs{\bigcap A_i}$. & \cref{thm:pie} \\
+    Linearity of Expectation & $\EE[X_1 + \dots + X_n] = \EE[X_1] + \dots + \EE[X_n]$ (no independence required!). & \cref{thm:linearity-exp} \\
+    Linear Recurrences & Distinct roots $r_i$ of characteristic polynomial give $a_n = \sum c_i r_i^n$ (multiply by $n^j$ for multiplicity). & \cref{thm:char-eq} \\
+    Catalan Numbers & $C_n = \frac{1}{n+1}\binom{2n}{n}$; satisfies $C_{n+1} = \sum_{k=0}^n C_k C_{n-k}$. & \cref{thm:catalan} \\
+    Handshaking \& Trees & $\sum \deg(v) = 2\abs{E}$; a tree on $n$ vertices is connected and acyclic with exactly $n - 1$ edges. & \cref{thm:handshaking,thm:trees} \\
+    Bipartite \& Eulerian & Bipartite $\iff$ no odd cycle; Eulerian circuit $\iff$ connected (ignoring isolated vertices) and all degrees even. & \cref{thm:bipartite,thm:eulerian} \\
+    Mantel \& Tur\'an & Triangle-free graph on $n$ vertices has $\le \floor{n^2/4}$ edges; $K_{r+1}$-free maximized by balanced $r$-partite $T(n, r)$. & \cref{thm:mantel,thm:turan} \\
+    Hall's Marriage \advanced & Bipartite $G = (A \cup B, E)$ has a matching covering $A$ iff $\abs{N(S)} \ge \abs{S}$ for all $S \subseteq A$. & \cref{thm:hall} \\
+    \bottomrule
+  \end{tabularx}
+\end{center}
+
+\section*{Part V: Euclidean Geometry}
+\begin{center}
+  \small
+  \renewcommand{\arraystretch}{1.28}
+  \begin{tabularx}{\textwidth}{@{}p{0.31\textwidth} X p{0.19\textwidth}@{}}
+    \toprule
+    \textbf{Result} & \textbf{Key Statement / Formula} & \textbf{Reference} \\
+    \midrule
+    Angle Bisector \& Ptolemy & $\frac{BD}{DC} = \frac{AB}{AC}$; cyclic $ABCD$ satisfies $AB \cdot CD + BC \cdot DA = AC \cdot BD$. & \cref{thm:angle-bisector,thm:ptolemy} \\
+    Orthocenter Reflections & Reflections of $H$ across sides and side midpoints lie on $(ABC)$; $AH = 2\,OM_A$. & \cref{thm:ortho-reflections} \\
+    Fact~5 (Incenter/Excenter) & Midpoint $M$ of minor arc $BC$ satisfies $MB = MC = MI = MI_A$. & \cref{lem:fact5} \\
+    Power \& Radical Axis & $\Pow(P,\omega) = OP^2 - r^2$; three pairwise radical axes concur at the radical center $K$. & \cref{thm:radical-axis} \\
+    Euler Line \& Nine-Point & $GH = 2\,OG$; $\mathcal{H}(H, \frac{1}{2})$ maps $(ABC)$ to $\omega_9$ (center $N_9 = \frac{O+H}{2}$, radius $R/2$). & \cref{thm:nine-point} \\
+    Spiral Similarity & Sending $AB \to CD$ is centered at $M = (PAB) \cap (PCD)$, where $P = AC \cap BD$. & \cref{thm:spiral-sim} \\
+    Ceva \& Menelaus & $\frac{BD}{DC}\cdot\frac{CE}{EA}\cdot\frac{AF}{FB} = +1$ (concurrent/parallel) vs.\ $-1$ (collinear). & \cref{thm:ceva-menelaus} \\
+    Stewart \& Trig Ceva & $b^2 m + c^2 n = a(d^2 + mn)$; $\prod_{\mathrm{cyc}} \frac{\sin\angle BAD}{\sin\angle DAC} = 1$. & \cref{thm:stewart-trig-ceva} \\
+    Unit-Circle Complex & Line $z + ab\bar{z} = a+b$; $H = a+b+c$; tangent meet $\frac{2ab}{a+b}$; $I = -(xy+yz+zx)$. & \cref{thm:complex-toolkit} \\
+    Inversion Toolkit & $A^* B^* = \frac{R^2}{OA\cdot OB}AB$; orthogonal circles are fixed; $\sqrt{bc}$-inversion swaps $(ABC) \leftrightarrow BC$, $I \leftrightarrow I_A$. & \cref{thm:inversion-rules,thm:inversion-dist,prop:ortho-inv,thm:sqrt-bc} \\
+    Cross-Ratio \& Brokard & $(A,B;C,D)$ is projectively invariant; for cyclic $ABCD$, $O$ is the orthocenter of $\triangle PQR$. & \cref{thm:cross-ratio,thm:brokard} \\
+    Pascal's Theorem & Opposite sides of a cyclic hexagon meet collinearly (double vertices for tangents). & \cref{thm:pascal} \\
+    Optical Conic Property & Ellipse tangent bisects exterior $\angle F_1 P F_2$; hyperbola interior; parabola $\angle FPH$. & \cref{thm:conic-optical} \\
+    \bottomrule
+  \end{tabularx}
+\end{center}

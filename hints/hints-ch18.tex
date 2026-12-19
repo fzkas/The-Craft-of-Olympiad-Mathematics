@@ -1,0 +1,56 @@
+% ============================================================================
+% hints/hints-ch18.tex — Three-tier progressive hints for Chapter 18
+% ============================================================================
+
+\section*{Chapter 18: Trigonometric and Analytic Geometry}
+
+\subsection*{Tier 1 Hints (Direction)}
+\hintentry{1}{ch18-01}{18.1}{For $m_a$, set $m = n = 7$; for $w_a$, split $a = 14$ in ratio $c : b = 15 : 13$ using the Angle Bisector Theorem.}
+\hintentry{1}{ch18-02}{18.2}{Solve the two tangent equations $z + a^2\bar{z} = 2a$ and $z + b^2\bar{z} = 2b$ (\cref{thm:complex-toolkit}(5)).}
+\hintentry{1}{ch18-03}{18.3}{Set $m = n = a/2$ in Stewart's Theorem (\cref{thm:stewart-trig-ceva}(1)).}
+\hintentry{1}{ch18-04}{18.4}{Plug the half-angles ($A/2$) and complementary angles ($90^\circ - B$, etc.) into Trig Ceva.}
+\hintentry{1}{ch18-05}{18.5}{Write $D = (0 : 3 : 2)$ and $E = (1 : 0 : 4)$ (careful with which vertex gets the larger weight!).}
+\hintentry{1}{ch18-06}{18.6}{Compute $\overline{\left(\frac{a - b}{c - d}\right)}$ using $\bar{z} = 1/z$!}
+\hintentry{1}{ch18-07}{18.7}{Apply the reflection formula $z' = b + c - bc\bar{z}$ (\cref{thm:complex-toolkit}(2)) to $z = H = a + b + c$.}
+\hintentry{1}{ch18-08}{18.8}{Recall $M_A = -yz$, $M_B = -zx$, $M_C = -xy$; by Fact~5, $I_A$ is the reflection of $I$ across $M_A$!}
+\hintentry{1}{ch18-09}{18.9}{First note the touchpoint coordinates: $D = (0 : s-c : s-b)$ for the incircle, and $Q = (0 : s-b : s-c)$ for the $A$-excircle! Sum the normalized coordinates of $I$ and $Na$.}
+\hintentry{1}{ch18-10}{18.10}{Place the rectangle vertices at $(0, 0), (w, 0), (w, h), (0, h)$ and $P = (x, y)$.}
+\hintentry{1}{ch18-11}{18.11}{Subtract $N_9 = \frac{a + b + c}{2}$ from each of $m_a, d, p_a$ and take the modulus!}
+\hintentry{1}{ch18-12}{18.12}{Switch to barycentrics: find the equations of the tangents to $(ABC)$ at $B$ and $C$ (using $a^2 yz + b^2 zx + c^2 xy = 0$) and solve for $T$!}
+\hintentry{1}{ch18-13}{18.13}{Normalize $I = \bigl(\frac{a}{2s}, \frac{b}{2s}, \frac{c}{2s}\bigr)$ and $A = (1, 0, 0)$, subtract to get $\vec{AI}$, and plug into $\abs{\vec{v}}^2 = -a^2 yz - b^2 zx - c^2 xy$!}
+\hintentry{1}{ch18-14}{18.14}{Let $\zeta = e^{i\pi/3}$ (so $\zeta^2 - \zeta + 1 = 0$, or $\omega = e^{2\pi i/3}$ with $1 + \omega + \omega^2 = 0$). Express $D, E, F$ and centers $X, Y, Z$ linearly in $a, b, c$!}
+\hintentry{1}{ch18-15}{18.15}{Let $d_a, d_b, d_c$ be the distances from $P$ to $BC, CA, AB$. Notice $a d_a + b d_b + c d_c = 2\area{ABC}$ (constant!), and apply Cauchy--Schwarz!}
+
+\subsection*{Tier 2 Hints (Technique)}
+\hintentry{2}{ch18-01}{18.1}{$m_a^2 = \frac{13^2\cdot 7 + 15^2\cdot 7}{14} - 49$; for $w_a$, $BD = 14\cdot\frac{15}{28} = 7.5$, $DC = 6.5$.}
+\hintentry{2}{ch18-02}{18.2}{Multiply first by $b^2$, second by $a^2$, subtract: $(b^2 - a^2)z = 2ab(b - a) \implies z = \frac{2ab}{a + b}$. At $(1, i)$: $\frac{2i}{1+i} = 1 + i$.}
+\hintentry{2}{ch18-03}{18.3}{$b^2\frac{a}{2} + c^2\frac{a}{2} = a(m_a^2 + \frac{a^2}{4})$. Divide by $a$ and solve for $m_a^2$; then sum cyclically!}
+\hintentry{2}{ch18-04}{18.4}{Bisectors: $\frac{\sin(A/2)}{\sin(A/2)}\cdots = 1$. Altitudes: $\frac{\sin(90^\circ-B)}{\sin(90^\circ-C)}\cdots = \frac{\cos B}{\cos C}\cdot\frac{\cos C}{\cos A}\cdot\frac{\cos A}{\cos B} = 1$.}
+\hintentry{2}{ch18-05}{18.5}{Since $P$ lies on $AD$, its $(y : z)$ ratio matches $D$'s ($3 : 2$); since $P$ lies on $BE$, its $(x : z)$ ratio matches $E$'s ($1 : 4$). Scale to match $z = 4$!}
+\hintentry{2}{ch18-06}{18.6}{$\overline{\left(\frac{a-b}{c-d}\right)} = \frac{cd}{ab}\cdot\frac{a-b}{c-d}$. This equals $+\frac{a-b}{c-d}$ iff $ab = cd$, and $-\frac{a-b}{c-d}$ iff $ab = -cd$!}
+\hintentry{2}{ch18-07}{18.7}{$\bar{H} = \frac{1}{a} + \frac{1}{b} + \frac{1}{c}$, so $bc\bar{H} = \frac{bc}{a} + c + b$. Plug into $H_A = b + c - bc\bar{H}$!}
+\hintentry{2}{ch18-08}{18.8}{$I_A = 2M_A - I = -2yz + (xy + yz + zx) = xy + zx - yz$! Compute $\frac{I + I_A}{2} = -yz = M_A$ (which satisfies $\abs{M_A} = 1$!).}
+\hintentry{2}{ch18-09}{18.9}{Normalized coordinates: $I = \frac{1}{2s}(a, b, c)$, $Na = \frac{1}{s}(s - a, s - b, s - c)$. Compute $2I + Na$!}
+\hintentry{2}{ch18-10}{18.10}{$PA^2 + PC^2 = (x^2 + y^2) + ((x - w)^2 + (y - h)^2) = PB^2 + PD^2$!}
+\hintentry{2}{ch18-11}{18.11}{Compute $\abs{m_a - N_9} = \abs{-\frac{a}{2}}$, $\abs{d - N_9} = \abs{-\frac{bc}{2a}}$, and $\abs{p_a - N_9} = \abs{\frac{a}{2}}$!}
+\hintentry{2}{ch18-12}{18.12}{In barycentrics, the tangent at $B$ is $c^2 x + a^2 z = 0$ and the tangent at $C$ is $b^2 x + a^2 y = 0$; solve for $T$.}
+\hintentry{2}{ch18-13}{18.13}{$\vec{AI} = \bigl(\frac{a - 2s}{2s}, \frac{b}{2s}, \frac{c}{2s}\bigr) = \bigl(-\frac{b+c}{2s}, \frac{b}{2s}, \frac{c}{2s}\bigr)$. Plug into $\abs{\vec{AI}}^2 = \frac{1}{4s^2}\bigl(-a^2 bc + b^2 c(b+c) + c^2 b(b+c)\bigr)$ and factor out $bc$!}
+\hintentry{2}{ch18-14}{18.14}{If $\triangle XYZ$ is positively oriented equilateral, we need $X + \omega^2 Y + \omega Z = 0$ (and $X + Y + Z = a + b + c$ checks the centroid).}
+\hintentry{2}{ch18-15}{18.15}{By Cauchy--Schwarz: $(d_a^2 + d_b^2 + d_c^2)(a^2 + b^2 + c^2) \ge (a d_a + b d_b + c d_c)^2 = 4\area{ABC}^2$!}
+
+\subsection*{Tier 3 Hints (Key Insight)}
+\hintentry{3}{ch18-01}{18.1}{$m_a^2 = 148 \implies m_a = 2\sqrt{37}$; $w_a^2 = 13\cdot 15 - 7.5\cdot 6.5 = 195 - 48.75 = 146.25 \implies w_a = \frac{3\sqrt{65}}{2}$.}
+\hintentry{3}{ch18-02}{18.2}{$T = \frac{2ab}{a + b}$; for $(1, i)$, $T = 1 + i$.}
+\hintentry{3}{ch18-03}{18.3}{Summing $\frac{2b^2 + 2c^2 - a^2}{4}$ cyclically gives $\frac{3}{4}(a^2 + b^2 + c^2)$.}
+\hintentry{3}{ch18-04}{18.4}{Both trigonometric products telescope to $1$, proving concurrency by \cref{thm:stewart-trig-ceva}(2).}
+\hintentry{3}{ch18-05}{18.5}{$P = (1 : 6 : 4)$; normalized $A = (1, 0, 0)$, $D = (0, \frac{3}{5}, \frac{2}{5})$, $P = (\frac{1}{11}, \frac{6}{11}, \frac{4}{11})$, so $AP : PD = 10 : 1$.}
+\hintentry{3}{ch18-06}{18.6}{Notice this also proves $AB \parallel CD \iff ab = cd$ and $AB \perp CD \iff ab = -cd$.}
+\hintentry{3}{ch18-07}{18.7}{$H_A = b + c - \left(\frac{bc}{a} + c + b\right) = -\frac{bc}{a}$, which has modulus $\abs{-bc/a} = 1$!}
+\hintentry{3}{ch18-08}{18.8}{$I_A = xy + zx - yz$; its midpoint with $I = -(xy+yz+zx)$ is $-yz = M_A$ on $\abs{z} = 1$!}
+\hintentry{3}{ch18-09}{18.9}{$2I + Na = \frac{1}{s}(a + s - a, b + s - b, c + s - c) = (1, 1, 1) = 3G \implies G = \frac{2I + Na}{3}$, proving $I, G, Na$ are collinear with $G Na = 2\,IG$!}
+\hintentry{3}{ch18-10}{18.10}{Both sides equal $2x^2 + 2y^2 - 2wx - 2hy + w^2 + h^2$.}
+\hintentry{3}{ch18-11}{18.11}{All three differences have modulus $\frac{1}{2}$ (since $\abs{a} = \abs{b} = \abs{c} = 1$), so $m_a, d, p_a$ all lie on the circle centered at $N_9$ of radius $\frac{1}{2}$!}
+\hintentry{3}{ch18-12}{18.12}{Solving $c^2 x + a^2 z = 0$ and $b^2 x + a^2 y = 0$ gives $T = (-a^2 : b^2 : c^2)$, so line $AT$ meets $BC$ at $(0 : b^2 : c^2)$, which satisfies $\frac{BS_A}{S_A C} = \frac{c^2}{b^2}$—the exact symmedian!}
+\hintentry{3}{ch18-13}{18.13}{Factor: $\frac{bc}{4s^2}\bigl((b+c)^2 - a^2\bigr) = \frac{bc}{4s^2}(b+c+a)(b+c-a) = \frac{bc}{4s^2}(2s)(2(s-a)) = \frac{bc(s-a)}{s}$!}
+\hintentry{3}{ch18-14}{18.14}{Assuming $A, B, C$ counterclockwise, $D = B - \omega^2(C - B) = -\omega B - \omega^2 C$, so $X = \frac{1}{3}\bigl((1 - \omega)B + (2 + \omega)C\bigr)$ (using $\omega^2 = -1 - \omega$). Summing cyclically gives $X + Y + Z = A + B + C$, and computing $X + \omega^2 Y + \omega Z$ modulo $\omega^2 + \omega + 1 = 0$ gives $0$ identically!}
+\hintentry{3}{ch18-15}{18.15}{Equality holds iff $\frac{d_a}{a} = \frac{d_b}{b} = \frac{d_c}{c}$, which means $P$ has barycentric coordinates $(a d_a : b d_b : c d_c) = (a^2 : b^2 : c^2) = K$!}

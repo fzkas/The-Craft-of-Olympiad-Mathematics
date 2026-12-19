@@ -1,0 +1,361 @@
+% ============================================================================
+% chapters/foundations/ch02-universal-heuristics.tex
+% Part I, Chapter 2 — Covers Syllabus C4 (✔) + Master Prompt §2 Heuristics
+% ============================================================================
+
+\chapter{Universal Problem-Solving Heuristics}
+\label{ch:heuristics}
+
+\begin{chapterintro}
+  \noindent{\sffamily\bfseries\small\color{olympNavy}MOTIVATION.}\enspace
+  Knowing theorems is like owning tools; problem-solving heuristics teach you \emph{which tool to pick up} when you stare at an unfamiliar problem with no obvious formula. The strategies in this chapter—experimentation, symmetry, pigeonhole, extremal choice, invariants, monovariants, and hidden structure—cut across all four branches of Olympiad mathematics.
+
+  \medskip
+  \noindent{\sffamily\bfseries\small\color{olympNavy}LEARNING OBJECTIVES.}\enspace
+  After studying this chapter, you will be able to:
+  \begin{enumerate}[leftmargin=1.8em, itemsep=1pt, topsep=3pt]
+    \item Use small cases, specialization, generalization, and working backwards to generate conjectures.
+    \item Exploit symmetry, pairing, and parity/coloring arguments to prove existence or impossibility.
+    \item Apply the Pigeonhole Principle in basic, generalized, and averaging forms—and design clever ``boxes.''
+    \item Apply the Extremal Principle to finite configurations to extract local rigidity.
+    \item Construct invariants (to rule out targets) and monovariants (to guarantee termination).
+  \end{enumerate}
+
+  \medskip
+  \noindent{\sffamily\bfseries\small\color{olympNavy}PREREQUISITES.}\enspace
+  Chapter~1 (proof techniques, sets, Well-Ordering Principle).
+
+  \medskip
+  \noindent{\sffamily\bfseries\small\color{olympNavy}MOTIVATING PROBLEM.}\enspace
+  Remove the two \emph{opposite} corner squares from an $8 \times 8$ chessboard, leaving $62$ squares. Since $62$ is even, can the remaining board be tiled by $31$ standard $2 \times 1$ dominoes?
+\end{chapterintro}
+
+% ============================================================================
+\section{Experimentation, Specialization, Generalization, and Working Backwards}
+\label{sec:experimentation}
+
+Most finished Olympiad proofs look polished and inevitable, hiding the messy scratchwork that uncovered them. In reality, discovery almost always begins with four habits \cite{zeitz2017acps}:
+
+\begin{itemize}[leftmargin=1.6em, itemsep=2.5pt]
+  \item \textbf{\term{Specialization}:} If a problem asks about $n = 2026$ or a general integer $n$, test $n = 1, 2, 3, 4$ immediately! Compute actual values, draw accurate figures, tabulate results, and hunt for patterns.
+  \item \textbf{\term{Generalization}:} Paradoxically, replacing a specific number (like $2026$ or $8$) with a variable $n$ often strips away distraction and reveals the underlying mechanism—and lets you run induction.
+  \item \textbf{\term{Working backwards}:} Ask: \emph{``What penultimate state would guarantee the goal?''} In games, identify the \emph{losing positions} from the end backward; in algebra, simplify your desired inequality back toward a known truth—then reverse every arrow carefully to write the valid proof!
+  \item \textbf{\term{Discovering hidden structures}:} Rephrase an awkward story in a cleaner mathematical language: rewrite numbers as remainders, turn people into vertices and friendships into edges, or group terms to reveal a telescoping product.
+\end{itemize}
+
+% ============================================================================
+\section{Symmetry, Parity, and Coloring}
+\label{sec:symmetry-parity}
+
+When a problem treats two variables, directions, or players identically, look for an argument that mirrors that \term{symmetry}. In two-player games, a \term{pairing} (or copycat) strategy pairs up legal moves so that whenever your opponent plays one half of a pair, you play the other.
+
+\term{Parity} tracks whether integers are even or odd (or, more generally, remainders upon division by $3, 4, \dots$). In geometry and grid puzzles, parity often becomes a \term{coloring}: assign colors to squares of a board so that every allowed tile covers a predictable mix of colors.
+
+For the motivating problem—tiling an $8 \times 8$ chessboard missing two opposite corners with $2 \times 1$ dominoes—color the board in the standard alternating black-and-white checkerboard pattern. Originally there are $32$ black and $32$ white squares. Two diagonally opposite corners share the \emph{same} color (say, both white), leaving $32$ black and $30$ white squares. Every $2 \times 1$ domino covers \emph{exactly one} black and \emph{one} white square, so $31$ dominoes must cover $31$ black and $31$ white squares. Since $32 \neq 31$, no tiling exists!
+
+% ============================================================================
+\section{The Pigeonhole Principle \texorpdfstring{\reqtag}{[Required]}}
+\label{sec:php}
+
+One of the simplest facts in all of mathematics is astonishingly powerful when you choose the ``boxes'' creatively \cite{engel1998pss}.
+
+\begin{theorem}[Pigeonhole Principle --- Basic and Generalized Forms]\label{thm:php}
+  \mbox{}
+  \begin{enumerate}[leftmargin=1.6em, itemsep=2pt, topsep=2pt]
+    \item \textbf{Basic form:} If $n + 1$ objects (``pigeons'') are placed into $n$ boxes (``pigeonholes''), then at least one box contains at least $2$ objects.
+    \item \textbf{Generalized form:} If $N$ objects are placed into $k$ boxes ($k \in \N$), then at least one box contains at least $\ceil{N/k}$ objects.
+    \item \textbf{Averaging form:} If $k$ real numbers have sum $S$, then at least one of them is $\ge S/k$, and at least one is $\le S/k$.
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+  All three follow directly by contradiction. For (2), let $m = \ceil{N/k}$, so $m - 1 < N/k$ (i.e., $k(m-1) < N$). If every box contained at most $m - 1$ objects, the total number of objects would be at most $k(m-1) < N$, a contradiction. Statement (1) is the special case $N = n + 1, k = n$, since $\ceil{(n+1)/n} = 2$. For (3), if all $k$ numbers were strictly less than $S/k$, their sum would be strictly less than $k \cdot (S/k) = S$, a contradiction; similarly for $\le S/k$.
+\end{proof}
+
+Notice that the Pigeonhole Principle is a \emph{non-constructive} existence theorem: it guarantees a crowded box exists without telling you \emph{which} box it is.
+
+% ============================================================================
+\section{The Extremal Principle}
+\label{sec:extremal}
+
+In a \emph{finite} non-empty collection of numbers, points, segments, or configurations, there always exists a \textbf{smallest} and a \textbf{largest} element.
+
+\begin{strategy}[The Extremal Principle]
+  To prove a property holds for \emph{some} object in a finite configuration (or to reach a contradiction), focus your attention on an \term{extremal element}:
+  \begin{itemize}[leftmargin=1.5em, itemsep=1.5pt, topsep=2pt]
+    \item the smallest or largest number, sum, or difference;
+    \item the closest or farthest pair of points;
+    \item the configuration minimizing total length or maximizing the number of valid pairs;
+    \item the vertex with the highest degree, or the longest path in a finite graph.
+  \end{itemize}
+  An extremal choice hands you an \emph{inequality for free} (no better configuration exists!), which frequently forces rigid local behavior—or allows a small improvement that yields a contradiction.
+\end{strategy}
+
+We will use the Extremal Principle repeatedly in Chapter~14 (Combinatorial Constructions), Chapter~15 (Graph Theory and Convex Hulls), and Chapter~6 (Vieta Jumping).
+
+% ============================================================================
+\section{Invariants and Monovariants}
+\label{sec:invariants}
+
+Many Olympiad problems present a system evolving through repeated allowed moves and ask either: \emph{``Can state $B$ be reached from state $A$?''} or \emph{``Must the process eventually stop?''}
+
+\begin{definition}[Invariant and Monovariant]
+  Consider a process that transitions from one state to another by allowed moves.
+  \begin{itemize}[leftmargin=1.5em, itemsep=2pt, topsep=2pt]
+    \item An \term{invariant} is a quantity (or property) that remains \emph{completely unchanged} after every single allowed move.
+    \item A \term{monovariant} (or \emph{semi-invariant}) is a real-valued quantity that changes \emph{strictly in one direction} (always strictly increasing or always strictly decreasing) after every allowed move.
+  \end{itemize}
+\end{definition}
+
+\begin{itemize}[leftmargin=1.6em, itemsep=2pt]
+  \item \textbf{How invariants work:} If $I(\text{start}) \neq I(\text{target})$, then the target state is \emph{impossible} to reach! If the process ends with a single value determined by $I$, you can compute the final answer without simulating a single move.
+  \item \textbf{How monovariants work:} To prove a process \emph{terminates}, pair a strictly decreasing monovariant $M$ with a \emph{finiteness or lower-bound condition}:
+  \begin{enumerate}[leftmargin=1.6em, itemsep=1pt]
+    \item $M$ takes values in $\Znn$ (or decreases by at least a fixed $\varepsilon > 0$ while remaining bounded below), \emph{or}
+    \item there are only \emph{finitely many possible states} (since $M$ strictly changes, no state can ever be revisited!).
+  \end{enumerate}
+\end{itemize}
+
+\begin{strategy}[Universal Heuristic Trigger Table]
+  \begin{tabularx}{\linewidth}{@{}l X@{}}
+    \toprule
+    \textbf{Problem Feature} & \textbf{First Heuristic to Test} \\
+    \midrule
+    Can a board/grid be tiled by identical pieces? & \textbf{Coloring / Parity} (assign colors so tiles balance). \\
+    ``Prove at least two / at least $k$ satisfy\dots'' & \textbf{Pigeonhole Principle} (partition into fewer boxes). \\
+    Two-player game with identical moves on a symmetric board & \textbf{Symmetry / Pairing} (or \textbf{Working Backwards}). \\
+    ``Prove there exists a non-crossing / optimal object'' & \textbf{Extremal Principle} (minimize length, area, or crossings). \\
+    ``Can state $A$ become state $B$?'' / ``Find the last number'' & \textbf{Invariant} (parity, remainder, product, alternating sum). \\
+    ``Prove this procedure must eventually stop'' & \textbf{Monovariant} (bounded + strict step, or finite states). \\
+    \bottomrule
+  \end{tabularx}
+\end{strategy}
+
+% ============================================================================
+\section{Worked Examples}
+\label{sec:ch02-examples}
+
+\begin{workedexample}{Winning by Central Symmetry}
+  Alice and Bob play a game on a circular table. Taking turns (Alice goes first), each player places an identical circular coin flat on the table so that it lies completely on the table and does not overlap any previously placed coin. The first player unable to make a legal move loses. Prove that Alice has a winning strategy.
+  \obs
+  The circular table has exact \emph{central symmetry} about its center $O$. Because Alice moves first, she can claim the unique symmetric point $O$!
+  \explore
+  Once Alice places her first coin centered at $O$, every remaining available spot $P$ has a distinct mirror partner $P'$ obtained by rotating $180^\circ$ about $O$ (reflection through $O$). Could Bob's coin overlap Alice's central coin? No—Bob must place it legally, meaning it lies disjoint from the central coin, so its mirror image also lies disjoint from the central coin!
+  \insight
+  By pairing every point $P \neq O$ with its reflection $P'$ across $O$, Alice guarantees that whenever Bob has a legal move, she has an exact mirror legal move—and the table's finite area ensures the game ends.
+  \solution
+  \textbf{First move:} Alice places her first coin centered exactly at the center $O$ of the circular table (assuming the table is large enough to hold at least one coin).
+
+  \textbf{Pairing rule:} For every subsequent move by Bob centered at a point $P$, Alice places her coin centered at $P'$, the reflection of $P$ across $O$ (so $O$ is the midpoint of $PP'$).
+
+  We verify that Alice's move is always legal:
+  \begin{enumerate}[leftmargin=1.6em, itemsep=1.5pt]
+    \item \emph{Inside the table:} Since reflection across $O$ maps the circular table onto itself, the coin at $P'$ lies completely on the table.
+    \item \emph{Disjoint from the central coin:} Reflection preserves distances, so $OP' = OP$. Since Bob's coin does not overlap Alice's central coin, neither does Alice's coin at $P'$.
+    \item \emph{Disjoint from all prior non-central coins:} Prior non-central coins appear in symmetric pairs $\{Q, Q'\}$. Because Bob's coin at $P$ does not overlap $Q$ or $Q'$, its reflection at $P'$ does not overlap $Q'$ or $Q$.
+    \item \emph{Disjoint from Bob's just-placed coin at $P$:} Because Bob's coin at $P$ does not overlap the central coin at $O$, the distance $OP$ satisfies $OP \ge 2r$ (where $r$ is the coin radius). Hence $PP' = 2OP \ge 4r > 2r$, so the coins at $P$ and $P'$ do not overlap!
+  \end{enumerate}
+  Since the table has finite area and coins do not overlap, the game must end after finitely many moves. Because Alice can always respond to Bob's move, Bob is guaranteed to be the first player unable to move. Thus Alice wins.
+  \whyworks
+  Check condition (4): verifying that Alice's mirrored coin doesn't collide with \emph{Bob's own just-placed coin} is the subtle detail most beginners forget! Here $OP \ge 2r \implies PP' \ge 4r$ resolves it cleanly.
+  \lesson
+  In symmetry/pairing strategies, \emph{always} explicitly verify that the mirror move cannot collide with the opponent's move that triggered it, and that the game is guaranteed to terminate.
+\end{workedexample}
+
+\begin{workedexample}{Pigeonhole Principle with Hidden Boxes}
+  Prove that among any $n + 1$ distinct integers chosen from $\{1, 2, 3, \dots, 2n\}$, there are always two integers such that one divides the other.
+  \obs
+  Test $n = 3$: from $\{1, 2, 3, 4, 5, 6\}$, we pick $4$ numbers. Notice we can pick $\{4, 5, 6\}$ (size $3 = n$, no divisibility!). Adding \emph{any} fourth number ($1, 2,$ or $3$) creates a divisible pair immediately.
+  \explore
+  We have $n + 1$ pigeons (the chosen numbers), so we need $n$ boxes such that \emph{any two numbers in the same box divide one another}! That means all numbers in the same box should differ only by factors of $2$.
+  \insight
+  Every positive integer $x$ can be written uniquely as $x = 2^k \cdot m$, where $k \in \Znn$ and $m$ is \emph{odd}. If $x \le 2n$, then $m \in \{1, 3, 5, \dots, 2n-1\}$—and there are \emph{exactly $n$ odd numbers} in $\{1, \dots, 2n\}$!
+  \solution
+  Factor out all powers of $2$ from each integer $x \in \{1, 2, \dots, 2n\}$ to write $x = 2^k m$, where $k \in \Znn$ and $m$ is an odd integer satisfying $1 \le m \le 2n - 1$. Create $n$ boxes labeled by the $n$ odd integers $1, 3, 5, \dots, 2n - 1$, and place each chosen integer $x = 2^k m$ into box $m$.
+
+  Because we chose $n + 1$ distinct integers and there are only $n$ boxes, the Pigeonhole Principle (\cref{thm:php}) guarantees that two distinct chosen integers $x = 2^a m$ and $y = 2^b m$ land in the same box $m$. Since $x \neq y$, we have $a \neq b$. Without loss of generality, assume $a < b$. Then $y / x = 2^{b-a} \in \N$, so $x \mid y$.
+  \whyworks
+  Grouping by the odd part $m$ strips away the exact factor that makes divisibility automatic: two integers with the same odd part differ only by a power of $2$, so the smaller must divide the larger.
+  \lesson
+  When applying Pigeonhole, work backwards from the conclusion: ask \emph{``What equivalence relation guarantees two objects in the same box satisfy the desired condition?''}
+\end{workedexample}
+
+\begin{workedexample}{Extremal Principle: Non-Crossing Red--Blue Matching}
+  Given $n$ red points and $n$ blue points in the plane, with no three of the $2n$ points collinear, prove that it is possible to draw $n$ line segments, each connecting a red point to a blue point, such that no two segments intersect.
+  \obs
+  If $n = 1$, draw the unique segment. If $n = 2$, the $4$ points form either a convex quadrilateral (pick the two non-diagonal opposite edges) or a triangle with a point inside (both pairings are non-crossing).
+  \explore
+  \emph{Tempting (risky) attempt:} Start with any matching, and whenever two segments cross, uncross them by swapping endpoints. Wait—does that terminate? Yes, \emph{if} you track total segment length! Even simpler than simulating swaps, jump straight to the matching that already has the \emph{smallest possible total length}.
+  \insight
+  By the triangle inequality, uncrossing two intersecting segments $R_1 B_1$ and $R_2 B_2$ into $R_1 B_2$ and $R_2 B_1$ \emph{strictly decreases} the total length!
+  \solution
+  There are $n!$ ways to pair the $n$ red points with the $n$ blue points—a \emph{finite}, non-empty set of matchings. Choose a matching $\mathcal{M}$ that minimizes the sum of the lengths of its $n$ segments.
+
+  We claim no two segments in $\mathcal{M}$ intersect. Suppose for contradiction that two segments $R_1 B_1$ and $R_2 B_2$ in $\mathcal{M}$ intersect at a point $X$. Because no three of the $2n$ points are collinear, $X$ cannot be an endpoint of either segment, and the triangles $\triangle R_1 X B_2$ and $\triangle R_2 X B_1$ are both non-degenerate (see \cref{fig:extremal-crossing}). By the strict triangle inequality in each triangle:
+  \[
+    R_1 B_2 < R_1 X + X B_2, \qquad R_2 B_1 < R_2 X + X B_1.
+  \]
+  Adding these two strict inequalities yields
+  \[
+    R_1 B_2 + R_2 B_1 < (R_1 X + X B_1) + (R_2 X + X B_2) = R_1 B_1 + R_2 B_2.
+  \]
+  Therefore, replacing $R_1 B_1$ and $R_2 B_2$ with $R_1 B_2$ and $R_2 B_1$ (keeping the other $n - 2$ segments unchanged) produces a valid red--blue matching with \emph{strictly smaller} total length—contradicting the minimality of $\mathcal{M}$! Thus no two segments in $\mathcal{M}$ intersect.
+  \whyworks
+  Choosing the global minimum total length replaces an entire algorithmic loop with one single contradiction. Notice how essential the ``no three collinear'' hypothesis is to make the triangle inequality \emph{strict} (what if $R_1, B_1, R_2, B_2$ were collinear? The swap could preserve length!).
+  \lesson
+  Whenever you need a ``non-crossing'' geometric configuration, minimizing total length (or total area) is almost always the first extremal move to try.
+\end{workedexample}
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/ch02/extremal-crossing.tex}
+  \caption{Uncrossing two intersecting segments $R_1 B_1$ and $R_2 B_2$ strictly reduces total length via the triangle inequality in $\triangle R_1 X B_2$ and $\triangle R_2 X B_1$.}
+  \label{fig:extremal-crossing}
+\end{figure}
+
+\begin{workedexample}{A Hidden Multiplicative Invariant}
+  The integers $1, 2, 3, \dots, 2026$ are written on a blackboard. In each move, you may erase any two numbers $a$ and $b$ from the board and write the single number $ab + a + b$ in their place. After $2025$ moves, only one number remains. Find all possible values of this final number.
+  \obs
+  Test $n = 2$ (start with $1, 2$): $1\cdot 2 + 1 + 2 = 5$. Test $n = 3$ (start with $1, 2, 3$):
+  \begin{itemize}[leftmargin=1.5em, itemsep=1pt]
+    \item Combine $1, 2 \to 5$, then combine $5, 3 \to 15 + 5 + 3 = 23$.
+    \item Combine $2, 3 \to 11$, then combine $1, 11 \to 11 + 1 + 11 = 23$.
+    \item Combine $1, 3 \to 7$, then combine $7, 2 \to 14 + 7 + 2 = 23$.
+  \end{itemize}
+  All three orders gave $23 = 24 - 1 = 4! - 1$! And for $n = 2$, $5 = 6 - 1 = 3! - 1$!
+  \insight
+  Add $1$ to the expression $ab + a + b$:
+  \[
+    (ab + a + b) + 1 = ab + a + b + 1 = (a + 1)(b + 1).
+  \]
+  Replacing $(a, b)$ by $ab + a + b$ simply replaces the pair $(a+1, b+1)$ by their \emph{product}!
+  \solution
+  Let $S$ be the multiset of numbers currently on the board, and define the quantity
+  \[
+    I(S) = \prod_{x \in S} (x + 1).
+  \]
+  When we erase $a$ and $b$ and write $c = ab + a + b$, the factors $(a+1)(b+1)$ in the product $I(S)$ are replaced by the single factor
+  \[
+    c + 1 = ab + a + b + 1 = (a + 1)(b + 1),
+  \]
+  while all other elements on the board are unchanged. Hence $I(S)$ is an \emph{invariant}.
+
+  Initially, $S = \{1, 2, \dots, 2026\}$, so
+  \[
+    I(S_{\text{initial}}) = (1+1)(2+1)\cdots(2026+1) = 2 \cdot 3 \cdots 2027 = 2027!.
+  \]
+  When a single number $F$ remains, $I(\{F\}) = F + 1$. By invariance, $F + 1 = 2027!$, so the unique possible final number is $F = 2027! - 1$.
+  \whyworks
+  The ``Simon's Favorite Factoring Trick'' identity $ab + a + b + 1 = (a+1)(b+1)$ turns a nonlinear operation into ordinary multiplication, which is associative and commutative—explaining why the order of moves never matters.
+  \lesson
+  When a move combines $a$ and $b$ into $ab + a + b$ (or $ab - a - b$), test small cases and compare the result against $(n+1)!$ or simple shifts $x \pm 1$.
+\end{workedexample}
+
+\begin{workedexample}{Monovariant: Flipping Negative Rows and Columns}
+  An $m \times n$ grid contains real numbers. You are allowed to choose any row or column whose sum of entries is strictly negative and multiply every entry in that row or column by $-1$. Prove that no matter which choices you make, the process must terminate after finitely many steps, with every row sum and every column sum non-negative.
+  \obs
+  Suppose a chosen row has sum $s < 0$. Flipping every entry in that row changes its sum from $s$ to $-s > 0$. So the sum of \emph{all} entries in the entire grid jumps from $T$ to $T - 2s > T$!
+  \explore
+  Wait: the entries are \emph{real numbers}, not necessarily integers! Could the total sum $T$ keep increasing forever by smaller and smaller amounts (like $1 - \frac{1}{2}, 1 - \frac{1}{4}, \dots$)?
+  \insight
+  Each row and each column can only be flipped an even or odd number of times, and flipping the same row twice cancels out! So there are only \emph{finitely many possible states} of the grid ($2^{m+n}$ sign assignments)!
+  \solution
+  Let $T$ be the sum of all $mn$ entries in the grid. Whenever we flip a row (or column) whose sum is $s < 0$, the remaining entries are untouched while the entries in that row change sum from $s$ to $-s$. Hence $T$ changes by
+  \[
+    \Delta T = (-s) - s = -2s > 0.
+  \]
+  Thus $T$ is a strictly increasing monovariant: every allowed move produces a state with a strictly larger total sum than all previously visited states, so \emph{no grid state can ever be visited twice}.
+
+  On the other hand, each entry $(i, j)$ is multiplied by $(-1)^{r_i + c_j}$, where $r_i \in \{0, 1\}$ tracks the parity of how many times row $i$ has been flipped and $c_j \in \{0, 1\}$ tracks the parity of how many times column $j$ has been flipped. There are at most $2^m \cdot 2^n = 2^{m+n}$ possible combinations of $(r_1, \dots, r_m, c_1, \dots, c_n)$, and therefore at most $2^{m+n}$ distinct grid states reachable from the initial grid.
+
+  Since no state can repeat and only finitely many states exist, the process must terminate after at most $2^{m+n} - 1$ moves. Upon termination, no move is possible, which means every row sum and every column sum is non-negative.
+  \whyworks
+  Combining a strictly increasing real-valued monovariant with a \emph{finite state space} bypasses any need for integer rounding or minimum step size $\varepsilon$.
+  \lesson
+  Whenever a monovariant takes \emph{real} (non-integer) values, check immediately whether the total number of reachable states is finite!
+\end{workedexample}
+
+\begin{commonmistakes}[Common Heuristic Pitfalls]
+  \begin{itemize}[leftmargin=1.5em, itemsep=2.5pt, topsep=2pt]
+    \item \textbf{Applying Extremal Principle to an infinite set.} Not every infinite set of real numbers has a minimum or maximum (e.g., $\{1/n : n \in \N\}$ has no smallest element). Always confirm finiteness (or discreteness + lower bound in $\Znn$) before saying ``let $x$ be minimal.''
+    \item \textbf{Confusing necessity with sufficiency in invariants.} Showing $I(A) = I(B)$ does \emph{not} prove $B$ is reachable from $A$; invariants only disprove reachability when $I(A) \neq I(B)$ (unless you separately construct a sequence of moves!).
+    \item \textbf{Incomplete monovariants.} Saying ``$M$ strictly decreases and $M \ge 0$'' does \emph{not} prove termination for real numbers (think of $M_k = 1/2^k$). You need either integer values, a fixed minimum drop $\varepsilon > 0$, or finitely many states.
+    \item \textbf{Forgetting strictness in triangle inequality.} In extremal geometric arguments, verify why three points cannot be collinear (so $<$ holds instead of $\le$).
+  \end{itemize}
+\end{commonmistakes}
+
+% ============================================================================
+\section{Exercises}
+\label{sec:ch02-exercises}
+
+\begin{exercises}
+  \exitem{1}{ch02-01}{Original}
+  Can an $8 \times 8$ chessboard missing two corners at the ends of the \emph{same side} be tiled by $2 \times 1$ dominoes? What about a $6 \times 6$ chessboard missing two \emph{opposite} corners? Justify both answers.
+  \hfill\hintref{ch02-01}
+
+  \exitem{1}{ch02-02}{Original}
+  Prove that among any $7$ integers, there are at least two whose difference is divisible by $6$.
+  \hfill\hintref{ch02-02}
+
+  \exitem{2}{ch02-03}{Classical}
+  Alice and Bob play a game starting with the number $0$. Taking turns (Alice first), a player adds $1, 2, 3,$ or $4$ to the current number. Whoever makes the total reach $100$ wins. Use working backwards to determine who has a winning strategy and describe it explicitly.
+  \hfill\hintref{ch02-03}
+
+  \exitem{2}{ch02-04}{Classical}
+  Prove that a $10 \times 10$ chessboard cannot be tiled by $25$ rectangular tiles of size $1 \times 4$ (each placed either horizontally or vertically).
+  \hfill\hintref{ch02-04}
+
+  \exitem{2}{ch02-05}{Classical}
+  Five points are placed inside or on the boundary of a unit square ($1 \times 1$). Prove that at least two of the points lie at distance at most $\frac{\sqrt{2}}{2}$ from each other.
+  \hfill\hintref{ch02-05}
+
+  \exitem{2}{ch02-06}{Classical}
+  The integers $1, 2, 3, \dots, 2025$ are written on a board. In each step, erase any two numbers $a$ and $b$ and replace them with $\abs{a - b}$. After $2024$ steps, one number remains. Prove that this final number must be odd.
+  \hfill\hintref{ch02-06}
+
+  \exitem{3}{ch02-07}{Classical}
+  Prove that there exists a positive integer consisting solely of the digits $0$ and $1$ (in base $10$) that is divisible by $2027$. (Your proof should work for \emph{any} positive integer $n$ in place of $2027$.)
+  \hfill\hintref{ch02-07}
+
+  \exitem{3}{ch02-08}{Classical}
+  Six numbers are placed around a circle in cyclic order: $(1, 0, 1, 0, 0, 0)$. In one move, you may add $1$ to any two adjacent numbers. Prove that it is impossible to make all six numbers equal.
+  \hfill\hintref{ch02-08}
+
+  \exitem{3}{ch02-09}{Original}
+  Each cell of an $8 \times 8$ grid contains a real number. Suppose every number is equal to the average of the numbers in its orthogonally adjacent cells (so corner cells average $2$ neighbors, edge cells average $3$, and interior cells average $4$). Prove that all $64$ numbers are equal.
+  \hfill\hintref{ch02-09}
+
+  \exitem{3}{ch02-10}{Original}
+  A row of $n$ coins contains some heads ($\mathrm{H}$) and some tails ($\mathrm{T}$). A legal move picks an adjacent pair $\mathrm{H}\mathrm{T}$ and swaps them to $\mathrm{T}\mathrm{H}$. Prove that the process must terminate regardless of which moves are chosen, and that the exact number of moves until termination is always the same (express it in terms of the initial row).
+  \hfill\hintref{ch02-10}
+\end{exercises}
+
+\subsection*{Challenge Problems}
+
+\begin{exercises}
+  \exitem{4}{ch02-11}{Classical}
+  Let $a_1, a_2, \dots, a_n$ be any $n$ integers (not necessarily positive or distinct). Prove that some non-empty contiguous block $a_i, a_{i+1}, \dots, a_j$ has sum divisible by $n$.
+  \hfill\hintref{ch02-11}
+
+  \exitem{4}{ch02-12}{Classical — Sylvester--Gallai Theorem}
+  Let $S$ be a finite set of at least $3$ points in the plane that do not all lie on a single line. Prove that there exists a line passing through \emph{exactly two} points of $S$.
+  \hfill\hintref{ch02-12}
+
+  \exitem{4}{ch02-13}{Classical — Erd\H{o}s--Szekeres Theorem}
+  Let $m, n \in \N$. Prove that any sequence of $mn + 1$ distinct real numbers contains either a strictly increasing subsequence of length $m + 1$ or a strictly decreasing subsequence of length $n + 1$.
+  \hfill\hintref{ch02-13}
+
+  \exitem{5}{ch02-14}{IMO 1986/3}
+  An integer is assigned to each vertex of a regular pentagon so that the sum of all five integers is positive. Whenever three consecutive vertices carry integers $x, y, z$ with $y < 0$, we are allowed to replace $(x, y, z)$ by $(x + y, -y, z + y)$. This operation is repeated as long as at least one integer is negative. Prove that the procedure must terminate after finitely many steps.
+  \hfill\hintref{ch02-14}
+\end{exercises}
+
+\begin{chaptersummary}
+  \begin{itemize}[leftmargin=1.5em, itemsep=2pt, topsep=2pt]
+    \item \textbf{Discovery Habits:} Specialize to small $n$, generalize back to a variable, work backwards from the target, and look for hidden structures.
+    \item \textbf{Symmetry \& Coloring:} Pairing strategies win symmetric games; colorings turn global tiling questions into simple counting mismatches.
+    \item \textbf{Pigeonhole (\cref{thm:php}):} Choose boxes so that any two objects sharing a box immediately satisfy the conclusion.
+    \item \textbf{Extremal Principle:} In any finite configuration, pick a minimal/maximal object to unlock free inequalities.
+    \item \textbf{Invariants \& Monovariants:} Invariants rule out unreachable targets; monovariants guarantee termination when paired with $\Znn$, a fixed step $\varepsilon > 0$, or a finite state space.
+  \end{itemize}
+\end{chaptersummary}

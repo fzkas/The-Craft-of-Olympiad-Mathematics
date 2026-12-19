@@ -1,0 +1,57 @@
+% ============================================================================
+% figures/ch16/orthocenter-reflections.tex — Orthocenter H and reflection H_A on (ABC)
+% ============================================================================
+\begin{tikzpicture}[scale=0.68]
+  \tkzDefPoint(-0.8, 3.8){A}
+  \tkzDefPoint(-2.6, 0.0){B}
+  \tkzDefPoint(3.2, 0.0){C}
+
+  % Circumcircle and orthocenter
+  \tkzDefCircle[circum](A,B,C) \tkzGetPoint{O}
+  \tkzDefTriangleCenter[ortho](A,B,C) \tkzGetPoint{H}
+
+  % Altitude feet
+  \tkzDefPointBy[projection=onto B--C](A) \tkzGetPoint{D}
+  \tkzDefPointBy[projection=onto C--A](B) \tkzGetPoint{E}
+  \tkzDefPointBy[projection=onto A--B](C) \tkzGetPoint{F}
+
+  % Reflection of H over BC (lies on (ABC)!)
+  \tkzDefPointBy[reflection=over B--C](H) \tkzGetPoint{HA}
+
+  % Circumcircle
+  \tkzDrawCircle[draw=olympNavy, line width=0.7pt](O,A)
+
+  % Main triangle
+  \tkzDrawPolygon[draw=olympNavy, line width=1.0pt](A,B,C)
+
+  % Altitudes
+  \tkzDrawSegments[draw=olympSlate, line width=0.6pt](A,D B,E C,F)
+
+  % Extended altitude to H_A and reflection chords
+  \tkzDrawSegment[draw=olympTeal, line width=0.75pt, densely dashed](D,HA)
+  \tkzDrawSegments[draw=olympTeal, line width=0.65pt, densely dashed](B,HA C,HA)
+
+  % Right angle marks
+  \tkzMarkRightAngle[size=0.32, draw=olympBurgundy, line width=0.6pt](A,D,C)
+  \tkzMarkRightAngle[size=0.32, draw=olympBurgundy, line width=0.6pt](B,E,A)
+  \tkzMarkRightAngle[size=0.32, draw=olympBurgundy, line width=0.6pt](C,F,B)
+
+  % Equal ticks HD = D H_A
+  \tkzMarkSegments[mark=||, size=2.8pt, color=olympTeal](H,D D,HA)
+
+  % Points
+  \tkzDrawPoints[size=3.0, fill=olympNavy, draw=white, line width=0.5pt](A,B,C)
+  \tkzDrawPoints[size=2.8, fill=olympBurgundy, draw=white, line width=0.5pt](H)
+  \tkzDrawPoints[size=2.8, fill=olympTeal, draw=white, line width=0.5pt](HA)
+  \tkzDrawPoints[size=2.2, fill=olympSlate, draw=white, line width=0.4pt](D,E,F)
+
+  % Labels
+  \tkzLabelPoint[above=2pt](A){$A$}
+  \tkzLabelPoint[left=4pt](B){$B$}
+  \tkzLabelPoint[right=4pt](C){$C$}
+  \tkzLabelPoint[above left=1pt](H){$H$}
+  \tkzLabelPoint[below=3pt](HA){$H_A$}
+  \tkzLabelPoint[below right=1pt](D){$D$}
+  \tkzLabelPoint[above right=1pt](E){$E$}
+  \tkzLabelPoint[above left=1pt](F){$F$}
+\end{tikzpicture}

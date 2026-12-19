@@ -1,0 +1,47 @@
+% ============================================================================
+% figures/ch19/inversion-mapping.tex — Circle through O mapped to line perpendicular to diameter
+% ============================================================================
+\begin{tikzpicture}[scale=0.88]
+  \tkzDefPoint(0, 0){O}
+  \tkzDefPoint(2.0, 0){Rref}     % Inversion circle omega of radius R = 2.0
+  \tkzDefPoint(1.3, 0){C}        % Center of circle gamma passing through O (r = 1.3)
+  \tkzDefPoint(2.6, 0){A}        % Diameter endpoint A = (2.6, 0)
+
+  % Inverse of A: A* = (R^2 / 2.6, 0) = (4/2.6, 0)
+  \tkzDefPoint(1.5385, 0){As}
+  \tkzDefPoint(1.5385, 2.5){Ltop}
+  \tkzDefPoint(1.5385, -2.2){Lbot}
+
+  % Sample point P on gamma at 62 deg from C
+  \tkzDefPointBy[rotation=center C angle 62](A) \tkzGetPoint{P}
+  \tkzInterLL(O,P)(Lbot,Ltop) \tkzGetPoint{Ps}
+
+  % Inversion circle omega
+  \tkzDrawCircle[draw=olympNavy, line width=0.85pt, densely dashed](O,Rref)
+
+  % Circle gamma through O
+  \tkzDrawCircle[draw=olympTeal, line width=0.95pt](C,O)
+
+  % Inverse line l = gamma*
+  \tkzDrawSegment[draw=olympBurgundy, line width=1.0pt](Lbot,Ltop)
+
+  % Diameter line and ray OP -> P*
+  \tkzDrawSegment[draw=olympSlate, line width=0.6pt](O,A)
+  \tkzDrawSegment[draw=olympSlate, line width=0.65pt, densely dotted](O,P)
+  \tkzMarkRightAngle[size=0.22, draw=olympBurgundy, line width=0.55pt](Ltop,As,O)
+
+  % Points
+  \tkzDrawPoint[size=3.0, fill=olympNavy, draw=white, line width=0.5pt](O)
+  \tkzDrawPoints[size=2.7, fill=olympTeal, draw=white, line width=0.45pt](A,P)
+  \tkzDrawPoints[size=2.7, fill=olympBurgundy, draw=white, line width=0.45pt](As,Ps)
+
+  % Labels
+  \tkzLabelPoint[left=3pt](O){$O$}
+  \tkzLabelPoint[below right=2pt](A){$A$}
+  \tkzLabelPoint[below left=2pt](As){$A^*$}
+  \tkzLabelPoint[above right=2pt](P){$P$}
+  \node[above left=2pt, font=\footnotesize, text=olympBurgundy, fill=white, inner sep=0.6pt] at (Ps) {$P^*$};
+  \node[font=\footnotesize, text=olympNavy] at (-1.85, 1.90) {$\omega\,(O, R)$};
+  \node[font=\footnotesize, text=olympTeal] at (2.85, 1.05) {$\gamma$};
+  \node[font=\footnotesize, text=olympBurgundy] at (1.90, 2.38) {$\gamma^*$};
+\end{tikzpicture}

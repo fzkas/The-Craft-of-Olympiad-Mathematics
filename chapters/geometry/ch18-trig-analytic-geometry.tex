@@ -1,0 +1,373 @@
+% ============================================================================
+% chapters/geometry/ch18-trig-analytic-geometry.tex
+% Part V, Chapter 18 — Covers Syllabus G7 (O), G8 (O)
+% ============================================================================
+
+\chapter{Trigonometric and Analytic Geometry}
+\label{ch:trig-analytic}
+
+\begin{chapterintro}
+  \noindent{\sffamily\bfseries\small\color{olympNavy}MOTIVATION.}\enspace
+  When a synthetic proof refuses to materialize—or when you want to verify a conjecture with $100\%$ algebraic certainty—analytic methods turn geometry into pure algebra. This chapter equips you with the four great computational engines of Olympiad geometry: \emph{trigonometry} (Trig Ceva and Stewart), \emph{Cartesian/vector methods}, \emph{complex numbers on the unit circle} (a circle-heavy problem's worst nightmare), and \emph{barycentric coordinates} (the master tool for triangle centers, cevians, and ratios).
+
+  \medskip
+  \noindent{\sffamily\bfseries\small\color{olympNavy}LEARNING OBJECTIVES.}\enspace
+  After studying this chapter, you will be able to:
+  \begin{enumerate}[leftmargin=1.8em, itemsep=1pt, topsep=3pt]
+    \item Apply the Extended Law of Sines, Law of Cosines, Stewart's Theorem, and Trigonometric Ceva.
+    \item Set up clean Cartesian coordinate systems and use dot/cross products to test perpendicularity and collinearity.
+    \item Use the complete unit-circle complex-number toolkit (reflection, chord foot, intersection, $H = a + b + c$, and the $I$-triangle $a = x^2, b = y^2, c = z^2$).
+    \item Compute in barycentric coordinates (centers, line equations, concurrency, and area ratios).
+  \end{enumerate}
+
+  \medskip
+  \noindent{\sffamily\bfseries\small\color{olympNavy}PREREQUISITES.}\enspace
+  Chapter~7 (complex numbers, trigonometry) and Chapters~16--17 (triangle centers, Ceva's Theorem).
+
+  \medskip
+  \noindent{\sffamily\bfseries\small\color{olympNavy}MOTIVATING PROBLEM.}\enspace
+  In a triangle $\triangle ABC$ inscribed in the unit circle $\abs{z} = 1$, prove in \emph{three lines} that $H = a + b + c$ is the orthocenter—and deduce that $O, G, H$ are collinear with $GH = 2\,OG$! (Solved in \cref{thm:complex-toolkit}.)
+\end{chapterintro}
+
+% ============================================================================
+\section{Trigonometric Geometry}
+\label{sec:trig-geom}
+
+For any triangle $\triangle ABC$ with side lengths $a, b, c$, circumradius $R$, and area $\area{ABC}$:
+\begin{align*}
+  \textbf{Extended Law of Sines:} &\quad \frac{a}{\sin A} = \frac{b}{\sin B} = \frac{c}{\sin C} = 2R, &
+  \textbf{Area:} &\quad \area{ABC} = \frac{1}{2} ab \sin C = \frac{abc}{4R}, \\
+  \textbf{Law of Cosines:} &\quad c^2 = a^2 + b^2 - 2ab \cos C.
+\end{align*}
+
+\begin{theorem}[Stewart's Theorem and Trigonometric Ceva]
+  \label{thm:stewart-trig-ceva}
+  Let $D$ be a point on side $BC$ of $\triangle ABC$ with $BD = m$, $DC = n$, $m + n = a$, and $AD = d$.
+  \begin{enumerate}[leftmargin=1.8em, itemsep=1.5pt]
+    \item \textbf{Stewart's Theorem:} $b^2 m + c^2 n = a(d^2 + mn)$ \emph{(mnemonic: ``a man and his dad put a bomb in the sink'')}.
+    \item \textbf{Trigonometric Ceva:} Three internal cevians $AD, BE, CF$ are concurrent if and only if
+    \[
+      \frac{\sin\angle BAD}{\sin\angle DAC} \cdot \frac{\sin\angle CBE}{\sin\angle EBA} \cdot \frac{\sin\angle ACF}{\sin\angle FCB} = 1.
+    \]
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+  For (1), let $\theta = \angle ADB$, so $\angle ADC = 180^\circ - \theta$ and $\cos\angle ADC = -\cos\theta$. Apply the Law of Cosines to $\triangle ABD$ and $\triangle ACD$:
+  \[
+    c^2 = d^2 + m^2 - 2dm\cos\theta, \qquad b^2 = d^2 + n^2 + 2dn\cos\theta.
+  \]
+  Multiply the first equation by $n$, the second by $m$, and add to cancel $\cos\theta$:
+  \[
+    c^2 n + b^2 m = (m + n)d^2 + mn(m + n) = a(d^2 + mn).
+  \]
+
+  For (2), apply the Law of Sines to $\triangle ABD$ and $\triangle ACD$:
+  \[
+    \frac{BD}{c} = \frac{\sin\angle BAD}{\sin\angle ADB}, \qquad \frac{DC}{b} = \frac{\sin\angle DAC}{\sin\angle ADC}.
+  \]
+  Since $\sin\angle ADB = \sin\angle ADC$, dividing gives $\frac{BD}{DC} = \frac{c\sin\angle BAD}{b\sin\angle DAC}$. Multiplying cyclically cancels $a, b, c$, transforming Ceva's condition (\cref{thm:ceva-menelaus}) directly into Trig Ceva!
+\end{proof}
+
+% ============================================================================
+\section{Cartesian Coordinates and Vectors}
+\label{sec:cartesian-vectors}
+
+Place the origin at a point with maximal symmetry (a right angle, a circle center, or the intersection of perpendicular lines) and orient an axis along a key side or tangent. For vectors $\mathbf{u} = (u_1, u_2)$ and $\mathbf{v} = (v_1, v_2)$:
+\begin{itemize}[leftmargin=1.6em, itemsep=1.5pt]
+  \item \textbf{Dot product:} $\mathbf{u} \cdot \mathbf{v} = u_1 v_1 + u_2 v_2$. Thus $\mathbf{u} \perp \mathbf{v} \iff \mathbf{u} \cdot \mathbf{v} = 0$.
+  \item \textbf{2D cross product (signed area):} $\mathbf{u} \times \mathbf{v} = u_1 v_2 - u_2 v_1$. Thus $\mathbf{u} \parallel \mathbf{v} \iff \mathbf{u} \times \mathbf{v} = 0$, and $\area{ABC} = \frac{1}{2}\abs{(\mathbf{b} - \mathbf{a}) \times (\mathbf{c} - \mathbf{a})}$.
+  \item \textbf{Distance to line} $px + qy + r = 0$: $\displaystyle d(P, \ell) = \frac{\abs{px_0 + qy_0 + r}}{\sqrt{p^2 + q^2}}$.
+\end{itemize}
+Cartesian bash excels when there are \emph{perpendicular lines, right angles, midpoints, or fixed ratios}—and struggles when there are many general angles or non-concentric circles (switch to complex numbers!).
+
+% ============================================================================
+\section{Complex Numbers on the Unit Circle}
+\label{sec:complex-geom}
+
+Identify every point with a complex number $z \in \C$, and place the \emph{circumcircle} $(ABC)$ on the \term{unit circle} $\abs{z} = 1$ (so $\bar{a} = 1/a$, $\bar{b} = 1/b$, $\bar{c} = 1/c$, and $O = 0$; see \cref{fig:unit-circle-complex}).
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/ch18/unit-circle-complex}
+  \caption{The unit-circle complex setup ($\abs{a} = \abs{b} = \abs{c} = 1$, $O = 0$): the orthocenter simplifies to $H = a + b + c$, the midpoint of $BC$ is $m = \frac{b+c}{2}$, and the altitude foot is $d = \frac{1}{2}(a + b + c - bc/a)$.}
+  \label{fig:unit-circle-complex}
+\end{figure}
+
+\begin{theorem}[The Unit-Circle Complex Toolkit]
+  \label{thm:complex-toolkit}
+  Let $a, b, c, d$ lie on the unit circle $\abs{z} = 1$. Then:
+  \begin{enumerate}[leftmargin=1.8em, itemsep=1.5pt]
+    \item \textbf{Chord Equation:} Point $z$ lies on line $AB$ iff $z + ab\bar{z} = a + b$.
+    \item \textbf{Reflection across $AB$:} The reflection of any point $z$ across line $AB$ is $z' = a + b - ab\bar{z}$.
+    \item \textbf{Foot onto $AB$:} The foot of $z$ onto line $AB$ is $p = \frac{1}{2}(z + a + b - ab\bar{z})$.
+    \item \textbf{Intersection of Chords $AB$ and $CD$:}
+    \[
+      P = \frac{ab(c + d) - cd(a + b)}{ab - cd}.
+    \]
+    \item \textbf{Tangent at $A$:} Point $z$ lies on the tangent at $A$ iff $z + a^2 \bar{z} = 2a$. The tangents at $A$ and $B$ meet at $\displaystyle T = \frac{2ab}{a + b}$.
+    \item \textbf{Orthocenter and Centroid:} $G = \frac{a + b + c}{3}$ and $H = a + b + c$.
+    \item \textbf{Incenter Parametrization:} Put $a = x^2$, $b = y^2$, $c = z^2$ ($\abs{x} = \abs{y} = \abs{z} = 1$) so the arc midpoints are $M_A = -yz$, $M_B = -zx$, $M_C = -xy$ (choosing signs suitably); then the incenter is simply
+    \[
+      I = -(xy + yz + zx)!
+    \]
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+  For (1), $z$ lies on $AB$ iff $\frac{z - a}{b - a} \in \R$, i.e., $\frac{z - a}{b - a} = \frac{\bar{z} - \bar{a}}{\bar{b} - \bar{a}}$. Using $\bar{a} = 1/a$ and $\bar{b} = 1/b$:
+  \[
+    \frac{\bar{z} - 1/a}{1/b - 1/a} = \frac{ab\bar{z} - b}{a - b} = \frac{b - ab\bar{z}}{b - a}.
+  \]
+  Equating numerators gives $z - a = b - ab\bar{z}$, i.e., $z + ab\bar{z} = a + b$!
+
+  For (2), note $\overline{z'} = \bar{a} + \bar{b} - \bar{a}\bar{b}z = \frac{a+b-z}{ab}$. Hence the midpoint $m = \frac{z + z'}{2}$ satisfies
+  \[
+    m + ab\bar{m} = \frac{z + (a+b-ab\bar{z}) + ab\bar{z} + (a+b-z)}{2} = a + b,
+  \]
+  so $m$ lies on line $AB$. Also $z' - z = a+b-z-ab\bar{z}$ satisfies $\frac{z'-z}{b-a} + \frac{\overline{z'}-\bar{z}}{\bar{b}-\bar{a}} = 0$ (purely imaginary), so $zz' \perp AB$! Statement (3) is the midpoint $\frac{z + z'}{2}$.
+
+  For (4), solve $P + ab\bar{P} = a + b$ and $P + cd\bar{P} = c + d$ by eliminating $\bar{P}$ (multiply first by $cd$, second by $ab$, subtract): $(ab - cd)P = ab(c + d) - cd(a + b)$.
+
+  For (5), set $B \to A$ in (1) to get $z + a^2\bar{z} = 2a$; solve with $z + b^2\bar{z} = 2b$ to get $T = \frac{2ab}{a + b}$.
+
+  For (6), check $H = a + b + c$ satisfies $(H - a) \perp (b - c)$: the ratio $\frac{b + c}{b - c}$ has conjugate $\frac{1/b + 1/c}{1/b - 1/c} = -\frac{b + c}{b - c}$, so it is \emph{purely imaginary}! Thus $AH \perp BC$, and symmetrically $BH \perp CA$, $CH \perp AB$, proving $H = a + b + c$! (And $G = \frac{a+b+c}{3}$ immediately gives $H = 3G$, proving the Euler line in half a line!)
+
+  For (7), let $M_A = -yz$, $M_B = -zx$, $M_C = -xy$ be the midpoints of minor arcs $BC, CA, AB$ (check: $M_A^2 = y^2 z^2 = bc$, and with the right signs $M_A, M_B, M_C$ lie on the arcs opposite $A, B, C$). By Fact~5, $I$ is the orthocenter of $\triangle M_A M_B M_C$! (Check: $AI \perp M_B M_C$, etc., since $M_B M_C$ is perpendicular to the bisector of $\angle A$!) Applying (6) to $\triangle M_A M_B M_C$ gives
+  \[
+    I = M_A + M_B + M_C = -(xy + yz + zx)! \qedhere
+  \]
+\end{proof}
+
+% ============================================================================
+\section{Barycentric Coordinates}
+\label{sec:barycentric}
+
+Given a reference triangle $\triangle ABC$, every point $P$ in the plane is uniquely written as a weighted average
+\[
+  P = xA + yB + zC, \qquad x + y + z = 1.
+\]
+We write $P = (x : y : z)$ in \term{homogeneous barycentric coordinates} (any nonzero multiple $(kx : ky : kz)$ represents the same point). When $P$ lies inside $\triangle ABC$, its \emph{normalized} coordinates equal the exact area ratios:
+\[
+  x = \frac{\area{PBC}}{\area{ABC}}, \qquad y = \frac{\area{PCA}}{\area{ABC}}, \qquad z = \frac{\area{PAB}}{\area{ABC}}.
+\]
+Memorize these instant barycentric coordinates (with side lengths $a, b, c$ and $S_A = \frac{b^2+c^2-a^2}{2}$, etc.):
+\begin{align*}
+  A &= (1 : 0 : 0), & M_A &= (0 : 1 : 1), & G &= (1 : 1 : 1), \\
+  I &= (a : b : c), & I_A &= (-a : b : c), & O &= \bigl(a^2 S_A : b^2 S_B : c^2 S_C\bigr),
+\end{align*}
+\[
+  H = (\tan A : \tan B : \tan C) = \bigl(S_B S_C : S_C S_A : S_A S_B\bigr).
+\]
+Key algebraic rules:
+\begin{itemize}[leftmargin=1.6em, itemsep=1.5pt]
+  \item \textbf{Line equation:} $ux + vy + wz = 0$ (e.g., line $BC$ is $x = 0$; cevian $AP$ for $P = (x_0:y_0:z_0)$ is $z_0 y - y_0 z = 0$).
+  \item \textbf{Collinearity:} $P_1, P_2, P_3$ are collinear iff $\det[P_1, P_2, P_3] = 0$.
+  \item \textbf{Displacement vector squared length:} For $\vec{v} = (x, y, z)$ with $x + y + z = 0$,
+  \[
+    \abs{\vec{v}}^2 = -a^2 yz - b^2 zx - c^2 xy!
+  \]
+  (This gives a fast distance and perpendicularity test via polarization.)
+\end{itemize}
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \renewcommand{\arraystretch}{1.3}
+  \begin{tabular}{@{}p{0.34\textwidth}p{0.62\textwidth}@{}}
+    \toprule
+    \textbf{Problem Feature} & \textbf{Best Coordinate Tool (vs.\ Synthetic)} \\
+    \midrule
+    Angle equalities on a fixed circumcircle & \textbf{Complex numbers} on the unit circle ($\bar{z} = 1/z$). \\
+    Incenter, tangents, excenters + circumcircle & \textbf{Complex numbers} with $a = x^2, b = y^2, c = z^2$! \\
+    Cevians, midpoints, collinearity, ratios on sides & \textbf{Barycentric coordinates} (area ratios!). \\
+    Right angles, perpendicular axes, grids, squares & \textbf{Cartesian coordinates} + dot/cross products. \\
+    Fixed angles + side ratios, no clean cyclic quad & \textbf{Trig Ceva / Law of Sines / Stewart}. \\
+    \bottomrule
+  \end{tabular}
+  \caption{When to bash vs.\ which coordinate system to choose.}
+  \label{tab:ch18-strategy}
+\end{table}
+
+% ============================================================================
+\section{Worked Examples}
+\label{sec:ch18-examples}
+
+\begin{workedexample}[label=exmp:ch18-trig-ceva]{Concurrency of Symmedians via Trig Ceva}
+  A \emph{symmedian} of $\triangle ABC$ is the reflection of a median across the corresponding internal angle bisector. Prove that the three symmedians concur (at the \emph{Lemoine/symmedian point} $K$).
+  \solution
+  Let $AM_A$ be the median from $A$, and let $AS_A$ be its reflection across the angle bisector of $\angle A$. Then $\angle BAS_A = \angle M_A AC$ and $\angle S_A AC = \angle BAM_A$. Compute the ratio of sines using the area of $\triangle ABM_A$ and $\triangle AM_A C$ (which are equal since $BM_A = M_A C$!):
+  \[
+    \frac{1}{2} c \cdot AM_A \sin\angle BAM_A = \frac{1}{2} b \cdot AM_A \sin\angle M_A AC
+    \implies \frac{\sin\angle M_A AC}{\sin\angle BAM_A} = \frac{c}{b}.
+  \]
+  Therefore, for the symmedian $AS_A$:
+  \[
+    \frac{\sin\angle BAS_A}{\sin\angle S_A AC} = \frac{\sin\angle M_A AC}{\sin\angle BAM_A} = \frac{c}{b}.
+  \]
+  Multiplying cyclically gives $\frac{c}{b} \cdot \frac{a}{c} \cdot \frac{b}{a} = 1$, so by Trig Ceva (\cref{thm:stewart-trig-ceva}(2)), the three symmedians concur! (And notice by the Law of Sines, $\frac{BS_A}{S_A C} = \frac{c^2}{b^2}$, so $K = (a^2 : b^2 : c^2)$ in barycentrics!)
+  \lesson
+  Whenever a problem mentions ``isogonal conjugate'' (reflecting cevians across angle bisectors), Trig Ceva proves concurrency in one line—just invert each sine ratio!
+\end{workedexample}
+
+\begin{workedexample}[label=exmp:ch18-complex-simson]{The Simson Line via Complex Numbers}
+  Let $a, b, c, p$ lie on the unit circle $\abs{z} = 1$, and let $x, y, z$ be the feet of $p$ onto lines $BC, CA, AB$. Compute $x, y, z$ and prove in four lines that $x, y, z$ are collinear (and that the Simson line bisects $PH$!).
+  \solution
+  By \cref{thm:complex-toolkit}(3) (using $\bar{p} = 1/p$):
+  \[
+    x = \frac{1}{2}\!\left(p + b + c - \frac{bc}{p}\right), \qquad
+    y = \frac{1}{2}\!\left(p + c + a - \frac{ca}{p}\right), \qquad
+    z = \frac{1}{2}\!\left(p + a + b - \frac{ab}{p}\right).
+  \]
+  Compute the vector $x - y$:
+  \[
+    x - y = \frac{1}{2}\!\left(b - a - \frac{c(b - a)}{p}\right) = \frac{(b - a)(p - c)}{2p}.
+  \]
+  Similarly, $x - z = \frac{(c - a)(p - b)}{2p}$. Look at the ratio $\frac{x - y}{x - z}$:
+  \[
+    \frac{x - y}{x - z} = \frac{(b - a)(p - c)}{(c - a)(p - b)}.
+  \]
+  Take the complex conjugate (using $\bar{u} - \bar{v} = \frac{v - u}{uv}$ for all unit complex numbers!):
+  \[
+    \overline{\left(\frac{x - y}{x - z}\right)}
+    = \frac{\frac{a - b}{ab} \cdot \frac{c - p}{cp}}{\frac{a - c}{ac} \cdot \frac{b - p}{bp}}
+    = \frac{(b - a)(p - c) \cdot acbp}{(c - a)(p - b) \cdot abcp}
+    = \frac{(b - a)(p - c)}{(c - a)(p - b)} = \frac{x - y}{x - z}!
+  \]
+  Since the ratio equals its conjugate, it is \emph{real}—so $x, y, z$ are collinear! (And notice the midpoint $m = \frac{p + h}{2} = \frac{p + a + b + c}{2}$ satisfies $x - m = -\frac{a}{2} - \frac{bc}{2p} = -\frac{a(p + bc/a)}{2p}$; checking $\frac{x - m}{x - y} \in \R$ is just one more conjugate line!)
+  \lesson
+  On the unit circle, proving collinearity of $x, y, z$ is literally: compute $\frac{x - y}{x - z}$ and check $\overline{\text{ratio}} = \text{ratio}$!
+\end{workedexample}
+
+\begin{workedexample}[label=exmp:ch18-bary-euler]{The Euler Line and Nine-Point Center in Barycentrics}
+  Given $O = (a^2 S_A : b^2 S_B : c^2 S_C)$, $G = (1 : 1 : 1)$, and $H = (S_B S_C : S_C S_A : S_A S_B)$ (where $S_A = \frac{b^2+c^2-a^2}{2}$, etc.), verify algebraically that $O, G, H$ are collinear!
+  \solution
+  Remember the golden barycentric check: to test collinearity of $O, G, H$, normalize $O$ and $H$ or check $\det[O, G, H] = 0$! Notice first the sum of the coordinates of $H$:
+  \[
+    \sigma_H = S_B S_C + S_C S_A + S_A S_B = 4\area{ABC}^2!
+  \]
+  (Recall $S_B + S_C = a^2$, and $S_A S_B + S_B S_C + S_C S_A = 4\area{ABC}^2$ from Heron's formula!) And notice the sum of the coordinates of $O$:
+  \begin{align*}
+    \sigma_O &= a^2 S_A + b^2 S_B + c^2 S_C \\
+             &= (S_B + S_C)S_A + (S_C + S_A)S_B + (S_A + S_B)S_C = 2(S_A S_B + S_B S_C + S_C S_A) = 2\sigma_H!
+  \end{align*}
+  Now add the \emph{exact} unnormalized vectors $O + H$: look at the first coordinate!
+  \[
+    a^2 S_A + S_B S_C = (S_B + S_C)S_A + S_B S_C = S_A S_B + S_B S_C + S_C S_A = \sigma_H!
+  \]
+  By symmetry, \emph{every} coordinate of $O + H$ equals $\sigma_H$! Thus
+  \[
+    \bigl(a^2 S_A + S_B S_C : b^2 S_B + S_C S_A : c^2 S_C + S_A S_B\bigr) = (\sigma_H : \sigma_H : \sigma_H) = (1 : 1 : 1) = G!
+  \]
+  Since the normalized version is $\frac{2}{3}\cdot\frac{O}{\sigma_O} + \frac{1}{3}\cdot\frac{H}{\sigma_H} = \frac{O + H}{3\sigma_H} = \frac{G}{3}$, we literally read off $\vec{OG} = \frac{1}{3}\vec{OH}$ ($GH = 2\,OG$) in one identity!
+  \lesson
+  Conway's notation ($S_A = \frac{b^2+c^2-a^2}{2}$, $S_B + S_C = a^2$) turns ugly triangle-center algebra into effortless symmetry!
+\end{workedexample}
+
+\begin{workedexample}[label=exmp:ch18-complex-orthic]{Complex Bash: $O A \perp E F$ (in 3 Lines!)}
+  In $\triangle ABC$ inscribed in the unit circle ($O = 0$), let $E$ and $F$ be the feet of the altitudes from $B$ and $C$ onto $CA$ and $AB$. Prove that $OA \perp EF$.
+  \solution
+  By \cref{thm:complex-toolkit}(3), since $H = a + b + c$ and $E$ is the foot of $B$ onto $CA$:
+  \[
+    e = \frac{1}{2}\!\left(b + c + a - \frac{ca}{b}\right) = \frac{1}{2}\!\left(a + b + c - \frac{ca}{b}\right), \qquad
+    f = \frac{1}{2}\!\left(a + b + c - \frac{ab}{c}\right).
+  \]
+  Subtract to get vector $EF$:
+  \[
+    e - f = \frac{1}{2}\!\left(\frac{ab}{c} - \frac{ca}{b}\right) = \frac{a(b^2 - c^2)}{2bc}.
+  \]
+  Divide by vector $OA = a - 0 = a$:
+  \[
+    \frac{e - f}{a} = \frac{b^2 - c^2}{2bc}.
+  \]
+  Check its conjugate: $\overline{\left(\frac{b^2-c^2}{2bc}\right)} = \frac{b^{-2} - c^{-2}}{2 b^{-1} c^{-1}} = \frac{c^2 - b^2}{2bc} = -\frac{b^2 - c^2}{2bc}$! Purely imaginary $\implies OA \perp EF$!
+  \lesson
+  Whenever you see two complex numbers $u, v$, test $u \perp v$ via $\overline{u/v} = -u/v$, and test $u \parallel v$ via $\overline{u/v} = +u/v$!
+\end{workedexample}
+
+\begin{commonmistakes}[Common Analytic Geometry Errors]
+  \begin{itemize}[leftmargin=1.5em, itemsep=2.5pt, topsep=2pt]
+    \item \textbf{Dividing by zero in complex bash.} Whenever you divide by $a - b$ or $ab - cd$, state why the denominator is nonzero (e.g., $AB \not\parallel CD$ for $ab \neq cd$).
+    \item \textbf{Using $\bar{z} = 1/z$ for a point NOT on the unit circle.} Only points with $\abs{z} = 1$ satisfy $\bar{z} = 1/z$! Points like $H, I, M$ do \emph{not} lie on $\abs{z} = 1$—compute their conjugates explicitly!
+    \item \textbf{Adding unnormalized barycentric vectors.} Never add $(x_1 : y_1 : z_1) + (x_2 : y_2 : z_2)$ unless their coordinate sums are equal!
+    \item \textbf{Choosing the wrong coordinate origin.} Forcing Cartesian coordinates onto a circle problem creates square roots everywhere—switch to complex numbers!
+  \end{itemize}
+\end{commonmistakes}
+
+% ============================================================================
+\section{Exercises}
+\label{sec:ch18-exercises}
+
+\begin{exercises}
+  \exitem{1}{ch18-01}{Original}
+  In $\triangle ABC$ with sides $a = 14$, $b = 13$, $c = 15$, use Stewart's Theorem to compute the length of the median $m_a$ from $A$ to $BC$, and the length of the internal angle bisector $w_a$ from $A$ to $BC$.
+  \hfill\hintref{ch18-01}
+
+  \exitem{1}{ch18-02}{Original}
+  Let $a = e^{i\alpha}$, $b = e^{i\beta}$ lie on the unit circle. Find the intersection of the tangents to the unit circle at $a$ and $b$, and verify it equals $\frac{2ab}{a+b}$ when $a = 1$ and $b = i$.
+  \hfill\hintref{ch18-02}
+
+  \exitem{2}{ch18-03}{Original}
+  Using the Law of Sines and the Law of Cosines, prove Apollonius's median formula: $m_a^2 = \frac{2b^2 + 2c^2 - a^2}{4}$, and deduce $m_a^2 + m_b^2 + m_c^2 = \frac{3}{4}(a^2 + b^2 + c^2)$.
+  \hfill\hintref{ch18-03}
+
+  \exitem{2}{ch18-04}{Classical}
+  Using Trigonometric Ceva, prove that the three internal angle bisectors concur, and that the three altitudes of an acute triangle concur.
+  \hfill\hintref{ch18-04}
+
+  \exitem{2}{ch18-05}{Original}
+  In barycentric coordinates with respect to $\triangle ABC$, let $D$ lie on $BC$ with $BD : DC = 2 : 3$, and let $E$ lie on $CA$ with $CE : EA = 1 : 4$. Find the coordinates of $P = AD \cap BE$, and compute the ratio $AP : PD$.
+  \hfill\hintref{ch18-05}
+
+  \exitem{2}{ch18-06}{Original}
+  Prove using unit-circle complex numbers that if $a, b, c, d$ lie on the unit circle, then chords $AB$ and $CD$ are parallel iff $ab = cd$, and perpendicular iff $ab = -cd$.
+  \hfill\hintref{ch18-06}
+
+  \exitem{3}{ch18-07}{Classical}
+  Using unit-circle complex numbers, prove that the reflection $H_A$ of the orthocenter $H = a + b + c$ across side $BC$ equals $-bc/a$, and therefore lies on the unit circle!
+  \hfill\hintref{ch18-07}
+
+  \exitem{3}{ch18-08}{Classical}
+  Using the unit-circle incenter parametrization $a = x^2, b = y^2, c = z^2$ and $I = -(xy + yz + zx)$, find the complex coordinate of the $A$-excenter $I_A$ and verify that the midpoint of $II_A$ lies on the unit circle!
+  \hfill\hintref{ch18-08}
+
+  \exitem{3}{ch18-09}{Classical}
+  In barycentric coordinates, prove that the Gergonne point $Ge = \bigl(\frac{1}{s-a} : \frac{1}{s-b} : \frac{1}{s-c}\bigr)$ and the Nagel point $Na = (s - a : s - b : s - c)$, and verify algebraically that $I, G, Na$ are collinear with $G Na = 2\,IG$!
+  \hfill\hintref{ch18-09}
+
+  \exitem{3}{ch18-10}{Classical}
+  Use Cartesian coordinates to prove that for any rectangle $ABCD$ and any point $P$ in the plane (even outside the rectangle!), $PA^2 + PC^2 = PB^2 + PD^2$.
+  \hfill\hintref{ch18-10}
+
+  \exitem{4}{ch18-11}{Classical}
+  Using unit-circle complex numbers, prove that the nine-point center $N_9 = \frac{a + b + c}{2}$ lies at distance $\frac{1}{2}$ from the midpoint $m_a = \frac{b + c}{2}$, from the altitude foot $d = \frac{1}{2}(a + b + c - bc/a)$, and from the midpoint $p_a = \frac{a + h}{2}$!
+  \hfill\hintref{ch18-11}
+
+  \exitem{4}{ch18-12}{Classical}
+  Let $\triangle ABC$ be inscribed in a circle $\omega$, and let the tangents at $B$ and $C$ meet at $T$. Prove using unit-circle complex numbers (or barycentrics!) that line $AT$ is the \emph{symmedian} of $\triangle ABC$ (i.e., $\dang BAT = \dang M_A AC$, where $M_A$ is the midpoint of $BC$).
+  \hfill\hintref{ch18-12}
+
+  \exitem{4}{ch18-13}{Classical}
+  \textbf{(Distance from $I$ to $A$ and $a, b, c$ Formula.)} Using barycentric coordinates with $\abs{\vec{v}}^2 = -a^2 yz - b^2 zx - c^2 xy$, prove that the squared distance between the incenter $I = (a:b:c)$ and vertex $A = (1:0:0)$ equals $\dfrac{bc(s - a)}{s}$!
+  \hfill\hintref{ch18-13}
+\end{exercises}
+
+\subsection*{Challenge Problems}
+\begin{exercises}
+  \exitem{5}{ch18-14}{Classical}
+  \textbf{(Napoleon's Theorem via Complex Numbers.)} On the sides $BC, CA, AB$ of an arbitrary triangle $\triangle ABC$, construct equilateral triangles $\triangle BCD, \triangle CAE, \triangle ABF$ externally. Let $X, Y, Z$ be their centers. Using complex numbers and $\omega = e^{2\pi i / 3}$, prove in five lines that $\triangle XYZ$ is always equilateral (and shares the same centroid as $\triangle ABC$)!
+  \hfill\hintref{ch18-14}
+
+  \exitem{5}{ch18-15}{Classical}
+  \textbf{(Van Aubel / Hard Barycentric Classic: Lemoine Point Formula.)} Show that for the symmedian point $K = (a^2 : b^2 : c^2)$ of $\triangle ABC$, the sum of squared distances from any point $P$ to the three sidelines $BC, CA, AB$ is minimized uniquely at $P = K$ (using Cauchy--Schwarz on barycentric area ratios!).
+  \hfill\hintref{ch18-15}
+\end{exercises}
+
+% ============================================================================
+\begin{chaptersummary}
+  \begin{itemize}[leftmargin=1.5em, itemsep=2pt]
+    \item \textbf{Trig Toolkit (\cref{thm:stewart-trig-ceva}):} Law of Sines/Cosines, Stewart's Theorem $b^2 m + c^2 n = a(d^2 + mn)$, and Trig Ceva.
+    \item \textbf{Unit-Circle Complex (\cref{thm:complex-toolkit}):} Line $z + ab\bar{z} = a + b$, reflection $a+b-ab\bar{z}$, orthocenter $H = a+b+c$, tangent meeting $\frac{2ab}{a+b}$, and $I = -(xy+yz+zx)$.
+    \item \textbf{Barycentrics:} $G = (1:1:1)$, $I = (a:b:c)$, $Na = (s-a:s-b:s-c)$, $O = (a^2 S_A : \dots)$, $H = (S_B S_C : \dots)$, $K = (a^2:b^2:c^2)$; squared length $\abs{\vec{v}}^2 = -a^2 yz - b^2 zx - c^2 xy$.
+  \end{itemize}
+\end{chaptersummary}

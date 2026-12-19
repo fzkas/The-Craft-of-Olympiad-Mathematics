@@ -1,0 +1,215 @@
+% ============================================================================
+% chapters/mixed-problems/part6-mixed-sets.tex
+% Part VI, Chapter 21 — Mixed Olympiad Problem Sets (30 exercises: mix-01..30)
+% Set A: 6* + 4**  |  Set B: 2** + 8***  |  Set C: 5**** + 5*****
+% ============================================================================
+
+\chapter{Mixed Olympiad Problem Sets}
+\label{ch:mixed-sets}
+
+\begin{chapterintro}
+  \noindent{\sffamily\bfseries\small\color{olympNavy}MOTIVATION.}\enspace
+  Chapter exercises tell you \emph{which tool} to reach for before you read the first word. Real competitions never do. On contest day, Number Theory wears an Algebra disguise, Geometry hides behind a Pigeonhole count, and Combinatorics yields to an algebraic identity. These thirty problems synthesize all five parts of the book without topic labels—training the most decisive Olympiad skill of all: \emph{identifying the right idea from scratch}.
+
+  \medskip
+  \noindent{\sffamily\bfseries\small\color{olympNavy}SIMULATION FORMAT.}\enspace
+  Work through each set under realistic conditions before consulting the Progressive Hints:
+  \begin{itemize}[leftmargin=1.6em, itemsep=1.5pt, topsep=3pt]
+    \item \textbf{Set A (Qualifying Round Mock, Problems 21.1--21.10):} Aim for \emph{75 minutes} for the set of ten (short, complete proofs required).
+    \item \textbf{Set B (National Olympiad Mock, Problems 21.11--21.20):} Treat any four consecutive problems as a \emph{3-hour} national paper.
+    \item \textbf{Set C (Team Selection \& IMO-Style Mock, Problems 21.21--21.30):} Treat any three problems as a full \emph{4.5-hour} Olympiad session (7 points each).
+  \end{itemize}
+
+  \medskip
+  \noindent{\sffamily\bfseries\small\color{olympNavy}PREREQUISITES.}\enspace
+  Parts~I--V (Chapters~1--20). Use Appendix~\ref{app:theorems} for quick theorem lookup and Appendix~\ref{app:proof-writing} for full-marks write-up standards.
+\end{chapterintro}
+
+% ============================================================================
+\section{Set A: Qualifying Round Mock}
+\label{sec:part6-set-a}
+
+\begin{exercises}
+  \exitem{1}{mix-01}{Original}
+  Find all positive integers $n$ such that $n + 2$ divides $n^2 + 10$.
+  \hfill\hintref{mix-01}
+
+  \exitem{1}{mix-02}{Original}
+  Let $a, b, c$ be positive real numbers with $abc = 1$. Prove that
+  \[
+    (a + b)(b + c)(c + a) \ge 8,
+  \]
+  and determine all equality cases.
+  \hfill\hintref{mix-02}
+
+  \exitem{1}{mix-03}{Original}
+  How many four-digit positive integers have their digits in \emph{strictly increasing} order from left to right (such as $1369$ or $2578$)?
+  \hfill\hintref{mix-03}
+
+  \exitem{1}{mix-04}{Original}
+  In triangle $\triangle ABC$, the side lengths are $AB = 9$, $AC = 12$, and $BC = 15$. Let $M$ be the midpoint of $BC$ and let $D$ be the foot of the altitude from $A$ to $BC$. Compute the exact lengths of median $AM$ and altitude $AD$.
+  \hfill\hintref{mix-04}
+
+  \exitem{1}{mix-05}{Original}
+  Find all pairs of integers $(x, y)$ satisfying
+  \[
+    xy - 3x - 2y = 5.
+  \]
+  \hfill\hintref{mix-05}
+
+  \exitem{1}{mix-06}{Original}
+  Every lattice point in $\Z^2$ is colored either red or blue. Prove that there exist two distinct lattice points of the \emph{same} color whose midpoint is also a lattice point.
+  \hfill\hintref{mix-06}
+
+  \exitem{2}{mix-07}{Original}
+  Find the unique quadratic polynomial $P(x)$ satisfying $P(0) = 1$, $P(1) = 4$, and $P(2) = 11$. Then prove that $P(n)$ is never divisible by $3$ for any integer $n$.
+  \hfill\hintref{mix-07}
+
+  \exitem{2}{mix-08}{Classical}
+  In trapezoid $ABCD$ with $AB \parallel CD$, $AB = 10$, and $CD = 6$, the diagonals $AC$ and $BD$ intersect at $P$. The line through $P$ parallel to $AB$ meets $AD$ at $X$ and $BC$ at $Y$. Find the length of segment $XY$.
+  \hfill\hintref{mix-08}
+
+  \exitem{2}{mix-09}{Classical}
+  A $7 \times 7$ square board has its four corner unit squares removed, leaving $45$ squares. Determine whether the remaining board can be tiled without overlap by $1 \times 3$ rectangular strips (placed horizontally or vertically). Justify your answer.
+  \hfill\hintref{mix-09}
+
+  \exitem{2}{mix-10}{Original}
+  Find the last two digits of $7^{2026}$.
+  \hfill\hintref{mix-10}
+\end{exercises}
+
+% ============================================================================
+\section{Set B: National Olympiad Mock}
+\label{sec:part6-set-b}
+
+\begin{exercises}
+  \exitem{2}{mix-11}{Classical}
+  Find all functions $f : \R \to \R$ such that for all $x, y \in \R$,
+  \[
+    f(x + y) = f(x) + f(y) + 2xy \qquad \text{and} \qquad f(x) \ge 0.
+  \]
+  \hfill\hintref{mix-11}
+
+  \exitem{2}{mix-12}{Classical}
+  Let $\triangle ABC$ have incenter $I$ and circumcircle $\omega$, and let ray $\ray{AI}$ intersect $\omega$ again at $M$. If $BC = 12$ and $IM = 10$, find the distance from $M$ to line $BC$.
+  \hfill\hintref{mix-12}
+
+  \exitem{3}{mix-13}{Classical}
+  Prove both of the following statements about primes:
+  \begin{enumerate}[label=(\alph*), leftmargin=1.8em, itemsep=1.5pt, topsep=2pt]
+    \item For every positive integer $n$, there exist $n$ consecutive composite positive integers.
+    \item There are infinitely many primes of the form $6k + 5$ ($k \in \Znn$).
+  \end{enumerate}
+  \hfill\hintref{mix-13}
+
+  \exitem{3}{mix-14}{Classical}
+  Let $a, b, c$ be positive real numbers satisfying $a + b + c = 3$. Prove that
+  \[
+    \frac{a}{b^2 + 1} + \frac{b}{c^2 + 1} + \frac{c}{a^2 + 1} \ge \frac{3}{2},
+  \]
+  and determine when equality holds.
+  \hfill\hintref{mix-14}
+
+  \exitem{3}{mix-15}{Classical}
+  Prove both of the following combinatorial statements (acquaintance is mutual):
+  \begin{enumerate}[label=(\alph*), leftmargin=1.8em, itemsep=1.5pt, topsep=2pt]
+    \item Among any $n \ge 2$ people, at least two have the exact same number of acquaintances within the group.
+    \item If every edge of the complete graph $K_{17}$ is colored red, blue, or green, then there exists a monochromatic triangle ($K_3$).
+  \end{enumerate}
+  \hfill\hintref{mix-15}
+
+  \exitem{3}{mix-16}{Classical}
+  Two circles $\omega_1$ and $\omega_2$ intersect at distinct points $A$ and $B$. A common external tangent touches $\omega_1$ at $C$ and $\omega_2$ at $D$. Prove that line $AB$ bisects segment $CD$, and that $\angle CAD + \angle CBD = 180^\circ$.
+  \hfill\hintref{mix-16}
+
+  \exitem{3}{mix-17}{Classical}
+  Prove that no non-constant polynomial $P(x)$ with integer coefficients satisfies the property that $P(n)$ is prime for every positive integer $n$.
+  \hfill\hintref{mix-17}
+
+  \exitem{3}{mix-18}{Classical}
+  A frog begins at $0$ on the integer number line and makes exactly $n$ jumps. On the $k$-th jump ($k = 1, 2, \dots, n$), it jumps either $+k$ or $-k$. Determine all positive integers $n$ for which the frog can finish at $0$ after its $n$-th jump.
+  \hfill\hintref{mix-18}
+
+  \exitem{3}{mix-19}{Classical}
+  Using complex roots of unity, derive a closed-form formula in terms of $n \in \Znn$ for
+  \[
+    S(n) = \sum_{k=0}^{\floor{n/3}} \binom{n}{3k},
+  \]
+  and evaluate $S(12)$.
+  \hfill\hintref{mix-19}
+
+  \exitem{3}{mix-20}{Classical}
+  In an acute triangle $\triangle ABC$, let $E$ and $F$ be the feet of the altitudes from $B$ and $C$ onto $CA$ and $AB$, respectively, and let $M$ be the midpoint of $BC$. Prove that lines $ME$ and $MF$ are both tangent to the circumcircle $(AEF)$.
+  \hfill\hintref{mix-20}
+\end{exercises}
+
+% ============================================================================
+\section{Set C: Team Selection \& IMO-Style Mock}
+\label{sec:part6-set-c}
+
+\begin{exercises}
+  \exitem{4}{mix-21}{Classical}
+  Find all positive integers $n$ such that $n$ divides $2^n - 1$.
+  \hfill\hintref{mix-21}
+
+  \exitem{4}{mix-22}{Classical}
+  Find all functions $f : \N \to \N$ such that $f(m) + f(n)$ divides $m + n$ for all positive integers $m$ and $n$.
+  \hfill\hintref{mix-22}
+
+  \exitem{4}{mix-23}{Classical}
+  A \emph{tournament} on $n$ players is an orientation of the complete graph $K_n$ (an arrow $u \to v$ means $u$ defeats $v$).
+  \begin{enumerate}[label=(\alph*), leftmargin=1.8em, itemsep=1.5pt, topsep=2pt]
+    \item Prove that every finite tournament ($n \ge 1$) contains a \emph{king}—a player $u$ such that for every other player $v$, either $u$ defeats $v$ directly or there exists a player $w$ such that $u$ defeats $w$ and $w$ defeats $v$.
+    \item Prove that for every $n \ge 2$, there exists a tournament on $n$ players with at least $\frac{n!}{2^{n-1}}$ directed Hamiltonian paths.
+  \end{enumerate}
+  \hfill\hintref{mix-23}
+
+  \exitem{4}{mix-24}{Classical}
+  Let $\triangle ABC$ be an acute scalene triangle with orthocenter $H$, altitude feet $E \in CA$ and $F \in AB$, and midpoint $M$ of side $BC$. Let $K \neq A$ be the second intersection of the circumcircle $(ABC)$ with the circle on diameter $AH$. Prove that:
+  \begin{enumerate}[label=(\alph*), leftmargin=1.8em, itemsep=1.5pt, topsep=2pt]
+    \item points $K, H, M$ are collinear;
+    \item lines $AK$, $BC$, and $EF$ are concurrent.
+  \end{enumerate}
+  \hfill\hintref{mix-24}
+
+  \exitem{4}{mix-25}{IMO 1995/2}
+  Let $a, b, c$ be positive real numbers such that $abc = 1$. Prove that
+  \[
+    \frac{1}{a^3(b + c)} + \frac{1}{b^3(c + a)} + \frac{1}{c^3(a + b)} \ge \frac{3}{2}.
+  \]
+  \hfill\hintref{mix-25}
+
+  \exitem{5}{mix-26}{Classical}
+  Find all positive integers $k$ for which the equation
+  \[
+    \frac{a^2 + b^2 + 1}{ab} = k
+  \]
+  has a solution in positive integers $(a, b)$, and give a complete characterization of all such pairs $(a, b)$ in terms of the Fibonacci sequence ($F_1 = F_2 = 1$, $F_{n+1} = F_n + F_{n-1}$).
+  \hfill\hintref{mix-26}
+
+  \exitem{5}{mix-27}{Classical}
+  \textbf{(Schur's Theorem on Prime Divisors of Polynomials.)} Let $P(x) \in \Z[x]$ be any non-constant polynomial with integer coefficients. Prove that the set of primes $p$ that divide $P(n)$ for at least one integer $n$ is \emph{infinite}.
+  \hfill\hintref{mix-27}
+
+  \exitem{5}{mix-28}{Classical}
+  \textbf{(Two-Dimensional Sperner's Lemma.)} A triangle $\triangle ABC$ is subdivided into finitely many smaller triangles so that any two smaller triangles share either a full edge, a single vertex, or nothing. Every vertex in the subdivision is colored with one of the three colors $\{1, 2, 3\}$ subject to:
+  \begin{itemize}[leftmargin=1.6em, itemsep=1pt, topsep=2pt]
+    \item vertices $A, B, C$ receive colors $1, 2, 3$, respectively;
+    \item every vertex on side $AB$ receives color $1$ or $2$; on side $BC$, color $2$ or $3$; on side $CA$, color $3$ or $1$.
+  \end{itemize}
+  Prove that the number of small triangles whose three vertices have all three distinct colors $\{1, 2, 3\}$ is \emph{odd} (and in particular, at least one such triangle exists).
+  \hfill\hintref{mix-28}
+
+  \exitem{5}{mix-29}{Classical}
+  Let $ABCD$ be a convex quadrilateral circumscribed about a circle $\omega$, with $\omega$ tangent to sides $AB, BC, CD, DA$ at $E, F, G, H$, respectively. Prove that the four lines $AC$, $BD$, $EG$, and $FH$ are all concurrent at a single point.
+  \hfill\hintref{mix-29}
+
+  \exitem{5}{mix-30}{Classical}
+  \textbf{(Lagrange's Four-Square Theorem.)} Prove that every non-negative integer $n \in \Znn$ can be written as a sum of four squares of integers: $n = a^2 + b^2 + c^2 + d^2$ with $a, b, c, d \in \Z$.
+  \hfill\hintref{mix-30}
+\end{exercises}
+
+% ============================================================================
+\begin{chaptersummary}[Closing Synthesis Note]
+  If you solved most of Set~A without hints, you are ready for regional and national qualification rounds. Mastering Set~B builds full national Olympiad fluency. Grappling patiently with Set~C—even spending several days on a single problem—bridges the gap to team selection tests and IMO problems. Whenever a problem resisted you, write down the \emph{trigger feature} that unlocked its hint, and add it to your personal problem-solving checklist.
+\end{chaptersummary}

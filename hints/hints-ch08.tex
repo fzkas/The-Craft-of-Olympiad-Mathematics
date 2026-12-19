@@ -1,0 +1,59 @@
+% ============================================================================
+% hints/hints-ch08.tex — Three-tier progressive hints for Chapter 8
+% ============================================================================
+
+\section*{Chapter 8: Functional Equations}
+
+\subsection*{Tier 1 Hints (Direction)}
+\hintentry{1}{ch08-01}{8.1}{Replace $x$ with $-x$ to get a second linear equation in $f(x)$ and $f(-x)$.}
+\hintentry{1}{ch08-02}{8.2}{Replace $x$ with $1/x$ to get a second equation in $f(x)$ and $f(1/x)$.}
+\hintentry{1}{ch08-03}{8.3}{Apply \cref{thm:cauchy-q}; for Jensen, define $g(x) = f(x) - f(0)$.}
+\hintentry{1}{ch08-04}{8.4}{Define $g(x) = f(x) - x$. What equations and inequalities does $g$ satisfy?}
+\hintentry{1}{ch08-05}{8.5}{Set $y = 0$ to express $f(x + f(0))$ simply, and set $x = 0$ to see $f(f(y)) = y$.}
+\hintentry{1}{ch08-06}{8.6}{Let $c = f(1) \in \N$, and prove $f(n) = cn$ by induction.}
+\hintentry{1}{ch08-07}{8.7}{First check whether $f(0) = 0$ or $f(0) = 1$, and show $f(x) = f(x/2)^2 \ge 0$.}
+\hintentry{1}{ch08-08}{8.8}{Plug in $x = y$ to get $f(0) = 0$, then $y = 0$ to deduce $f$ is odd, then compare $P(x, y)$ and $P(x, -y)$.}
+\hintentry{1}{ch08-09}{8.9}{Actually, test $f(x) = cx^2$! Prove $f(nx) = n^2 f(x)$ for $n \in \Z$ and $f(rx) = r^2 f(x)$ for $r \in \Q$.}
+\hintentry{1}{ch08-10}{8.10}{For part 1, plug in $x = 1$. For part 2, plug in $x = y = 0$ and $y = 0$!}
+\hintentry{1}{ch08-11}{8.11}{Choose $y$ so that $f(x) + y = x^2 - y$ (i.e., $y = \frac{x^2 - f(x)}{2}$) to cancel the $f$ terms on both sides!}
+\hintentry{1}{ch08-12}{8.12}{We want to prove $f(xy) = f(x)f(y)$ (or $f(x^2) = x f(x)$) by writing $x^2$ using $\frac{1}{x}$ and $\frac{1}{x+1}$!}
+\hintentry{1}{ch08-13}{8.13}{Notice $f$ is injective (if $f(a)=f(b)$, plug into the equation)! Better: prove $f(n) = n + 1$ by induction—first determine $f(1)$!}
+\hintentry{1}{ch08-14}{8.14}{Substitute $u = x + y$ and $v = x - y$ to uncouple the arguments inside $f$!}
+\hintentry{1}{ch08-15}{8.15}{Test $f(x) \equiv 0$, $f(x) \equiv \frac{1}{2}$, and $f(x) = x^2$! First find $f(0)$ by plugging $x = y = z = t = 0$.}
+\hintentry{1}{ch08-16}{8.16}{Test $f(x) \equiv 0$ and $f(x) = C$ for constants $C$ with $\floor{C} = 1$ (i.e., $C \in [1, 2)$)! First set $x = 0$ and $y = 0$.}
+
+\subsection*{Tier 2 Hints (Technique)}
+\hintentry{2}{ch08-01}{8.1}{Solve $f(x) + 3f(-x) = 4x^2 + 8x$ and $3f(x) + f(-x) = 4x^2 - 8x$.}
+\hintentry{2}{ch08-02}{8.2}{Solve $f(x) + 2f(1/x) = x$ and $2f(x) + f(1/x) = 1/x$.}
+\hintentry{2}{ch08-03}{8.3}{For Jensen, $g(0) = 0$, $g(x/2) = g(x)/2$, so $g(x+y) = 2g((x+y)/2) = g(x) + g(y)$.}
+\hintentry{2}{ch08-04}{8.4}{$g(x) = f(x) - x$ is additive and satisfies $g(x) \ge 0$ for all $x \in \R$! Thus $g(x) = 0$ (as $g(-x) = -g(x) \ge 0$).}
+\hintentry{2}{ch08-05}{8.5}{From $P(x, 0)$, $f(x + f(0)) = x$ for all $x \in \R$. Put $x = 0$ into $P(0, y)$: $f(f(y)) = y$. Substitute $x \mapsto x - f(0)$ into $P(x, 0)$ to get $f(x) = x - f(0)$; plug back in!}
+\hintentry{2}{ch08-06}{8.6}{Since $f(n+1) = f(n) + f(1)$, induction gives $f(n) = cn$ for any constant $c \in \N$.}
+\hintentry{2}{ch08-07}{8.7}{If $f(a) = 0$ for some $a$, then $f(x) = f(a)f(x-a) = 0$ for all $x$. Otherwise $f(x) > 0$ everywhere; take $g(x) = \ln f(x)$ and apply \cref{thm:cauchy-r}(1).}
+\hintentry{2}{ch08-08}{8.8}{Subtract $P(x, -y)$ from $P(x, y)$ using $f(-y) = -f(y)$ to get $2xf(y) = 2yf(x)$.}
+\hintentry{2}{ch08-09}{8.9}{Define $B(x, y) := f(x+y) - f(x) - f(y)$. Prove $B(x, y)$ is additive in each variable and, for each fixed $y$, bounded on $[0, 1]$ as a function of $x$ (using boundedness of $f$ on $[0, 1]$ and $[y, y+1]$).}
+\hintentry{2}{ch08-10}{8.10}{Part 1: $f(y) = f(1)/y$. Part 2: $P(x, 0)$ gives $f(0) = f(x) + f(0) \implies f(x) = 0$ for all $x$!}
+\hintentry{2}{ch08-11}{8.11}{Plugging $y = \frac{x^2 - f(x)}{2}$ gives $0 = 4f(x)\cdot\frac{x^2 - f(x)}{2}$, so for each $x$, \emph{either} $f(x) = 0$ \emph{or} $f(x) = x^2$! Now eliminate mixed solutions (the pointwise trap!).}
+\hintentry{2}{ch08-12}{8.12}{Use the partial-fraction identity $\frac{1}{x} - \frac{1}{x+1} = \frac{1}{x(x+1)}$! Apply $f$ to both sides using additivity and $f(1/t) = f(t)/t^2$.}
+\hintentry{2}{ch08-13}{8.13}{Notice the linear recurrence! Let $a_k = f^k(n)$ for a fixed $n$: then $a_{k+2} + a_{k+1} = 2a_k + 3$. Solve the recurrence for $a_k$!}
+\hintentry{2}{ch08-14}{8.14}{With $u = x+y, v = x-y$, we get $v f(u) - u f(v) = (u^2 - v^2)uv$. Divide by $uv$ (for $u, v \neq 0$)!}
+\hintentry{2}{ch08-15}{8.15}{Show $f(0) \in \{0, 1/2\}$; if $f(0) = 1/2$, conclude $f \equiv 1/2$. Otherwise $f(0) = 0$: use $P(x, y, 0, 0)$ to prove $f(xy) = f(x)f(y)$ (hence $f(u) \ge 0$ for $u \ge 0$) and $P(0, 0, z, t)$ to prove $f$ is even.}
+\hintentry{2}{ch08-16}{8.16}{Assume $f$ is not identically $0$. Put $x = 1$ to get $f(y) = f(1)\floor{f(y)}$, so $f$ takes values in $\{k f(1) : k \in \Z\}$. Show $\floor{f(1)} = 1$ (if not, analyze $y = 1$)!}
+
+\subsection*{Tier 3 Hints (Key Insight)}
+\hintentry{3}{ch08-01}{8.1}{$f(x) = x^2 - 4x$. (Check: $(x^2-4x) + 3(x^2+4x) = 4x^2 + 8x$.)}
+\hintentry{3}{ch08-02}{8.2}{$f(x) = \frac{2 - x^2}{3x}$ for all $x \neq 0$.}
+\hintentry{3}{ch08-03}{8.3}{First: $f(x) = 3x$. Second: $g(x) = 3x$, so $f(x) = 3x + 2$.}
+\hintentry{3}{ch08-04}{8.4}{$f(x) = x$ for all $x \in \R$.}
+\hintentry{3}{ch08-05}{8.5}{$f(x) = x - c$ plugged back in gives $x + y - 2c = x + y \implies c = 0$, so $f(x) = x$ is the unique solution.}
+\hintentry{3}{ch08-06}{8.6}{All functions $f(n) = cn$ for any constant $c \in \N$.}
+\hintentry{3}{ch08-07}{8.7}{$f(x) \equiv 0$, or $f(x) = a^x$ for any real constant $a \ge 1$ (since $f$ is non-decreasing!).}
+\hintentry{3}{ch08-08}{8.8}{For $x, y \neq 0$, $\frac{f(x)}{x} = \frac{f(y)}{y} = c$, and $f(0) = 0$; hence $f(x) = cx$ for any $c \in \R$.}
+\hintentry{3}{ch08-09}{8.9}{By Cauchy in $x$ for fixed $y$, $B(x, y) = x \cdot B(1, y)$; by symmetry $B(1, y) = y \cdot B(1, 1)$. Thus $B(x, y) = c xy$ with $c = 2f(1)$, and setting $x = y$ gives $f(2x) - 2f(x) = cx^2$, while $P(x, x)$ gives $f(2x) = 4f(x)$, so $2f(x) = cx^2 \implies f(x) = f(1)x^2$!}
+\hintentry{3}{ch08-10}{8.10}{Part 1: $f(x) = c/x$ for any $c \in \Rpos$. Part 2: only $f(x) \equiv 0$.}
+\hintentry{3}{ch08-11}{8.11}{Solutions: $f(x) \equiv 0$ and $f(x) = x^2$. To rule out a mixed pair ($f(a) = 0$ and $f(b) = b^2 \neq 0$), plug $(0, y)$ to prove $f$ is even, and $(a, y)$ to get $f(y) = f(a^2 - y) = f(y - a^2)$, so $f$ is periodic with period $a^2 > 0$. Test $f(b + ka^2) = b^2$ for $k = 1, 2$!}
+\hintentry{3}{ch08-12}{8.12}{We obtain $\frac{f(x)}{x^2} - \frac{f(x)+f(1)}{(x+1)^2} = \frac{f(x(x+1))}{x^2(x+1)^2} = \frac{f(x^2)+f(x)}{x^2(x+1)^2}$. Clearing denominators simplifies directly to $f(x^2) = 2x f(x) - f(1) x^2$! Then replace $x$ by $x + 1$ in $f(x^2)$ and compare with $f((x+1)^2) = f(x^2) + 2f(x) + f(1)$ to conclude $f(x) = f(1)x$!}
+\hintentry{3}{ch08-13}{8.13}{Solve the recurrence: $a_k = k + c_1 + c_2 (-2)^k$ (where $a_k = f^k(n)$). Since $a_k \in \N$ for all $k \ge 0$, the oscillating term $c_2 (-2)^k$ becomes hugely negative unless $c_2 = 0$! Hence $f(n) = n + 1$ for all $n \in \N$!}
+\hintentry{3}{ch08-14}{8.14}{$\frac{f(u)}{u} - u^2 = \frac{f(v)}{v} - v^2 = c$ for all $u, v \neq 0$, giving $f(x) = x^3 + cx$ (and setting $x = y = 1$ gives $-2f(0) = 0$, so $f(0) = 0$).}
+\hintentry{3}{ch08-15}{8.15}{Solutions: $f(x) \equiv 0$, $f(x) \equiv \frac{1}{2}$, and $f(x) = x^2$. Assuming $f(0) = 0$ and $f(1) = 1$, evaluate $P(x, y, y, x)$ to obtain $f(x^2 + y^2) = \bigl(f(x) + f(y)\bigr)^2$. Thus $g(u) := \sqrt{f(u)}$ is additive and non-negative on $[0, \infty)$; extending $g$ oddly to $\R$ and applying Cauchy's theorem yields $g(u) = u$, hence $f(x) = x^2$.}
+\hintentry{3}{ch08-16}{8.16}{Solutions: $f(x) \equiv 0$ and $f(x) \equiv C$ for any constant $C \in [1, 2)$. If $f(1) \neq 0$, then $P(1, 1)$ gives $C := f(1) \in [1, 2)$, and $P(x, 1)$ gives $f(\floor{x}) = f(x)$. If $f(0) = 0$, set $x = 2, y = 1/2$ to obtain $C = f(1) = f(2)\floor{f(1/2)} = f(2)\floor{f(0)} = 0$, contradiction!}

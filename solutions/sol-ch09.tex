@@ -1,0 +1,331 @@
+% ============================================================================
+% solutions/sol-ch09.tex — Complete Solutions for Chapter 9 (Polynomials)
+% ============================================================================
+
+\section*{Chapter 9: Polynomials}
+
+\begin{solblock}{ch09-01}{9.1}{\diff{1}\enspace\exsource{Original}}
+  \noindent{\sffamily\bfseries\small\color{olympNavy}Solution.}\enspace
+  By the Division Algorithm, write $P(x) = (x^2 - 1)Q(x) + ax + b$ for constants $a, b \in \R$. Evaluating at $x = 1$ and $x = -1$ gives:
+  \begin{align*}
+    a + b &= P(1) = 1 - 2 + 1 = 0, \\
+    -a + b &= P(-1) = 1 - 2(-1) + 1 = 4.
+  \end{align*}
+  Adding yields $2b = 4 \implies b = 2$, and then $a = -2$. Thus the remainder is $-2x + 2$.
+  \hfill\qedsymbol
+\end{solblock}
+
+\begin{solblock}{ch09-02}{9.2}{\diff{1}\enspace\exsource{Original}}
+  \noindent{\sffamily\bfseries\small\color{olympNavy}Solution.}\enspace
+  By Vieta's formulas, $e_1 = a + b + c = 0$, $e_2 = ab + bc + ca = p$, and $e_3 = abc = -q$ (note $q \neq 0$ ensures $a, b, c \neq 0$).
+  \begin{itemize}[leftmargin=1.5em, itemsep=1.5pt]
+    \item $a^2 + b^2 + c^2 = e_1^2 - 2e_2 = 0 - 2p = -2p$.
+    \item $a^3 + b^3 + c^3 = 3abc + (a+b+c)(a^2+b^2+c^2-ab-bc-ca) = 3abc = -3q$. (Alternatively, sum $a^3 + pa + q = 0$ over $a, b, c$ to get $\sum a^3 + p e_1 + 3q = 0 \implies \sum a^3 = -3q$.)
+    \item $\dfrac{1}{a} + \dfrac{1}{b} + \dfrac{1}{c} = \dfrac{ab + bc + ca}{abc} = \dfrac{e_2}{e_3} = -\dfrac{p}{q}$.
+  \end{itemize}
+  \hfill\qedsymbol
+\end{solblock}
+
+\begin{solblock}{ch09-03}{9.3}{\diff{2}\enspace\exsource{Original}}
+  \noindent{\sffamily\bfseries\small\color{olympNavy}Proof.}\enspace
+  Let $F(x) = x^{3m} + x^{3n+1} + x^{3k+2} \in \Z[x]$, and let $\omega = e^{2\pi i / 3}$ and $\omega^2 = e^{4\pi i / 3}$ be the two distinct complex roots of $x^2 + x + 1 = (x - \omega)(x - \omega^2)$. Since $\omega^3 = 1$, we have
+  \[
+    F(\omega) = (\omega^3)^m + (\omega^3)^n \omega + (\omega^3)^k \omega^2 = 1 + \omega + \omega^2 = 0,
+  \]
+  and similarly $F(\omega^2) = 1 + \omega^2 + \omega = 0$. Thus both $(x - \omega)$ and $(x - \omega^2)$ divide $F(x)$ in $\C[x]$, so their product $x^2 + x + 1$ divides $F(x)$ in $\C[x]$. Because $x^2 + x + 1$ is \emph{monic} in $\Z[x]$, dividing $F(x)$ by $x^2 + x + 1$ in $\Z[x]$ produces $F(x) = (x^2 + x + 1)Q(x) + R(x)$ with $Q, R \in \Z[x]$ and $\deg R < 2$; by uniqueness of division in $\C[x]$, we must have $R(x) \equiv 0$, so $(x^2 + x + 1) \mid F(x)$ in $\Z[x]$.
+  \hfill\qedsymbol
+\end{solblock}
+
+\begin{solblock}{ch09-04}{9.4}{\diff{2}\enspace\exsource{Original}}
+  \noindent{\sffamily\bfseries\small\color{olympNavy}Solution.}\enspace
+  Let $P(x) = 2x^4 - 7x^3 + 3x^2 + 8x - 4$. By the Rational Root Theorem, any rational root $p/q$ (lowest terms, $q > 0$) has $p \mid 4$ and $q \mid 2$, so the candidates are $\pm 1, \pm 2, \pm 4, \pm \frac{1}{2}$.
+
+  Testing small candidates:
+  \begin{itemize}[leftmargin=1.5em, itemsep=1pt]
+    \item $P(-1) = 2 + 7 + 3 - 8 - 4 = 0$, so $(x + 1)$ is a factor.
+    \item $P(2) = 32 - 56 + 12 + 16 - 4 = 0$, so $(x - 2)$ is a factor.
+  \end{itemize}
+  Dividing $P(x)$ by $(x + 1)(x - 2) = x^2 - x - 2$ gives $2x^2 - 5x + 2$ (check: $(x^2 - x - 2)(2x^2 - 5x + 2) = 2x^4 - 7x^3 + 3x^2 + 8x - 4$). Factoring the quadratic:
+  \[
+    2x^2 - 5x + 2 = (2x - 1)(x - 2).
+  \]
+  Thus the complete factorization over $\Q[x]$ is
+  \[
+    P(x) = (2x - 1)(x + 1)(x - 2)^2,
+  \]
+  and the rational roots are $-1$, $\frac{1}{2}$, and $2$ (with multiplicity $2$).
+  \hfill\qedsymbol
+\end{solblock}
+
+\begin{solblock}{ch09-05}{9.5}{\diff{2}\enspace\exsource{Classical}}
+  \noindent{\sffamily\bfseries\small\color{olympNavy}Proof.}\enspace
+  Suppose for contradiction that such a polynomial $P(x) \in \Z[x]$ exists. By the Integer Polynomial Divisibility Lemma (Volume~I, Theorem~9.3.1),
+  \[
+    (15 - 7) \mid \bigl(P(15) - P(7)\bigr) \implies 8 \mid (9 - 5) = 4,
+  \]
+  which is impossible. Hence no such polynomial exists.
+  \hfill\qedsymbol
+\end{solblock}
+
+\begin{solblock}{ch09-06}{9.6}{\diff{2}\enspace\exsource{Original}}
+  \noindent{\sffamily\bfseries\small\color{olympNavy}Solution.}\enspace
+  Define $Q(x) = P(x) - x^2$. Because $P(x)$ is monic of degree $3$, $Q(x)$ is also monic of degree $3$. Moreover,
+  \[
+    Q(1) = P(1) - 1 = 0, \qquad Q(2) = P(2) - 4 = 0, \qquad Q(3) = P(3) - 9 = 0.
+  \]
+  Thus $Q(x)$ has three distinct roots $1, 2, 3$ and leading coefficient $1$, forcing
+  \[
+    Q(x) = (x - 1)(x - 2)(x - 3).
+  \]
+  Therefore $P(x) = (x - 1)(x - 2)(x - 3) + x^2$, so
+  \[
+    P(4) = 3 \cdot 2 \cdot 1 + 4^2 = 6 + 16 = 22.
+  \]
+  \hfill\qedsymbol
+\end{solblock}
+
+\begin{solblock}{ch09-07}{9.7}{\diff{3}\enspace\exsource{Classical}}
+  \noindent{\sffamily\bfseries\small\color{olympNavy}Proof.}\enspace
+  The solutions are $P(x) \equiv 0$ and $P(x) = x^k$ for any non-negative integer $k \in \Znn$. (All clearly satisfy $(x^2)^k = (x^k)^2$.)
+
+  Suppose $P \not\equiv 0$. Factor out the highest power of $x$ dividing $P(x)$: write $P(x) = x^k Q(x)$ with $k \in \Znn$, $Q(x) \in \R[x]$, and $Q(0) \neq 0$. Substituting into $P(x^2) = P(x)^2$ gives
+  \[
+    x^{2k} Q(x^2) = x^{2k} Q(x)^2.
+  \]
+  Cancelling $x^{2k}$ (for $x \neq 0$, then extending to all $x$ by continuity or Identity Theorem) yields $Q(x^2) = Q(x)^2$ for all $x \in \R$. Setting $x = 0$ gives $Q(0) = Q(0)^2$; since $Q(0) \neq 0$, we must have $Q(0) = 1$.
+
+  Suppose for contradiction that $Q$ is non-constant, and let $c x^d$ ($c \neq 0$, $d \ge 1$) be the lowest-degree non-constant term of $Q(x)$, so $Q(x) = 1 + c x^d + (\text{terms of degree} > d)$. Then:
+  \begin{align*}
+    Q(x^2) &= 1 + c x^{2d} + (\text{terms of degree} > 2d), \\
+    Q(x)^2 &= 1 + 2c x^d + (\text{terms of degree} > d).
+  \end{align*}
+  Comparing the coefficient of $x^d$ on both sides (since $2d > d$) yields $0 = 2c$, contradicting $c \neq 0$! Hence $Q(x) \equiv 1$, leaving $P(x) = x^k$.
+  \hfill\qedsymbol
+\end{solblock}
+
+\begin{solblock}{ch09-08}{9.8}{\diff{3}\enspace\exsource{Classical}}
+  \noindent{\sffamily\bfseries\small\color{olympNavy}Solution.}\enspace
+  Define the auxiliary polynomial $Q(x) = (x + 1)P(x) - x$. Since $\deg P \le n$, we have $\deg Q \le n + 1$. For every $k \in \{0, 1, \dots, n\}$,
+  \[
+    Q(k) = (k + 1)\cdot\frac{k}{k+1} - k = 0.
+  \]
+  Because $Q(x)$ has degree at most $n + 1$ and vanishes at the $n + 1$ distinct points $0, 1, \dots, n$, there exists a constant $c \in \R$ (possibly $0$) such that
+  \[
+    (x + 1)P(x) - x = c\,x(x - 1)(x - 2)\cdots(x - n).
+  \]
+  Substitute $x = -1$:
+  \[
+    0 - (-1) = c(-1)(-2)\cdots(-n - 1) = c(-1)^{n+1}(n + 1)!,
+  \]
+  so $c = \frac{(-1)^{n+1}}{(n + 1)!}$. (Check $n = 0$: $P(0) = 0 \implies P(x) \equiv 0$, $Q(x) = -x$, $c = -1 = \frac{(-1)^1}{1!}$, exact!)
+
+  Now substitute $x = n + 1$:
+  \[
+    (n + 2)P(n + 1) - (n + 1) = \frac{(-1)^{n+1}}{(n + 1)!}\cdot (n + 1)! = (-1)^{n+1}.
+  \]
+  Hence
+  \[
+    P(n + 1) = \frac{n + 1 + (-1)^{n+1}}{n + 2} =
+    \begin{cases}
+      \dfrac{n}{n + 2} & \text{if } n \text{ is even}, \\[6pt]
+      1 & \text{if } n \text{ is odd}.
+    \end{cases}
+  \]
+  (Sanity check for $n = 1$: $P(0) = 0$, $P(1) = \frac{1}{2}$, so $P(x) = \frac{x}{2}$ and $P(2) = 1$! Matches!)
+  \hfill\qedsymbol
+\end{solblock}
+
+\begin{solblock}{ch09-09}{9.9}{\diff{3}\enspace\exsource{Original}}
+  \noindent{\sffamily\bfseries\small\color{olympNavy}Solution.}\enspace
+  By Vieta's formulas, $e_1 = 2$, $e_2 = -3$, and $e_3 = -5$.
+
+  \textbf{Part 1 ($a^4 + b^4 + c^4$):} Apply Newton's sums (Volume~I, Theorem~9.2.3):
+  \begin{itemize}[leftmargin=1.5em, itemsep=1pt]
+    \item $p_0 = 3$, $p_1 = e_1 = 2$.
+    \item $p_2 = e_1 p_1 - 2e_2 = 2(2) - 2(-3) = 4 + 6 = 10$.
+    \item From $r^3 = 2r^2 + 3r - 5$, summing over $r \in \{a, b, c\}$ gives $p_3 = 2p_2 + 3p_1 - 5p_0 = 20 + 6 - 15 = 11$.
+    \item Multiplying by $r$ and summing gives $p_4 = 2p_3 + 3p_2 - 5p_1 = 22 + 30 - 10 = 42$.
+  \end{itemize}
+
+  \textbf{Part 2 ($(a+b)(b+c)(c+a)$):} Since $a + b = e_1 - c$, etc., note that $(e_1 - a)(e_1 - b)(e_1 - c) = P(e_1) = P(2)$! Evaluating directly:
+  \[
+    (a + b)(b + c)(c + a) = P(2) = 2^3 - 2(2^2) - 3(2) + 5 = 8 - 8 - 6 + 5 = -1.
+  \]
+  (Cross-check with $e_1 e_2 - e_3 = 2(-3) - (-5) = -6 + 5 = -1$! Exact!)
+  \hfill\qedsymbol
+\end{solblock}
+
+\begin{solblock}{ch09-10}{9.10}{\diff{3}\enspace\exsource{Classical}}
+  \noindent{\sffamily\bfseries\small\color{olympNavy}Proof.}\enspace
+  Suppose for contradiction that such a polynomial $P \in \Z[x]$ exists. Applying the Integer Polynomial Divisibility Lemma to the three distinct pairs $(a, b)$, $(b, c)$, and $(c, a)$ gives:
+  \[
+    (a - b) \mid (P(a) - P(b)) = b - c, \qquad (b - c) \mid (c - a), \qquad (c - a) \mid (a - b).
+  \]
+  Since $a, b, c$ are distinct, all three differences are nonzero integers. Because $x \mid y$ for nonzero integers implies $\abs{x} \le \abs{y}$, we obtain
+  \[
+    \abs{a - b} \le \abs{b - c} \le \abs{c - a} \le \abs{a - b},
+  \]
+  so $\abs{a - b} = \abs{b - c} = \abs{c - a} > 0$. This is impossible for three distinct real numbers: ordering them as $u < v < w$ gives $w - u = (w - v) + (v - u) > w - v$, so the largest pairwise distance strictly exceeds the other two! Contradiction.
+  \hfill\qedsymbol
+\end{solblock}
+
+\begin{solblock}{ch09-11}{9.11}{\diff{3}\enspace\exsource{Classical}}
+  \noindent{\sffamily\bfseries\small\color{olympNavy}Solution.}\enspace
+  Both expressions are alternating and homogeneous, so by Volume~I, Proposition~9.5.1, each is divisible by $\Delta = (a - b)(b - c)(c - a)$ with a symmetric homogeneous quotient.
+
+  \textbf{1. Factoring $P_1 = \cyc a^2(b - c)$:} Since $\deg P_1 = 3 = \deg \Delta$, the quotient is a constant $k \in \Z$. Comparing the coefficient of $a^2 b$: in $P_1$ it is $+1$, while in $\Delta = (a-b)(b-c)(c-a) = -(a^2 b - a^2 c + \dots)$ it is $-1$ (since choosing $a$ from $(a-b)$, $b$ from $(b-c)$, and $-a$ from $(c-a)$ yields $-a^2 b$). Thus $k = -1$, so
+  \[
+    a^2(b - c) + b^2(c - a) + c^2(a - b) = -(a - b)(b - c)(c - a).
+  \]
+  (Check at $(2, 1, 0)$: LHS $= 4 - 2 = 2$; RHS $= -(1)(1)(-2) = 2$.)
+
+  \textbf{2. Factoring $P_2 = \cyc a^4(b - c)$:} Since $\deg P_2 = 5$, the quotient $S = P_2/\Delta$ is a symmetric homogeneous quadratic:
+  \[
+    S(a, b, c) = A(a^2 + b^2 + c^2) + B(ab + bc + ca) \qquad (A, B \in \Z).
+  \]
+  To find $A$, compare the coefficient of $a^4 b$: in $P_2$ it is $+1$; in $\Delta \cdot S$ it comes only from $(-a^2 b)(A a^2) = -A a^4 b$, so $A = -1$.
+
+  To find $B$, test $(a, b, c) = (2, 1, 0)$:
+  \begin{itemize}[leftmargin=1.5em, itemsep=1pt]
+    \item $P_2(2, 1, 0) = 16(1) + 1(-2) + 0 = 14$.
+    \item $\Delta(2, 1, 0) = (1)(1)(-2) = -2$.
+    \item Hence $S(2, 1, 0) = 14 / (-2) = -7$.
+  \end{itemize}
+  On the other hand, $S(2, 1, 0) = -1(4 + 1 + 0) + B(2 + 0 + 0) = -5 + 2B$. Setting $-5 + 2B = -7$ gives $B = -1$. Therefore
+  \[
+    \cyc a^4(b - c) = -(a - b)(b - c)(c - a)(a^2 + b^2 + c^2 + ab + bc + ca).
+  \]
+  (Sanity check at $(3, 1, 0)$: LHS $= 81(1) + 1(-3) = 78$; RHS $= -(2)(1)(-3)(9 + 1 + 3) = 6 \cdot 13 = 78$! Notice the quadratic factor equals $\frac{1}{2}\bigl((a+b)^2+(b+c)^2+(c+a)^2\bigr) > 0$ for all $(a,b,c) \neq (0,0,0)$, so it has no non-trivial real roots and is irreducible over $\Z[a,b,c]$!)
+  \hfill\qedsymbol
+\end{solblock}
+
+\begin{solblock}{ch09-12}{9.12}{\diff{4}\enspace\exsource{Classical}}
+  \noindent{\sffamily\bfseries\small\color{olympNavy}Proof.}\enspace
+  Fix any integer $k$ with $0 \le k \le n - 1$, and consider the polynomial $P(x) = x^k$. Since $\deg P = k \le n - 1$ and the $n$ nodes $x_1, x_2, \dots, x_n$ are pairwise distinct, Lagrange interpolation (Volume~I, Theorem~9.4.1) reproduces $P(x)$ \emph{identically}:
+  \[
+    x^k = \sum_{i=1}^n x_i^k \prod_{\substack{j=1 \\ j \neq i}}^n \frac{x - x_j}{x_i - x_j}.
+  \]
+  For each $i$, the product $\prod_{j \neq i} (x - x_j)$ is a monic polynomial of degree $n - 1$, so the coefficient of $x^{n-1}$ in the $i$-th summand is exactly $\dfrac{x_i^k}{\prod_{j \neq i}(x_i - x_j)}$. Equating the coefficient of $x^{n-1}$ on both sides immediately gives
+  \[
+    \sum_{i=1}^n \frac{x_i^k}{\prod_{j \neq i}(x_i - x_j)} = [x^{n-1}]\, x^k =
+    \begin{cases}
+      0 & \text{if } 0 \le k \le n - 2, \\
+      1 & \text{if } k = n - 1.
+    \end{cases}
+  \]
+  \hfill\qedsymbol
+\end{solblock}
+
+\begin{solblock}{ch09-13}{9.13}{\diff{4}\enspace\exsource{Classical}}
+  \noindent{\sffamily\bfseries\small\color{olympNavy}Proof.}\enspace
+  If $P \equiv 0$, take $A = B = 0$. Otherwise let $c \neq 0$ be the leading coefficient of $P$. Since $P(x) \ge 0$ for all $x \in \R$, taking $x \to +\infty$ shows $c > 0$.
+
+  By the Fundamental Theorem of Algebra over $\R$ (Volume~I, Theorem~9.2.1), factor $P(x)$ into linear factors and irreducible quadratics:
+  \[
+    P(x) = c \prod_{i=1}^s (x - r_i)^{m_i} \prod_{j=1}^t \bigl((x - u_j)^2 + v_j^2\bigr),
+  \]
+  where $r_1, \dots, r_s \in \R$ are distinct real roots with multiplicities $m_i \ge 1$, and $u_j, v_j \in \R$ with $v_j > 0$.
+
+  We claim every multiplicity $m_i$ is \emph{even}. If some $m_i$ were odd, then in a small neighborhood of $r_i$ all other factors maintain a constant nonzero sign (since $r_i$ is distinct from all other $r_\ell$ and $(x - u_j)^2 + v_j^2 > 0$ everywhere), whereas $(x - r_i)^{m_i}$ changes sign as $x$ crosses $r_i$. Thus $P(x)$ would take strictly negative values on one side of $r_i$, contradicting $P(x) \ge 0$. Write $m_i = 2k_i$ ($k_i \in \N$).
+
+  Then $S(x) := \sqrt{c} \prod_{i=1}^s (x - r_i)^{k_i} \in \R[x]$, so
+  \[
+    P(x) = S(x)^2 \prod_{j=1}^t \bigl((x - u_j)^2 + v_j^2\bigr).
+  \]
+  We now show by induction on $t$ that any product of $t$ sums of two squares in $\R[x]$ is itself a sum of two squares $A_t(x)^2 + B_t(x)^2$ with $A_t, B_t \in \R[x]$:
+  \begin{itemize}[leftmargin=1.5em, itemsep=1.5pt]
+    \item Base $t = 0$: $1 = 1^2 + 0^2$.
+    \item Step: By the Brahmagupta--Fibonacci identity,
+    \[
+      (A^2 + B^2)(U^2 + V^2) = (AU - BV)^2 + (AV + BU)^2,
+    \]
+    which holds identically in $\R[x]$.
+  \end{itemize}
+  Multiplying $A_t(x)^2 + B_t(x)^2$ by $S(x)^2$ yields $P(x) = \bigl(S(x)A_t(x)\bigr)^2 + \bigl(S(x)B_t(x)\bigr)^2$.
+  \hfill\qedsymbol
+\end{solblock}
+
+\begin{solblock}{ch09-14}{9.14}{\diff{4}\enspace\exsource{Classical}}
+  \noindent{\sffamily\bfseries\small\color{olympNavy}Proof.}\enspace
+  Suppose for contradiction that $P(x) = Q(x)R(x)$ for some non-constant polynomials $Q, R \in \Z[x]$. Since $\deg Q + \deg R = \deg P = n$ and both degrees are at least $1$, we have $\deg Q < n$ and $\deg R < n$, and hence $\deg(Q + R) < n$.
+
+  For every $i \in \{1, 2, \dots, n\}$, we have
+  \[
+    Q(a_i) R(a_i) = P(a_i) = -1.
+  \]
+  Since $Q(a_i), R(a_i) \in \Z$, the only integer factorizations of $-1$ are $1 \cdot (-1)$ and $(-1) \cdot 1$. In both cases,
+  \[
+    Q(a_i) + R(a_i) = 0 \qquad \text{for all } i = 1, 2, \dots, n.
+  \]
+  Thus the polynomial $Q(x) + R(x)$ has degree strictly less than $n$, yet vanishes at $n$ pairwise distinct points $a_1, \dots, a_n$. By the Identity Theorem (Volume~I, Theorem~9.1.3), $Q(x) + R(x) \equiv 0$, so $R(x) = -Q(x)$.
+
+  Consequently, $P(x) = -Q(x)^2$. Let $c \in \Z \setminus \{0\}$ be the leading coefficient of $Q(x)$. Then the leading coefficient of $-Q(x)^2$ is $-c^2 < 0$, contradicting that $P(x)$ is monic (leading coefficient $+1$). Therefore $P(x)$ is irreducible over $\Z[x]$.
+  \hfill\qedsymbol
+\end{solblock}
+
+\begin{solblock}{ch09-15}{9.15}{\diff{4}\enspace\exsource{Original}}
+  \noindent{\sffamily\bfseries\small\color{olympNavy}Solution.}\enspace
+  Note $P(x) = x^n - x - 1 = \prod_{j=1}^n (x - r_j)$ and $P'(x) = n x^{n-1} - 1$.
+
+  \textbf{(a)} Differentiating $P(x) = \prod_{j=1}^n (x - r_j)$ by the product rule and dividing by $P(x)$ yields the logarithmic-derivative identity
+  \[
+    \frac{P'(x)}{P(x)} = \sum_{j=1}^n \frac{1}{x - r_j} \qquad \text{whenever } P(x) \neq 0.
+  \]
+  Since $P(1) = 1 - 1 - 1 = -1 \neq 0$, none of the $r_j$ equals $1$. Thus
+  \[
+    \sum_{j=1}^n \frac{r_j}{1 - r_j} = \sum_{j=1}^n \left(\frac{1}{1 - r_j} - 1\right) = \frac{P'(1)}{P(1)} - n = \frac{n - 1}{-1} - n = 1 - 2n.
+  \]
+  (Sanity check for $n = 2$: $r_1 + r_2 = 1, r_1 r_2 = -1 \implies \frac{r_1+r_2-2r_1r_2}{1-(r_1+r_2)+r_1r_2} = \frac{3}{-1} = -3 = 1 - 2(2)$.)
+
+  \textbf{(b)} Factor $r_j^2 + 1 = (r_j - i)(r_j + i) = (-1)(i - r_j)\cdot (-1)(-i - r_j) = (i - r_j)(-i - r_j)$. Therefore
+  \[
+    \prod_{j=1}^n (r_j^2 + 1) = \prod_{j=1}^n (i - r_j) \cdot \prod_{j=1}^n (-i - r_j) = P(i)\,P(-i).
+  \]
+  Because $P$ has real coefficients, $P(-i) = \overline{P(i)}$, so $P(i)P(-i) = \abs{P(i)}^2 = \abs{i^n - 1 - i}^2$. Evaluating by $n \bmod 4$:
+  \begin{itemize}[leftmargin=1.5em, itemsep=1pt]
+    \item $n \equiv 0 \pmod{4}$: $i^n = 1 \implies \abs{1 - 1 - i}^2 = \abs{-i}^2 = 1$.
+    \item $n \equiv 1 \pmod{4}$: $i^n = i \implies \abs{i - 1 - i}^2 = \abs{-1}^2 = 1$.
+    \item $n \equiv 2 \pmod{4}$: $i^n = -1 \implies \abs{-2 - i}^2 = 4 + 1 = 5$.
+    \item $n \equiv 3 \pmod{4}$: $i^n = -i \implies \abs{-1 - 2i}^2 = 1 + 4 = 5$.
+  \end{itemize}
+  Thus $\prod_{j=1}^n (r_j^2 + 1) = 1$ if $n \equiv 0, 1 \pmod{4}$, and $5$ if $n \equiv 2, 3 \pmod{4}$.
+  \hfill\qedsymbol
+\end{solblock}
+
+\begin{solblock}{ch09-16}{9.16}{\diff{5}\enspace\exsource{Classical}}
+  \noindent{\sffamily\bfseries\small\color{olympNavy}Proof.}\enspace
+  \textbf{Step 1 (Construct the Chebyshev polynomial $T_n$):} Define $T_0(x) = 1$, $T_1(x) = x$, and $T_{n+1}(x) = 2x T_n(x) - T_{n-1}(x)$ for all $n \ge 1$. Using the sum-to-product identity
+  \[
+    \cos\bigl((n+1)\theta\bigr) + \cos\bigl((n-1)\theta\bigr) = 2\cos\theta \cos(n\theta),
+  \]
+  induction on $n$ immediately shows that $T_n(\cos\theta) = \cos(n\theta)$ for all $\theta \in \R$, and that for every $n \ge 1$, $T_n(x)$ is a polynomial of degree $n$ with leading coefficient $2^{n-1}$.
+
+  Thus $Q_n(x) := 2^{1-n} T_n(x)$ is a monic polynomial of degree $n$. For every $x \in [-1, 1]$, write $x = \cos\theta$; then $\abs{Q_n(x)} = 2^{1-n}\abs{\cos(n\theta)} \le 2^{1-n}$. Moreover, at the $n + 1$ points
+  \[
+    x_k = \cos\!\left(\frac{k\pi}{n}\right) \qquad (k = 0, 1, \dots, n),
+  \]
+  which satisfy $1 = x_0 > x_1 > \dots > x_n = -1$, we have exact alternation:
+  \[
+    Q_n(x_k) = (-1)^k \cdot 2^{1-n}.
+  \]
+
+  \textbf{Step 2 (Prove the lower bound):} Suppose for contradiction that there exists a monic polynomial $P(x)$ of degree $n$ with $\max_{x \in [-1, 1]} \abs{P(x)} < 2^{1-n}$. Define $D(x) = Q_n(x) - P(x)$. Because both $Q_n$ and $P$ are monic of degree $n$, their $x^n$ terms cancel, so $\deg D \le n - 1$. Yet at each $x_k$:
+  \[
+    (-1)^k D(x_k) = 2^{1-n} - (-1)^k P(x_k) \ge 2^{1-n} - \abs{P(x_k)} > 0.
+  \]
+  Thus $D(x)$ strictly alternates sign along the $n + 1$ points $x_0 > x_1 > \dots > x_n$. By the Intermediate Value Theorem, $D$ has at least one real root strictly inside each of the $n$ disjoint open intervals $(x_k, x_{k-1})$ ($k = 1, \dots, n$). This gives at least $n$ distinct real roots of $D$, contradicting $\deg D \le n - 1$! Hence $\max_{[-1, 1]} \abs{P(x)} \ge 2^{1-n}$.
+
+  \textbf{Step 3 (Prove uniqueness of $Q_n$):} Suppose a monic polynomial $P(x)$ of degree $n$ satisfies $\abs{P(x)} \le 2^{1-n}$ for all $x \in [-1, 1]$, and set $D(x) = Q_n(x) - P(x)$ (with $\deg D \le n - 1$). Assume for contradiction that $D \not\equiv 0$. At each node $x_k = \cos(k\pi/n)$ ($0 \le k \le n$), we have
+  \[
+    (-1)^k D(x_k) = 2^{1-n} - (-1)^k P(x_k) \ge 0.
+  \]
+  First observe that if $D(x_k) = 0$ for an \emph{interior} node ($1 \le k \le n - 1$), then $P(x_k) = Q_n(x_k) = (-1)^k 2^{1-n}$ is a global (hence local) extremum of $P$ on $[-1, 1]$, so $P'(x_k) = 0$. Since $Q_n$ also attains its extremum at $x_k$, $Q_n'(x_k) = 0$, whence $D'(x_k) = 0$. Thus every interior zero $x_k$ of $D$ has multiplicity \emph{at least $2$}.
+
+  Now list all indices $0 = j_0 < j_1 < \dots < j_r = n$ where the \emph{interior} indices $j_1, \dots, j_{r-1}$ are precisely those $j \in \{1, \dots, n - 1\}$ with $D(x_j) \neq 0$. This partitions the $n$ intervals into $r$ blocks of lengths $L_t = j_t - j_{t-1} \ge 1$ ($t = 1, \dots, r$) satisfying $\sum_{t=1}^r L_t = n$. We assign to each block a disjoint set of roots of $D$ in $[-1, 1]$ with total multiplicity at least $L_t$:
+  \begin{itemize}[leftmargin=1.5em, itemsep=1.5pt]
+    \item If $L_t \ge 2$: all $L_t - 1$ interior nodes $x_j$ ($j_{t-1} < j < j_t$) are zeros of $D$ of multiplicity at least $2$, contributing at least $2(L_t - 1) = L_t + (L_t - 2) \ge L_t$ roots (counted with multiplicity) lying strictly inside that block.
+    \item If $L_t = 1$: the block is the single interval $[x_{j_t}, x_{j_{t-1}}]$. If both $D(x_{j_{t-1}}) \neq 0$ and $D(x_{j_t}) \neq 0$, then they have opposite signs (as $(-1)^j D(x_j) > 0$), so by the Intermediate Value Theorem $D$ has at least $1 = L_t$ root strictly inside $(x_{j_t}, x_{j_{t-1}})$. Otherwise, at least one of $j_{t-1}, j_t$ is a boundary endpoint ($0$ or $n$) with $D(x_j) = 0$; assign that endpoint zero exclusively to its single adjacent block, contributing multiplicity at least $1 = L_t$.
+  \end{itemize}
+  All assigned root contributions are pairwise disjoint (open-interval roots belong to their own interval, interior zeros lie strictly inside one block, and $x_0, x_n$ belong only to block $1$ and block $r$, respectively). Summing over $t = 1, \dots, r$ shows that $D$ has at least $\sum_{t=1}^r L_t = n$ real roots counted with multiplicity, contradicting $\deg D \le n - 1$. Therefore $D(x) \equiv 0$, i.e., $P(x) \equiv Q_n(x)$.
+  \hfill\qedsymbol
+\end{solblock}

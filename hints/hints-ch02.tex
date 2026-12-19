@@ -1,0 +1,53 @@
+% ============================================================================
+% hints/hints-ch02.tex — Three-tier progressive hints for Chapter 2
+% ============================================================================
+
+\section*{Chapter 2: Universal Problem-Solving Heuristics}
+
+\subsection*{Tier 1 Hints (Direction)}
+\hintentry{1}{ch02-01}{2.1}{Color both boards in the standard checkerboard pattern and count black vs.\ white squares.}
+\hintentry{1}{ch02-02}{2.2}{Group the $7$ integers by their remainder when divided by $6$.}
+\hintentry{1}{ch02-03}{2.3}{If the current total is $95, 96, 97, 98,$ or $99$, the next player wins immediately. What total leaves the opponent stuck?}
+\hintentry{1}{ch02-04}{2.4}{A standard $1 \times 1$ checkerboard won't work here! Try coloring larger $2 \times 2$ blocks alternating black and white.}
+\hintentry{1}{ch02-05}{2.5}{Partition the unit square into $4$ smaller congruent regions.}
+\hintentry{1}{ch02-06}{2.6}{Check how the parity (even/odd) of the \emph{sum} of all numbers changes when $a, b$ become $\abs{a - b}$.}
+\hintentry{1}{ch02-07}{2.7}{Consider the repunits $1, 11, 111, \dots, \underbrace{11\cdots 1}_{2028}$ and their remainders upon division by $2027$.}
+\hintentry{1}{ch02-08}{2.8}{Color the six positions alternating black and white around the circle, and track the sum of black minus the sum of white.}
+\hintentry{1}{ch02-09}{2.9}{Look at the \emph{largest} number $M$ in the entire grid!}
+\hintentry{1}{ch02-10}{2.10}{Count how many pairs $(\mathrm{H}, \mathrm{T})$ have the $\mathrm{H}$ appearing to the left of the $\mathrm{T}$.}
+\hintentry{1}{ch02-11}{2.11}{Form the prefix sums $S_k = a_1 + a_2 + \dots + a_k$ for $k = 0, 1, \dots, n$ (with $S_0 = 0$).}
+\hintentry{1}{ch02-12}{2.12}{Consider all pairs $(\ell, P)$ where $\ell$ is a line through at least two points of $S$ and $P \in S$ does not lie on $\ell$.}
+\hintentry{1}{ch02-13}{2.13}{To each term $a_k$, attach two lengths: the longest increasing and longest decreasing subsequence ending at $a_k$.}
+\hintentry{1}{ch02-14}{2.14}{Notice the total sum $S = x_1 + \dots + x_5 > 0$ is invariant. Can you build a non-negative integer function of $(x_1, \dots, x_5)$ that drops by a multiple of $S$?}
+
+\subsection*{Tier 2 Hints (Technique)}
+\hintentry{2}{ch02-01}{2.1}{Two corners on the same side have \emph{opposite} colors; two opposite corners have the \emph{same} color.}
+\hintentry{2}{ch02-02}{2.2}{There are $6$ possible remainders $\{0, 1, 2, 3, 4, 5\}$ and $7$ integers; apply \cref{thm:php}.}
+\hintentry{2}{ch02-03}{2.3}{Work backwards: show every multiple of $5$ ($95, 90, \dots, 0$) is a losing position for the player whose turn it is.}
+\hintentry{2}{ch02-04}{2.4}{Tile the $10 \times 10$ board into a $5 \times 5$ grid of $2 \times 2$ blocks colored alternating black and white; count how many cells of each color exist.}
+\hintentry{2}{ch02-05}{2.5}{Divide the $1 \times 1$ square into four $\frac{1}{2} \times \frac{1}{2}$ squares and apply the Pigeonhole Principle.}
+\hintentry{2}{ch02-06}{2.6}{Show that $(a + b)$ and $\abs{a - b}$ always have the same parity, so the sum's parity is an invariant.}
+\hintentry{2}{ch02-07}{2.7}{By Pigeonhole, two distinct repunits share the same remainder mod $2027$; consider their difference!}
+\hintentry{2}{ch02-08}{2.8}{Let $A = x_1 + x_3 + x_5$ and $B = x_2 + x_4 + x_6$. How does $A - B$ change after any legal move?}
+\hintentry{2}{ch02-09}{2.9}{If $M$ is the maximum value in the grid and equals the average of its neighbors, what must all of its neighbors equal?}
+\hintentry{2}{ch02-10}{2.10}{Define the monovariant $I$ = number of pairs $(i, j)$ with $i < j$, coin $i$ is $\mathrm{H}$, and coin $j$ is $\mathrm{T}$. Compute $\Delta I$ per move.}
+\hintentry{2}{ch02-11}{2.11}{There are $n + 1$ prefix sums $S_0, S_1, \dots, S_n$ and only $n$ remainders modulo $n$.}
+\hintentry{2}{ch02-12}{2.12}{By the Extremal Principle, pick a pair $(\ell, P)$ minimizing the perpendicular distance $d(P, \ell) > 0$. Assume for contradiction that $\ell$ contains at least $3$ points of $S$.}
+\hintentry{2}{ch02-13}{2.13}{Assume for contradiction that no increasing subsequence has length $m+1$ and no decreasing subsequence has length $n+1$; count the possible pairs $(i_k, d_k)$.}
+\hintentry{2}{ch02-14}{2.14}{Try a symmetric sum of squares involving non-adjacent pairs, such as $f = \sum_{i=1}^5 (x_i - x_{i+2})^2$ (indices mod $5$).}
+
+\subsection*{Tier 3 Hints (Key Insight)}
+\hintentry{3}{ch02-01}{2.1}{For $8 \times 8$ missing two corners on the same side: yes, tile the remaining $6$ squares of that side with $3$ dominoes and the remaining $7$ rows with $4$ dominoes each. For $6 \times 6$ missing opposite corners: $18$ of one color vs.\ $16$ of the other, impossible.}
+\hintentry{3}{ch02-02}{2.2}{If $x, y$ have the same remainder $r$ mod $6$, then $x - y$ is divisible by $6$.}
+\hintentry{3}{ch02-03}{2.3}{Bob wins: whenever Alice adds $a \in \{1,2,3,4\}$, Bob responds by adding $5 - a \in \{1,2,3,4\}$, keeping the total at $5, 10, 15, \dots, 100$.}
+\hintentry{3}{ch02-04}{2.4}{There are $13$ black blocks ($52$ black cells) and $12$ white blocks ($48$ white cells). Every $1 \times 4$ rectangle (horizontal or vertical) covers exactly $2$ black and $2$ white cells. Since $52 \neq 48$, tiling is impossible.}
+\hintentry{3}{ch02-05}{2.5}{Two points share a $\frac{1}{2} \times \frac{1}{2}$ square; its diagonal length is $\sqrt{1/4 + 1/4} = \frac{\sqrt{2}}{2}$.}
+\hintentry{3}{ch02-06}{2.6}{Initial sum is $\frac{2025 \cdot 2026}{2} = 2025 \cdot 1013$, which is odd; invariant parity implies the final single number is odd.}
+\hintentry{3}{ch02-07}{2.7}{The difference of an $a$-digit repunit and a $b$-digit repunit ($a > b$) is $\underbrace{11\cdots 1}_{a-b}\underbrace{00\cdots 0}_{b}$, which uses only digits $0, 1$ and is divisible by $2027$.}
+\hintentry{3}{ch02-08}{2.8}{Every adjacent pair contains one even index and one odd index, so $A - B$ is invariant. Initially $A - B = (1+1+0) - (0+0+0) = 2$; if all numbers were equal, $A - B$ would be $0$, contradiction.}
+\hintentry{3}{ch02-09}{2.9}{Every neighbor of a cell holding $M$ must also equal $M$. Propagating step by step along adjacent cells across the connected grid forces every cell to equal $M$.}
+\hintentry{3}{ch02-10}{2.10}{Every swap $\mathrm{HT} \to \mathrm{TH}$ leaves all other pairs unchanged and reduces $I$ by \emph{exactly $1$}. Thus the process terminates in \emph{exactly $I_0$} moves (with all $\mathrm{T}$s on the left and all $\mathrm{H}$s on the right).}
+\hintentry{3}{ch02-11}{2.11}{Two prefix sums $S_{i-1}$ and $S_j$ ($1 \le i \le j \le n$) share the same remainder mod $n$, so $n \mid (S_j - S_{i-1}) = a_i + a_{i+1} + \dots + a_j$.}
+\hintentry{3}{ch02-12}{2.12}{Drop the perpendicular $PQ$ to $\ell$. By Pigeonhole, among $3$ points of $S$ on $\ell$, at least two ($A, B$) lie on the same side of $Q$ (possibly one equals $Q$), with $QA < QB$. Then the distance from $A$ to line $PB$ is strictly less than $PQ$, contradicting minimality!}
+\hintentry{3}{ch02-13}{2.13}{There are at most $mn$ possible pairs $(i_k, d_k) \in \{1,\dots,m\}\times\{1,\dots,n\}$. By PHP, two indices $r < s$ share $(i_r, d_r) = (i_s, d_s)$. If $a_r < a_s$, appending $a_s$ gives $i_s \ge i_r + 1$; if $a_r > a_s$, appending $a_s$ gives $d_s \ge d_r + 1$—contradiction!}
+\hintentry{3}{ch02-14}{2.14}{Define $f(x) = \sum_{i=1}^5 (x_i - x_{i+2})^2 \in \Znn$. Replacing $(x_1, x_2, x_3)$ with $(x_1+x_2, -x_2, x_3+x_2)$ yields $\Delta f = 2x_2 S < 0$ (since $x_2 \le -1$ and $S \ge 1$). Thus $f$ strictly decreases in $\Znn$, guaranteeing termination.}

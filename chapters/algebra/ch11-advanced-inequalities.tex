@@ -1,0 +1,410 @@
+% ============================================================================
+% chapters/algebra/ch11-advanced-inequalities.tex
+% Part III, Chapter 11 — Covers Syllabus A9 (!!), A11 (!! remark)
+% ============================================================================
+
+\chapter{Advanced Inequalities \texorpdfstring{\advanced}{[Advanced]}}
+\label{ch:adv-ineq}
+
+\begin{chapterintro}
+  \noindent{\sffamily\bfseries\small\color{olympNavy}MOTIVATION.}\enspace
+  When AM--GM and Cauchy--Schwarz leave a problem stubbornly unbroken—typically because of cube roots, asymmetric fractions, or tight equality cases near the boundary—three sharper weapons take over: \emph{H\"older's inequality}, \emph{convexity} (Jensen and the tangent-line method), and \emph{Schur's inequality}. Remember that this chapter is tagged \advanced: master Chapter~10 first, then add these tools as precision upgrades.
+
+  \medskip
+  \noindent{\sffamily\bfseries\small\color{olympNavy}LEARNING OBJECTIVES.}\enspace
+  After studying this chapter, you will be able to:
+  \begin{enumerate}[leftmargin=1.8em, itemsep=1pt, topsep=3pt]
+    \item Prove and apply H\"older's inequality to eliminate radicals and higher powers.
+    \item Identify convexity/concavity and apply Jensen's inequality on valid intervals.
+    \item Use the tangent-line method (isolated fudging) even when a function is \emph{not} globally convex.
+    \item Apply Schur's inequality (degrees~3 and~4) and basic smoothing arguments.
+    \item Use derivatives safely as a diagnostic sanity check (and know what requires proof).
+  \end{enumerate}
+
+  \medskip
+  \noindent{\sffamily\bfseries\small\color{olympNavy}PREREQUISITES.}\enspace
+  Chapter~10 (AM--GM, Cauchy--Schwarz, homogeneity, equality checking) and elementary single-variable derivatives for the second-derivative convexity test.
+
+  \medskip
+  \noindent{\sffamily\bfseries\small\color{olympNavy}MOTIVATING PROBLEM.}\enspace
+  For any positive real numbers $a, b, c$, prove (\emph{IMO 2001, Problem 2}):
+  \[
+    \frac{a}{\sqrt{a^2 + 8bc}} + \frac{b}{\sqrt{b^2 + 8ca}} + \frac{c}{\sqrt{c^2 + 8ab}} \ge 1.
+  \]
+  (Solved in five lines using H\"older's inequality in \cref{exmp:ch11-imo2001}.)
+\end{chapterintro}
+
+% ============================================================================
+\section{H\"older's Inequality \texorpdfstring{\advanced}{[Advanced]}}
+\label{sec:holder}
+
+H\"older's inequality is the multi-array, multi-power generalization of Cauchy--Schwarz.
+
+\begin{theorem}[H\"older's Inequality — Olympiad Form]
+  \label{thm:holder}
+  Let $m, n \ge 1$ be integers, let $w_1, \dots, w_m > 0$ satisfy $w_1 + \dots + w_m = 1$, and let $a_{i,j} \ge 0$ for $1 \le i \le m$, $1 \le j \le n$. Then
+  \[
+    \prod_{i=1}^m \left(\sum_{j=1}^n a_{i,j}\right)^{w_i}
+    \;\ge\;
+    \sum_{j=1}^n \left(\prod_{i=1}^m a_{i,j}^{w_i}\right).
+  \]
+  In the most common unweighted case ($w_1 = \dots = w_m = \frac{1}{m}$), raising both sides to the $m$-th power gives
+  \[
+    \left(\sum_{j=1}^n x_{1,j}^m\right)\!\left(\sum_{j=1}^n x_{2,j}^m\right)\cdots\left(\sum_{j=1}^n x_{m,j}^m\right)
+    \;\ge\;
+    \left(\sum_{j=1}^n x_{1,j} x_{2,j} \cdots x_{m,j}\right)^m
+  \]
+  for all $x_{i,j} \ge 0$. Equality holds iff all rows $(a_{i,1}, \dots, a_{i,n})$ are mutually proportional (or some row is identically zero).
+\end{theorem}
+
+\begin{proof}
+  If any row sum $S_i := \sum_{j=1}^n a_{i,j}$ equals $0$, then every $a_{i,j} = 0$ and both sides are $0$. Otherwise assume $S_i > 0$ for all $i$. First prove \term{Weighted AM--GM} for rational weights $w_i = p_i / Q$ ($p_i, Q \in \N$, $\sum p_i = Q$): apply ordinary AM--GM (\cref{thm:am-gm}) to $Q$ numbers consisting of $p_i$ copies of $u_i \ge 0$ to obtain
+  \[
+    \sum_{i=1}^m w_i u_i \ge \prod_{i=1}^m u_i^{w_i},
+  \]
+  with equality iff all $u_i$ are equal. (By continuity of both sides, the inequality extends to arbitrary real weights $w_i > 0$ summing to $1$.)
+
+  Now set $u_{i,j} = a_{i,j} / S_i$ for each fixed column $j \in \{1, \dots, n\}$. Weighted AM--GM gives
+  \[
+    \prod_{i=1}^m \left(\frac{a_{i,j}}{S_i}\right)^{w_i} \le \sum_{i=1}^m w_i \frac{a_{i,j}}{S_i}.
+  \]
+  Summing over $j = 1, \dots, n$:
+  \[
+    \frac{\sum_{j=1}^n \prod_{i=1}^m a_{i,j}^{w_i}}{\prod_{i=1}^m S_i^{w_i}}
+    \le \sum_{i=1}^m \frac{w_i}{S_i} \sum_{j=1}^n a_{i,j}
+    = \sum_{i=1}^m w_i = 1.
+  \]
+  Multiplying through by $\prod_{i=1}^m S_i^{w_i}$ completes the proof!
+\end{proof}
+
+\noindent\textbf{Design recipe for H\"older:} When you see a cyclic sum of fractions with radicals such as $\cyc \frac{a}{\sqrt{D_a}}$, pick weights $(w_1, w_2, w_3)$ so that:
+\begin{enumerate}[leftmargin=1.8em, itemsep=1pt]
+  \item Every denominator $D_a$ is cancelled completely by the second factor;
+  \item The right-hand side simplifies cleanly to $(a + b + c)^k$ (or a power mean).
+\end{enumerate}
+For square roots ($\sqrt{D_a}$), use weights $(\frac{1}{3}, \frac{1}{3}, \frac{1}{3})$ and place the target sum \emph{twice} on the left:
+\[
+  \left(\cyc \frac{a}{\sqrt{D_a}}\right)^2 \left(\cyc a D_a\right) \ge (a + b + c)^3.
+\]
+
+% ============================================================================
+\section{Convexity, Jensen's Inequality, and the Tangent-Line Method \texorpdfstring{\advanced}{[Advanced]}}
+\label{sec:jensen-tangent}
+
+\begin{definition}[Convex and Concave Functions]
+  A function $f : I \to \R$ on an interval $I$ is \term{convex} if for all $a, b \in I$ and all $t \in [0, 1]$,
+  \[
+    f\bigl(ta + (1 - t)b\bigr) \le t f(a) + (1 - t) f(b).
+  \]
+  Geometrically, every secant chord lies on or above the graph of $f$ (\cref{fig:jensen-tangent}). A function $f$ is \term{concave} if $-f$ is convex (reversing the inequality). When $f$ is twice differentiable on an open interval $I$, $f$ is convex iff $f''(x) \ge 0$ on $I$, and concave iff $f''(x) \le 0$ on $I$.
+\end{definition}
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/ch11/jensen-tangent}
+  \caption{For a convex function $f$, the secant chord joins $(a, f(a))$ to $(b, f(b))$ \emph{above} the graph (Jensen's inequality), while the tangent line at the midpoint lies \emph{below} the graph (the tangent-line method).}
+  \label{fig:jensen-tangent}
+\end{figure}
+
+\begin{theorem}[Jensen's Inequality]
+  \label{thm:jensen}
+  If $f : I \to \R$ is convex on an interval $I$, then for any $x_1, \dots, x_n \in I$ and any weights $w_1, \dots, w_n \ge 0$ with $w_1 + \dots + w_n = 1$,
+  \[
+    f\!\left(\sum_{i=1}^n w_i x_i\right) \le \sum_{i=1}^n w_i f(x_i).
+  \]
+  For a concave function $f$, the inequality is reversed. (If $f$ is strictly convex, equality holds iff all $x_i$ with $w_i > 0$ are equal.)
+\end{theorem}
+
+\begin{proof}
+  Induct on $n$. The base case $n = 1$ is trivial, and $n = 2$ is the definition of convexity. For $n \ge 3$, if $w_n = 1$ then all other $w_i = 0$ and the statement is trivial. Otherwise $1 - w_n > 0$; let $y = \sum_{i=1}^{n-1} \frac{w_i}{1 - w_n} x_i \in I$ (a convex combination of elements of the interval $I$). Applying two-point convexity followed by the inductive hypothesis gives
+  \[
+    f\!\left(\sum_{i=1}^n w_i x_i\right)
+    = f\bigl((1 - w_n)y + w_n x_n\bigr)
+    \le (1 - w_n) f(y) + w_n f(x_n)
+    \le \sum_{i=1}^{n-1} w_i f(x_i) + w_n f(x_n).
+  \]
+  If $f$ is strictly convex, equality in the first step forces $y = x_n$, and equality in the inductive step forces all $x_i$ ($i < n$, $w_i > 0$) to be equal, hence all equal to $x_n$.
+\end{proof}
+
+\subsection*{The Tangent-Line Method (Isolated Fudging)}
+To prove $\sum_{i=1}^n f(x_i) \ge n f(c)$ subject to $\sum_{i=1}^n x_i = nc$ (with $x_i \in I$), form the tangent line to $y = f(x)$ at the equality point $x = c$:
+\[
+  L(x) = f(c) + f'(c)(x - c).
+\]
+If you can verify algebraically that $f(x) \ge L(x)$ for \emph{every} $x \in I$, then summing over $i = 1, \dots, n$ yields
+\[
+  \sum_{i=1}^n f(x_i) \ge n f(c) + f'(c)\sum_{i=1}^n (x_i - c) = n f(c),
+\]
+because $\sum(x_i - c) = 0$! \textbf{Why this beats Jensen:} it frequently succeeds even when $f$ is \emph{not} globally convex (see \cref{exmp:ch11-tangent})—you only need $f(x) - L(x)$ to have a double root at $c$ and remain non-negative on the domain!
+
+% ============================================================================
+\section{Schur's Inequality, Smoothing, and Calculus Checks \texorpdfstring{\advanced}{[Advanced]}}
+\label{sec:schur-smoothing}
+
+\begin{theorem}[Schur's Inequality]
+  \label{thm:schur}
+  For any non-negative real numbers $a, b, c \ge 0$ and any real number $r > 0$,
+  \[
+    a^r(a - b)(a - c) + b^r(b - c)(b - a) + c^r(c - a)(c - b) \ge 0.
+  \]
+  Equality holds iff $a = b = c$, or two variables are equal and the third is $0$.
+\end{theorem}
+
+\begin{proof}
+  By symmetry, assume without loss of generality that $a \ge b \ge c \ge 0$. Group the first two terms:
+  \[
+    \mathrm{LHS} = (a - b)\bigl(a^r(a - c) - b^r(b - c)\bigr) + c^r(a - c)(b - c).
+  \]
+  Since $a \ge b \ge c \ge 0$ and $r > 0$, we have $a^r \ge b^r \ge 0$ and $a - c \ge b - c \ge 0$, so $a^r(a - c) \ge b^r(b - c)$. Thus both terms are non-negative! Equality forces $c^r(a-c)(b-c) = 0$ (so $c = 0$ or $b = c$) and $(a-b)(a^r(a-c) - b^r(b-c)) = 0$ (giving $a = b = c$, or $a = b$ with $c = 0$).
+\end{proof}
+
+Two famous special cases are worth memorizing verbatim:
+\begin{itemize}[leftmargin=1.6em, itemsep=2pt]
+  \item \textbf{Degree 3 ($r = 1$):} $a^3 + b^3 + c^3 + 3abc \ge ab(a + b) + bc(b + c) + ca(c + a)$, equivalently
+  \[
+    (a + b + c)^3 + 9abc \ge 4(a + b + c)(ab + bc + ca).
+  \]
+  \item \textbf{Degree 4 ($r = 2$):} $a^4 + b^4 + c^4 + abc(a + b + c) \ge a^3(b + c) + b^3(c + a) + c^3(a + b)$.
+\end{itemize}
+
+\noindent\textbf{Calculus sanity checks (\advanced\ remark, Syllabus A11):}
+Single-variable calculus is rarely allowed to replace an elementary Olympiad proof without justification, \emph{but} it is an unbeatable diagnostic tool: compute $f'(x)$ and $f''(x)$ to check local convexity, locate the exact tangent line $L(x) = f(c) + f'(c)(x - c)$, and test whether an inequality is even \emph{true} near $x = c$ (checking the sign of $f''(c)$ or a boundary limit such as $a \to 0^+$ or $a \to \infty$). Once calculus tells you the right tangent line or counterexample, verify the bound algebraically by factoring out $(x - c)^2$!
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \renewcommand{\arraystretch}{1.3}
+  \begin{tabular}{@{}p{0.35\textwidth}p{0.61\textwidth}@{}}
+    \toprule
+    \textbf{Signal in the Inequality} & \textbf{Advanced Tool to Try} \\
+    \midrule
+    Cyclic sum with $\sqrt[k]{\,\cdot\,}$ denominators & \textbf{H\"older's inequality} (\cref{thm:holder}) to kill the radical. \\
+    $\sum f(x_i)$ with fixed $\sum x_i$ (e.g., angles) & \textbf{Jensen's inequality} (\cref{thm:jensen}) if $f''$ has constant sign. \\
+    $\sum f(x_i)$ with fixed $\sum x_i$, but $f''$ changes sign & \textbf{Tangent-line method}: bound $f(x) \ge f(c) + f'(c)(x - c)$. \\
+    Degree 3 or 4 symmetric, tight at $(1,1,1)$ \emph{and} $(1,1,0)$ & \textbf{Schur's inequality} (\cref{thm:schur}) — AM--GM loses equality at $(1,1,0)$! \\
+    Unsure if a bound holds or what $L(x)$ is & Take $f'(c)$ and $f''(c)$ as a quick sanity check, then factor algebraically. \\
+    \bottomrule
+  \end{tabular}
+  \caption{Recognition guide for advanced inequalities.}
+  \label{tab:ch11-strategy}
+\end{table}
+
+% ============================================================================
+\section{Worked Examples}
+\label{sec:ch11-examples}
+
+\begin{workedexample}[label=exmp:ch11-imo2001]{IMO 2001, Problem 2 via H\"older's Inequality}
+  Let $a, b, c$ be positive real numbers. Prove that
+  \[
+    \frac{a}{\sqrt{a^2 + 8bc}} + \frac{b}{\sqrt{b^2 + 8ca}} + \frac{c}{\sqrt{c^2 + 8ab}} \ge 1.
+  \]
+  \obs
+  Check equality: at $(1, 1, 1)$ we get $3 \cdot \frac{1}{3} = 1$; at $(1, 0, 0)$ we get $1 + 0 + 0 = 1$! Both $(1,1,1)$ and $(1,0,0)$ are equality cases! Let us use H\"older's inequality to wipe out the square roots in one move.
+  \solution
+  Apply H\"older's inequality (\cref{thm:holder}) with three equal weights $(\frac{1}{3}, \frac{1}{3}, \frac{1}{3})$ to the three rows $\frac{a}{\sqrt{a^2+8bc}}$, $\frac{a}{\sqrt{a^2+8bc}}$, and $a(a^2+8bc)$:
+  \[
+    \left(\cyc \frac{a}{\sqrt{a^2 + 8bc}}\right)^2 \left(\cyc a(a^2 + 8bc)\right)
+    \ge \left(\cyc \sqrt[3]{\frac{a^2}{a^2+8bc} \cdot a(a^2+8bc)}\right)^3
+    = (a + b + c)^3.
+  \]
+  (Notice the cancellation inside the cube root: $\frac{a^2}{a^2+8bc} \cdot a(a^2+8bc) = a^3$, whose cube root is simply $a$!)
+
+  Thus it suffices to prove $(a + b + c)^3 \ge a^3 + b^3 + c^3 + 24abc$. Expanding the left-hand side gives
+  \[
+    (a + b + c)^3 - (a^3 + b^3 + c^3 + 24abc)
+    = 3(a^2 b + a^2 c + b^2 c + b^2 a + c^2 a + c^2 b) - 18abc \ge 0,
+  \]
+  which holds by six-term AM--GM: $a^2 b + a^2 c + b^2 c + b^2 a + c^2 a + c^2 b \ge 6\sqrt[6]{a^6 b^6 c^6} = 6abc$! Therefore
+  \[
+    \left(\cyc \frac{a}{\sqrt{a^2 + 8bc}}\right)^2 \ge \frac{(a + b + c)^3}{a^3 + b^3 + c^3 + 24abc} \ge 1,
+  \]
+  and taking positive square roots yields the result. Equality holds iff $a = b = c$.
+  \lesson
+  To clear $\sqrt{D_a}$ inside $\cyc \frac{a}{\sqrt{D_a}}$, apply H\"older as $\bigl(\cyc \frac{a}{\sqrt{D_a}}\bigr)^2 \bigl(\cyc a D_a\bigr) \ge (a + b + c)^3$—turning a radical nightmare into a pure polynomial inequality!
+\end{workedexample}
+
+\begin{workedexample}[label=exmp:ch11-jensen-trig]{Jensen's Inequality on Triangle Angles}
+  In any triangle $ABC$, prove that $\sin A + \sin B + \sin C \le \frac{3\sqrt{3}}{2}$.
+  \solution
+  The function $f(x) = \sin x$ satisfies $f''(x) = -\sin x < 0$ on $(0, \pi)$, so $f$ is strictly \emph{concave} on $(0, \pi)$. Since $A, B, C \in (0, \pi)$ and $A + B + C = \pi$, Jensen's inequality (\cref{thm:jensen}) gives
+  \[
+    \frac{\sin A + \sin B + \sin C}{3} \le \sin\!\left(\frac{A + B + C}{3}\right) = \sin\frac{\pi}{3} = \frac{\sqrt{3}}{2}.
+  \]
+  Multiplying by $3$ yields $\sin A + \sin B + \sin C \le \frac{3\sqrt{3}}{2}$, with equality iff $A = B = C = \frac{\pi}{3}$ (an equilateral triangle).
+  \lesson
+  Before applying Jensen, \emph{explicitly state the interval} on which $f''$ keeps a constant sign and confirm all variables lie in that interval! (Notice $\cos x$ is concave only on $[0, \pi/2]$, not on $(0, \pi)$!)
+\end{workedexample}
+
+\begin{workedexample}[label=exmp:ch11-tangent]{The Tangent-Line Method When Convexity Fails}
+  Let $a, b, c \ge 0$ satisfy $a + b + c = 3$. Prove that
+  \[
+    \frac{1}{a^2 + 1} + \frac{1}{b^2 + 1} + \frac{1}{c^2 + 1} \ge \frac{3}{2}.
+  \]
+  \obs
+  Check $f(x) = \frac{1}{x^2 + 1}$: $f'(x) = \frac{-2x}{(x^2+1)^2}$ and $f''(x) = \frac{6x^2 - 2}{(x^2+1)^3}$. Because $f''(x)$ is negative on $[0, 1/\sqrt{3})$ and positive on $(1/\sqrt{3}, \infty)$, $f$ is \textbf{not} convex on $[0, 3]$—so Jensen's inequality fails!
+  \insight
+  Try the tangent line at the equality point $x = 1$ anyway!
+  \solution
+  We have $f(1) = \frac{1}{2}$ and $f'(1) = -\frac{1}{2}$, so the tangent line at $x = 1$ is
+  \[
+    L(x) = \frac{1}{2} - \frac{1}{2}(x - 1) = 1 - \frac{x}{2}.
+  \]
+  Test the global comparison $f(x) \ge L(x)$ for \emph{all} $x \ge 0$:
+  \[
+    \frac{1}{x^2 + 1} - \left(1 - \frac{x}{2}\right)
+    = \frac{2 - (2 - x)(x^2 + 1)}{2(x^2 + 1)}
+    = \frac{x^3 - 2x^2 + x}{2(x^2 + 1)}
+    = \frac{x(x - 1)^2}{2(x^2 + 1)} \ge 0!
+  \]
+  Every single factor is non-negative for all $x \ge 0$! Summing over $a, b, c$ gives
+  \[
+    \frac{1}{a^2 + 1} + \frac{1}{b^2 + 1} + \frac{1}{c^2 + 1}
+    \ge 3 - \frac{a + b + c}{2} = 3 - \frac{3}{2} = \frac{3}{2}.
+  \]
+  Equality holds iff $x(x - 1)^2 = 0$ for each $x \in \{a, b, c\}$ with $a + b + c = 3$, i.e., $a = b = c = 1$.
+  \lesson
+  Never abandon the tangent-line method just because $f''$ flips sign! Often the tangent line still hugs the entire curve on $[0, \infty)$, leaving a miracle factorization like $x(x - 1)^2 \ge 0$.
+\end{workedexample}
+
+\begin{workedexample}[label=exmp:ch11-schur]{Schur's Inequality in Action}
+  Let $a, b, c \ge 0$ satisfy $a + b + c = 1$. Prove that
+  \[
+    ab + bc + ca - 2abc \le \frac{7}{27}.
+  \]
+  \obs
+  Check $(1/3, 1/3, 1/3)$: $\frac{1}{3} - \frac{2}{27} = \frac{7}{27}$. Check $(1/2, 1/2, 0)$: $\frac{1}{4} = \frac{6.75}{27} < \frac{7}{27}$—very tight! That signals Schur's inequality.
+  \solution
+  By degree-3 Schur's inequality (\cref{thm:schur} with $r = 1$):
+  \[
+    (a + b + c)^3 + 9abc \ge 4(a + b + c)(ab + bc + ca).
+  \]
+  Substituting $a + b + c = 1$ gives $1 + 9abc \ge 4(ab + bc + ca)$, i.e.,
+  \[
+    ab + bc + ca - \frac{9}{4}abc \le \frac{1}{4}.
+  \]
+  On the other hand, by AM--GM, $abc \le \left(\frac{a + b + c}{3}\right)^3 = \frac{1}{27}$. Adding $\frac{1}{4}abc \le \frac{1}{108}$ yields
+  \[
+    ab + bc + ca - 2abc = \left(ab + bc + ca - \frac{9}{4}abc\right) + \frac{1}{4}abc
+    \le \frac{1}{4} + \frac{1}{108} = \frac{28}{108} = \frac{7}{27}.
+  \]
+  Equality holds iff $a = b = c = \frac{1}{3}$.
+  \lesson
+  Memorize Schur degree 3 in elementary symmetric form: $(a+b+c)^3 + 9abc \ge 4(a+b+c)(ab+bc+ca)$. It cracks almost every tight bound linking $e_1, e_2, e_3$!
+\end{workedexample}
+
+\begin{commonmistakes}[Common Advanced Inequality Errors]
+  \begin{itemize}[leftmargin=1.5em, itemsep=2.5pt, topsep=2pt]
+    \item \textbf{Applying Jensen without verifying convexity on the whole domain.} A classic blunder is applying Jensen to $\cos x$ on an \emph{obtuse} triangle (where one angle exceeds $\pi/2$ and $\cos'' x > 0$).
+    \item \textbf{Unjustified ``by calculus'' claims.} Checking $f''(c)$ helps you discover the proof, but in an Olympiad proof you must rigorously justify global bounds (e.g., by factoring $f(x) - L(x)$).
+    \item \textbf{Applying Schur when variables can be negative.} Degree-3 Schur \emph{fails} for negative inputs: for $(a, b, c) = (-1, -1, -2)$, $a^3 + b^3 + c^3 + 3abc = -16 < -14 = ab(a + b) + bc(b + c) + ca(c + a)$. Always verify $a, b, c \ge 0$.
+    \item \textbf{Using the wrong power in H\"older.} Always verify that the weights $w_i > 0$ sum to exactly $1$!
+  \end{itemize}
+\end{commonmistakes}
+
+% ============================================================================
+\section{Exercises}
+\label{sec:ch11-exercises}
+
+\begin{exercises}
+  \exitem{1}{ch11-01}{Original}
+  Using H\"older's inequality, prove that for all non-negative real numbers $a, b, c$,
+  \[
+    \left(\frac{a^3 + b^3 + c^3}{3}\right)^{1/3} \ge \frac{a + b + c}{3}.
+  \]
+  (This is the power mean inequality $M_3 \ge M_1$.)
+  \hfill\hintref{ch11-01}
+
+  \exitem{1}{ch11-02}{Original}
+  Use Jensen's inequality on the convex function $f(x) = -\ln x$ (on $(0, \infty)$) to give a two-line proof of weighted AM--GM: for $x_i > 0$ and $w_i > 0$ with $\sum_{i=1}^n w_i = 1$,
+  \[
+    \sum_{i=1}^n w_i x_i \ge \prod_{i=1}^n x_i^{w_i}.
+  \]
+  \hfill\hintref{ch11-02}
+
+  \exitem{2}{ch11-03}{Original}
+  Let $a, b, c > 0$ satisfy $a + b + c = 1$. Prove that
+  \[
+    \frac{1}{\sqrt{a}} + \frac{1}{\sqrt{b}} + \frac{1}{\sqrt{c}} \ge 3\sqrt{3}.
+  \]
+  \hfill\hintref{ch11-03}
+
+  \exitem{2}{ch11-04}{Original}
+  In any triangle $ABC$, prove that
+  \[
+    \sin\frac{A}{2}\,\sin\frac{B}{2}\,\sin\frac{C}{2} \le \frac{1}{8}.
+  \]
+  \hfill\hintref{ch11-04}
+
+  \exitem{2}{ch11-05}{Classical}
+  Let $a, b, c > 0$ satisfy $a^2 + b^2 + c^2 = 3$. Prove that
+  \[
+    \frac{1}{2 - a} + \frac{1}{2 - b} + \frac{1}{2 - c} \ge 3.
+  \]
+  \hfill\hintref{ch11-05}
+
+  \exitem{3}{ch11-06}{Classical}
+  For all positive real numbers $a, b, c$, prove that
+  \[
+    \frac{a}{\sqrt{b + c}} + \frac{b}{\sqrt{c + a}} + \frac{c}{\sqrt{a + b}} \ge \sqrt{\frac{3}{2}(a + b + c)}.
+  \]
+  \hfill\hintref{ch11-06}
+
+  \exitem{3}{ch11-07}{Classical}
+  Let $a, b, c > 0$ satisfy $a + b + c = 3$. Using the tangent-line method, prove that
+  \[
+    \frac{a}{a^2 + b + c} + \frac{b}{b^2 + c + a} + \frac{c}{c^2 + a + b} \le 1.
+  \]
+  \hfill\hintref{ch11-07}
+
+  \exitem{3}{ch11-08}{Classical}
+  Let $a, b, c \ge 0$ satisfy $ab + bc + ca = 3$. Using Schur's inequality, prove that
+  \[
+    a^3 + b^3 + c^3 + 6abc \ge 9.
+  \]
+  \hfill\hintref{ch11-08}
+
+  \exitem{4}{ch11-09}{Classical}
+  For all positive real numbers $a, b, c$, prove that
+  \[
+    \frac{a}{\sqrt{b^2 + bc + c^2}} + \frac{b}{\sqrt{c^2 + ca + a^2}} + \frac{c}{\sqrt{a^2 + ab + b^2}} \ge \sqrt{3}.
+  \]
+  \hfill\hintref{ch11-09}
+
+  \exitem{4}{ch11-10}{Classical}
+  For all positive real numbers $a, b, c$, prove that
+  \[
+    \frac{(2a + b + c)^2}{2a^2 + (b + c)^2} + \frac{(2b + c + a)^2}{2b^2 + (c + a)^2} + \frac{(2c + a + b)^2}{2c^2 + (a + b)^2} \le 8.
+  \]
+  \hfill\hintref{ch11-10}
+
+  \exitem{4}{ch11-11}{Classical}
+  Prove that for all non-negative real numbers $a, b, c$:
+  \begin{enumerate}[label=(\alph*), leftmargin=2em, itemsep=1pt, topsep=2pt]
+    \item $a^4 + b^4 + c^4 + abc(a + b + c) \ge a^3(b + c) + b^3(c + a) + c^3(a + b)$;
+    \item Deduce that if $a, b, c \ge 0$ satisfy $a + b + c = 1$, then
+    \[
+      2(a^4 + b^4 + c^4) + abc \ge a^3 + b^3 + c^3.
+    \]
+  \end{enumerate}
+  \hfill\hintref{ch11-11}
+\end{exercises}
+
+\subsection*{Challenge Problem}
+\begin{exercises}
+  \exitem{5}{ch11-12}{Classical}
+  \textbf{(Vasile's Inequality.)} Prove that for \emph{all} real numbers $a, b, c \in \R$ (not necessarily positive!),
+  \[
+    (a^2 + b^2 + c^2)^2 \ge 3(a^3 b + b^3 c + c^3 a).
+  \]
+  \hfill\hintref{ch11-12}
+\end{exercises}
+
+% ============================================================================
+\begin{chaptersummary}
+  \begin{itemize}[leftmargin=1.5em, itemsep=2pt]
+    \item \textbf{H\"older (\cref{thm:holder}):} $\prod_{i=1}^m (\sum_j a_{i,j})^{w_i} \ge \sum_j \prod_{i=1}^m a_{i,j}^{w_i}$ for $w_i > 0, \sum w_i = 1$; kills radicals in one move.
+    \item \textbf{Jensen (\cref{thm:jensen}):} $f(\sum w_i x_i) \le \sum w_i f(x_i)$ when $f'' \ge 0$ on the entire domain interval.
+    \item \textbf{Tangent-Line Method:} Prove $f(x) \ge f(c) + f'(c)(x - c)$ directly by factoring out $(x - c)^2$ — works even when global convexity fails.
+    \item \textbf{Schur (\cref{thm:schur}):} $\cyc a^r(a - b)(a - c) \ge 0$ for $a, b, c \ge 0$, $r > 0$; tight at $(1,1,1)$ and $(1,1,0)$.
+  \end{itemize}
+\end{chaptersummary}

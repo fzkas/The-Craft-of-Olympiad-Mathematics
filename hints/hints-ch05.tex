@@ -1,0 +1,59 @@
+% ============================================================================
+% hints/hints-ch05.tex — Three-tier progressive hints for Chapter 5
+% ============================================================================
+
+\section*{Chapter 5: Prime Valuations, Sums of Two Squares, and Quadratic Residues}
+
+\subsection*{Tier 1 Hints (Direction)}
+\hintentry{1}{ch05-01}{5.1}{Apply Legendre's formula (\cref{thm:legendre}) for $p = 2$ and for $p = 5$.}
+\hintentry{1}{ch05-02}{5.2}{Compare prime factorizations of $a$ and $b$ in the Fundamental Theorem of Arithmetic.}
+\hintentry{1}{ch05-03}{5.3}{For $2^{18} - 1$, rewrite as $4^9 - 1^9$ so that $3 \mid (4 - 1)$! For $5^{12} - 1$, check $4 \mid (5 - 1)$.}
+\hintentry{1}{ch05-04}{5.4}{Interpret $s_2(n) = 1$ and $s_2(n) \ge 2$ in binary.}
+\hintentry{1}{ch05-05}{5.5}{Prime factorize each number and check the exponent of every prime $p \equiv 3 \pmod{4}$.}
+\hintentry{1}{ch05-06}{5.6}{Check squares modulo $4$; then factor $21 = 3 \cdot 7$.}
+\hintentry{1}{ch05-07}{5.7}{Use the base-$p$ digit-sum form of Legendre's formula and note $s_p(n) \ge 1$.}
+\hintentry{1}{ch05-08}{5.8}{Check all LTE hypotheses for $x = p + 1$, $y = 1$, exponent $p^n$.}
+\hintentry{1}{ch05-09}{5.9}{Apply LTE at $p = 2$ (\cref{thm:lte}(3), since $4 \mid (5 - 1)$!) to compute $\vp{2}{5^n - 1}$.}
+\hintentry{1}{ch05-10}{5.10}{Apply \cref{thm:two-squares} to $\vp{7}{x^2 + y^2}$ vs.\ $\vp{7}{7z^2}$!}
+\hintentry{1}{ch05-11}{5.11}{Use \cref{thm:qr}(5) to flip $\leg{7}{19}$, and factor $15 = 3 \cdot 5$ for $\leg{15}{37}$.}
+\hintentry{1}{ch05-12}{5.12}{Use FLT to see $a \equiv b \pmod{p}$, then apply LTE at odd prime $p$ to $a^p - b^p$.}
+\hintentry{1}{ch05-13}{5.13}{Multiply $x^2 + x + 1 \equiv 0 \pmod{p}$ by $4$ and complete the square!}
+\hintentry{1}{ch05-14}{5.14}{Take the \emph{3-adic} valuation $\nu_3$ instead of $\nu_2$!}
+\hintentry{1}{ch05-15}{5.15}{Use FLT to show $p \mid (a + b)$, then apply LTE to $a^p + b^p$ to force $a^p + b^p = p(a + b)$.}
+\hintentry{1}{ch05-16}{5.16}{Show $n$ is odd, then let $p$ be the \emph{smallest} prime divisor of $n$ and force $p = 3$ using orders; finally apply LTE at $p = 3$!}
+
+\subsection*{Tier 2 Hints (Technique)}
+\hintentry{2}{ch05-01}{5.1}{Trailing zeros equal $\min\{\vp{2}{100!}, \vp{5}{100!}\} = \vp{5}{100!}$.}
+\hintentry{2}{ch05-02}{5.2}{Use induction on $k$ for (a), and recall $b = ak \iff \vp{p}{b} = \vp{p}{a} + \vp{p}{k}$ for (b).}
+\hintentry{2}{ch05-03}{5.3}{$\vp{3}{4^9 - 1^9} = \vp{3}{3} + \vp{3}{9}$, and $\vp{2}{5^{12} - 1^{12}} = \vp{2}{4} + \vp{2}{12}$.}
+\hintentry{2}{ch05-04}{5.4}{A positive integer $n$ has $s_2(n) = 1$ iff $n$ is a power of $2$.}
+\hintentry{2}{ch05-05}{5.5}{$45 = 3^2\cdot 5$, $50 = 2\cdot 5^2$, $54 = 2\cdot 3^3$, $65 = 5\cdot 13$, $98 = 2\cdot 7^2$, $99 = 3^2\cdot 11$.}
+\hintentry{2}{ch05-06}{5.6}{Any square is $0$ or $1 \pmod 4$, so $a^2+b^2 \in \{0,1,2\} \pmod 4$. For $21$, $\vp{3}{21} = \vp{7}{21} = 1$ (odd).}
+\hintentry{2}{ch05-07}{5.7}{Since $n \ge 1$, its base-$p$ representation has at least one nonzero digit, so $s_p(n) \ge 1 > 0$.}
+\hintentry{2}{ch05-08}{5.8}{Note $p \nmid (p+1)$, $p \nmid 1$, and $p \mid ((p+1) - 1) = p$, with $\vp{p}{p} = 1$ and $\vp{p}{p^n} = n$.}
+\hintentry{2}{ch05-09}{5.9}{$\vp{2}{5^n - 1} = 2 + \vp{2}{n}$, so we need $n - 1 \le 2 + \vp{2}{n}$, i.e., $n \le \vp{2}{n} + 3$.}
+\hintentry{2}{ch05-10}{5.10}{Compare the parity of $\vp{7}{x^2+y^2}$ (always even for nonzero $x,y$!) with $\vp{7}{7z^2} = 1 + 2\vp{7}{z}$ (always odd!).}
+\hintentry{2}{ch05-11}{5.11}{For $\leg{3}{p}$, use $\leg{3}{p} = (-1)^{(p-1)/2}\leg{p}{3}$ and test $p \bmod 12$.}
+\hintentry{2}{ch05-12}{5.12}{Since $a^p \equiv a$ and $b^p \equiv b \pmod p$, we get $p \mid (a - b)$; then $\vp{p}{a^p - b^p} = \vp{p}{a - b} + \vp{p}{p} \ge 2$.}
+\hintentry{2}{ch05-13}{5.13}{$4(x^2 + x + 1) = (2x+1)^2 + 3$, so solvability is equivalent to $\leg{-3}{p} = +1$.}
+\hintentry{2}{ch05-14}{5.14}{Let $m \ge 1$ be the unique integer with $3^m \le 2n - 1 < 3^{m+1}$. Can any \emph{other} odd integer in $\{1, 3, \dots, 2n-1\}$ be divisible by $3^m$?}
+\hintentry{2}{ch05-15}{5.15}{Assume WLOG $a \ge b$. Since $a = b = 1$ gives $2 \neq p^c$, we have $a > b$ (as $\gcd(a,b)=1$). Bound $\frac{a^p + b^p}{a + b} > \frac{a^p}{2a} = \frac{a^{p-1}}{2}$, so $a^{p-1} < 2p$!}
+\hintentry{2}{ch05-16}{5.16}{From $2^{2n} \equiv 1 \pmod p$, let $d = \ord_p(2)$. Since $d \mid 2n$ and $d \mid (p-1)$ with $\gcd(n, p-1) = 1$, we get $d \mid 2 \implies p \mid 3 \implies p = 3$! Then let $m = \vp{3}{n} \ge 1$ and compare $2m \le \vp{3}{2^n + 1}$.}
+
+\subsection*{Tier 3 Hints (Key Insight)}
+\hintentry{3}{ch05-01}{5.1}{$\vp{2}{100!} = 50+25+12+6+3+1 = 97$; $\vp{5}{100!} = 20+4 = 24$ trailing zeros.}
+\hintentry{3}{ch05-02}{5.2}{Both follow immediately from writing $a = \prod p^{\vp{p}{a}}$ and $b = \prod p^{\vp{p}{b}}$.}
+\hintentry{3}{ch05-03}{5.3}{$\vp{3}{2^{18} - 1} = 1 + 2 = 3$; $\vp{2}{5^{12} - 1} = 2 + 2 = 4$.}
+\hintentry{3}{ch05-04}{5.4}{$\binom{2n}{n}$ is always even since $s_2(n) \ge 1$; $4 \mid \binom{2n}{n} \iff s_2(n) \ge 2 \iff n$ is \emph{not} a power of $2$.}
+\hintentry{3}{ch05-05}{5.5}{Possible: $45 = 6^2 + 3^2$, $50 = 7^2 + 1^2 = 5^2 + 5^2$, $65 = 8^2 + 1^2 = 7^2 + 4^2$, $98 = 7^2 + 7^2$. Impossible: $54$ ($\nu_3=3$), $99$ ($\nu_{11}=1$).}
+\hintentry{3}{ch05-06}{5.6}{Both $3$ and $7$ are $\equiv 3 \pmod 4$ with odd exponents in $21$.}
+\hintentry{3}{ch05-07}{5.7}{$\vp{p}{n!} = \frac{n - s_p(n)}{p-1} \le \frac{n - 1}{p-1} < \frac{n}{p-1}$.}
+\hintentry{3}{ch05-08}{5.8}{$\vp{p}{(p+1)^{p^n} - 1} = \vp{p}{p} + \vp{p}{p^n} = 1 + n$.}
+\hintentry{3}{ch05-09}{5.9}{With $t = \vp{2}{n}$: $2^t \le n \le t + 3$ gives $t \le 2$ (for $t \ge 3$, $2^t > t + 3$). Checking $t=0$ ($n\le 3 \implies n=1,3$), $t=1$ ($n\le 4 \implies n=2$), $t=2$ ($n\le 5 \implies n=4$) yields $n \in \{1, 2, 3, 4\}$.}
+\hintentry{3}{ch05-10}{5.10}{Since $7 \equiv 3 \pmod 4$, $\vp{7}{x^2+y^2}$ is even whenever $(x,y) \neq (0,0)$, while $\vp{7}{7z^2}$ is odd whenever $z \neq 0$. Thus $x=y=z=0$.}
+\hintentry{3}{ch05-11}{5.11}{$\leg{7}{19} = -\leg{19}{7} = -\leg{5}{7} = -\leg{7}{5} = -\leg{2}{5} = +1$. $\leg{15}{37} = \leg{3}{37}\leg{5}{37} = \leg{1}{3}\leg{2}{5} = 1\cdot(-1) = -1$. $\leg{3}{p} = +1 \iff p \equiv 1, 11 \pmod{12}$.}
+\hintentry{3}{ch05-12}{5.12}{Direct from \cref{thm:lte}(1): $\vp{p}{a^p - b^p} = \vp{p}{a-b} + 1 \ge 2 \implies p^2 \mid (a^p - b^p)$.}
+\hintentry{3}{ch05-13}{5.13}{$\leg{-3}{p} = \leg{-1}{p}\leg{3}{p} = (-1)^{(p-1)/2} \cdot (-1)^{(p-1)/2}\leg{p}{3} = \leg{p}{3}$, which is $+1 \iff p \equiv 1 \pmod 3$!}
+\hintentry{3}{ch05-14}{5.14}{The next odd multiple of $3^m$ is $3 \cdot 3^m = 3^{m+1} > 2n - 1$, so $3^m$ is the unique term with valuation $-m$; hence $\vp{3}{S_n} = -m < 0$.}
+\hintentry{3}{ch05-15}{5.15}{If $p \ge 5$, $2a > a+b \ge p \implies a \ge 3$, so $3^{p-1} \le a^{p-1} < 2p$, impossible (as $3^4=81 > 10$ and grows exponentially). For $p = 3$, $a^2 - ab + b^2 = 3$ forces $(a, b) = (2, 1)$ or $(1, 2)$, giving $c = 2$.}
+\hintentry{3}{ch05-16}{5.16}{By LTE at $p = 3$ ($n$ odd, $3 \mid (2+1)$), $\vp{3}{2^n+1} = 1 + m$. From $n^2 \mid (2^n+1)$ we get $2m \le 1 + m \implies m = 1$. Now let $q$ be the smallest prime dividing $n/3$ (if $n > 3$): then $q \ge 5$, $\ord_q(2) \mid 2n$ and $\mid (q-1)$, so $\ord_q(2) \mid \gcd(2\cdot 3, q-1) = 6 \implies q \mid (2^6 - 1) = 63 = 3^2 \cdot 7 \implies q = 7$! Check $q = 7$: $2^n \equiv -1 \pmod 7$ is impossible since powers of $2 \bmod 7$ are $\{1, 2, 4\}$! Thus $n = 3$.}

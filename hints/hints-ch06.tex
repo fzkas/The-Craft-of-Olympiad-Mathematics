@@ -1,0 +1,56 @@
+% ============================================================================
+% hints/hints-ch06.tex — Three-tier progressive hints for Chapter 6
+% ============================================================================
+
+\section*{Chapter 6: Diophantine Equations and Synthesis in Number Theory}
+
+\subsection*{Tier 1 Hints (Direction)}
+\hintentry{1}{ch06-01}{6.1}{Add $-6$ to both sides to factor $xy - 3x + 2y - 6$.}
+\hintentry{1}{ch06-02}{6.2}{Reduce $7x + 11y = 100$ modulo $7$ to find $y$ modulo $7$.}
+\hintentry{1}{ch06-03}{6.3}{Clear denominators to get $6x + 6y = xy$, then apply Simon's Favorite Factoring Trick.}
+\hintentry{1}{ch06-04}{6.4}{What are the possible cubes modulo $9$?}
+\hintentry{1}{ch06-05}{6.5}{Compare $n^2 + 5n + 1$ with $(n+2)^2$ and $(n+3)^2$.}
+\hintentry{1}{ch06-06}{6.6}{Use \cref{thm:ppt} with small coprime pairs $(m, n)$ of opposite parity; for $3$ and $5$, check squares modulo $3$ and $5$.}
+\hintentry{1}{ch06-07}{6.7}{Reduce $3^x - 2^y = 1$ modulo $3$ and modulo $4$ to pin down parity of $x$.}
+\hintentry{1}{ch06-08}{6.8}{Check $x^2 - y^2$ modulo $4$.}
+\hintentry{1}{ch06-09}{6.9}{Compute the sum for $x = 1, 2, 3, 4$, then look at the last digit (modulo $10$ or $5$) for $x \ge 5$!}
+\hintentry{1}{ch06-10}{6.10}{Show $x$ must be odd ($x \equiv 1 \pmod 4$), then add $1$ to both sides and factor $x^3 + 8$.}
+\hintentry{1}{ch06-11}{6.11}{Let $k = \frac{x^2+y^2+1}{xy}$, pick a solution $(x, y) \in \N^2$ minimizing $x + y$ with $x \ge y$, and apply Vieta jumping to $x^2 - kyx + (y^2+1) = 0$.}
+\hintentry{1}{ch06-12}{6.12}{Assume $z$ is minimal, verify $(x^2, y^2)$ can be parametrized via \cref{thm:ppt} on $z^2 + y^4 = x^4$!}
+\hintentry{1}{ch06-13}{6.13}{Check $3^x + 4^y = 5^z$ modulo $3$ and modulo $4$ to prove both $x$ and $z$ are even!}
+\hintentry{1}{ch06-14}{6.14}{Let $k = \frac{a^2+b^2}{ab-1}$. First rule out $k \le 2$, then minimize $a + b$ with $a \ge b$ and Vieta-jump to $a' = kb - a = \frac{b^2+k}{a}$.}
+\hintentry{1}{ch06-15}{6.15}{Reduce modulo $3$ to force $x$ even, then factor $3^y = z^2 - 2^x$ as a difference of squares!}
+
+\subsection*{Tier 2 Hints (Technique)}
+\hintentry{2}{ch06-01}{6.1}{$(x + 2)(y - 3) = 5$. Remember to include the negative factor pairs $(-1, -5)$ and $(-5, -1)$!}
+\hintentry{2}{ch06-02}{6.2}{$4y \equiv 2 \pmod{7} \implies y \equiv 4 \pmod{7}$, and $11y < 100 \implies y \le 9$.}
+\hintentry{2}{ch06-03}{6.3}{$(x - 6)(y - 6) = 36$. Since $x, y > 0$, both factors must be $> -6$, hence positive!}
+\hintentry{2}{ch06-04}{6.4}{For every integer $n$, $n^3 \equiv 0, 1,$ or $-1 \pmod{9}$. Check all sums of three values from $\{-1, 0, 1\}$.}
+\hintentry{2}{ch06-05}{6.5}{$(n+2)^2 < n^2+5n+1 < (n+3)^2$ holds whenever $n > 3$ or $n < -8$.}
+\hintentry{2}{ch06-06}{6.6}{Since $m^2 + n^2 < 30$, check $m \in \{2, 3, 4, 5\}$. For divisibility by $3, 5$: squares mod $3$ are $\{0,1\}$; squares mod $5$ are $\{0,1,4\}$.}
+\hintentry{2}{ch06-07}{6.7}{If $y \ge 2$, then $3^x \equiv 1 \pmod{4} \implies x = 2k$ is even! Factor $2^y = (3^k - 1)(3^k + 1)$.}
+\hintentry{2}{ch06-08}{6.8}{Since every square is $0$ or $1 \pmod{4}$, $x^2 - y^2$ can never equal $2 \pmod{4}$; yet $2026 \equiv 2 \pmod{4}$.}
+\hintentry{2}{ch06-09}{6.9}{For all $x \ge 5$, $5! \mid k!$ for $k \ge 5$, so the sum has the same remainder mod $10$ as $1!+2!+3!+4! = 33 \equiv 3 \pmod{10}$.}
+\hintentry{2}{ch06-10}{6.10}{Check $x$ even (mod $4$ gives $y^2 \equiv 3$, impossible) and $x \equiv 3 \pmod{4}$ (mod $4$ gives $y^2 \equiv 2$, impossible). So $x \equiv 1 \pmod{4}$, giving $x^2 - 2x + 4 \equiv 3 \pmod{4}$.}
+\hintentry{2}{ch06-11}{6.11}{Show the second root $x' = ky - x = \frac{y^2+1}{x}$ is a positive integer. By minimality $x' \ge x$, so $y^2 + 1 \ge x^2$.}
+\hintentry{2}{ch06-12}{6.12}{Notice $y^4 + z^2 = x^4$ has $y$ odd or even (check mod $4$!). Parametrize $(y^2, z, x^2)$ by \cref{thm:ppt} and inspect the two cases for which leg is even!}
+\hintentry{2}{ch06-13}{6.13}{Write $x = 2m, z = 2k$ to get $(5^k - 3^m)(5^k + 3^m) = 4^y$. Since $\gcd(5^k - 3^m, 5^k + 3^m) = 2$, the smaller factor equals $2$!}
+\hintentry{2}{ch06-14}{6.14}{For the minimal solution $(a, b)$ with $a \ge b \ge 1$, the second root $a' = kb - a = \frac{b^2+k}{a}$ is positive, so minimality forces $a' \ge a$, i.e., $b^2 + k \ge a^2$.}
+\hintentry{2}{ch06-15}{6.15}{Write $x = 2k$ ($k \in \N$) to get $3^y = (z - 2^k)(z + 2^k)$. Both factors are powers of $3$ differing by $2^{k+1}$ (not divisible by $3$), so the smaller factor must be $1$!}
+
+\subsection*{Tier 3 Hints (Key Insight)}
+\hintentry{3}{ch06-01}{6.1}{The $4$ factor pairs of $5$ give $(x, y) \in \{(-1, 8), (3, 4), (-3, -2), (-7, 2)\}$.}
+\hintentry{3}{ch06-02}{6.2}{Only $y = 4$ works in $\{1, \dots, 9\}$, giving $7x = 56 \implies (x, y) = (8, 4)$.}
+\hintentry{3}{ch06-03}{6.3}{There are $9$ positive factor pairs of $36$, yielding $(7,42), (8,24), (9,18), (10,15), (12,12)$ and their reverses.}
+\hintentry{3}{ch06-04}{6.4}{The maximum absolute value of a sum of three numbers in $\{-1, 0, 1\}$ is $3$, so $x^3 + y^3 + z^3 \not\equiv 4 \pmod{9}$.}
+\hintentry{3}{ch06-05}{6.5}{Checking $n \in \{-8, -7, \dots, 3\}$ yields $n \in \{-8, -5, 0, 3\}$ (giving squares $25, 1, 1, 25$).}
+\hintentry{3}{ch06-06}{6.6}{Triples: $(3,4,5), (5,12,13), (8,15,17), (7,24,25), (20,21,29)$. For $3, 5$: if none of $a, b$ is divisible by $3$, $a^2+b^2 \equiv 2 \pmod 3$, impossible; if none of $a, b$ is divisible by $5$, $a^2+b^2 \in \{0, 2, 3\} \pmod 5$, so only $0$ works, forcing $5 \mid c$.}
+\hintentry{3}{ch06-07}{6.7}{$y=0$ fails ($3^x=2$); $y=1$ gives $(1,1)$; for $y \ge 2$, $(3^k-1)(3^k+1)=2^y$ forces $3^k-1=2$ and $3^k+1=4$ (only consecutive powers of $2$ differing by $2$), giving $(2, 3)$.}
+\hintentry{3}{ch06-08}{6.8}{$2026 = 4 \cdot 506 + 2 \equiv 2 \pmod{4}$, while $x^2 - y^2 \in \{0, 1, 3\} \pmod{4}$.}
+\hintentry{3}{ch06-09}{6.9}{No perfect square ends in $3$ ($n^2 \bmod 10 \in \{0,1,4,5,6,9\}$). Checking $x = 1, 2, 3, 4$ ($1, 3, 9, 33$) gives $(1, 1)$ and $(3, 3)$.}
+\hintentry{3}{ch06-10}{6.10}{Since $x^2 - 2x + 4 \equiv 3 \pmod{4}$ is positive, it has a prime divisor $p \equiv 3 \pmod{4}$ dividing $y^2 + 1$, contradicting Exercise~4.10.}
+\hintentry{3}{ch06-11}{6.11}{From $y^2 + 1 \ge x^2 \ge y^2$, either $x = y$ (giving $k = (2x^2+1)/x^2 = 2 + 1/x^2 \implies x = 1, k = 3$), or $x^2 = y^2 + 1$ (impossible for $x, y \in \N$!).}
+\hintentry{3}{ch06-12}{6.12}{If $y$ is odd, $x^2 = m^2+n^2$ and $y^2 = m^2-n^2$ multiply to $m^4 - n^4 = (xy)^2$ with $m < x$. If $y$ is even, $x^2 = m^2+n^2$ and $y^2 = 2mn$ split by parity of $m, n$ and a second PPT yields a smaller $a^4 - b^4 = c^2$ with $a < x$.}
+\hintentry{3}{ch06-13}{6.13}{From $5^k - 3^m = 2$ and $5^k + 3^m = 2^{2y-1}$, add to get $5^k = 4^{y-1} + 1$. If $k$ is even, $5^k \equiv 1 \pmod 3$, so $4^{y-1} \equiv 0 \pmod 3$, impossible. Thus $k$ is odd, so LTE at $p = 2$ gives $\vp{2}{5^k - 1} = 2 + \vp{2}{k} = 2$, forcing $4^{y-1} = 4 \implies y = 2 \implies k = 1, m = 1$, i.e., $(x, y, z) = (2, 2, 2)$.}
+\hintentry{3}{ch06-14}{6.14}{If $a = b$: $k = 2 + \frac{2}{a^2-1} \implies a^2-1 \mid 2 \implies$ no integer $a \ge 2$ works. So $a \ge b + 1$. From $b^2 + k \ge a^2 = kab - b^2 - k$, we get $k(ab - 2) \le 2b^2$. For $b \ge 2$, $ab - 2 \ge b^2 + b - 2 \ge b^2$, forcing $k \le 2$ (impossible since $a^2+b^2 > 2ab-2$). Thus $b = 1$, so $(a-1) \mid (a^2+1) \implies (a-1) \mid 2 \implies (a,b) \in \{(2,1), (3,1)\}$, both giving $k = 5$.}
+\hintentry{3}{ch06-15}{6.15}{We obtain $3^y - 2^{k+1} = 1$. By \cref{ex:ch06-07}, $(y, k+1) \in \{(1,1), (2,3)\}$. Since $x = 2k \in \N$, we need $k \ge 1$, leaving $k = 2, y = 2$, so $(x, y, z) = (4, 2, 5)$.}

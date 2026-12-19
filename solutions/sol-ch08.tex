@@ -1,0 +1,344 @@
+% ============================================================================
+% solutions/sol-ch08.tex — Complete standalone solutions for Chapter 8
+% ============================================================================
+
+\section*{Chapter 8: Functional Equations}
+
+\begin{solblock}{ch08-01}{8.1}{\diff{1}\enspace\origtag}
+  \noindent{\sffamily\bfseries\small\color{olympNavy}Proof.}\enspace
+  We have $f(x) + 3f(-x) = 4x^2 + 8x$. Replacing $x$ with $-x$ gives
+  \[
+    f(-x) + 3f(x) = 4x^2 - 8x.
+  \]
+  Multiply the second equation by $3$ and subtract the first:
+  \[
+    8f(x) = 3(4x^2 - 8x) - (4x^2 + 8x) = 8x^2 - 32x \implies f(x) = x^2 - 4x.
+  \]
+  \textbf{Verification:} $(x^2 - 4x) + 3((-x)^2 - 4(-x)) = (x^2 - 4x) + (3x^2 + 12x) = 4x^2 + 8x$. Unique solution: $f(x) = x^2 - 4x$.
+  \hfill\qedsymbol
+\end{solblock}
+
+\begin{solblock}{ch08-02}{8.2}{\diff{1}\enspace\origtag}
+  \noindent{\sffamily\bfseries\small\color{olympNavy}Proof.}\enspace
+  We have $f(x) + 2f(1/x) = x$. Replacing $x$ with $1/x$ (valid for $x \neq 0$) yields
+  \[
+    f(1/x) + 2f(x) = \frac{1}{x}.
+  \]
+  Multiply the second equation by $2$ and subtract the first:
+  \[
+    3f(x) = \frac{2}{x} - x = \frac{2 - x^2}{x} \implies f(x) = \frac{2 - x^2}{3x}.
+  \]
+  \textbf{Verification:} $\frac{2 - x^2}{3x} + 2 \cdot \frac{2 - 1/x^2}{3/x} = \frac{2 - x^2}{3x} + \frac{4x^2 - 2}{3x} = \frac{3x^2}{3x} = x$. Unique solution: $f(x) = \frac{2 - x^2}{3x}$.
+  \hfill\qedsymbol
+\end{solblock}
+
+\begin{solblock}{ch08-03}{8.3}{\diff{2}\enspace\origtag}
+  \noindent{\sffamily\bfseries\small\color{olympNavy}Proof.}\enspace
+  \textbf{Part 1:} By Cauchy's functional equation over $\Q$ (Volume~I, Theorem~8.2.1), $f(x) = f(1)x = 3x$ for all $x \in \Q$.
+
+  \textbf{Part 2:} Define $g(x) = f(x) - f(0) = f(x) - 2$. Then $g(0) = 0$ and $g$ still satisfies Jensen's equation:
+  \[
+    g\!\left(\frac{x+y}{2}\right) = f\!\left(\frac{x+y}{2}\right) - 2 = \frac{f(x) + f(y)}{2} - 2 = \frac{g(x) + g(y)}{2}.
+  \]
+  Setting $y = 0$ gives $g(x/2) = \frac{1}{2}g(x)$ for all $x \in \Q$, i.e., $g(2t) = 2g(t)$. Replacing $t$ by $\frac{x+y}{2}$ gives
+  \[
+    g(x + y) = 2g\!\left(\frac{x+y}{2}\right) = g(x) + g(y).
+  \]
+  Thus $g$ is additive on $\Q$ with $g(1) = f(1) - 2 = 3$. By Volume~I, Theorem~8.2.1, $g(x) = 3x$, so $f(x) = 3x + 2$ for all $x \in \Q$. (Check: $\frac{(3x+2)+(3y+2)}{2} = 3\frac{x+y}{2} + 2$.)
+  \hfill\qedsymbol
+\end{solblock}
+
+\begin{solblock}{ch08-04}{8.4}{\diff{2}\enspace\origtag}
+  \noindent{\sffamily\bfseries\small\color{olympNavy}Proof.}\enspace
+  The unique solution is $f(x) = x$ (clearly valid).
+
+  Define $g(x) = f(x) - x$. Then $g(x + y) = f(x+y) - (x+y) = (f(x) - x) + (f(y) - y) = g(x) + g(y)$, and $g(x) \ge 0$ for all $x \in \R$. Since $g$ is additive, $g(0) = 0$ and $g(-x) = -g(x)$. For any $x \in \R$, we have both $g(x) \ge 0$ and $-g(x) = g(-x) \ge 0 \implies g(x) \le 0$. Therefore $g(x) = 0$ for all $x \in \R$, i.e., $f(x) = x$.
+  \hfill\qedsymbol
+\end{solblock}
+
+\begin{solblock}{ch08-05}{8.5}{\diff{2}\enspace\origtag}
+  \noindent{\sffamily\bfseries\small\color{olympNavy}Proof.}\enspace
+  The unique solution is $f(x) = x$ (check: $x + y = x + y$).
+
+  Setting $y = 0$ gives $f(x + f(0)) = x$ for all $x \in \R$. Letting $c = f(0)$ and substituting $x \mapsto x - c$ yields
+  \[
+    f(x) = x - c \qquad \text{for all } x \in \R.
+  \]
+  Plugging $f(x) = x - c$ back into the original equation gives
+  \[
+    (x + (y - c)) - c = x + y \implies -2c = 0 \implies c = 0.
+  \]
+  Hence $f(x) = x$ for all $x \in \R$.
+  \hfill\qedsymbol
+\end{solblock}
+
+\begin{solblock}{ch08-06}{8.6}{\diff{2}\enspace\origtag}
+  \noindent{\sffamily\bfseries\small\color{olympNavy}Proof.}\enspace
+  The solutions are $f(n) = cn$ for any constant $c \in \N$.
+
+  Let $c = f(1) \in \N$. We prove $f(n) = cn$ by induction on $n \in \N$. Base case $n = 1$: $f(1) = c = c \cdot 1$. Inductive step: assuming $f(k) = ck$, we have $f(k + 1) = f(k) + f(1) = ck + c = c(k + 1)$. Verification: $c(x + y) = cx + cy$, valid for every $c \in \N$.
+  \hfill\qedsymbol
+\end{solblock}
+
+\begin{solblock}{ch08-07}{8.7}{\diff{3}\enspace\exsource{Classical}}
+  \noindent{\sffamily\bfseries\small\color{olympNavy}Proof.}\enspace
+  The solutions are $f(x) \equiv 0$ and $f(x) = a^x$ for any real constant $a \ge 1$. (Both satisfy $f(x+y)=f(x)f(y)$ and are non-decreasing.)
+
+  First, note that $f(x) = f(x/2 + x/2) = f(x/2)^2 \ge 0$ for all $x \in \R$. If $f(x_0) = 0$ for some $x_0 \in \R$, then for every $x \in \R$, $f(x) = f(x_0)f(x - x_0) = 0$, giving $f \equiv 0$.
+
+  Otherwise, $f(x) > 0$ for all $x \in \R$. Define $g(x) = \ln f(x)$. Then
+  \[
+    g(x + y) = \ln f(x + y) = \ln\bigl(f(x)f(y)\bigr) = g(x) + g(y).
+  \]
+  Because $\ln$ is strictly increasing and $f$ is non-decreasing, $g$ is non-decreasing on $\R$. By Volume~I, Theorem~8.2.2(1), $g(x) = cx$ for some $c \in \R$. Since $g$ is non-decreasing, $c = g(1) \ge g(0) = 0$. Letting $a = e^c \ge 1$ yields $f(x) = e^{cx} = a^x$.
+  \hfill\qedsymbol
+\end{solblock}
+
+\begin{solblock}{ch08-08}{8.8}{\diff{3}\enspace\exsource{Classical}}
+  \noindent{\sffamily\bfseries\small\color{olympNavy}Proof.}\enspace
+  The solutions are $f(x) = cx$ for any constant $c \in \R$. (Check: $c(x^2-y^2) = (x-y)(cx+cy)$.)
+
+  Let $P(x, y)$ denote $f(x^2 - y^2) = (x - y)(f(x) + f(y))$.
+  \begin{itemize}[leftmargin=1.5em, itemsep=1.5pt]
+    \item $P(0, 0)$ gives $f(0) = 0$.
+    \item $P(x, 0)$ gives $f(x^2) = x f(x)$ for all $x \in \R$.
+    \item Replacing $x$ with $-x$ in the previous line gives $f(x^2) = -x f(-x)$, so $x(f(x) + f(-x)) = 0$. For $x \neq 0$, this yields $f(-x) = -f(x)$; since $f(0) = 0$, $f$ is \emph{odd} on all of $\R$.
+  \end{itemize}
+  Now compare $P(x, y)$ and $P(x, -y)$ (using $f(-y) = -f(y)$):
+  \begin{align*}
+    f(x^2 - y^2) &= (x - y)(f(x) + f(y)) = x f(x) + x f(y) - y f(x) - y f(y), \\
+    f(x^2 - y^2) &= (x + y)(f(x) - f(y)) = x f(x) - x f(y) + y f(x) - y f(y).
+  \end{align*}
+  Subtracting the second equation from the first gives $0 = 2x f(y) - 2y f(x)$, so $x f(y) = y f(x)$ for all $x, y \in \R$. Setting $y = 1$ and $c = f(1)$ gives $f(x) = cx$ for all $x \in \R$.
+  \hfill\qedsymbol
+\end{solblock}
+
+\begin{solblock}{ch08-09}{8.9}{\diff{3}\enspace\origtag}
+  \noindent{\sffamily\bfseries\small\color{olympNavy}Proof.}\enspace
+  The solutions are $f(x) = cx^2$ for any constant $c \in \R$. (Check: $c(x+y)^2 + c(x-y)^2 = 2cx^2 + 2cy^2$, and $cx^2$ is bounded on $[0, 1]$.)
+
+  Let $P(x, y)$ denote $f(x + y) + f(x - y) = 2f(x) + 2f(y)$.
+  \begin{itemize}[leftmargin=1.5em, itemsep=1.5pt]
+    \item $P(0, 0)$ gives $2f(0) = 4f(0) \implies f(0) = 0$.
+    \item $P(0, y)$ gives $f(y) + f(-y) = 2f(y) \implies f(-y) = f(y)$, so $f$ is \emph{even}.
+    \item $P(x, x)$ gives $f(2x) = 4f(x)$.
+  \end{itemize}
+  Now define $B(x, y) = f(x + y) - f(x) - f(y)$. We show $B$ is \emph{additive in $x$} for every fixed $y \in \R$! Compute:
+  \begin{align*}
+    B(x_1, y) + B(x_2, y) &= f(x_1 + y) + f(x_2 + y) - f(x_1) - f(x_2) - 2f(y).
+  \end{align*}
+  More cleanly, write $P(x_1 + y, x_2) + P(x_1, x_2 + y)$:
+  \begin{align*}
+    f(x_1 + x_2 + y) + f(x_1 - x_2 + y) &= 2f(x_1 + y) + 2f(x_2), \\
+    f(x_1 + x_2 + y) + f(x_1 - x_2 - y) &= 2f(x_1) + 2f(x_2 + y).
+  \end{align*}
+  Notice $P(x_1 - x_2, y)$ gives $f(x_1 - x_2 + y) + f(x_1 - x_2 - y) = 2f(x_1 - x_2) + 2f(y)$. Add the first two equations and subtract this third equation:
+  \[
+    2f(x_1 + x_2 + y) = 2f(x_1 + y) + 2f(x_2 + y) + 2f(x_1) + 2f(x_2) - 2f(x_1 - x_2) - 2f(y).
+  \]
+  Dividing by $2$ and substituting $f(x_1) + f(x_2) - f(x_1 - x_2) = f(x_1 + x_2) - f(x_1) - f(x_2)$ (from $P(x_1, x_2)$: $f(x_1+x_2)+f(x_1-x_2)=2f(x_1)+2f(x_2) \implies 2f(x_1)+2f(x_2)-f(x_1-x_2)=f(x_1+x_2)$!) gives:
+  \[
+    f(x_1 + x_2 + y) - f(x_1 + x_2) - f(y)
+    = \bigl(f(x_1 + y) - f(x_1) - f(y)\bigr) + \bigl(f(x_2 + y) - f(x_2) - f(y)\bigr).
+  \]
+  That is, $B(x_1 + x_2, y) = B(x_1, y) + B(x_2, y)$! By symmetry, $B$ is additive in $y$ as well.
+
+  Since $f$ is bounded on $[0, 1]$ (say $\abs{f(t)} \le M$ for $t \in [0, 1]$) and even (so $\abs{f(t)} \le M$ on $[-1, 1]$), notice that for any fixed $y \in [0, 1]$ and any $x \in [0, 1]$, we have $x + y \in [0, 2]$, where $f(t) = 4f(t/2)$ gives $\abs{f(t)} \le 4M$! Hence $\abs{B(x, y)} \le 6M$ for all $x \in [0, 1]$. By Volume~I, Theorem~8.2.2(3), for every $y \in [0, 1]$,
+  \[
+    B(x, y) = x \cdot B(1, y) \qquad \text{for all } x \in \R.
+  \]
+  In particular, setting $x = 1$ and using symmetry of $B$, for any $y \in \R$, $B(1, y)$ is additive in $y$ and bounded on $[0, 1]$ (by $6M$), so $B(1, y) = y \cdot B(1, 1)$ for all $y \in \R$. Setting $c = \frac{1}{2}B(1, 1) = f(1)$ gives (for $y \in [0, 1]$, hence by additivity in $y$ for all $y \in \R$):
+  \[
+    B(x, y) = 2cxy \qquad \text{for all } x, y \in \R.
+  \]
+  Finally, set $y = x$: $B(x, x) = f(2x) - 2f(x) = 4f(x) - 2f(x) = 2f(x)$, so $2f(x) = 2cx^2$, i.e., $f(x) = cx^2$ for all $x \in \R$.
+  \hfill\qedsymbol
+\end{solblock}
+
+\begin{solblock}{ch08-10}{8.10}{\diff{3}\enspace\exsource{Classical}}
+  \noindent{\sffamily\bfseries\small\color{olympNavy}Proof.}\enspace
+  \textbf{Part 1:} Setting $x = 1$ gives $f(y) = \frac{f(1)}{y}$ for all $y \in \Rpos$. Letting $c = f(1) \in \Rpos$, we get $f(x) = \frac{c}{x}$. Check: $f(xy) = \frac{c}{xy} = \frac{c/x}{y} = \frac{f(x)}{y}$, valid for every $c \in \Rpos$.
+
+  \textbf{Part 2:} Setting $x = y = 0$ gives $f(0) = f(0) + f(0) \implies f(0) = 0$. Now setting $y = 0$ for arbitrary $x \in \R$ gives
+  \[
+    0 = f(0) = f(x \cdot 0) = f(x) + f(0) = f(x).
+  \]
+  Hence $f(x) \equiv 0$ is the unique solution.
+  \hfill\qedsymbol
+\end{solblock}
+
+\begin{solblock}{ch08-11}{8.11}{\diff{3}\enspace\exsource{Classical}}
+  \noindent{\sffamily\bfseries\small\color{olympNavy}Proof.}\enspace
+  The solutions are $f(x) \equiv 0$ and $f(x) = x^2$. (Check $f(x)=x^2$: $(x^2+y)^2 = (x^2-y)^2 + 4x^2 y$, exact!)
+
+  Let $P(x, y)$ denote $f(f(x) + y) = f(x^2 - y) + 4f(x)y$. Choose $y = \frac{x^2 - f(x)}{2}$ so that $f(x) + y = x^2 - y$. Then $f(f(x)+y)$ and $f(x^2-y)$ cancel identically, leaving
+  \[
+    0 = 4f(x) \cdot \frac{x^2 - f(x)}{2} = 2f(x)\bigl(x^2 - f(x)\bigr).
+  \]
+  Thus for \emph{each individual} $x \in \R$, either $f(x) = 0$ or $f(x) = x^2$.
+
+  Now eliminate mixed solutions! Note $f(0) = 0$ in either case. Suppose $f$ is not identically $0$, so there exists $b \neq 0$ with $f(b) = b^2 > 0$. We prove $f(a) = a^2$ for \emph{every} $a \in \R$. Suppose for contradiction that there exists $a \neq 0$ with $f(a) = 0$.
+  \begin{itemize}[leftmargin=1.5em, itemsep=1.5pt]
+    \item $P(a, y)$ gives $f(y) = f(a^2 - y)$ for all $y \in \R$.
+    \item $P(0, y)$ gives $f(y) = f(-y)$ for all $y \in \R$ ($f$ is \emph{even}).
+    \item Combining both: $f(y) = f(a^2 - y) = f(y - a^2)$ for all $y \in \R$! Thus $f$ is \emph{periodic} with period $a^2 > 0$.
+  \end{itemize}
+  Because $f$ is periodic with period $a^2$ and $f(b) = b^2$, for every integer $k \in \Z$ we have
+  \[
+    f(b + ka^2) = f(b) = b^2.
+  \]
+  On the other hand, $f(b + ka^2) \in \{0, (b + ka^2)^2\}$. Since $b^2 > 0$, we must have $(b + ka^2)^2 = b^2$ for \emph{all} $k \in \Z$! That fails for $k = 1$ (since $a^2 > 0$, $(b+a^2)^2 = b^2$ only if $2b + a^2 = 0$, which then fails for $k = 2$: $(b + 2a^2)^2 = (3a^2/2)^2 \neq (a^2/2)^2 = b^2$)! Contradiction! Therefore no such $a \neq 0$ exists, and $f(x) = x^2$ for all $x \in \R$.
+  \hfill\qedsymbol
+\end{solblock}
+
+\begin{solblock}{ch08-12}{8.12}{\diff{4}\enspace\exsource{Classical}}
+  \noindent{\sffamily\bfseries\small\color{olympNavy}Proof.}\enspace
+  The solutions are $f(x) = cx$ for any constant $c \in \R$. (Check: $f(1/x) = c/x = (cx)/x^2$.)
+
+  Let $c = f(1)$. Since $f$ is additive, $f(0) = 0$ and $f(-x) = -f(x)$. For any $x \in \R \setminus \{0, -1\}$, apply $f$ to the partial-fraction identity
+  \[
+    \frac{1}{x} - \frac{1}{x + 1} = \frac{1}{x(x + 1)}.
+  \]
+  Using additivity and $f(1/t) = f(t)/t^2$:
+  \[
+    \frac{f(x)}{x^2} - \frac{f(x) + c}{(x + 1)^2} = \frac{f(x^2 + x)}{x^2(x + 1)^2} = \frac{f(x^2) + f(x)}{x^2(x + 1)^2}.
+  \]
+  Multiply both sides by $x^2(x + 1)^2$:
+  \[
+    f(x)(x^2 + 2x + 1) - x^2\bigl(f(x) + c\bigr) = f(x^2) + f(x).
+  \]
+  The $x^2 f(x)$ and $f(x)$ terms cancel identically! Leaving:
+  \[
+    f(x^2) = 2x f(x) - c x^2 \qquad \text{for all } x \in \R \setminus \{0, -1\}.
+  \]
+  Checking $x = 0$ ($0 = 0$) and $x = -1$ ($f(1) = 2(-1)(-c) - c = c$) confirms this identity holds for \emph{all} $x \in \R$!
+
+  Now polarize this quadratic identity: for any $x, y \in \R$, evaluate $f\bigl((x + y)^2\bigr)$ in two ways—first using additivity, and second using $f(t^2) = 2tf(t) - ct^2$:
+  \[
+    f(x^2) + 2f(xy) + f(y^2) = 2(x + y)\bigl(f(x) + f(y)\bigr) - c(x + y)^2.
+  \]
+  Substituting $f(x^2) = 2xf(x) - cx^2$ and $f(y^2) = 2yf(y) - cy^2$ and cancelling matching terms leaves
+  \[
+    2f(xy) = 2xf(y) + 2yf(x) - 2cxy \implies f(xy) = xf(y) + yf(x) - cxy.
+  \]
+  Plug $y = \frac{1}{x}$ (for $x \neq 0$):
+  \[
+    c = f(1) = xf\!\left(\frac{1}{x}\right) + \frac{1}{x}f(x) - c = x \cdot \frac{f(x)}{x^2} + \frac{f(x)}{x} - c = \frac{2f(x)}{x} - c.
+  \]
+  Solving immediately gives $2c = \frac{2f(x)}{x} \implies f(x) = cx$ for all $x \neq 0$ (and $f(0) = 0 = c \cdot 0$)!
+  \hfill\qedsymbol
+\end{solblock}
+
+\begin{solblock}{ch08-13}{8.13}{\diff{4}\enspace\exsource{Classical}}
+  \noindent{\sffamily\bfseries\small\color{olympNavy}Proof.}\enspace
+  The unique solution is $f(n) = n + 1$ for all $n \in \N$. (Check: $(n+2) + (n+1) = 2n + 3$, valid!)
+
+  For any fixed $n \in \N$, define the sequence $a_0 = n$ and $a_{k+1} = f(a_k)$ for all $k \ge 0$. The given equation becomes the linear recurrence
+  \[
+    a_{k+2} + a_{k+1} - 2a_k = 3 \qquad (k \ge 0).
+  \]
+  Subtract $1$ from the shift: define $b_k = a_k - k$. Check:
+  \[
+    b_{k+2} + b_{k+1} - 2b_k = (a_{k+2} + a_{k+1} - 2a_k) - (k + 2 + k + 1 - 2k) = 3 - 3 = 0!
+  \]
+  Rewrite as $b_{k+2} - b_{k+1} = -2(b_{k+1} - b_k)$. Let $d = b_1 - b_0 = f(n) - (n + 1)$. By trivial induction on $k$,
+  \[
+    b_{k+1} - b_k = d \cdot (-2)^k \qquad \text{for all } k \ge 0.
+  \]
+  Telescoping gives
+  \[
+    b_k = b_0 + d \sum_{j=0}^{k-1} (-2)^j = n + d \cdot \frac{1 - (-2)^k}{3},
+  \]
+  and therefore
+  \[
+    a_k = k + n + d \cdot \frac{1 - (-2)^k}{3} \qquad \text{for all } k \ge 0.
+  \]
+  (Note: this needs no characteristic-equation theory at all—pure telescoping!)
+
+  Since $a_k = f^k(n) \in \N$, we must have $a_k \ge 1$ for \emph{every} $k \ge 0$.
+  \begin{itemize}[leftmargin=1.5em, itemsep=1.5pt]
+    \item If $d > 0$, then for even $k$, $a_k = k + n + d\frac{1 - 2^k}{3} \to -\infty$ as $k \to \infty$ (since $2^k$ dominates $k$), impossible!
+    \item If $d < 0$, then for odd $k$, $a_k = k + n + d\frac{1 + 2^k}{3} \to -\infty$ as $k \to \infty$, impossible!
+  \end{itemize}
+  Hence $d = 0$, meaning $f(n) = n + 1$ for every $n \in \N$.
+  \hfill\qedsymbol
+\end{solblock}
+
+\begin{solblock}{ch08-14}{8.14}{\diff{4}\enspace\exsource{Classical}}
+  \noindent{\sffamily\bfseries\small\color{olympNavy}Proof.}\enspace
+  The solutions are $f(x) = x^3 + cx$ for any constant $c \in \R$. (Check: $(x-y)((x+y)^3+c(x+y)) - (x+y)((x-y)^3+c(x-y)) = (x^2-y^2)((x+y)^2 - (x-y)^2) = 4xy(x^2-y^2)$.)
+
+  Let $P(x, y)$ denote $(x - y)f(x + y) - (x + y)f(x - y) = 4xy(x^2 - y^2)$. Setting $x = y$ gives $-2xf(0) = 0$; picking $x = 1$ yields $f(0) = 0$.
+
+  Now substitute $u = x + y$ and $v = x - y$, so $x = \frac{u+v}{2}$, $y = \frac{u-v}{2}$, and $4xy = u^2 - v^2$. Because $(x, y) \mapsto (u, v)$ is a bijection on $\R^2$, the equation becomes
+  \[
+    v f(u) - u f(v) = (u^2 - v^2)uv \qquad \text{for all } u, v \in \R.
+  \]
+  For any nonzero $u, v$, divide both sides by $uv$:
+  \[
+    \frac{f(u)}{u} - \frac{f(v)}{v} = u^2 - v^2 \implies \frac{f(u)}{u} - u^2 = \frac{f(v)}{v} - v^2.
+  \]
+  Setting $v = 1$ and letting $c = f(1) - 1 \in \R$, we obtain $\frac{f(u)}{u} - u^2 = c$, i.e., $f(u) = u^3 + cu$ for all $u \neq 0$. Since $f(0) = 0 = 0^3 + c \cdot 0$, the formula $f(x) = x^3 + cx$ holds for all $x \in \R$.
+  \hfill\qedsymbol
+\end{solblock}
+
+\begin{solblock}{ch08-15}{8.15}{\diff{5}\enspace\exsource{IMO 2002/5}}
+  \noindent{\sffamily\bfseries\small\color{olympNavy}Proof.}\enspace
+  The solutions are $f(x) \equiv 0$, $f(x) \equiv \frac{1}{2}$, and $f(x) = x^2$. (Verify $f(x)=x^2$: $(x^2+z^2)(y^2+t^2) = (xy-zt)^2 + (xt+yz)^2$, the Brahmagupta--Fibonacci identity!)
+
+  Let $P(x, y, z, t)$ denote $(f(x) + f(z))(f(y) + f(t)) = f(xy - zt) + f(xt + yz)$.
+
+  \textbf{Step 1 (Constant solutions and $f(0) = 0$):} Putting $x = y = z = t = 0$ gives $4f(0)^2 = 2f(0)$, so $f(0) = 0$ or $f(0) = \frac{1}{2}$.
+  \begin{itemize}[leftmargin=1.5em, itemsep=1.5pt]
+    \item If $f(0) = \frac{1}{2}$: $P(x, 0, x, 0)$ gives $2f(x)(1) = 2f(0) = 1 \implies f(x) = \frac{1}{2}$ for all $x \in \R$.
+    \item Now assume $f(0) = 0$.
+  \end{itemize}
+  \textbf{Step 2 (Evenness and multiplicativity):} Putting $(x, y, z, t) \mapsto (x, y, 0, 0)$ gives $f(x)f(y) = f(xy)$ for all $x, y \in \R$. Putting $(0, 0, z, t)$ gives $f(z)f(t) = f(-zt) + f(0) = f(-zt)$. Comparing the two yields $f(-u) = f(u)$ for all $u \in \R$, so $f$ is \emph{even}. Also, for any $u \ge 0$, $f(u) = f(\sqrt{u} \cdot \sqrt{u}) = f(\sqrt{u})^2 \ge 0$; by evenness, $f(u) \ge 0$ for all $u \in \R$.
+
+  If $f(1) = 0$, then $f(x) = f(x)f(1) = 0$ for all $x \in \R$, giving $f \equiv 0$. Now assume $f(1) \neq 0$; from $f(1)^2 = f(1)$, we get $f(1) = 1$.
+
+  \textbf{Step 3 (Reduction to Cauchy's equation):} Evaluate $P(x, y, y, x)$:
+  \[
+    \bigl(f(x) + f(y)\bigr)^2 = f(xy - yx) + f(x^2 + y^2) = f(0) + f(x^2 + y^2) = f(x^2 + y^2).
+  \]
+  Define $g(u) = \sqrt{f(u)}$ for $u \ge 0$ (well-defined since $f(u) \ge 0$). For any $u, v \ge 0$, setting $x = \sqrt{u}$ and $y = \sqrt{v}$ and using $f(\sqrt{t}) = \sqrt{f(t)}$ gives
+  \[
+    g(u + v)^2 = f(u + v) = \bigl(f(\sqrt{u}) + f(\sqrt{v})\bigr)^2 = \bigl(g(u) + g(v)\bigr)^2.
+  \]
+  Since both $g(u + v)$ and $g(u) + g(v)$ are non-negative, taking square roots yields
+  \[
+    g(u + v) = g(u) + g(v) \qquad \text{for all } u, v \ge 0.
+  \]
+  Extend $g$ oddly to all of $\R$ by setting $g(-u) = -g(u)$ for $u > 0$ (note $g(0) = 0$). Then $g$ is additive on all of $\R$: the case $x, y \le 0$ follows by negation, while if $x \ge 0 > y$, writing $x = (x+y) + (-y)$ when $x+y \ge 0$ (or $-y = -(x+y) + x$ when $x+y < 0$) yields $g(x+y) = g(x) + g(y)$. Moreover, $g(u) \ge 0$ for all $u \ge 0$. By Volume~I, Theorem~8.2.2(2), $g(u) = cu$ for some $c \in \R$. Since $g(1) = \sqrt{f(1)} = 1$, we get $c = 1$, so $f(u) = g(u)^2 = u^2$ for all $u \ge 0$. By evenness, $f(x) = x^2$ for all $x \in \R$.
+  \hfill\qedsymbol
+\end{solblock}
+
+\begin{solblock}{ch08-16}{8.16}{\diff{5}\enspace\exsource{IMO 2010/1}}
+  \noindent{\sffamily\bfseries\small\color{olympNavy}Proof.}\enspace
+  The solutions are $f(x) \equiv 0$, and $f(x) \equiv C$ for any constant $C \in [1, 2)$.
+
+  \textbf{Verification:} If $f \equiv 0$, both sides equal $0$. If $f \equiv C$ with $1 \le C < 2$, then $\floor{C} = 1$, so LHS $= C$ and RHS $= C \cdot 1 = C$.
+
+  Now let $P(x, y)$ denote $f(\floor{x}y) = f(x)\floor{f(y)}$.
+
+  \textbf{Step 1 (Analyze $f(0)$ and $f(1)$):}
+  \begin{itemize}[leftmargin=1.5em, itemsep=1.5pt]
+    \item $P(0, y)$ gives $f(0) = f(0)\floor{f(y)}$.
+    \item $P(1, y)$ gives $f(y) = f(1)\floor{f(y)}$ for all $y \in \R$.
+  \end{itemize}
+  Look at $P(1, y)$: $f(y) = f(1)\floor{f(y)}$ for \emph{every} $y \in \R$!
+  \begin{itemize}[leftmargin=1.5em, itemsep=1.5pt]
+    \item If $f(1) = 0$, then $f(y) = 0$ for all $y \in \R$, giving $f \equiv 0$.
+    \item Now assume $f(1) \neq 0$. Setting $y = 1$ in $P(1, y)$ gives $f(1) = f(1)\floor{f(1)}$, so $\floor{f(1)} = 1$, meaning $C := f(1) \in [1, 2)$!
+  \end{itemize}
+  \textbf{Step 2 (Prove $f(y) \equiv C$):} Plug $y = 1$ into $P(x, y)$ (using $\floor{f(1)} = 1$):
+  \[
+    f(\floor{x}) = f(x) \qquad \text{for all } x \in \R.
+  \]
+  Also, from $P(1, y)$, $f(y) = C \floor{f(y)}$ for all $y \in \R$. In particular, for $y = 0$, we have $f(0) = C\floor{f(0)}$; if $f(0) \neq 0$, then $P(0, y)$ gives $\floor{f(y)} = 1$ for all $y$, hence $f(y) = C \cdot 1 = C$ for all $y \in \R$—done!
+
+  So suppose for contradiction that $f(0) = 0$. Setting $x = 2$ and $y = \frac{1}{2}$ in $P(x, y)$ gives $f(1) = f(2)\floor{f(1/2)}$. Yet $f(1/2) = f(\floor{1/2}) = f(0) = 0$, so $\floor{f(1/2)} = 0$, forcing $C = f(1) = 0$—contradicting $C \in [1, 2)$.
+
+  Therefore $f(0) \neq 0$, and as shown above, $f(y) = C$ for all $y \in \R$, with $C \in [1, 2)$.
+  \hfill\qedsymbol
+\end{solblock}

@@ -1,0 +1,122 @@
+% ============================================================================
+% commands.tex — Global mathematical macros, badges, and cross-reference helpers
+% Strictly mirrors research/notation-register.md
+% ============================================================================
+
+% --- Standard Number Sets ---
+\newcommand{\N}{\mathbb{N}}              % {1, 2, 3, ...}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Znn}{\mathbb{Z}_{\ge 0}}    % {0, 1, 2, ...}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Rpos}{\mathbb{R}_{>0}}
+\newcommand{\C}{\mathbb{C}}
+
+% --- Delimiters & Operators ---
+\DeclarePairedDelimiter{\abs}{\lvert}{\rvert}
+\DeclarePairedDelimiter{\norm}{\lVert}{\rVert}
+\DeclarePairedDelimiter{\floor}{\lfloor}{\rfloor}
+\DeclarePairedDelimiter{\ceil}{\lceil}{\rceil}
+\DeclarePairedDelimiter{\fracpart}{\{}{\}}
+
+% --- Number Theory ---
+\newcommand{\vp}[2]{\nu_{#1}\!\left(#2\right)}
+\DeclareMathOperator{\lcm}{lcm}
+\DeclareMathOperator{\ord}{ord}
+\newcommand{\leg}[2]{\left(\frac{#1}{#2}\right)} % Legendre symbol
+\newcommand{\pmodx}[1]{\ (\mathrm{mod}\ #1)}
+
+% --- Algebra ---
+\newcommand{\cyc}{\sum_{\mathrm{cyc}}}
+\newcommand{\cycp}{\prod_{\mathrm{cyc}}}
+\newcommand{\sym}{\sum_{\mathrm{sym}}}
+\newcommand{\symp}{\prod_{\mathrm{sym}}}
+
+% --- Combinatorics & Probability ---
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\EE}{\mathbb{E}}
+
+% --- Geometry ---
+\newcommand{\dang}{\measuredangle}       % Directed angle mod 180 deg
+\newcommand{\seg}[1]{\overline{#1}}
+\newcommand{\ray}[1]{\overrightarrow{#1}}
+\newcommand{\arc}[1]{\widehat{#1}}
+\newcommand{\area}[1]{\left[#1\right]}
+\DeclareMathOperator{\Pow}{Pow}
+
+% --- Difficulty Stars (font-independent inline TikZ, crisp in B&W) ---
+\newcommand{\olympstarfilled}{%
+  \tikz[baseline=-0.22ex]{%
+    \node[star, star points=5, star point ratio=2.25,
+          fill=olympNavy, draw=olympNavy, line width=0.25pt,
+          minimum size=7.2pt, inner sep=0pt] {};%
+  }%
+}
+\newcommand{\olympstarempty}{%
+  \tikz[baseline=-0.22ex]{%
+    \node[star, star points=5, star point ratio=2.25,
+          fill=none, draw=olympRule, line width=0.35pt,
+          minimum size=7.2pt, inner sep=0pt] {};%
+  }%
+}
+
+% Usage: \diff{1} .. \diff{5}  (renders filled stars out of 5)
+\DeclareRobustCommand{\diff}[1]{%
+  \mbox{%
+    \foreach \i in {1,...,5}{%
+      \ifnum\i>#1\olympstarempty\else\olympstarfilled\fi\hspace{0.6pt}%
+    }%
+  }%
+}
+
+% --- Subtle Inline Pills & Tags (grayscale-safe, robust in headings/TOC) ---
+\DeclareRobustCommand{\advanced}{%
+  \tcbox[on line, arc=2pt, boxrule=0.45pt, colframe=olympTeal,
+    colback=olympBgTeal, coltext=olympTeal,
+    left=3pt, right=3pt, top=1pt, bottom=1pt, boxsep=0pt,
+    fontupper=\sffamily\scriptsize\bfseries]{Advanced}%
+}
+
+\DeclareRobustCommand{\reqtag}{%
+  \tcbox[on line, arc=2pt, boxrule=0.45pt, colframe=olympNavy,
+    colback=olympBgNavy, coltext=olympNavy,
+    left=3pt, right=3pt, top=1pt, bottom=1pt, boxsep=0pt,
+    fontupper=\sffamily\scriptsize\bfseries]{Required}%
+}
+
+\newcommand{\exsource}[1]{{\small\itshape\color{olympSlate}[#1]}}
+\newcommand{\origtag}{\exsource{Original}}
+
+% --- Hyperlink Helpers: Exercise <-> Hint <-> Solution ---
+\newcommand{\hintref}[1]{%
+  \hyperref[hint1:#1]{{\sffamily\scriptsize\color{olympTeal}[Hint]}}%
+}
+\newcommand{\solref}[1]{%
+  \hyperref[sol:#1]{{\sffamily\scriptsize\color{olympNavy}[Sol.]}}%
+}
+\newcommand{\exbackref}[1]{%
+  \hyperref[ex:#1]{{\sffamily\scriptsize\color{olympSlate}[$\uparrow$]}}%
+}
+
+% --- Worked Example 8-Step Protocol Sub-labels ---
+\newcommand{\exstep}[1]{\par\medskip\noindent{\sffamily\bfseries\small\color{olympTeal}#1.}\enspace}
+\newcommand{\obs}{\exstep{Initial Observations}}
+\newcommand{\explore}{\exstep{Exploration}}
+\newcommand{\insight}{\exstep{Key Insight}}
+\newcommand{\solution}{\exstep{Complete Solution}}
+\newcommand{\whyworks}{\exstep{Why It Works}}
+\newcommand{\altapproach}{\exstep{Alternative Approach}}
+\newcommand{\lesson}{\exstep{Transferable Lesson}}
+
+% --- QED symbol styled in restrained navy ---
+\renewcommand{\qedsymbol}{\textcolor{olympNavy}{\ensuremath{\mdlgwhtsquare}}}
+
+% --- Indexed Term Helper (bold + index entry) ---
+\newcommand{\term}[2][]{%
+  \textbf{#2}%
+  \if\relax\detokenize{#1}\relax
+    \index{#2}%
+  \else
+    \index{#1}%
+  \fi
+}

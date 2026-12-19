@@ -1,0 +1,66 @@
+% ============================================================================
+% figures/ch01/func-types.tex — Injective, Surjective, and Bijective maps
+% ============================================================================
+\begin{tikzpicture}[
+  x=1cm, y=0.72cm,
+  setbox/.style={draw=olympSlate, line width=0.6pt, rounded corners=8pt,
+                 fill=olympBgGray, minimum width=1.15cm, minimum height=2.6cm},
+  dot/.style={circle, fill=olympNavy, inner sep=0pt, minimum size=4pt},
+  dottarget/.style={circle, fill=olympTeal, inner sep=0pt, minimum size=4pt},
+  maparrow/.style={-{Latex[length=4.2pt,width=3.5pt]}, draw=olympNavy, line width=0.75pt},
+  lbl/.style={font=\sffamily\footnotesize\bfseries, text=olympNavy},
+  sublbl/.style={font=\scriptsize, text=olympSlate}
+]
+  % --- Panel 1: Injective (not surjective) ---
+  \begin{scope}[xshift=0cm]
+    \node[setbox] at (0, 0) {};
+    \node[setbox] at (2.2, 0) {};
+    \node[sublbl] at (0, 2.25) {$A$};
+    \node[sublbl] at (2.2, 2.25) {$B$};
+    \foreach \i/\y in {1/1.05, 2/0, 3/-1.05} {
+      \node[dot] (a\i) at (0, \y) {};
+    }
+    \foreach \j/\y in {1/1.25, 2/0.42, 3/-0.42, 4/-1.25} {
+      \node[dottarget] (b\j) at (2.2, \y) {};
+    }
+    \draw[maparrow] (a1) -- (b1);
+    \draw[maparrow] (a2) -- (b2);
+    \draw[maparrow] (a3) -- (b4);
+    \node[lbl, align=center] at (1.1, -2.55) {Injective\\[-1pt]{\normalfont\scriptsize\color{olympSlate}(not surjective)}};
+  \end{scope}
+
+  % --- Panel 2: Surjective (not injective) ---
+  \begin{scope}[xshift=4.8cm]
+    \node[setbox] at (0, 0) {};
+    \node[setbox] at (2.2, 0) {};
+    \node[sublbl] at (0, 2.25) {$A$};
+    \node[sublbl] at (2.2, 2.25) {$B$};
+    \foreach \i/\y in {1/1.25, 2/0.42, 3/-0.42, 4/-1.25} {
+      \node[dot] (c\i) at (0, \y) {};
+    }
+    \foreach \j/\y in {1/1.05, 2/0, 3/-1.05} {
+      \node[dottarget] (d\j) at (2.2, \y) {};
+    }
+    \draw[maparrow] (c1) -- (d1);
+    \draw[maparrow] (c2) -- (d2);
+    \draw[maparrow] (c3) -- (d2);
+    \draw[maparrow] (c4) -- (d3);
+    \node[lbl, align=center] at (1.1, -2.55) {Surjective\\[-1pt]{\normalfont\scriptsize\color{olympSlate}(not injective)}};
+  \end{scope}
+
+  % --- Panel 3: Bijective ---
+  \begin{scope}[xshift=9.6cm]
+    \node[setbox] at (0, 0) {};
+    \node[setbox] at (2.2, 0) {};
+    \node[sublbl] at (0, 2.25) {$A$};
+    \node[sublbl] at (2.2, 2.25) {$B$};
+    \foreach \i/\y in {1/1.05, 2/0, 3/-1.05} {
+      \node[dot] (e\i) at (0, \y) {};
+      \node[dottarget] (f\i) at (2.2, \y) {};
+    }
+    \draw[maparrow] (e1) -- (f2);
+    \draw[maparrow] (e2) -- (f3);
+    \draw[maparrow] (e3) -- (f1);
+    \node[lbl, align=center] at (1.1, -2.55) {Bijective\\[-1pt]{\normalfont\scriptsize\color{olympSlate}(one-to-one \& onto)}};
+  \end{scope}
+\end{tikzpicture}

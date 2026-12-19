@@ -1,0 +1,208 @@
+% ============================================================================
+% preamble.tex — Shared preamble for Volume I (Textbook) and Volume II (Solutions)
+% Engine: LuaLaTeX | Class: scrbook (KOMA-Script)
+% ============================================================================
+
+\documentclass[
+  a4paper,
+  fontsize=10.5pt,
+  twoside,
+  openright,
+  numbers=noenddot,
+  captions=tableheading,
+  headsepline=0.4pt,
+  plainheadsepline=false,
+  parskip=half-
+]{scrbook}
+
+% --- Page Geometry ---
+\usepackage[
+  a4paper,
+  inner=26mm,
+  outer=22mm,
+  top=24mm,
+  bottom=25mm,
+  headsep=8mm,
+  footskip=11mm
+]{geometry}
+\raggedbottom
+
+% --- Math Foundations (load BEFORE fontspec / unicode-math; do NOT load amssymb) ---
+\usepackage{amsmath}
+\usepackage{amsthm}
+\usepackage{thmtools}
+\usepackage{mathtools}
+
+% --- Fonts & Unicode Math (LuaLaTeX) ---
+\usepackage{fontspec}
+\usepackage{unicode-math}
+
+\setmainfont{STIX Two Text}[
+  Ligatures=TeX
+]
+\setmathfont{STIX Two Math}
+\setsansfont{Fira Sans}[
+  Scale=MatchLowercase,
+  Ligatures=TeX
+]
+\setmonofont{Fira Mono}[
+  Scale=MatchLowercase
+]
+
+% --- Microtypography ---
+\usepackage[
+  protrusion=true,
+  expansion=true,
+  tracking=true
+]{microtype}
+
+% --- Language & Quotes ---
+\usepackage[english]{babel}
+\usepackage{csquotes}
+
+% --- Color Palette (restrained academic palette, grayscale-safe) ---
+\usepackage[dvipsnames,svgnames,table]{xcolor}
+
+\definecolor{olympNavy}{HTML}{1B365D}        % Primary accent (~28% gray)
+\definecolor{olympTeal}{HTML}{2E6F73}        % Secondary accent (examples, tips, [Advanced])
+\definecolor{olympBurgundy}{HTML}{8B2635}    % Warning accent (Common Mistakes)
+\definecolor{olympSlate}{HTML}{4A5568}       % Neutral muted dark gray (definitions, metadata)
+\definecolor{olympRule}{HTML}{CBD5E1}        % Subtle structural rule
+
+\definecolor{olympBgNavy}{HTML}{F4F6FA}      % Ultra-light navy tint (~4%)
+\definecolor{olympBgTeal}{HTML}{F2F7F7}      % Ultra-light teal tint (~4%)
+\definecolor{olympBgBurgundy}{HTML}{FAF3F4}  % Ultra-light burgundy tint (~4%)
+\definecolor{olympBgGray}{HTML}{F8F9FA}      % Ultra-light neutral tint (~3%)
+
+% --- Tables, Lists, Columns, Graphics ---
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{multicol}
+\usepackage[shortlabels]{enumitem}
+\usepackage{graphicx}
+\usepackage{float}
+
+% --- Diagrams & Plotting ---
+\usepackage{tikz}
+\usetikzlibrary{
+  arrows.meta,
+  calc,
+  intersections,
+  positioning,
+  shapes.geometric,
+  decorations.markings,
+  decorations.pathreplacing,
+  patterns,
+  angles,
+  quotes
+}
+\usepackage{tkz-euclide}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+
+% Shared diagram styling
+\input{figures/tikz-style.tex}
+
+% --- Framed Environments ---
+\usepackage[most]{tcolorbox}
+\tcbuselibrary{skins,breakable,theorems}
+
+% --- Headers & Footers (KOMA-Script native) ---
+\usepackage[automark]{scrlayer-scrpage}
+\clearpairofpagestyles
+\setkomafont{pageheadfoot}{\sffamily\footnotesize\color{olympSlate}}
+\setkomafont{pagenumber}{\sffamily\footnotesize\bfseries\color{olympNavy}}
+\lehead{\leftmark}
+\rohead{\rightmark}
+\lefoot[\pagemark]{\pagemark}
+\rofoot[\pagemark]{\pagemark}
+\renewcommand*{\chaptermarkformat}{\thechapter\enspace}
+\renewcommand*{\sectionmarkformat}{\thesection\enspace}
+\KOMAoptions{headsepline=0.4pt:text}
+\addtokomafont{headsepline}{\color{olympRule}}
+
+% --- Heading Typography (clean modern textbook style) ---
+\setkomafont{disposition}{\sffamily\bfseries\color{olympNavy}}
+\setkomafont{part}{\sffamily\bfseries\huge\color{olympNavy}}
+\setkomafont{partnumber}{\sffamily\bfseries\Large\color{olympTeal}}
+\setkomafont{chapter}{\sffamily\bfseries\huge\color{olympNavy}}
+\setkomafont{chapterprefix}{\sffamily\bfseries\small\color{olympTeal}}
+\setkomafont{section}{\sffamily\bfseries\Large\color{olympNavy}}
+\setkomafont{subsection}{\sffamily\bfseries\large\color{olympNavy}}
+\setkomafont{subsubsection}{\sffamily\bfseries\normalsize\color{olympSlate}}
+
+% Restrained rule beneath chapter title
+\RedeclareSectionCommand[
+  beforeskip=1.5\baselineskip,
+  afterskip=1.8\baselineskip,
+  innerskip=0.4\baselineskip
+]{chapter}
+
+\renewcommand*{\chapterformat}{%
+  {\color{olympTeal}\sffamily\fontsize{10}{12}\selectfont\MakeUppercase{\chapapp}%
+  \enspace\fontsize{26}{26}\selectfont\bfseries\thechapter}%
+  \par\nobreak\vspace{2pt}%
+  {\color{olympNavy}\hrule height 1.2pt}\vspace{6pt}%
+}
+
+\renewcommand*{\chapterlineswithprefixformat}[3]{%
+  #2#3\par\nobreak\vspace{4pt}%
+  {\color{olympRule}\hrule height 0.5pt}%
+}
+
+\KOMAoptions{chapterprefix=true}
+
+% --- Captions ---
+\setkomafont{caption}{\small\color{olympSlate}}
+\setkomafont{captionlabel}{\sffamily\bfseries\small\color{olympNavy}}
+\setcapindent{0pt}
+
+% --- Table of Contents Styling ---
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+\DeclareTOCStyleEntry[
+  pagenumberwidth=2.4em
+]{tocline}{part}
+\DeclareTOCStyleEntry[
+  beforeskip=1.0em,
+  pagenumberwidth=2.4em,
+  entryformat=\sffamily\bfseries\color{olympNavy},
+  pagenumberformat=\sffamily\bfseries\color{olympNavy}
+]{tocline}{chapter}
+\DeclareTOCStyleEntry[
+  beforeskip=0.2em,
+  entryformat=\normalfont,
+  pagenumberformat=\normalfont\color{olympSlate}
+]{tocline}{section}
+
+% --- Index & Bibliography ---
+\usepackage{imakeidx}
+\makeindex[columns=2, title={Mathematical Index}, intoc, options=-s indexstyle.ist]
+
+\usepackage[
+  backend=biber,
+  style=numeric,
+  sorting=nyt,
+  maxbibnames=6,
+  giveninits=false
+]{biblatex}
+\addbibresource{bibliography.bib}
+
+% --- Hyperlinks (loaded near the end) ---
+\usepackage[
+  colorlinks=true,
+  linkcolor=olympNavy,
+  citecolor=olympTeal,
+  urlcolor=olympTeal,
+  bookmarksnumbered=true,
+  bookmarksopen=true,
+  pdfborder={0 0 0}
+]{hyperref}
+
+% --- Cleveref (MUST be loaded AFTER hyperref) ---
+\usepackage[capitalize,nameinlink,noabbrev]{cleveref}
+
+% --- Load project macros and environments ---
+\input{commands.tex}
+\input{environments.tex}

@@ -1,0 +1,59 @@
+% ============================================================================
+% hints/hints-ch15.tex — Three-tier progressive hints for Chapter 15
+% ============================================================================
+
+\section*{Chapter 15: Graph Theory and Convex Hulls}
+
+\subsection*{Tier 1 Hints (Direction)}
+\hintentry{1}{ch15-01}{15.1}{Apply the Handshaking Lemma (\cref{thm:handshaking}) to both parts.}
+\hintentry{1}{ch15-02}{15.2}{Apply \cref{thm:trees} to each of the $k$ connected components separately and sum.}
+\hintentry{1}{ch15-03}{15.3}{What are the possible degrees of vertices in an $n$-vertex simple graph? Can both $0$ and $n - 1$ appear together?}
+\hintentry{1}{ch15-04}{15.4}{Every vertex of $K_n$ has degree $n - 1$; apply \cref{thm:eulerian}.}
+\hintentry{1}{ch15-05}{15.5}{Pick any vertex $v$ of $K_6$. By Pigeonhole, at least $3$ of its $5$ incident edges share the same color!}
+\hintentry{1}{ch15-06}{15.6}{Suppose $G$ is disconnected with two non-empty parts of sizes $a$ and $n - a$ ($1 \le a \le n - 1$). Maximize the number of possible edges!}
+\hintentry{1}{ch15-07}{15.7}{If $G$ were acyclic (a forest with $k \ge 1$ components), how many edges could it have?}
+\hintentry{1}{ch15-08}{15.8}{Induct on $n$: insert the $n$-th vertex $v$ into a Hamiltonian path $v_1 \to v_2 \to \dots \to v_{n-1}$.}
+\hintentry{1}{ch15-09}{15.9}{Take any two vertices $u, v$. If they lie in different components of $G$, they are directly connected in $\overline{G}$!}
+\hintentry{1}{ch15-10}{15.10}{Pick an edge $uv \in E(G)$. Since $G$ is triangle-free, $\deg(u) + \deg(v) \le n$! Delete both $u$ and $v$ and apply induction to $G - \{u, v\}$.}
+\hintentry{1}{ch15-11}{15.11}{Walk around the boundary of the polygon and count color transitions (red $\leftrightarrow$ blue).}
+\hintentry{1}{ch15-12}{15.12}{Build a bipartite graph between the $13$ piles ($A$) and the $13$ ranks ($B$); check Hall's condition (\cref{thm:hall}).}
+\hintentry{1}{ch15-13}{15.13}{Count cherries $(v, \{u, w\})$ where $uv, vw \in E$. Since $G$ is $C_4$-free, each pair $\{u, w\}$ is the pair of endpoints of \emph{at most $1$} cherry!}
+\hintentry{1}{ch15-14}{15.14}{For (a), repeatedly delete any vertex of degree $\le d = m/n$; for (b), greedily embed any tree of size $\floor{d} + 2$ into a subgraph with minimum degree $\ge \floor{d} + 1$!}
+\hintentry{1}{ch15-15}{15.15}{By the Extremal Principle, take a longest simple path $P = v_1 v_2 \cdots v_k$ in $G$. Use Pigeonhole on the neighbors of $v_1$ and $v_k$ to close $P$ into a cycle!}
+\hintentry{1}{ch15-16}{15.16}{Induct on $r + s$. Delete the rightmost point of every maximal $(r - 1)$-cup! How many points can be deleted, and what happens to the remaining points?}
+
+\subsection*{Tier 2 Hints (Technique)}
+\hintentry{2}{ch15-01}{15.1}{For $9$ vertices of degree $5$, the sum is $45$ (odd!), impossible. For $(4,4,3,3,2,0)$, ignore the isolated vertex: can $5$ vertices have maximum degree $4$ and still include two degree-$4$ vertices adjacent to all others? Check the remaining degrees!}
+\hintentry{2}{ch15-02}{15.2}{If component $i$ has $n_i$ vertices, it is a tree so it has $n_i - 1$ edges. Sum over $i = 1, \dots, k$.}
+\hintentry{2}{ch15-03}{15.3}{Degrees lie in $\{0, 1, \dots, n - 1\}$, but $0$ (isolated) and $n - 1$ (universal) cannot coexist! So at most $n - 1$ distinct degrees exist for $n$ vertices.}
+\hintentry{2}{ch15-04}{15.4}{$K_n$ has $\binom{n}{2}$ edges and is connected for $n \ge 1$; all degrees are even iff $n - 1$ is even iff $n$ is odd.}
+\hintentry{2}{ch15-05}{15.5}{Say $va, vb, vc$ are all red. Look at the triangle $abc$: if any edge is red, it forms a red triangle with $v$; otherwise $abc$ is a blue triangle! For $K_5$, color a $5$-cycle red and its inner $5$-star blue.}
+\hintentry{2}{ch15-06}{15.6}{With parts of sizes $a$ and $n - a$, $\abs{E} \le \binom{a}{2} + \binom{n - a}{2} \le \binom{n - 1}{2}$ (prove the quadratic in $a$ peaks at $a = 1$ and $a = n - 1$!).}
+\hintentry{2}{ch15-07}{15.7}{A forest has at most $n - 1$ edges, contradicting $\abs{E} > n - 1$. If $\deg(v) \ge 2$ for all $v$, Handshaking gives $\abs{E} \ge n > n - 1$.}
+\hintentry{2}{ch15-08}{15.8}{If $v \to v_1$, prepend $v$. If $v_{n-1} \to v$, append $v$. Otherwise $v_1 \to v$ and $v \to v_{n-1}$, so there must be an index $i$ with $v_i \to v$ and $v \to v_{i+1}$—splice $v$ between them!}
+\hintentry{2}{ch15-09}{15.9}{If $u, v$ lie in the \emph{same} component of $G$, pick any vertex $w$ in a \emph{different} component of $G$: then $u - w - v$ is a path of length $2$ in $\overline{G}$!}
+\hintentry{2}{ch15-10}{15.10}{Deleting $u, v$ removes exactly $\deg(u) + \deg(v) - 1 \le n - 1$ edges! By induction, $\abs{E(G - \{u, v\})} \le \floor{(n - 2)^2 / 4}$.}
+\hintentry{2}{ch15-11}{15.11}{Every return to the starting vertex requires an \emph{even} number of color switches, and since both colors appear, the switch count is at least $2$.}
+\hintentry{2}{ch15-12}{15.12}{Any $k$ piles contain $4k$ cards total. Since each rank appears at most $4$ times in the whole deck, those $4k$ cards must contain at least $4k / 4 = k$ distinct ranks!}
+\hintentry{2}{ch15-13}{15.13}{$\sum_{v} \binom{\deg(v)}{2} \le \binom{n}{2}$. Expand to $\sum \deg(v)^2 - 2\abs{E} \le n(n-1)$ and apply Cauchy--Schwarz $\sum \deg(v)^2 \ge \frac{4\abs{E}^2}{n}$!}
+\hintentry{2}{ch15-14}{15.14}{Track the quantity $e(H) - d \cdot v(H)$ (initially $0$). If a vertex $v$ has $\deg_H(v) \le d$, deleting it keeps $e' - d v' \ge e - d v \ge 0$! For (b), induct on tree size by peeling a leaf.}
+\hintentry{2}{ch15-15}{15.15}{Look at indices $i \in \{1, \dots, k - 1\}$: let $S = \{i : v_1 v_{i+1} \in E\}$ and $T = \{i : v_i v_k \in E\}$. Then $\abs{S} + \abs{T} \ge \frac{n}{2} + \frac{n}{2} = n > k - 1$, so some $i \in S \cap T$ gives the cycle $v_1 v_{i+1} \cdots v_k v_i \cdots v_1$ of length $k$! Now prove $k = n$ by connectivity!}
+\hintentry{2}{ch15-16}{15.16}{Let $R$ be the set of rightmost points of all $(r - 1)$-cups, and let $L = S \setminus R$. Then $L$ contains no $(r - 1)$-cup; apply the inductive hypothesis to $L$ and $R$!}
+
+\subsection*{Tier 3 Hints (Key Insight)}
+\hintentry{3}{ch15-01}{15.1}{First: No ($45$ is odd). Second: Ignore vertex $0$; vertices $u_1, u_2$ (deg $4$) connect to all $4$ other active vertices, so after removing them the remaining $3$ vertices must have degrees $(1, 1, 0)$—sum $2$ (even), so YES, $(4,4,3,3,2,0)$ \emph{is} graphic (e.g., $K_5$ minus two disjoint edges, plus an isolated vertex)!}
+\hintentry{3}{ch15-02}{15.2}{$\sum_{i=1}^k (n_i - 1) = n - k$.}
+\hintentry{3}{ch15-03}{15.3}{By Pigeonhole, two vertices share the same degree.}
+\hintentry{3}{ch15-04}{15.4}{$\abs{E(K_n)} = \binom{n}{2} = \frac{n(n-1)}{2}$; Eulerian circuit iff $n \ge 3$ is odd.}
+\hintentry{3}{ch15-05}{15.5}{Either $v$ completes a red triangle, or $abc$ is a blue triangle.}
+\hintentry{3}{ch15-06}{15.6}{$\binom{a}{2} + \binom{n-a}{2} - \binom{n-1}{2} = (a - 1)(a - (n - 1)) \le 0$ for $1 \le a \le n - 1$, contradicting $\abs{E} > \binom{n-1}{2}$.}
+\hintentry{3}{ch15-07}{15.7}{Every cycle in a simple graph has length $\ge 3$.}
+\hintentry{3}{ch15-08}{15.8}{Consider the sequence of edge directions between $v$ and $v_1, \dots, v_{n-1}$; it starts with $\leftarrow$ and ends with $\to$, so it must switch from $\leftarrow$ to $\to$ at some adjacent pair $(v_i, v_{i+1})$.}
+\hintentry{3}{ch15-09}{15.9}{Every pair of vertices in $\overline{G}$ is at distance $1$ or $2$, so $\overline{G}$ is connected.}
+\hintentry{3}{ch15-10}{15.10}{$\floor{(n-2)^2/4} + (n - 1) = \floor{(n^2 - 4n + 4 + 4n - 4)/4} = \floor{n^2/4}$!}
+\hintentry{3}{ch15-11}{15.11}{Walk from a red vertex back to it: each red$\to$blue switch must eventually be matched by a blue$\to$red switch, so the count is positive and even (hence $\ge 2$).}
+\hintentry{3}{ch15-12}{15.12}{$\abs{N(S)} \ge \abs{S}$ for every $S \subseteq A$; apply \cref{thm:hall}.}
+\hintentry{3}{ch15-13}{15.13}{$\frac{4m^2}{n} - 2m \le n^2 - n \implies 4m^2 - 2nm - n^2(n - 1) \le 0$. By quadratic formula, $m \le \frac{2n + \sqrt{4n^2 + 16n^2(n-1)}}{8} = \frac{n}{4}\bigl(1 + \sqrt{4n - 3}\bigr)$!}
+\hintentry{3}{ch15-14}{15.14}{(a) Deleting vertices of degree $\le d$ can never reach $v = 1$ (since $0 - d \cdot 1 = -d < 0$), so it halts at a non-empty subgraph $H$ with $\delta(H) > d$, i.e., $\delta(H) \ge \floor{d} + 1$. (b) Any tree $T$ on $t \le \floor{d} + 2$ vertices embeds in $H$: peel a leaf $u$ attached to $w$, embed $T - u$ into $H$ (uses $\le \floor{d}$ vertices besides $w$), and pick an unused neighbor of $w$ (possible since $\deg_H(w) \ge \floor{d} + 1$)!}
+\hintentry{3}{ch15-15}{15.15}{Once we have a $k$-cycle $C$: if $k < n$, by connectivity (since $\delta \ge n/2 > (n-1)/2$, $G$ is connected!) some vertex $w \notin C$ connects to a vertex on $C$, letting us open $C$ into a path of length $k + 1$—contradicting maximality of $P$! Thus $k = n$.}
+\hintentry{3}{ch15-16}{15.16}{Delete the set $R$ of rightmost points of all $(r - 1)$-cups, leaving $L = S \setminus R$. Then $L$ has no $(r - 1)$-cup (else its rightmost point would have been in $R$!). If $\abs{L} > \binom{r+s-5}{r-3}$, by induction $L$ has an $s$-cap (done!). Otherwise $\abs{R} > \binom{r+s-5}{r-2}$; if $R$ has an $(s - 1)$-cap $q_1 \cdots q_{s-1}$ and $p_1 \cdots p_{r-2} q_1$ is an $(r - 1)$-cup ending at $q_1$, compare slopes of $p_{r-2} q_1$ and $q_1 q_2$: one side extends the cup to length $r$, the other extends the cap to length $s$!}

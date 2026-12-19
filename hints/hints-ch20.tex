@@ -1,0 +1,53 @@
+% ============================================================================
+% hints/hints-ch20.tex — Three-tier progressive hints for Chapter 20
+% ============================================================================
+
+\section*{Chapter 20: Projective Geometry and Conics}
+
+\subsection*{Tier 1 Hints (Direction)}
+\hintentry{1}{ch20-01}{20.1}{Plug signed lengths directly into $(A, B; C, D) = \frac{(C-A)(D-B)}{(B-C)(A-D)}$.}
+\hintentry{1}{ch20-02}{20.2}{Read off $a = 5, b = 3$, then compute $c = \sqrt{a^2 - b^2}$ and $e = c/a$.}
+\hintentry{1}{ch20-03}{20.3}{Compute the cross-ratio $(A, C; B, D)_\omega$ using the ratio of sines from vertex $A$ (or $C$) and the Law of Sines!}
+\hintentry{1}{ch20-04}{20.4}{Let $Q_1, Q_2$ be the poles of $\ell_1, \ell_2$. Since $P \in \ell_1$ and $P \in \ell_2$, apply La Hire's Theorem twice!}
+\hintentry{1}{ch20-05}{20.5}{Since $AD, BE, CF$ concur at the Gergonne point, apply the complete-quadrilateral harmonic rule!}
+\hintentry{1}{ch20-06}{20.6}{Apply the trigonometric cross-ratio formula $R(P, Q; C, D) = -1$ with $\dang CRD = 90^\circ$.}
+\hintentry{1}{ch20-07}{20.7}{Apply degenerate Pascal (\cref{thm:pascal}) to the cyclic hexagon $A A B C C D$!}
+\hintentry{1}{ch20-08}{20.8}{Compute the polar of $M = EF \cap BC$ with respect to the incircle $\omega(I, r)$!}
+\hintentry{1}{ch20-09}{20.9}{Reflect the focus $F$ across the tangent $t$: by \cref{thm:conic-optical}(3), it lands on the directrix $\ell$!}
+\hintentry{1}{ch20-10}{20.10}{Let $X = EF \cap BC$, and apply the complete-quadrilateral harmonic rule $(B, C; D, X) = -1$. Now inspect the polar of $X$ with respect to $\omega$!}
+\hintentry{1}{ch20-11}{20.11}{Compare the circle cross-ratios using the chords $CD, EF$ and their intersections with $AB$ (or apply Desargues's Involution Theorem to $CDFE$ and line $AB$).}
+\hintentry{1}{ch20-12}{20.12}{Apply Brianchon's Theorem to the degenerate circumscribed hexagon $A A B B C C$ (whose sides are the tangents at $A, B, C$)!}
+\hintentry{1}{ch20-13}{20.13}{Let $X = EF \cap BC$, and let $Q$ be the second intersection of line $AD$ with $\omega$. Use the polar of $X$ (line $AD$) and reflect across $I$, or project from $D$ onto line $BC$!}
+\hintentry{1}{ch20-14}{20.14}{Put $A = (t_1, 1/t_1)$, $B = (t_2, 1/t_2)$, $C = (t_3, 1/t_3)$ and explicitly verify that $H = \bigl(-\frac{1}{t_1 t_2 t_3},\; -t_1 t_2 t_3\bigr)$ satisfies $AH \perp BC$, $BH \perp CA$, and $CH \perp AB$!}
+
+\subsection*{Tier 2 Hints (Technique)}
+\hintentry{2}{ch20-01}{20.1}{$\frac{(4 - 0)(12 - 6)}{(6 - 4)(0 - 12)} = \frac{4 \cdot 6}{2 \cdot (-12)} = \frac{24}{-24} = -1$. For $(A, B; 3, \infty)$: $-\frac{3 - 0}{6 - 3} = -1$.}
+\hintentry{2}{ch20-02}{20.2}{$c = \sqrt{25 - 9} = 4$, so foci are $(\pm 4, 0)$, eccentricity $e = \frac{4}{5}$, and $PF_1 + PF_2 = 2a = 10$.}
+\hintentry{2}{ch20-03}{20.3}{Pick a point $P \in \omega$: $(A, C; B, D)_\omega = \frac{\sin\angle APB \cdot \sin\angle CPD}{\sin\angle BPC \cdot \sin\angle DPA} = -\frac{AB \cdot CD}{BC \cdot DA}$ (by the Law of Sines on $\omega$!). Setting this equal to $-1$ gives $AB \cdot CD = BC \cdot DA$.}
+\hintentry{2}{ch20-04}{20.4}{By La Hire, $P \in \ell_1 \implies Q_1 \in \ell_P$ and $P \in \ell_2 \implies Q_2 \in \ell_P$, so the polar of $P$ is the unique line $Q_1 Q_2$!}
+\hintentry{2}{ch20-05}{20.5}{Since $AD, BE, CF$ concur (Gergonne point, Example~17.3), line $EF$ meets $BC$ at the harmonic conjugate $X$ of $D$ with respect to $B, C$.}
+\hintentry{2}{ch20-06}{20.6}{Use $\sin\dang CRD = 1$, $\sin\dang DRP = \cos\dang CRP$, and $\sin\dang QRD = \cos\dang CRQ$ to reduce $R(P, Q; C, D) = -1$ to $\tan\dang PRC = \tan\dang CRQ$!}
+\hintentry{2}{ch20-07}{20.7}{Opposite sides of $AABCCD$: $AA \cap CC = T$, $AB \cap CD = P$, and $BC \cap DA = Q$! (And $ABBCDD$ gives $S, P, Q$ collinear!)}
+\hintentry{2}{ch20-08}{20.8}{Note $M \in EF$ (polar of $A$) $\implies A \in \ell_M$ (La Hire!). And $M \in BC$ (polar of $D$) $\implies D \in \ell_M$ (La Hire!). Thus the polar of $M$ is line $AD$!}
+\hintentry{2}{ch20-09}{20.9}{The reflection $F'$ of $F$ across $t$ lies on the directrix $x = -p$; the midpoint $H$ of $F(p, 0)$ and $F'(-p, y_0)$ has $x$-coordinate $\frac{p + (-p)}{2} = 0$—the tangent at the vertex!}
+\hintentry{2}{ch20-10}{20.10}{Since $X$ lies on $EF$ (polar of $A$) and $BC$ (polar of $D$), by La Hire the polar of $X$ is line $AD$, which meets $\omega$ at $D$ and $K$! Hence $(X, EF\cap AD; E, F)$ and on $\omega$, $(D, K; E, F)_\omega = -1$!}
+\hintentry{2}{ch20-11}{20.11}{Apply \emph{Desargues's Involution Theorem} to the complete quadrilateral $CDFE$ and line $AB$, or prove $(A, X; M, B) = (B, Y; M, A)$ via Steiner's/reflection symmetry across $OM$!}
+\hintentry{2}{ch20-12}{20.12}{The $6$ sides of the degenerate hexagon are the tangents at $A, B, C$ (forming $T_C A T_B C T_A B$); its three main diagonals are $AT_A, BT_B, CT_C$.}
+\hintentry{2}{ch20-13}{20.13}{Let $R$ be the intersection of line $EF$ with the line through $A$ parallel to $BC$, and determine the polar of $P$ and the polar of $R$ with respect to $\omega(I, r)$!}
+\hintentry{2}{ch20-14}{20.14}{Check slope of $AH$: $\frac{-t_1 t_2 t_3 - 1/t_1}{-1/(t_1 t_2 t_3) - t_1} = \frac{t_1 t_2 t_3 (t_1^2 t_2 t_3 + 1)}{t_1(1 + t_1^2 t_2 t_3)} = t_2 t_3$! Now check slope of $BC$!}
+
+\subsection*{Tier 3 Hints (Key Insight)}
+\hintentry{3}{ch20-01}{20.1}{$(A, B; C, D) = -1$ and $(A, B; 3, \infty) = -1$.}
+\hintentry{3}{ch20-02}{20.2}{Foci $(\pm 4, 0)$, $e = \frac{4}{5}$, $PF_1 + PF_2 = 10$.}
+\hintentry{3}{ch20-03}{20.3}{Using $AB = 2R\sin\angle APB$, etc., $(A, C; B, D)_\omega = -\frac{AB \cdot CD}{BC \cdot DA} = -1 \implies AB \cdot CD = BC \cdot DA$.}
+\hintentry{3}{ch20-04}{20.4}{The line joining the poles of $\ell_1$ and $\ell_2$ passes through both $Q_1$ and $Q_2$, so it is the polar of $P$.}
+\hintentry{3}{ch20-05}{20.5}{Follows immediately from the complete-quadrilateral harmonic rule (§20.2, rule~4).}
+\hintentry{3}{ch20-06}{20.6}{$\tan\dang PRC = \tan\dang CRQ$ means $\dang PRC = \dang CRQ$ (mod $180^\circ$), so $RC$ bisects $\angle PRQ$.}
+\hintentry{3}{ch20-07}{20.7}{By Pascal, $P, Q, T$ are collinear (and likewise $P, Q, S$ are collinear—so all four points $P, Q, T, S$ lie on one line, the polar of $R = AC \cap BD$!).}
+\hintentry{3}{ch20-08}{20.8}{Since the polar of $M$ with respect to $\omega(I, r)$ is line $AD$, by definition of polar we immediately have $IM \perp AD$!}
+\hintentry{3}{ch20-09}{20.9}{Hence $H$ lies on the $y$-axis ($x = 0$), which is the tangent at the vertex $(0, 0)$.}
+\hintentry{3}{ch20-10}{20.10}{Since $X = EF \cap BC$ has polar $AD = DK$, the tangents to $\omega$ at $D$ and $K$ meet at $X$ (on $EF$!), and $(D, K; E, F)_\omega = -1$ by the harmonic polar property!}
+\hintentry{3}{ch20-11}{20.11}{The opposite-side pairs $(CD, EF)$, $(CE, DF)$ and the circumcircle $\omega$ induce an involution on line $AB$ pairing $(M, M)$ (fixed!), $(X, Y)$, and $(A, B)$. Since $M$ is the midpoint of $AB$, $\infty$ is also fixed—so the involution is reflection across $M$, giving $MX = MY$!}
+\hintentry{3}{ch20-12}{20.12}{By Brianchon's Theorem on the degenerate circumscribed hexagon $T_C A T_B C T_A B$, its three main diagonals $AT_A, BT_B, CT_C$ concur!}
+\hintentry{3}{ch20-13}{20.13}{Since $P \in EF = \ell_A$ and $P \in DI = \ell_{P_\infty}$ (the point at infinity on $BC$), La Hire gives $\ell_P = AP_\infty = AR$. Applying La Hire to $R \in \ell_P$ and $R \in \ell_A$ gives $\ell_R = AP$; since $P \in \ell_R$, the harmonic polar property on secant $EF$ gives $(E, F; P, R) = -1$. Projecting from $A$ onto $BC$ yields $(B, C; AP \cap BC, P_\infty) = -1$, proving $AP \cap BC = M$!}
+\hintentry{3}{ch20-14}{20.14}{Slope of $BC$ is $\frac{1/t_3 - 1/t_2}{t_3 - t_2} = -\frac{1}{t_2 t_3}$. Multiplying by slope of $AH$ ($t_2 t_3$) gives $-1$, so $AH \perp BC$! By symmetry $BH \perp CA$ and $CH \perp AB$, so $H = \bigl(-\frac{1}{t_1 t_2 t_3}, -t_1 t_2 t_3\bigr)$ lies on $xy = 1$!}

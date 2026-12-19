@@ -1,0 +1,48 @@
+% ============================================================================
+% figures/ch18/unit-circle-complex.tex — Unit circle complex bash reference
+% ============================================================================
+\begin{tikzpicture}[scale=1.95]
+  % Axes
+  \draw[-{Latex[length=4pt]}, olympSlate, line width=0.5pt] (-1.35, 0) -- (1.42, 0)
+    node[right, font=\scriptsize, text=olympSlate] {$\operatorname{Re}$};
+  \draw[-{Latex[length=4pt]}, olympSlate, line width=0.5pt] (0, -1.28) -- (0, 1.35)
+    node[above, font=\scriptsize, text=olympSlate] {$\operatorname{Im}$};
+
+  \tkzDefPoint(0, 0){O}
+  \tkzDefPoint(1, 0){U}
+  \tkzDefPoint(108:1){A}
+  \tkzDefPoint(212:1){B}
+  \tkzDefPoint(342:1){C}
+
+  % Derived points: H = a+b+c, altitude foot D, midpoint M of BC
+  \tkzDefTriangleCenter[ortho](A,B,C) \tkzGetPoint{H}
+  \tkzDefPointBy[projection=onto B--C](A) \tkzGetPoint{D}
+  \tkzDefMidPoint(B,C) \tkzGetPoint{M}
+
+  % Unit circle
+  \tkzDrawCircle[draw=olympNavy, line width=0.8pt](O,U)
+
+  % Triangle ABC
+  \tkzDrawPolygon[draw=olympNavy, line width=0.95pt](A,B,C)
+
+  % Altitude AD and perpendicular OM
+  \tkzDrawSegment[draw=olympBurgundy, line width=0.7pt, densely dashed](A,D)
+  \tkzDrawSegment[draw=olympTeal, line width=0.7pt, densely dashed](O,M)
+  \tkzMarkRightAngle[size=0.09, draw=olympBurgundy, line width=0.55pt](A,D,C)
+  \tkzMarkRightAngle[size=0.09, draw=olympTeal, line width=0.55pt](O,M,C)
+
+  % Points
+  \tkzDrawPoints[size=2.8, fill=olympNavy, draw=white, line width=0.45pt](A,B,C)
+  \tkzDrawPoint[size=2.6, fill=olympSlate, draw=white, line width=0.45pt](O)
+  \tkzDrawPoint[size=2.8, fill=olympBurgundy, draw=white, line width=0.45pt](H)
+  \tkzDrawPoints[size=2.3, fill=olympTeal, draw=white, line width=0.4pt](D,M)
+
+  % Labels
+  \node[above left=2pt, font=\footnotesize, text=olympNavy] at (A) {$a$};
+  \node[below left=2pt, font=\footnotesize, text=olympNavy] at (B) {$b$};
+  \node[below right=2pt, font=\footnotesize, text=olympNavy] at (C) {$c$};
+  \node[below right=2pt, font=\scriptsize, text=olympSlate, fill=white, inner sep=0.6pt] at (O) {$O=0$};
+  \node[above left=2pt, font=\scriptsize, text=olympBurgundy, fill=white, inner sep=0.8pt] at (H) {$H=a+b+c$};
+  \node[below left=1pt, font=\scriptsize, text=olympTeal] at (D) {$d$};
+  \node[below right=1pt, font=\scriptsize, text=olympTeal] at (M) {$m$};
+\end{tikzpicture}

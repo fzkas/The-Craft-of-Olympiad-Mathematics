@@ -1,0 +1,488 @@
+% ============================================================================
+% chapters/algebra/ch10-foundational-inequalities.tex
+% Part III, Chapter 10 — Covers Syllabus A1 (✔), A8 (✔) + Rearrangement/Chebyshev
+% ============================================================================
+
+\chapter{Foundational Inequalities}
+\label{ch:found-ineq}
+
+\begin{chapterintro}
+  \noindent{\sffamily\bfseries\small\color{olympNavy}MOTIVATION.}\enspace
+  Inequalities are the art of controlled loss: replacing an awkward expression by a simpler one without losing too much sharpness. Every Olympiad inequality proof begins with the same two compass points—\emph{equality cases} and \emph{homogeneity}—and builds upward from a remarkably small set of core engines: squares are non-negative, AM--GM, Cauchy--Schwarz (and Titu's Lemma), Rearrangement/Chebyshev, and smart variable substitutions.
+
+  \medskip
+  \noindent{\sffamily\bfseries\small\color{olympNavy}LEARNING OBJECTIVES.}\enspace
+  After studying this chapter, you will be able to:
+  \begin{enumerate}[leftmargin=1.8em, itemsep=1pt, topsep=3pt]
+    \item Check equality cases, homogenize, and normalize inequalities before choosing a tool.
+    \item Prove and apply AM--GM and the full mean chain $\mathrm{QM} \ge \mathrm{AM} \ge \mathrm{GM} \ge \mathrm{HM}$.
+    \item Apply Cauchy--Schwarz and Titu's Lemma (Engel form) with properly tuned coefficients.
+    \item Use Rearrangement and Chebyshev's inequalities on similarly/oppositely sorted tuples.
+    \item Deploy Ravi's triangle substitution, ratio substitution for $abc = 1$, and trigonometric substitutions.
+  \end{enumerate}
+
+  \medskip
+  \noindent{\sffamily\bfseries\small\color{olympNavy}PREREQUISITES.}\enspace
+  Chapter~7 ($\cyc$/$\sym$ notation, trigonometric identities) and basic algebraic manipulation.
+
+  \medskip
+  \noindent{\sffamily\bfseries\small\color{olympNavy}MOTIVATING PROBLEM.}\enspace
+  For any positive real numbers $a, b, c$, prove \emph{Nesbitt's Inequality}:
+  \[
+    \frac{a}{b + c} + \frac{b}{c + a} + \frac{c}{a + b} \ge \frac{3}{2}.
+  \]
+  (Solved three different ways in \cref{exmp:ch10-nesbitt}.)
+\end{chapterintro}
+
+% ============================================================================
+\section{Squares, Equality Cases, Homogeneity, and Normalization \texorpdfstring{\reqtag}{[Required]}}
+\label{sec:ineq-foundations}
+
+The mother of all algebraic inequalities is the \term{trivial inequality}:
+\[
+  x^2 \ge 0 \qquad \text{for all } x \in \R,
+\]
+with equality if and only if $x = 0$. More generally, writing an inequality as a sum of non-negative squares (\term{SOS}) settles both truth and equality cases simultaneously.
+
+Before writing a single step of an inequality proof, perform three diagnostics:
+\begin{enumerate}[leftmargin=1.8em, itemsep=2pt]
+  \item \textbf{Locate the equality case(s).} Plug in $a = b = c$, boundary values like $(1, 1, 0)$ or $(1, 0, 0)$, and check whether equality holds. Every single step of your proof must preserve equality at that point!
+  \item \textbf{Check homogeneity.} An inequality is \term{homogeneous} if multiplying all variables by any $t > 0$ multiplies both sides by the same power $t^d$. A homogeneous inequality is \emph{scale-invariant}, so you are free to \term{normalize} by imposing any convenient constraint such as $a + b + c = 1$, $a + b + c = 3$, or $abc = 1$.
+  \item \textbf{Homogenize if needed.} Conversely, if a problem gives a constraint such as $a + b + c = 1$ or $abc = 1$, multiplying terms by appropriate powers of $a + b + c$ or $(abc)^{1/3}$ often removes the constraint entirely and exposes symmetry.
+\end{enumerate}
+
+% ============================================================================
+\section{AM--GM and the Mean Chain \texorpdfstring{\reqtag}{[Required]}}
+\label{sec:am-gm}
+
+\begin{theorem}[AM--GM Inequality]
+  \label{thm:am-gm}
+  For any integer $n \ge 1$ and non-negative real numbers $x_1, x_2, \dots, x_n \ge 0$,
+  \[
+    \frac{x_1 + x_2 + \dots + x_n}{n} \ge \sqrt[n]{x_1 x_2 \cdots x_n},
+  \]
+  with equality if and only if $x_1 = x_2 = \dots = x_n$.
+\end{theorem}
+
+\begin{proof}
+  We use \term{Cauchy's forward--backward induction}.
+
+  \emph{Base ($n = 2$):} $(\sqrt{x_1} - \sqrt{x_2})^2 \ge 0 \iff \frac{x_1 + x_2}{2} \ge \sqrt{x_1 x_2}$, with equality iff $x_1 = x_2$. (And $n = 1$ is trivial.)
+
+  \emph{Forward step ($n \implies 2n$):} Assume AM--GM holds for $n$ variables. Given $x_1, \dots, x_{2n} \ge 0$, pair them up and apply the $n$-variable case twice, followed by the $2$-variable case:
+  \[
+    \frac{x_1 + \dots + x_{2n}}{2n}
+    = \frac{1}{2}\!\left(\frac{x_1 + \dots + x_n}{n} + \frac{x_{n+1} + \dots + x_{2n}}{n}\right)
+    \ge \frac{\sqrt[n]{x_1\cdots x_n} + \sqrt[n]{x_{n+1}\cdots x_{2n}}}{2}
+    \ge \sqrt[2n]{x_1\cdots x_{2n}}.
+  \]
+  Equality holds iff $x_1 = \dots = x_n$, $x_{n+1} = \dots = x_{2n}$, and their two geometric means are equal—i.e., $x_1 = \dots = x_{2n}$. By induction, AM--GM holds for every power of two $n = 2^k$.
+
+  \emph{Backward step ($n \implies n - 1$):} Assume AM--GM holds for $n \ge 2$ variables. Given $x_1, \dots, x_{n-1} \ge 0$, let $A = \frac{x_1 + \dots + x_{n-1}}{n - 1}$, and apply the $n$-variable inequality to $(x_1, \dots, x_{n-1}, A)$:
+  \[
+    \frac{x_1 + \dots + x_{n-1} + A}{n} \ge \sqrt[n]{x_1 \cdots x_{n-1} A}.
+  \]
+  Observe that the left-hand side simplifies to $\frac{(n-1)A + A}{n} = A$! Raising both sides to the $n$-th power yields $A^n \ge x_1 \cdots x_{n-1} A$. If $A = 0$, all $x_i = 0$ and equality holds trivially. If $A > 0$, dividing by $A$ and taking the $(n-1)$-st root yields
+  \[
+    A \ge \sqrt[n-1]{x_1 \cdots x_{n-1}},
+  \]
+  with equality iff $x_1 = \dots = x_{n-1} = A$, i.e., $x_1 = \dots = x_{n-1}$. Since every integer $m \ge 1$ lies below some power of two $2^k$, stepping backwards from $2^k$ to $m$ proves AM--GM for all $m \in \N$.
+\end{proof}
+
+\begin{corollary}[QM--AM--GM--HM Mean Chain]
+  \label{cor:mean-chain}
+  For any positive real numbers $x_1, x_2, \dots, x_n > 0$,
+  \[
+    \underbrace{\sqrt{\frac{x_1^2 + \dots + x_n^2}{n}}}_{\mathrm{QM}}
+    \;\ge\;
+    \underbrace{\frac{x_1 + \dots + x_n}{n}}_{\mathrm{AM}}
+    \;\ge\;
+    \underbrace{\sqrt[n]{x_1 \cdots x_n}}_{\mathrm{GM}}
+    \;\ge\;
+    \underbrace{\frac{n}{\frac{1}{x_1} + \dots + \frac{1}{x_n}}}_{\mathrm{HM}},
+  \]
+  with equality in any step if and only if $x_1 = x_2 = \dots = x_n$.
+\end{corollary}
+
+\begin{proof}
+  $\mathrm{AM} \ge \mathrm{GM}$ is \cref{thm:am-gm}. Applying $\mathrm{AM} \ge \mathrm{GM}$ to $1/x_1, \dots, 1/x_n$ and taking reciprocals gives $\mathrm{GM} \ge \mathrm{HM}$. Finally, $\mathrm{QM}^2 - \mathrm{AM}^2 = \frac{1}{n^2}\sum_{1 \le i < j \le n} (x_i - x_j)^2 \ge 0$ (easily verified by expanding both sides), with equality iff all $x_i$ are equal.
+\end{proof}
+
+\noindent\textbf{Warning:} Every variable inside AM--GM must be \emph{non-negative}! You cannot apply AM--GM to negative numbers.
+
+% ============================================================================
+\section{Cauchy--Schwarz and Titu's Lemma \texorpdfstring{\reqtag}{[Required]}}
+\label{sec:cauchy-schwarz}
+
+\begin{theorem}[Cauchy--Schwarz Inequality]
+  \label{thm:cauchy-schwarz}
+  For any real numbers $a_1, \dots, a_n$ and $b_1, \dots, b_n$,
+  \[
+    \bigl(a_1^2 + a_2^2 + \dots + a_n^2\bigr)\bigl(b_1^2 + b_2^2 + \dots + b_n^2\bigr)
+    \ge \bigl(a_1 b_1 + a_2 b_2 + \dots + a_n b_n\bigr)^2,
+  \]
+  with equality if and only if the vectors $(a_1, \dots, a_n)$ and $(b_1, \dots, b_n)$ are proportional (i.e., either all $b_i = 0$, or there exists $\lambda \in \R$ with $a_i = \lambda b_i$ for all $i$).
+\end{theorem}
+
+\begin{proof}
+  We give Lagrange's direct algebraic identity proof:
+  \[
+    \left(\sum_{i=1}^n a_i^2\right)\!\left(\sum_{j=1}^n b_j^2\right) - \left(\sum_{i=1}^n a_i b_i\right)^2
+    = \sum_{1 \le i < j \le n} (a_i b_j - a_j b_i)^2 \ge 0.
+  \]
+  (To check this identity: the diagonal terms $a_i^2 b_i^2$ cancel on both sides, and each cross-pair $(i < j)$ contributes $a_i^2 b_j^2 + a_j^2 b_i^2 - 2a_i a_j b_i b_j = (a_i b_j - a_j b_i)^2$.) Equality holds iff $a_i b_j = a_j b_i$ for all $i, j$, which is precisely proportionality.
+\end{proof}
+
+\begin{corollary}[Titu's Lemma / Engel Form]
+  \label{cor:titu}
+  For any real numbers $x_1, \dots, x_n$ and \emph{positive} real numbers $y_1, \dots, y_n > 0$,
+  \[
+    \frac{x_1^2}{y_1} + \frac{x_2^2}{y_2} + \dots + \frac{x_n^2}{y_n}
+    \ge \frac{(x_1 + x_2 + \dots + x_n)^2}{y_1 + y_2 + \dots + y_n},
+  \]
+  with equality if and only if $\frac{x_1}{y_1} = \frac{x_2}{y_2} = \dots = \frac{x_n}{y_n}$.
+\end{corollary}
+
+\begin{proof}
+  Apply \cref{thm:cauchy-schwarz} with $a_i = x_i / \sqrt{y_i}$ and $b_i = \sqrt{y_i}$, then divide both sides by $\sum y_i > 0$. Equality holds iff $a_i / b_i = x_i / y_i$ is constant.
+\end{proof}
+
+% ============================================================================
+\section{Rearrangement and Chebyshev's Inequalities \texorpdfstring{\reqtag}{[Required]}}
+\label{sec:rearrangement-chebyshev}
+
+\begin{theorem}[Rearrangement Inequality]
+  \label{thm:rearrangement}
+  Let $a_1 \le a_2 \le \dots \le a_n$ and $b_1 \le b_2 \le \dots \le b_n$ be real numbers. For any permutation $\pi$ of $\{1, 2, \dots, n\}$,
+  \[
+    \underbrace{a_1 b_n + a_2 b_{n-1} + \dots + a_n b_1}_{\text{oppositely sorted}}
+    \;\le\;
+    \sum_{i=1}^n a_i b_{\pi(i)}
+    \;\le\;
+    \underbrace{a_1 b_1 + a_2 b_2 + \dots + a_n b_n}_{\text{similarly sorted}}.
+  \]
+\end{theorem}
+
+\begin{proof}
+  Let $\pi$ be a permutation maximizing $S(\pi) = \sum_{i=1}^n a_i b_{\pi(i)}$ (exists since there are finitely many permutations $n!$). Suppose $\pi$ is not sorted in the same order as $b$: then there exist indices $i < j$ such that $b_{\pi(i)} > b_{\pi(j)}$. Swapping $\pi(i)$ and $\pi(j)$ produces a new permutation $\pi'$ with change
+  \[
+    S(\pi') - S(\pi) = \bigl(a_i b_{\pi(j)} + a_j b_{\pi(i)}\bigr) - \bigl(a_i b_{\pi(i)} + a_j b_{\pi(j)}\bigr)
+    = (a_j - a_i)\bigl(b_{\pi(i)} - b_{\pi(j)}\bigr) \ge 0.
+  \]
+  If $a_i < a_j$, this is strictly positive, contradicting maximality. (If $a_i = a_j$, swapping leaves $S$ unchanged.) Repeating such swaps eliminates all inversions without decreasing $S$, showing $S(\pi) \le \sum_{i=1}^n a_i b_i$. Applying the upper bound to $(a_1, \dots, a_n)$ and $(-b_n, \dots, -b_1)$ immediately gives the lower bound.
+\end{proof}
+
+\begin{corollary}[Chebyshev's Inequality]
+  \label{cor:chebyshev}
+  If $a_1 \le a_2 \le \dots \le a_n$ and $b_1 \le b_2 \le \dots \le b_n$, then
+  \[
+    \frac{1}{n}\sum_{i=1}^n a_i b_i \ge \left(\frac{1}{n}\sum_{i=1}^n a_i\right)\!\left(\frac{1}{n}\sum_{i=1}^n b_i\right) \ge \frac{1}{n}\sum_{i=1}^n a_i b_{n+1-i}.
+  \]
+\end{corollary}
+
+\begin{proof}
+  By \cref{thm:rearrangement}, for each cyclic shift $k \in \{0, 1, \dots, n - 1\}$ we have $\sum_{i=1}^n a_i b_i \ge \sum_{i=1}^n a_i b_{i+k}$ (indices mod $n$). Summing over all $n$ shifts gives $n\sum a_i b_i \ge \bigl(\sum a_i\bigr)\bigl(\sum b_i\bigr)$; divide by $n^2$. The right-hand inequality follows identically from the lower bound of \cref{thm:rearrangement}.
+\end{proof}
+
+% ============================================================================
+\section{Standard Olympiad Substitutions}
+\label{sec:ineq-subs}
+
+Three substitutions remove awkward constraints instantly:
+\begin{itemize}[leftmargin=1.6em, itemsep=2.5pt]
+  \item \textbf{Ravi substitution (for triangle sides $a, b, c$):} Whenever $a, b, c$ satisfy the triangle inequalities $b + c > a$, $c + a > b$, $a + b > c$, set
+  \[
+    a = y + z, \qquad b = z + x, \qquad c = x + y
+  \]
+  (equivalently $x = \frac{b+c-a}{2}, y = \frac{c+a-b}{2}, z = \frac{a+b-c}{2}$). This transforms the coupled triangle condition into three \emph{unconstrained} positive reals $x, y, z > 0$!
+  \item \textbf{Ratio substitution (for $abc = 1$):} Whenever $a, b, c > 0$ satisfy $abc = 1$, set
+  \[
+    a = \frac{x}{y}, \qquad b = \frac{y}{z}, \qquad c = \frac{z}{x} \qquad (x, y, z > 0).
+  \]
+  This removes $abc = 1$ completely and turns the problem into a homogeneous inequality in $x, y, z$! (Similarly, $a = \frac{x^k}{y^k}$ or $a = \frac{1}{x}$ with $xyz = 1$ can match fractional powers or denominators.)
+  \item \textbf{Trigonometric substitutions:} For $x^2 + y^2 = 1$, try $(x, y) = (\cos\theta, \sin\theta)$; for $xy + yz + zx = 1$ ($x, y, z > 0$), try $x = \tan\frac{A}{2}, y = \tan\frac{B}{2}, z = \tan\frac{C}{2}$ in an acute/arbitrary triangle $A + B + C = \pi$!
+\end{itemize}
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \renewcommand{\arraystretch}{1.3}
+  \begin{tabular}{@{}p{0.35\textwidth}p{0.61\textwidth}@{}}
+    \toprule
+    \textbf{Feature in the Inequality} & \textbf{First Move to Try} \\
+    \midrule
+    Sum of fractions $\sum \frac{f_i^2}{g_i}$ with $g_i > 0$ & \textbf{Titu's Lemma} (\cref{cor:titu}); multiply top/bottom to create squares! \\
+    Lower bound on sum, product fixed & \textbf{AM--GM} (\cref{thm:am-gm}); split terms so equality holds everywhere. \\
+    Symmetric inequality with fixed order & WLOG $a \ge b \ge c$, then \textbf{Rearrangement} or \textbf{Chebyshev}. \\
+    Constraint $abc = 1$ & Set $a = x/y, b = y/z, c = z/x$ (or $a = 1/x, \dots$). \\
+    $a, b, c$ are triangle side lengths & \textbf{Ravi substitution:} $a = y+z, b = z+x, c = x+y$ ($x, y, z > 0$). \\
+    Square roots summing to a bound & \textbf{Cauchy--Schwarz} to merge radicals, or AM--GM to drop them. \\
+    \bottomrule
+  \end{tabular}
+  \caption{Recognition guide for foundational inequalities.}
+  \label{tab:ch10-strategy}
+\end{table}
+
+% ============================================================================
+\section{Worked Examples}
+\label{sec:ch10-examples}
+
+\begin{workedexample}[label=exmp:ch10-nesbitt]{Nesbitt's Inequality — Three Classic Proofs}
+  For any positive real numbers $a, b, c > 0$, prove that
+  \[
+    \frac{a}{b + c} + \frac{b}{c + a} + \frac{c}{a + b} \ge \frac{3}{2}.
+  \]
+  \solution
+  \emph{Proof 1 (Titu's Lemma):} Multiply numerator and denominator of the first term by $a$ (and cyclically) to manufacture squares in the numerators:
+  \[
+    \cyc \frac{a}{b + c} = \cyc \frac{a^2}{ab + ac}
+    \ge \frac{(a + b + c)^2}{2(ab + bc + ca)} \ge \frac{3}{2},
+  \]
+  where the final step is $(a + b + c)^2 \ge 3(ab + bc + ca) \iff \frac{1}{2}\bigl((a-b)^2+(b-c)^2+(c-a)^2\bigr) \ge 0$.
+
+  \emph{Proof 2 (Add $1$ + AM--HM):} Add $3$ to both sides:
+  \begin{align*}
+    \cyc \left(\frac{a}{b + c} + 1\right)
+    &= (a + b + c)\left(\frac{1}{b + c} + \frac{1}{c + a} + \frac{1}{a + b}\right) \\
+    &= \frac{1}{2}\bigl((b+c)+(c+a)+(a+b)\bigr)\left(\frac{1}{b+c}+\frac{1}{c+a}+\frac{1}{a+b}\right)
+     \ge \frac{1}{2} \cdot 9 = \frac{9}{2},
+  \end{align*}
+  using AM--HM (or Cauchy--Schwarz) on $x = b+c, y = c+a, z = a+b$. Subtract $3$ to get $\ge \frac{3}{2}$.
+
+  \emph{Proof 3 (Rearrangement):} By symmetry, assume WLOG $a \ge b \ge c$. Then $b + c \le c + a \le a + b$, so $\frac{1}{b+c} \ge \frac{1}{c+a} \ge \frac{1}{a+b}$ are sorted in the \emph{same} order as $(a, b, c)$. Applying \cref{thm:rearrangement} twice (to the two non-identity cyclic shifts) gives
+  \[
+    \frac{a}{b+c} + \frac{b}{c+a} + \frac{c}{a+b} \ge \frac{b}{b+c} + \frac{c}{c+a} + \frac{a}{a+b},
+    \qquad
+    \frac{a}{b+c} + \frac{b}{c+a} + \frac{c}{a+b} \ge \frac{c}{b+c} + \frac{a}{c+a} + \frac{b}{a+b}.
+  \]
+  Adding these two inequalities yields $2\,\mathrm{LHS} \ge \frac{b+c}{b+c} + \frac{c+a}{c+a} + \frac{a+b}{a+b} = 3$, hence $\mathrm{LHS} \ge \frac{3}{2}$.
+
+  In all three proofs, equality holds iff $a = b = c$.
+  \lesson
+  A single inequality often yields to Titu, AM--HM, or Rearrangement; knowing all three trains you to spot whichever is shortest on a new problem!
+\end{workedexample}
+
+\begin{workedexample}[label=exmp:ch10-amgm-split]{Splitting Terms in AM--GM to Match Equality}
+  For any positive real numbers $a, b, c > 0$, prove that
+  \[
+    \frac{a^2}{b} + \frac{b^2}{c} + \frac{c^2}{a} \ge a + b + c.
+  \]
+  \obs
+  Equality holds at $a = b = c$. We want $\frac{a^2}{b}$ paired with something to produce $a$ linearly! Look at the exponents: $\sqrt{\frac{a^2}{b} \cdot b} = a$!
+  \solution
+  Apply AM--GM to each term paired with its denominator:
+  \[
+    \frac{a^2}{b} + b \ge 2\sqrt{\frac{a^2}{b} \cdot b} = 2a,
+    \qquad
+    \frac{b^2}{c} + c \ge 2b,
+    \qquad
+    \frac{c^2}{a} + a \ge 2c.
+  \]
+  Notice equality holds in each when $a = b = c$! Summing all three and subtracting $a + b + c$ yields
+  \[
+    \frac{a^2}{b} + \frac{b^2}{c} + \frac{c^2}{a} \ge a + b + c.
+  \]
+  \emph{One-line alternative (Titu):} $\cyc \frac{a^2}{b} \ge \frac{(a+b+c)^2}{b+c+a} = a + b + c$!
+  \lesson
+  ``AM--GM with a borrowed term'': add $b$ to $\frac{a^2}{b}$ so the denominator cancels and $a$ pops out with exact equality at $a = b$.
+\end{workedexample}
+
+\begin{workedexample}[label=exmp:ch10-ravi]{Ravi Substitution on a Triangle Inequality}
+  Let $a, b, c$ be the side lengths of a triangle. Prove that
+  \[
+    \frac{a}{b + c - a} + \frac{b}{c + a - b} + \frac{c}{a + b - c} \ge 3.
+  \]
+  \solution
+  Apply the Ravi substitution: set $a = y + z$, $b = z + x$, $c = x + y$, where $x, y, z > 0$ (guaranteed by the triangle inequality). Notice $b + c - a = 2x$, $c + a - b = 2y$, $a + b - c = 2z$. Thus the left-hand side becomes
+  \[
+    \frac{y + z}{2x} + \frac{z + x}{2y} + \frac{x + y}{2z}
+    = \frac{1}{2}\!\left[\left(\frac{y}{x} + \frac{x}{y}\right) + \left(\frac{z}{y} + \frac{y}{z}\right) + \left(\frac{x}{z} + \frac{z}{x}\right)\right]
+    \ge \frac{1}{2}(2 + 2 + 2) = 3,
+  \]
+  by three applications of AM--GM ($\frac{u}{v} + \frac{v}{u} \ge 2$). Equality holds iff $x = y = z$, i.e., $a = b = c$ (an equilateral triangle).
+  \lesson
+  Any time you see $b + c - a$, reach immediately for Ravi substitution—it turns triangle constraints into pure positive reals!
+\end{workedexample}
+
+\begin{workedexample}[label=exmp:ch10-cauchy-weights]{Weighted Cauchy--Schwarz and Titu}
+  (a) Find the minimum value of $a^2 + 2b^2 + 3c^2$ over all real numbers $a, b, c$ satisfying $a + b + c = 1$.
+  \par\smallskip
+  (b) Prove that for all $a, b, c > 0$, $\displaystyle\frac{a}{b + 2c} + \frac{b}{c + 2a} + \frac{c}{a + 2b} \ge 1$.
+  \solution
+  \textbf{(a)} We want $(a + b + c)^2$ on the right-hand side of Cauchy--Schwarz, using $a^2, (\sqrt{2}b)^2, (\sqrt{3}c)^2$ on the left:
+  \[
+    \bigl(a^2 + 2b^2 + 3c^2\bigr)\!\left(1 + \frac{1}{2} + \frac{1}{3}\right)
+    \ge \left(a \cdot 1 + (\sqrt{2}b)\cdot\frac{1}{\sqrt{2}} + (\sqrt{3}c)\cdot\frac{1}{\sqrt{3}}\right)^2 = (a + b + c)^2 = 1.
+  \]
+  Since $1 + \frac{1}{2} + \frac{1}{3} = \frac{11}{6}$, we get $a^2 + 2b^2 + 3c^2 \ge \frac{6}{11}$. Equality holds when $\frac{a}{1} = \frac{\sqrt{2}b}{1/\sqrt{2}} = \frac{\sqrt{3}c}{1/\sqrt{3}}$, i.e., $a = 2b = 3c$; with $a + b + c = 1$, this gives $(a, b, c) = \bigl(\frac{6}{11}, \frac{3}{11}, \frac{2}{11}\bigr)$ (check: $\frac{36 + 18 + 12}{121} = \frac{66}{121} = \frac{6}{11}$!).
+
+  \textbf{(b)} Multiply numerator and denominator of each term by its numerator and apply Titu's Lemma:
+  \[
+    \cyc \frac{a}{b + 2c} = \cyc \frac{a^2}{ab + 2ac}
+    \ge \frac{(a + b + c)^2}{\cyc (ab + 2ac)}
+    = \frac{(a + b + c)^2}{3(ab + bc + ca)} \ge 1,
+  \]
+  since $(a + b + c)^2 \ge 3(ab + bc + ca)$. Equality holds iff $a = b = c$.
+  \lesson
+  In Cauchy--Schwarz, choose the partner weights so the inner product matches the \emph{exact} constraint expression ($a + b + c$).
+\end{workedexample}
+
+\begin{workedexample}[label=exmp:ch10-reverse-amgm]{The Reverse AM--GM Trick}
+  Let $a, b, c > 0$ satisfy $a + b + c = 3$. Prove that
+  \[
+    \frac{a}{b^2 + 1} + \frac{b}{c^2 + 1} + \frac{c}{a^2 + 1} \ge \frac{3}{2}.
+  \]
+  \obs
+  If you apply AM--GM directly to the denominator ($b^2 + 1 \ge 2b$), the inequality goes the \emph{wrong} way: $\frac{a}{b^2+1} \le \frac{a}{2b}$!
+  \insight
+  Subtract from $a$ first! That puts $b^2 + 1$ in a \emph{subtracted} fraction, flipping the direction of AM--GM!
+  \solution
+  Rewrite each term:
+  \[
+    \frac{a}{b^2 + 1} = a - \frac{a b^2}{b^2 + 1} \ge a - \frac{a b^2}{2b} = a - \frac{ab}{2},
+  \]
+  where AM--GM ($b^2 + 1 \ge 2b$) now pushes in the \emph{right} direction because of the minus sign! Summing cyclically gives
+  \[
+    \cyc \frac{a}{b^2 + 1} \ge (a + b + c) - \frac{ab + bc + ca}{2}
+    \ge (a + b + c) - \frac{(a + b + c)^2}{6} = 3 - \frac{9}{6} = \frac{3}{2},
+  \]
+  using $3(ab + bc + ca) \le (a + b + c)^2$. Equality holds iff $a = b = c = 1$.
+  \lesson
+  When AM--GM on a denominator points the wrong way, write $\frac{a}{D} = \frac{a}{c} - \frac{a(D - c)}{cD}$ to put $D$ behind a minus sign!
+\end{workedexample}
+
+\begin{commonmistakes}[Common Inequality Pitfalls]
+  \begin{itemize}[leftmargin=1.5em, itemsep=2.5pt, topsep=2pt]
+    \item \textbf{Applying AM--GM to negative numbers.} Always confirm every term is $\ge 0$ before invoking AM--GM (and every denominator is $> 0$ before invoking Titu's Lemma).
+    \item \textbf{Forgetting to verify equality is attainable.} When finding a minimum/maximum, proving $f(x) \ge M$ is only half the solution—you must exhibit a valid point with $f(x_0) = M$!
+    \item \textbf{Assuming WLOG $a \ge b \ge c$ for a \emph{cyclic} inequality.} Valid only for \emph{symmetric} inequalities! For cyclic ones, you may only assume WLOG that $a$ is the largest (or smallest) variable—never order $b$ and $c$.
+    \item \textbf{Dropping non-homogeneity.} If $a + b + c = 1$, you may \emph{not} assume $a + b + c = 3$ without rescaling every term consistently.
+  \end{itemize}
+\end{commonmistakes}
+
+% ============================================================================
+\section{Exercises}
+\label{sec:ch10-exercises}
+
+\begin{exercises}
+  \exitem{1}{ch10-01}{Original}
+  For all real numbers $a, b, c \in \R$, prove that $a^2 + b^2 + c^2 \ge ab + bc + ca$, and deduce that $(a + b + c)^2 \ge 3(ab + bc + ca)$. When does equality hold?
+  \hfill\hintref{ch10-01}
+
+  \exitem{1}{ch10-02}{Original}
+  Find the minimum value of $x^2 + \frac{16}{x}$ for $x > 0$, and determine the value(s) of $x$ at which it is attained.
+  \hfill\hintref{ch10-02}
+
+  \exitem{1}{ch10-03}{Original}
+  For all positive real numbers $a, b, c$, prove that $(a + b)(b + c)(c + a) \ge 8abc$.
+  \hfill\hintref{ch10-03}
+
+  \exitem{2}{ch10-04}{Original}
+  For all positive real numbers $a, b, c$, prove that
+  \[
+    \frac{a^3}{bc} + \frac{b^3}{ca} + \frac{c^3}{ab} \ge a + b + c.
+  \]
+  \hfill\hintref{ch10-04}
+
+  \exitem{2}{ch10-05}{Original}
+  Let $a, b, c > 0$ satisfy $a + b + c = 1$. Prove that:
+  \begin{enumerate}[label=(\alph*), leftmargin=2em, itemsep=1pt, topsep=2pt]
+    \item $\dfrac{1}{a} + \dfrac{1}{b} + \dfrac{1}{c} \ge 9$;
+    \item $\left(a + \dfrac{1}{a}\right)^2 + \left(b + \dfrac{1}{b}\right)^2 + \left(c + \dfrac{1}{c}\right)^2 \ge \dfrac{100}{3}$.
+  \end{enumerate}
+  \hfill\hintref{ch10-05}
+
+  \exitem{2}{ch10-06}{Original}
+  For all positive real numbers $a, b, c$, prove that
+  \[
+    \frac{a}{b^2} + \frac{b}{c^2} + \frac{c}{a^2} \ge \frac{1}{a} + \frac{1}{b} + \frac{1}{c}.
+  \]
+  \hfill\hintref{ch10-06}
+
+  \exitem{2}{ch10-07}{Original}
+  For all positive real numbers $a, b, c$, prove that
+  \[
+    \frac{a^2 + b^2}{a + b} + \frac{b^2 + c^2}{b + c} + \frac{c^2 + a^2}{c + a} \ge a + b + c.
+  \]
+  \hfill\hintref{ch10-07}
+
+  \exitem{3}{ch10-08}{Classical}
+  For all positive real numbers $a, b, c$, prove that:
+  \begin{enumerate}[label=(\alph*), leftmargin=2em, itemsep=1pt, topsep=2pt]
+    \item $\displaystyle\frac{a^2}{b + c} + \frac{b^2}{c + a} + \frac{c^2}{a + b} \ge \frac{a + b + c}{2}$;
+    \item $\displaystyle\frac{a^3}{a^2 + ab + b^2} + \frac{b^3}{b^2 + bc + c^2} + \frac{c^3}{c^2 + ca + a^2} \ge \frac{a + b + c}{3}$.
+  \end{enumerate}
+  \hfill\hintref{ch10-08}
+
+  \exitem{3}{ch10-09}{Classical}
+  Let $a, b, c > 0$ satisfy $abc = 1$. Prove that
+  \[
+    \frac{1}{a + b + 1} + \frac{1}{b + c + 1} + \frac{1}{c + a + 1} \le 1.
+  \]
+  \hfill\hintref{ch10-09}
+
+  \exitem{3}{ch10-10}{Classical}
+  For all positive real numbers $a, b, c$, prove the strict inequality
+  \[
+    \sqrt{\frac{a}{b + c}} + \sqrt{\frac{b}{c + a}} + \sqrt{\frac{c}{a + b}} > 2.
+  \]
+  \hfill\hintref{ch10-10}
+
+  \exitem{3}{ch10-11}{Classical}
+  Let $a, b, c$ be the side lengths of a triangle. Prove that:
+  \begin{enumerate}[label=(\alph*), leftmargin=2em, itemsep=1pt, topsep=2pt]
+    \item $abc \ge (a + b - c)(b + c - a)(c + a - b)$;
+    \item $\dfrac{1}{b + c - a} + \dfrac{1}{c + a - b} + \dfrac{1}{a + b - c} \ge \dfrac{1}{a} + \dfrac{1}{b} + \dfrac{1}{c}$.
+  \end{enumerate}
+  \hfill\hintref{ch10-11}
+
+  \exitem{3}{ch10-12}{Classical}
+  For all positive real numbers $a, b, c, d$, prove that
+  \[
+    \frac{1}{a} + \frac{1}{b} + \frac{4}{c} + \frac{16}{d} \ge \frac{64}{a + b + c + d}.
+  \]
+  When does equality hold?
+  \hfill\hintref{ch10-12}
+
+  \exitem{4}{ch10-13}{Classical}
+  Let $a, b, c > 0$ satisfy $abc = 1$. Prove that
+  \[
+    \frac{1}{a^3(b + c)} + \frac{1}{b^3(c + a)} + \frac{1}{c^3(a + b)} \ge \frac{3}{2}.
+  \]
+  \hfill\hintref{ch10-13}
+
+  \exitem{4}{ch10-14}{Classical}
+  For all positive real numbers $a, b, c$, prove that
+  \[
+    \frac{a^2}{b^2 + bc + c^2} + \frac{b^2}{c^2 + ca + a^2} + \frac{c^2}{a^2 + ab + b^2} \ge 1.
+  \]
+  \hfill\hintref{ch10-14}
+
+  \exitem{4}{ch10-15}{Classical}
+  Let $a, b, c > 0$ satisfy $a + b + c = 3$. Prove that
+  \[
+    a^2 + b^2 + c^2 + abc \ge 4.
+  \]
+  \hfill\hintref{ch10-15}
+\end{exercises}
+
+\subsection*{Challenge Problem}
+\begin{exercises}
+  \exitem{5}{ch10-16}{Classical}
+  Let $a, b, c > 0$ satisfy $abc = 1$. Prove that
+  \[
+    \left(a - 1 + \frac{1}{b}\right)\!\left(b - 1 + \frac{1}{c}\right)\!\left(c - 1 + \frac{1}{a}\right) \le 1.
+  \]
+  \hfill\hintref{ch10-16}
+\end{exercises}
+
+% ============================================================================
+\begin{chaptersummary}
+  \begin{itemize}[leftmargin=1.5em, itemsep=2pt]
+    \item \textbf{First Diagnostics:} Find equality cases, check homogeneity, normalize (e.g., $a+b+c=3$ or $abc=1$) or homogenize.
+    \item \textbf{Mean Chain (\cref{thm:am-gm,cor:mean-chain}):} $\mathrm{QM} \ge \mathrm{AM} \ge \mathrm{GM} \ge \mathrm{HM}$ for positive reals; equality iff all terms agree.
+    \item \textbf{Cauchy--Schwarz \& Titu (\cref{thm:cauchy-schwarz,cor:titu}):} $(\sum a_i^2)(\sum b_i^2) \ge (\sum a_i b_i)^2$ and $\sum \frac{x_i^2}{y_i} \ge \frac{(\sum x_i)^2}{\sum y_i}$.
+    \item \textbf{Ordering Tools (\cref{thm:rearrangement,cor:chebyshev}):} Rearrangement maximizes $\sum a_i b_{\pi(i)}$ when similarly sorted; Chebyshev averages over cyclic shifts.
+    \item \textbf{Substitutions:} Ravi ($a = y+z, b = z+x, c = x+y$) for triangles; ratio ($a = x/y, b = y/z, c = z/x$) for $abc = 1$.
+  \end{itemize}
+\end{chaptersummary}

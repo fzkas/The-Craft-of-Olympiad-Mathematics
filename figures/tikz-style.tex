@@ -1,0 +1,52 @@
+% ============================================================================
+% figures/tikz-style.tex — Unified styling for all TikZ / tkz-euclide diagrams
+% Grayscale-safe: combines muted hues with distinct line patterns.
+% ============================================================================
+
+\tikzset{
+  % Standard Euclidean geometry styles
+  geomPoint/.style={
+    circle, fill=olympNavy, draw=white, line width=0.6pt,
+    inner sep=0pt, minimum size=4pt
+  },
+  geomPointSec/.style={
+    circle, fill=olympTeal, draw=white, line width=0.6pt,
+    inner sep=0pt, minimum size=4pt
+  },
+  geomLine/.style={
+    draw=olympNavy, line width=0.8pt
+  },
+  geomAux/.style={
+    draw=olympSlate, line width=0.55pt, densely dashed
+  },
+  geomCircle/.style={
+    draw=olympNavy, line width=0.7pt
+  },
+  geomCircleAux/.style={
+    draw=olympTeal, line width=0.65pt, densely dashed
+  },
+  geomHighlight/.style={
+    draw=olympTeal, line width=1.05pt
+  },
+  geomWarn/.style={
+    draw=olympBurgundy, line width=0.8pt, dash dot
+  },
+  geomLabel/.style={
+    font=\small, text=black, inner sep=1.5pt
+  },
+  % Graph theory / combinatorics styles
+  graphVertex/.style={
+    circle, fill=white, draw=olympNavy, line width=0.8pt,
+    minimum size=6pt, inner sep=1pt, font=\footnotesize\sffamily
+  },
+  graphVertexFilled/.style={
+    circle, fill=olympNavy, draw=olympNavy,
+    minimum size=4.5pt, inner sep=0pt
+  },
+  graphEdge/.style={
+    draw=olympNavy, line width=0.7pt
+  },
+  graphEdgeHi/.style={
+    draw=olympTeal, line width=1.3pt
+  }
+}

@@ -1,0 +1,51 @@
+% ============================================================================
+% figures/ch20/harmonic-polar.tex — Pole P, polar AB, and harmonic bundle (P, Q; C, D) = -1
+% ============================================================================
+\begin{tikzpicture}[scale=0.88]
+  \tkzDefPoint(0, 0){O}
+  \tkzDefPoint(1.8, 0){Rref}     % Circle omega of radius 1.8
+  \tkzDefPoint(4.1, 0){P}        % External pole P
+
+  % Exact tangent points A (upper), B (lower) from P to omega: x = r^2/OP
+  \tkzDefPoint(0.790244, 1.617255){A}
+  \tkzDefPoint(0.790244, -1.617255){B}
+
+  % Clean secant through P cutting omega at D (near), C (far) and polar AB at Q
+  \tkzDefPoint(-1.5663, 0.8869){C}
+  \tkzDefPoint(1.7624, 0.3659){D}
+  \tkzDefPoint(0.790244, 0.5180){Q}
+
+  % Circle omega
+  \tkzDrawCircle[draw=olympNavy, line width=0.9pt](O,Rref)
+
+  % Tangents PA, PB
+  \tkzDrawSegments[draw=olympSlate, line width=0.7pt](P,A P,B)
+
+  % Polar AB (extended slightly)
+  \tkzDrawLine[add=0.18 and 0.18, draw=olympBurgundy, line width=0.95pt](A,B)
+
+  % Secant P-D-Q-C
+  \tkzDrawLine[add=0.08 and 0.12, draw=olympTeal, line width=0.85pt](P,C)
+
+  % Radii OA, OB with right-angle markers
+  \tkzDrawSegments[draw=olympSlate!70, line width=0.55pt, densely dotted](O,A O,B O,P)
+  \tkzMarkRightAngle[size=0.22, draw=olympSlate, line width=0.55pt](O,A,P)
+  \tkzMarkRightAngle[size=0.22, draw=olympSlate, line width=0.55pt](O,B,P)
+
+  % Points
+  \tkzDrawPoints[size=2.8, fill=olympNavy, draw=white, line width=0.45pt](A,B)
+  \tkzDrawPoint[size=2.5, fill=olympSlate, draw=white, line width=0.4pt](O)
+  \tkzDrawPoint[size=3.2, fill=olympBurgundy, draw=white, line width=0.5pt](P)
+  \tkzDrawPoints[size=2.8, fill=olympTeal, draw=white, line width=0.45pt](C,D,Q)
+
+  % Labels
+  \tkzLabelPoint[below left=2pt](O){$O$}
+  \tkzLabelPoint[right=3pt](P){$P$}
+  \node[above right=2pt, font=\footnotesize, text=olympNavy, fill=white, inner sep=0.6pt] at (A) {$A$};
+  \node[below right=2pt, font=\footnotesize, text=olympNavy, fill=white, inner sep=0.6pt] at (B) {$B$};
+  \tkzLabelPoint[above left=2pt](C){$C$}
+  \node[above right=2pt, font=\footnotesize, text=olympTeal, fill=white, inner sep=0.6pt] at (D) {$D$};
+  \node[above left=2pt, font=\footnotesize, text=olympTeal, fill=white, inner sep=0.6pt] at (Q) {$Q$};
+  \node[font=\footnotesize, text=olympNavy] at (-1.55, -1.45) {$\omega$};
+  \node[font=\scriptsize, text=olympBurgundy, align=center] at (0.79, -2.55) {polar of $P$};
+\end{tikzpicture}

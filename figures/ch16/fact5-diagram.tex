@@ -1,0 +1,60 @@
+% ============================================================================
+% figures/sample/fact5-diagram.tex
+% Incenter/Excenter (Fact 5) Lemma — constructed purely via tkz-euclide
+% Coordinates verified in scripts/verify_sample.py (error < 1e-12)
+% ============================================================================
+\begin{tikzpicture}[scale=0.56]
+  % Primary triangle ABC
+  \tkzDefPoint(-0.8, 4.1){A}
+  \tkzDefPoint(-2.6, 0.0){B}
+  \tkzDefPoint(3.4, 0.0){C}
+
+  % Derived triangle centers
+  \tkzDefCircle[circum](A,B,C) \tkzGetPoint{O}
+  \tkzDefCircle[in](A,B,C)     \tkzGetPoint{I}
+
+  % Exact A-excenter I_A via intersection of AI and perpendicular to BI at B
+  % (immune to tkz-euclide vertex-order conventions!)
+  \tkzDefLine[perpendicular=through B](B,I) \tkzGetPoint{pB}
+  \tkzInterLL(A,I)(B,pB) \tkzGetPoint{IA}
+
+  % Midpoint M of minor arc BC (exact intersection of AI with perpendicular bisector of BC)
+  \tkzDefMidPoint(B,C) \tkzGetPoint{D}
+  \tkzDefLine[perpendicular=through D](B,C) \tkzGetPoint{pD}
+  \tkzInterLL(A,I)(D,pD) \tkzGetPoint{M}
+
+  % Circles: circumcircle (ABC) and Fact-5 auxiliary circle centered at M
+  \tkzDrawCircle[draw=olympNavy, line width=0.7pt](O,A)
+  \tkzDrawCircle[draw=olympTeal, line width=0.7pt, densely dashed](M,B)
+
+  % Main triangle sides
+  \tkzDrawPolygon[draw=olympNavy, line width=0.95pt](A,B,C)
+
+  % Key internal and external angle-bisector segments
+  \tkzDrawSegments[draw=olympSlate, line width=0.6pt](A,IA B,I C,I)
+  \tkzDrawSegments[draw=olympTeal, line width=0.65pt, densely dashed](B,IA C,IA M,B M,C)
+
+  % Right-angle mark at B: angle I-B-I_A = 90 degrees
+  \tkzMarkRightAngle[size=0.38, draw=olympBurgundy, line width=0.65pt](I,B,IA)
+
+  % Equal-segment ticks on MB, MC, MI, MIA
+  \tkzMarkSegments[mark=||, size=3pt, color=olympTeal](M,B M,C M,I M,IA)
+
+  % Equal half-angle arcs at A (angle BAI = angle IAC)
+  \tkzMarkAngle[size=0.85, draw=olympNavy, line width=0.55pt](B,A,I)
+  \tkzMarkAngle[size=0.98, draw=olympNavy, line width=0.55pt](I,A,C)
+
+  % Points (with white halo so crossings never obscure vertices)
+  \tkzDrawPoints[size=3.2, fill=olympNavy, draw=white, line width=0.5pt](A,B,C)
+  \tkzDrawPoints[size=3.2, fill=olympTeal, draw=white, line width=0.5pt](I,IA,M)
+  \tkzDrawPoint[size=2.4, fill=olympSlate, draw=white, line width=0.4pt](O)
+
+  % Labels with clean spacing
+  \tkzLabelPoint[above=2pt](A){$A$}
+  \tkzLabelPoint[left=4pt](B){$B$}
+  \tkzLabelPoint[right=4pt](C){$C$}
+  \tkzLabelPoint[above right=2pt](O){$O$}
+  \tkzLabelPoint[above right=1pt](I){$I$}
+  \tkzLabelPoint[below=3pt](IA){$I_A$}
+  \tkzLabelPoint[below right=2pt](M){$M$}
+\end{tikzpicture}

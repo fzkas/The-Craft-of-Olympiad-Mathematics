@@ -1,0 +1,377 @@
+% ============================================================================
+% chapters/geometry/ch20-projective-geometry-conics.tex
+% Part V, Chapter 20 — Covers Syllabus G10 (O), G12 (!! [Advanced])
+% ============================================================================
+
+\chapter{Projective Geometry and Conic Sections}
+\label{ch:projective-conics}
+
+\begin{chapterintro}
+  \noindent{\sffamily\bfseries\small\color{olympNavy}MOTIVATION.}\enspace
+  Euclidean geometry frets over whether two lines intersect or are parallel. Projective geometry erases the distinction: every pair of parallel lines meets at a \emph{point at infinity}, and every projective theorem treats concurrency, collinearity, and parallelism on equal footing. Armed with cross-ratios, harmonic bundles, poles and polars, and Pascal/Brianchon/Desargues, problems that defy angle chasing collapse in three lines. We close Part~V with an \advanced\ tour of conic sections and their celebrated optical property.
+
+  \medskip
+  \noindent{\sffamily\bfseries\small\color{olympNavy}LEARNING OBJECTIVES.}\enspace
+  After studying this chapter, you will be able to:
+  \begin{enumerate}[leftmargin=1.8em, itemsep=1pt, topsep=3pt]
+    \item Work in the extended Euclidean plane ($\mathbb{RP}^2$) with points at infinity and the line at infinity $\ell_\infty$.
+    \item Compute cross-ratios $(A, B; C, D)$, recognize harmonic bundles ($= -1$), and use perspective projection.
+    \item Apply poles, polars, La Hire's Theorem, and Brokard's Theorem to prove orthogonality and concurrency.
+    \item Deploy Pascal's, Brianchon's, and Desargues's theorems (including degenerate tangent cases!).
+    \item State and apply the focus--directrix and optical reflection properties of ellipses, parabolas, and hyperbolas (\advanced).
+  \end{enumerate}
+
+  \medskip
+  \noindent{\sffamily\bfseries\small\color{olympNavy}PREREQUISITES.}\enspace
+  Chapters~16--19 (directed angles, cyclic quads, Ceva/Menelaus, Power of a Point, inversion).
+
+  \medskip
+  \noindent{\sffamily\bfseries\small\color{olympNavy}MOTIVATING PROBLEM.}\enspace
+  Four points $A, B, C, D$ lie on a circle $\omega$. Let $P = AB \cap CD$, $Q = AD \cap BC$, and $R = AC \cap BD$. Prove that the orthocenter of $\triangle PQR$ is the circumcenter $O$ of $\omega$—equivalently, $OP \perp QR$ (and cyclically)! (Proved in one line by \cref{thm:brokard}.)
+\end{chapterintro}
+
+% ============================================================================
+\section{Points at Infinity, Cross-Ratios, and Projective Invariance}
+\label{sec:proj-cross-ratio}
+
+To form the \term{real projective plane} $\mathbb{RP}^2$:
+\begin{itemize}[leftmargin=1.6em, itemsep=1.5pt]
+  \item Every family of parallel lines shares a single new \term{point at infinity} $P_\infty$ (one for each slope/direction).
+  \item All points at infinity lie on a single new line, the \term{line at infinity} $\ell_\infty$.
+\end{itemize}
+Now \emph{every} two distinct lines meet at a unique point, and \emph{every} two distinct points determine a unique line!
+
+For four collinear points $A, B, C, D$ (with signed lengths along their line), their \term{cross-ratio} is
+\[
+  (A, B; C, D) = \frac{\seg{AC}}{\seg{CB}} \cdot \frac{\seg{BD}}{\seg{DA}} = \frac{\seg{AC} \cdot \seg{BD}}{\seg{CB} \cdot \seg{DA}}.
+\]
+(If one point is $P_\infty$, simply cancel the two segments containing $P_\infty$—e.g., $(A, B; C, \infty) = -\frac{\seg{AC}}{\seg{CB}}$!)
+
+For four concurrent lines $a, b, c, d$ through a point $P$, their cross-ratio is defined using directed angles:
+\[
+  P(A, B; C, D) = \frac{\sin\dang APC \cdot \sin\dang BPD}{\sin\dang CPB \cdot \sin\dang DPA}.
+\]
+
+\begin{theorem}[Projective Invariance of Cross-Ratio]
+  \label{thm:cross-ratio}
+  \leavevmode
+  \begin{enumerate}[leftmargin=1.8em, itemsep=1.5pt]
+    \item If a line $\ell$ cuts four concurrent lines $PA, PB, PC, PD$ at $A, B, C, D$, then $(A, B; C, D) = P(A, B; C, D)$. Consequently, projecting from any point $P$ onto any other line $\ell'$ \emph{preserves the cross-ratio}!
+    \item If $A, B, C, D$ lie on a circle $\omega$, then $P(A, B; C, D)$ is the \emph{same} for every point $P \in \omega$! We denote this common value by $(A, B; C, D)_\omega$ (and call it the cross-ratio on the circle).
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+  For (1), compute the signed area ratio $\frac{\area{PAC}}{\area{PCB}}$ in two ways: using bases on line $\ell$ gives $\frac{\seg{AC}}{\seg{CB}}$, while using $\frac{1}{2}PA\cdot PC\sin\dang APC$ gives $\frac{PA\cdot\sin\dang APC}{PB\cdot\sin\dang CPB}$. Do the same for $\frac{\area{PBD}}{\area{PDA}}$:
+  \[
+    \frac{\seg{AC}}{\seg{CB}} \cdot \frac{\seg{BD}}{\seg{DA}}
+    = \frac{PA\sin\dang APC}{PB\sin\dang CPB} \cdot \frac{PB\sin\dang BPD}{PA\sin\dang DPA}
+    = \frac{\sin\dang APC \cdot \sin\dang BPD}{\sin\dang CPB \cdot \sin\dang DPA}!
+  \]
+  For (2), if $P, Q \in \omega$, then $\dang APC = \dang AQC$ (and likewise for all four angles!), so every sine factor matches! (When $P$ approaches $A$, the line $PA$ becomes the \emph{tangent} to $\omega$ at $A$!)
+\end{proof}
+
+% ============================================================================
+\section{Harmonic Bundles and the Complete Quadrilateral}
+\label{sec:harmonic}
+
+Four collinear points (or four concurrent lines, or four concyclic points) form a \term{harmonic bundle} if their cross-ratio equals $-1$:
+\[
+  (A, B; C, D) = -1 \iff \frac{AC}{CB} = \frac{AD}{DB} \quad (\text{in unsigned lengths, with } C \text{ internal and } D \text{ external!}).
+\]
+Notice the harmonic golden rules:
+\begin{enumerate}[leftmargin=1.8em, itemsep=1.5pt]
+  \item \textbf{Midpoint $\leftrightarrow$ Infinity:} $(A, B; M, P_\infty) = -1$ if and only if $M$ is the \emph{midpoint} of segment $AB$!
+  \item \textbf{Angle Bisectors:} $(PA, PB; PC, PD) = -1$ and $PC \perp PD$ if and only if $PC$ and $PD$ are the internal and external angle bisectors of $\angle APB$! (Proof: if $PC \perp PD$, $\sin\dang BPD = \cos\dang BPC$ and $\sin\dang DPA = -\cos\dang CPA$; combined with $-1$, $\tan\dang APC = \tan\dang CPB$.)
+  \item \textbf{Harmonic Quadrilateral:} Four points $A, B, C, D$ on a circle $\omega$ form a \term{harmonic quadrilateral} if $(A, C; B, D)_\omega = -1$—equivalently, $AB \cdot CD = BC \cdot DA$ (and the tangents at $A, C$ meet on line $BD$).
+  \item \textbf{Complete Quadrilateral:} Given $\triangle ABC$ and a point $P$, let $AD, BE, CF$ concur at $P$. If line $EF$ meets line $BC$ at $D'$, then
+  \[
+    (B, C; D, D') = -1!
+  \]
+  (Instant proof: by Ceva, $\frac{BD}{DC}\cdot\frac{CE}{EA}\cdot\frac{AF}{FB} = +1$; by Menelaus on $E, F, D'$, $\frac{BD'}{D'C}\cdot\frac{CE}{EA}\cdot\frac{AF}{FB} = -1$. Dividing gives $\frac{BD/DC}{BD'/D'C} = -1$!)
+\end{enumerate}
+
+% ============================================================================
+\section{Poles, Polars, La Hire, and Brokard's Theorem}
+\label{sec:poles-polars}
+
+Fix a circle $\omega(O, r)$. For any point $P \neq O$, let $P^*$ be its inverse about $\omega$ (so $OP \cdot OP^* = r^2$). The \term{polar} of $P$ with respect to $\omega$ is the line $\ell_P$ passing through $P^*$ perpendicular to $OP$. Conversely, $P$ is the \term{pole} of $\ell_P$.
+
+\begin{itemize}[leftmargin=1.6em, itemsep=1.5pt]
+  \item If $P$ lies \emph{outside} $\omega$ with tangents $PA, PB$, the polar of $P$ is the chord of contact $AB$ (\cref{fig:harmonic-polar}).
+  \item If $P$ lies \emph{on} $\omega$, the polar of $P$ is the tangent to $\omega$ at $P$.
+  \item \textbf{La Hire's Theorem:} $Q$ lies on the polar of $P$ $\iff$ $P$ lies on the polar of $Q$! (Instant proof: $Q \in \ell_P \iff \vec{OQ} \cdot \vec{OP} = r^2$, which is completely symmetric in $P$ and $Q$!)
+  \item \textbf{Harmonic Polar Property:} If any secant through $P$ cuts $\omega$ at $C, D$ and cuts the polar $\ell_P$ at $Q$, then $(P, Q; C, D) = -1$! (\cref{fig:harmonic-polar} — proved in \cref{exmp:ch20-harmonic-polar}!)
+\end{itemize}
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/ch20/harmonic-polar}
+  \caption{Pole $P$, its polar $AB$ (chord of contact), and any secant through $P$ meeting $\omega$ at $C, D$ and the polar at $Q$: the four points always satisfy $(P, Q; C, D) = -1$.}
+  \label{fig:harmonic-polar}
+\end{figure}
+
+\begin{theorem}[Brokard's Theorem]
+  \label{thm:brokard}
+  Let $ABCD$ be a cyclic quadrilateral inscribed in a circle $\omega(O, r)$. Let $P = AB \cap CD$, $Q = AD \cap BC$, and $R = AC \cap BD$ (allowing points at infinity). Then:
+  \begin{enumerate}[leftmargin=1.8em, itemsep=1.5pt]
+    \item The polar of $P$ is line $QR$, the polar of $Q$ is line $RP$, and the polar of $R$ is line $PQ$ ($\triangle PQR$ is \emph{self-polar}!).
+    \item Consequently, $O$ is the \textbf{orthocenter} of $\triangle PQR$ ($OP \perp QR$, $OQ \perp RP$, $OR \perp PQ$)!
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+  Let $M = \ell_P \cap AB$ and $N = \ell_P \cap CD$ (assuming $P$ is finite and $AB, CD$ are not tangent; the limiting/tangent cases follow identically). By the harmonic polar property (\cref{exmp:ch20-harmonic-polar}),
+  \[
+    (P, M; A, B) = -1 \qquad \text{and} \qquad (P, N; C, D) = -1.
+  \]
+  Project the harmonic bundle $(P, M; A, B)$ from $Q$ onto line $CD$: $Q$ maps $P \mapsto P$, $A \mapsto D$ (as $Q \in AD$), and $B \mapsto C$ (as $Q \in BC$). By projective invariance (\cref{thm:cross-ratio}),
+  \[
+    (P, QM \cap CD; D, C) = (P, M; A, B) = -1 = (P, N; C, D) = (P, N; D, C).
+  \]
+  (Swapping the second pair preserves $-1$ since $1/(-1) = -1$.) Since the fourth harmonic point is unique, $QM \cap CD = N$, so $Q, M, N$ are collinear—meaning $Q \in MN = \ell_P$!
+
+  Repeating the exact same projection from $R$ (which maps $A \mapsto C$ and $B \mapsto D$) yields $R \in MN = \ell_P$. Therefore both $Q$ and $R$ lie on $\ell_P$, proving $\ell_P = QR$. By symmetry, $\ell_Q = RP$ and $\ell_R = PQ$. Since every polar is perpendicular to the vector from $O$ to its pole, $OP \perp QR$, $OQ \perp RP$, and $OR \perp PQ$, so $O$ is the orthocenter of $\triangle PQR$!
+\end{proof}
+
+% ============================================================================
+\section{Pascal's, Brianchon's, and Desargues's Theorems}
+\label{sec:pascal-brianchon-desargues}
+
+\begin{theorem}[Pascal's Theorem]
+  \label{thm:pascal}
+  Let $A, B, C, D, E, F$ be six points (in any cyclic order, even repeated!) on a circle $\omega$ (or any conic section). Let
+  \[
+    X = AB \cap DE, \qquad Y = BC \cap EF, \qquad Z = CD \cap FA.
+  \]
+  Then $X, Y, Z$ are \textbf{collinear}! (If two adjacent points coincide, say $A = B$, interpret line $AA$ as the \emph{tangent} to $\omega$ at $A$!)
+\end{theorem}
+
+\begin{proof}
+  Let $U = AB \cap CD$, $V = CD \cap EF$, and $W = EF \cap AB$, forming $\triangle UVW$ with cyclic side order $UW, WV, VU$ (if two of these sidelines are parallel, a standard limiting argument or projective transformation reduces to the finite case). Apply Menelaus's Theorem (\cref{thm:ceva-menelaus}) to $\triangle UVW$ with each of the three transversals $DE$ (meeting $UW, WV, VU$ at $X, E, D$), $BC$ (at $B, Y, C$), and $FA$ (at $A, F, Z$):
+  \[
+    \frac{\seg{UX}}{\seg{XW}}\cdot\frac{\seg{WE}}{\seg{EV}}\cdot\frac{\seg{VD}}{\seg{DU}} = -1, \qquad
+    \frac{\seg{UB}}{\seg{BW}}\cdot\frac{\seg{WY}}{\seg{YV}}\cdot\frac{\seg{VC}}{\seg{CU}} = -1, \qquad
+    \frac{\seg{UA}}{\seg{AW}}\cdot\frac{\seg{WF}}{\seg{FV}}\cdot\frac{\seg{VZ}}{\seg{ZU}} = -1.
+  \]
+  Multiply all three equations together (the right-hand side is $(-1)^3 = -1$) and group the remaining factors by vertices $U, V, W$:
+  \[
+    \left(\frac{\seg{UX}}{\seg{XW}} \cdot \frac{\seg{WY}}{\seg{YV}} \cdot \frac{\seg{VZ}}{\seg{ZU}}\right)
+    \cdot \frac{\seg{UB} \cdot \seg{UA}}{\seg{DU} \cdot \seg{CU}}
+    \cdot \frac{\seg{VD} \cdot \seg{VC}}{\seg{EV} \cdot \seg{FV}}
+    \cdot \frac{\seg{WE} \cdot \seg{WF}}{\seg{BW} \cdot \seg{AW}} = -1.
+  \]
+  Since $\seg{DU}\cdot\seg{CU} = (-\seg{UD})(-\seg{UC}) = \seg{UD}\cdot\seg{UC}$, Power of a Point (\cref{sec:pop-radical}) from $U$ gives $\seg{UB}\cdot\seg{UA} = \seg{UD}\cdot\seg{UC}$, so the $U$-fraction equals $+1$. By the same sign cancellation and Power of a Point at $V$ and $W$,
+  \[
+    \frac{\seg{VD} \cdot \seg{VC}}{\seg{EV} \cdot \seg{FV}} = \frac{\seg{VD} \cdot \seg{VC}}{\seg{VE} \cdot \seg{VF}} = 1
+    \qquad\text{and}\qquad
+    \frac{\seg{WE} \cdot \seg{WF}}{\seg{BW} \cdot \seg{AW}} = \frac{\seg{WE} \cdot \seg{WF}}{\seg{WB} \cdot \seg{WA}} = 1.
+  \]
+  Thus every vertex pair cancels to $+1$, leaving
+  \[
+    \frac{\seg{UX}}{\seg{XW}} \cdot \frac{\seg{WY}}{\seg{YV}} \cdot \frac{\seg{VZ}}{\seg{ZU}} = -1.
+  \]
+  By the converse of Menelaus's Theorem on $\triangle UVW$, the points $X, Y, Z$ are collinear.
+\end{proof}
+
+\noindent\textbf{Two companion giants (stated without proof for reference):}
+\begin{itemize}[leftmargin=1.6em, itemsep=2pt]
+  \item \textbf{Brianchon's Theorem (dual of Pascal):} If a hexagon $ABCDEF$ is \emph{circumscribed} about a circle (or conic), then its three main diagonals $AD, BE, CF$ are \textbf{concurrent}!
+  \item \textbf{Desargues's Theorem:} Two triangles $\triangle ABC$ and $\triangle A'B'C'$ are \emph{perspective from a point} ($AA', BB', CC'$ concur) if and only if they are \emph{perspective from a line} ($AB \cap A'B'$, $BC \cap B'C'$, $CA \cap C'A'$ are collinear)!
+\end{itemize}
+
+% ============================================================================
+\section{Conic Sections and the Optical Property \texorpdfstring{\advanced}{[Advanced]}}
+\label{sec:conics}
+
+A \term{conic section} (ellipse, parabola, or hyperbola) is the locus of points $P$ such that the ratio of distance from a fixed \term{focus} $F$ to distance from a fixed \term{directrix} $\ell$ equals a constant \term{eccentricity} $e > 0$:
+\begin{itemize}[leftmargin=1.6em, itemsep=1.5pt]
+  \item \textbf{Ellipse ($0 < e < 1$):} $\frac{x^2}{a^2} + \frac{y^2}{b^2} = 1$ ($c^2 = a^2 - b^2$); equivalently $PF_1 + PF_2 = 2a$ (constant sum of focal distances).
+  \item \textbf{Parabola ($e = 1$):} $y^2 = 4px$ (focus $(p, 0)$, directrix $x = -p$); equivalently $PF = d(P, \ell)$.
+  \item \textbf{Hyperbola ($e > 1$):} $\frac{x^2}{a^2} - \frac{y^2}{b^2} = 1$ ($c^2 = a^2 + b^2$); equivalently $\abs{PF_1 - PF_2} = 2a$ (constant difference of focal distances).
+\end{itemize}
+
+\begin{theorem}[Optical (Reflection) Property of Conics \texorpdfstring{\advanced}{[Advanced]}]
+  \label{thm:conic-optical}
+  \leavevmode
+  \begin{enumerate}[leftmargin=1.8em, itemsep=1.5pt]
+    \item \textbf{Ellipse:} At any point $P$ on an ellipse with foci $F_1, F_2$, the tangent line at $P$ is the \emph{external} angle bisector of $\angle F_1 P F_2$ (a ray from $F_1$ reflects directly into $F_2$).
+    \item \textbf{Hyperbola:} At any point $P$ on a hyperbola with foci $F_1, F_2$, the tangent line at $P$ is the \emph{internal} angle bisector of $\angle F_1 P F_2$.
+    \item \textbf{Parabola:} At any point $P$ on a parabola with focus $F$ and directrix $\ell$, the tangent line at $P$ bisects $\angle FPH$, where $H$ is the foot of $P$ onto $\ell$ (parallel rays reflect through $F$!).
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}[Proof (Ellipse via Shortest Path)]
+  Let $t$ be the external angle bisector of $\angle F_1 P F_2$. Reflect $F_2$ across $t$ to $F_2'$; then $F_1, P, F_2'$ are collinear with $F_1 F_2' = PF_1 + PF_2 = 2a$. For \emph{any} other point $Q \in t \setminus \{P\}$, the triangle inequality gives
+  \[
+    QF_1 + QF_2 = QF_1 + QF_2' > F_1 F_2' = 2a.
+  \]
+  Thus every other point $Q$ on $t$ lies strictly \emph{outside} the ellipse! Hence $t$ touches the ellipse only at $P$—so $t$ is the exact tangent line at $P$! (The exact same reflection proof works for hyperbolas using $\abs{QF_1 - QF_2} < 2a$, and for parabolas reflecting $F$ across the tangent onto $H \in \ell$!)
+\end{proof}
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \renewcommand{\arraystretch}{1.3}
+  \begin{tabular}{@{}p{0.35\textwidth}p{0.61\textwidth}@{}}
+    \toprule
+    \textbf{Diagram Feature} & \textbf{Projective / Conic Tool} \\
+    \midrule
+    Three pairs of opposite sides of a cyclic $6$-gon & \textbf{Pascal's Theorem} (\cref{thm:pascal}) — also try degenerate tangents! \\
+    Six tangents forming a circumscribed hexagon & \textbf{Brianchon's Theorem} ($AD, BE, CF$ concur). \\
+    Cyclic quad + $AB \cap CD$, $AD \cap BC$, $AC \cap BD$ & \textbf{Brokard's Theorem} (\cref{thm:brokard}) — $O$ is orthocenter! \\
+    Prove $M$ is a midpoint via projective lines & Show $(A, B; M, P_\infty) = -1$ via a harmonic bundle! \\
+    Prove $PC$ bisects $\angle APB$ with $PC \perp PD$ & Show $(PA, PB; PC, PD) = -1$! \\
+    Foci $F_1, F_2$ + tangent line to ellipse/parabola & \textbf{Optical Property} (\cref{thm:conic-optical}) + reflect focus! \\
+    \bottomrule
+  \end{tabular}
+  \caption{Recognition guide for projective geometry and conics.}
+  \label{tab:ch20-strategy}
+\end{table}
+
+% ============================================================================
+\section{Worked Examples}
+\label{sec:ch20-examples}
+
+\begin{workedexample}[label=exmp:ch20-harmonic-polar]{The Harmonic Polar Property}
+  Let $P$ lie outside a circle $\omega(O, r)$ with tangents $PA, PB$, and let a secant through $P$ cut $\omega$ at $C, D$ and cut the polar $AB$ at $Q$. Prove that $(P, Q; C, D) = -1$.
+  \solution
+  Let $M = OP \cap AB$ (so $OM \perp AB$ and $PM \cdot PO = PA^2$ from right $\triangle OAP$ with altitude $AM$), and let $N$ be the midpoint of chord $CD$ (so $ON \perp CD$). Since $\angle PMQ = \angle PNO = 90^\circ$, the quadrilateral $PMQN$ is cyclic! Applying Power of a Point from $P$ twice gives
+  \[
+    PQ \cdot PN = PM \cdot PO = PA^2 = PC \cdot PD.
+  \]
+  Substitute $PN = \frac{PC + PD}{2}$ (the midpoint of $CD$):
+  \[
+    PQ \cdot \frac{PC + PD}{2} = PC \cdot PD \implies \frac{2}{PQ} = \frac{1}{PC} + \frac{1}{PD}.
+  \]
+  Clearing denominators gives $PC(PD - PQ) = PD(PQ - PC)$, i.e., $\frac{CQ}{QD} = \frac{PC}{PD}$ (with $Q$ strictly inside segment $CD$ and $P$ strictly outside), which is precisely $(P, Q; C, D) = -1$!
+  \lesson
+  For $(P, Q; C, D) = -1$ with $P$ external, always check the equivalent \emph{harmonic mean} identity $\frac{2}{PQ} = \frac{1}{PC} + \frac{1}{PD}$!
+\end{workedexample}
+
+\begin{workedexample}[label=exmp:ch20-pascal-deg]{Degenerate Pascal: Tangents at $A, B, C$ Meet Opposite Sides}
+  Let $\triangle ABC$ be a scalene triangle inscribed in a circle $\omega$. Prove in \emph{two lines} using Pascal's Theorem that the tangents to $\omega$ at $A, B, C$ intersect the opposite sidelines $BC, CA, AB$ at three collinear points!
+  \solution
+  Apply Pascal's Theorem (\cref{thm:pascal}) to the degenerate cyclic hexagon $A A B B C C$! Look at the three pairs of opposite sides:
+  \begin{itemize}[leftmargin=1.5em, itemsep=1pt]
+    \item $AA \cap BC = (\text{tangent at } A) \cap BC$,
+    \item $AB \cap CC = AB \cap (\text{tangent at } C)$,
+    \item $BB \cap CA = (\text{tangent at } B) \cap CA$.
+  \end{itemize}
+  By Pascal's Theorem, these three intersection points are instantly collinear!
+  \lesson
+  Degenerate Pascal ($AABCC$, $AABBC$, $AABBCC$) is one of the fastest tools in Olympiad geometry—remember to double each vertex where a tangent appears!
+\end{workedexample}
+
+\begin{workedexample}[label=exmp:ch20-midpoint-proj]{Proving a Midpoint via Harmonic Bundles and $\ell_\infty$}
+  In a trapezoid $ABCD$ ($AB \parallel CD$), let $E = AD \cap BC$ and $F = AC \cap BD$. Prove that line $EF$ passes through the midpoints $M$ of $AB$ and $N$ of $CD$.
+  \solution
+  Let $M = EF \cap AB$ and $N = EF \cap CD$. Because $AB \parallel CD$, lines $AB$ and $CD$ meet at a point at infinity $P_\infty$. In $\triangle ECD$, the three cevians $EN$, $CA$, and $DB$ concur at $F$, and line $AB$ meets $ED, EC, CD$ at $A, B, P_\infty$. By the complete-quadrilateral harmonic rule (§20.2, rule~4),
+  \[
+    (C, D; N, P_\infty) = -1.
+  \]
+  By Golden Rule~1 of harmonic bundles, $N$ is the exact midpoint of $CD$. Projecting from $E$ onto line $AB$ yields $(B, A; M, P_\infty) = -1$, so $M$ is the exact midpoint of $AB$!
+  \lesson
+  Whenever a problem asks you to prove $M$ is the midpoint of a segment $AB$ parallel to another line $\ell$, hunt for a harmonic bundle $(A, B; M, P_\infty) = -1$!
+\end{workedexample}
+
+\begin{workedexample}[label=exmp:ch20-ellipse-pedal]{Pedal of a Focus on an Ellipse Tangent \texorpdfstring{\advanced}{[Advanced]}}
+  An ellipse has foci $F_1, F_2$ and major axis length $2a$. Let $t$ be the tangent at any point $P$ on the ellipse, and let $H$ be the foot of the perpendicular from $F_2$ onto $t$. Prove that $H$ lies on the \emph{auxiliary circle} centered at the origin $O$ with radius $a$!
+  \solution
+  Reflect $F_2$ across the tangent line $t$ to point $F_2'$. By the Optical Property (\cref{thm:conic-optical}(1)), $t$ is the external angle bisector of $\angle F_1 P F_2$, so $F_1, P, F_2'$ are collinear with
+  \[
+    F_1 F_2' = F_1 P + P F_2' = F_1 P + P F_2 = 2a!
+  \]
+  Now examine $\triangle F_1 F_2 F_2'$: $O$ is the midpoint of $F_1 F_2$, and $H$ is the midpoint of $F_2 F_2'$ (by reflection!). Therefore $OH$ is a midline of $\triangle F_1 F_2 F_2'$, giving
+  \[
+    OH = \frac{1}{2} F_1 F_2' = \frac{1}{2}(2a) = a!
+  \]
+  Hence $H$ lies on the circle centered at $O$ of radius $a$!
+  \lesson
+  In any ellipse/hyperbola tangent problem, the very first line of your solution should be: \emph{reflect one focus across the tangent line}!
+\end{workedexample}
+
+\begin{commonmistakes}[Common Projective Geometry Errors]
+  \begin{itemize}[leftmargin=1.5em, itemsep=2.5pt, topsep=2pt]
+    \item \textbf{Mixing up the vertex order in Pascal's Theorem.} List the $6$ cyclic points in a fixed order $1, 2, 3, 4, 5, 6$; opposite sides are $(12, 45)$, $(23, 56)$, and $(34, 61)$!
+    \item \textbf{Forgetting the sign in $(A, B; C, D) = -1$.} Cross-ratio order matters: $(A, B; C, D) = -1$ puts $A, B$ as one harmonic pair and $C, D$ as the other (so $C, D$ separate $A, B$!).
+    \item \textbf{Applying Pascal to points not on the same conic/circle.} Verify all six points truly lie on one circle before invoking Pascal.
+    \item \textbf{Confusing internal and external bisectors for conics.} Ellipse tangent = \emph{external} bisector of $\angle F_1 P F_2$; hyperbola tangent = \emph{internal} bisector.
+  \end{itemize}
+\end{commonmistakes}
+
+% ============================================================================
+\section{Exercises}
+\label{sec:ch20-exercises}
+
+\begin{exercises}
+  \exitem{1}{ch20-01}{Original}
+  Points $A = 0, B = 6, C = 4, D = 12$ lie on a number line. Compute the cross-ratio $(A, B; C, D)$ and verify that $(A, B; C, D) = -1$. What is $(A, B; 3, \infty)$?
+  \hfill\hintref{ch20-01}
+
+  \exitem{1}{ch20-02}{Original}
+  An ellipse has equation $\frac{x^2}{25} + \frac{y^2}{9} = 1$. Find its foci $F_1, F_2$, its eccentricity $e$, and the sum $PF_1 + PF_2$ for any point $P$ on the ellipse.
+  \hfill\hintref{ch20-02}
+
+  \exitem{2}{ch20-03}{Classical}
+  Prove that if $ABCD$ is a cyclic quadrilateral with tangents at $A$ and $C$ meeting on line $BD$ (i.e., a \emph{harmonic quadrilateral} with $(A, C; B, D)_\omega = -1$), then $AB \cdot CD = BC \cdot DA$!
+  \hfill\hintref{ch20-03}
+
+  \exitem{2}{ch20-04}{Classical}
+  Using La Hire's Theorem, prove that the polar of the intersection $P = \ell_1 \cap \ell_2$ of two lines is the line joining the poles of $\ell_1$ and $\ell_2$.
+  \hfill\hintref{ch20-04}
+
+  \exitem{2}{ch20-05}{Classical}
+  Let $D, E, F$ be the tangency points of the incircle of $\triangle ABC$ with $BC, CA, AB$. Let line $EF$ meet line $BC$ at $X$, and let line $AD$ meet line $BC$ at $D$. Prove that $(B, C; D, X) = -1$!
+  \hfill\hintref{ch20-05}
+
+  \exitem{3}{ch20-06}{Classical}
+  Prove the \emph{Right-Angle Harmonic Lemma}: if $P, Q, C, D$ are four distinct collinear points and $R$ is a point off the line with $\angle CRD = 90^\circ$, then $RC$ bisects $\angle PRQ$ (internally or externally) if and only if $(P, Q; C, D) = -1$.
+  \hfill\hintref{ch20-06}
+
+  \exitem{3}{ch20-07}{Classical}
+  \textbf{(Degenerate Pascal: $AA$ and $BB$.)} Let $ABCD$ be a cyclic quadrilateral inscribed in $\omega$. Let $P = AB \cap CD$, $Q = AD \cap BC$, and let the tangents at $A$ and $C$ meet at $T$ (and at $B$ and $D$ meet at $S$). Using Pascal's Theorem, prove that $P, Q, T$ (and $S$!) are all collinear!
+  \hfill\hintref{ch20-07}
+
+  \exitem{3}{ch20-08}{Classical}
+  Let $I$ be the incenter of $\triangle ABC$ and let its incircle touch $BC, CA, AB$ at $D, E, F$. Let $M$ be the intersection of $EF$ and $BC$. Using La Hire's Theorem, prove that $IM \perp AD$.
+  \hfill\hintref{ch20-08}
+
+  \exitem{3}{ch20-09}{Classical}
+  Let $F$ be the focus and $\ell$ the directrix of a parabola, and let $t$ be the tangent at a point $P$ on the parabola. Prove that the foot $H$ of $F$ onto $t$ lies on the tangent at the vertex of the parabola!
+  \hfill\hintref{ch20-09}
+
+  \exitem{4}{ch20-10}{Classical}
+  \textbf{(Harmonic Quadrilateral of the Incircle.)} Let $\triangle ABC$ have incenter $I$, incircle $\omega$ touching $BC, CA, AB$ at $D, E, F$, and let $AD$ meet $\omega$ again at $K$. Prove that $K, E, F, D$ form a \emph{harmonic quadrilateral} on $\omega$, and deduce that the tangents to $\omega$ at $K$ and $D$ meet on line $EF$!
+  \hfill\hintref{ch20-10}
+
+  \exitem{4}{ch20-11}{Classical}
+  \textbf{(Butterfly Theorem via Projective Geometry!)} Give a four-line proof of the Butterfly Theorem (Exercise~17.14: $M$ midpoint of chord $AB$, chords $CD, EF$ through $M$, $X = CE \cap AB$, $Y = DF \cap AB \implies MX = MY$) using projective cross-ratios on the circle!
+  \hfill\hintref{ch20-11}
+
+  \exitem{4}{ch20-12}{Classical}
+  \textbf{(Brokard + Symmedian Point.)} Let $\triangle ABC$ be inscribed in circle $\omega$, and let the tangents at $B, C$ meet at $T_A$, at $C, A$ meet at $T_B$, and at $A, B$ meet at $T_C$. Prove using Brianchon's Theorem (or Pascal!) that lines $AT_A, BT_B, CT_C$ concur (at the symmedian point $K$)!
+  \hfill\hintref{ch20-12}
+\end{exercises}
+
+\subsection*{Challenge Problems}
+\begin{exercises}
+  \exitem{5}{ch20-13}{Classical}
+  \textbf{(IMO-Caliber Polar + Harmonic Synthesis.)} Let $\triangle ABC$ be an acute triangle with incenter $I$ and incircle $\omega$ touching $BC, CA, AB$ at $D, E, F$. Let $M$ be the midpoint of $BC$, and let line $DI$ meet $EF$ at $P$. Prove that $A, P, M$ are collinear! (Hint: use the polar of $X = EF \cap BC$ and harmonic bundles!)
+  \hfill\hintref{ch20-13}
+
+  \exitem{5}{ch20-14}{Classical}
+  \textbf{(Hyperbola Optical + Circumcenter Property.)} A rectangular hyperbola passes through the vertices $A, B, C$ of a triangle $\triangle ABC$. Prove (using the fact that if a hyperbola is $xy = 1$, four points $t_1, t_2, t_3, t_4$ satisfy $t_1 t_2 t_3 t_4 = -1$ when $t_4$ is the orthocenter of $\triangle t_1 t_2 t_3$) that it \emph{must} also pass through the orthocenter $H$ of $\triangle ABC$!
+  \hfill\hintref{ch20-14}
+\end{exercises}
+
+% ============================================================================
+\begin{chaptersummary}
+  \begin{itemize}[leftmargin=1.5em, itemsep=2pt]
+    \item \textbf{Cross-Ratio (\cref{thm:cross-ratio}):} $(A, B; C, D) = \frac{\seg{AC}\cdot\seg{BD}}{\seg{CB}\cdot\seg{DA}}$, preserved under perspective projection and on circles.
+    \item \textbf{Harmonic Bundles ($= -1$):} Midpoint $\leftrightarrow \infty$; perpendicular pair $\iff$ angle bisectors; complete quadrilateral $(B, C; D, D') = -1$.
+    \item \textbf{Poles, Polars, Brokard (\cref{thm:brokard}):} La Hire symmetry; secant through $P$ cuts polar at $(P, Q; C, D) = -1$; for cyclic $ABCD$, $O$ is the orthocenter of $\triangle PQR$.
+    \item \textbf{Pascal, Brianchon, Desargues (\cref{thm:pascal}):} Opposite sides of cyclic $6$-gon meet collinearly (double vertices for tangents!).
+    \item \textbf{Conics (\advanced, \cref{thm:conic-optical}):} Reflect one focus across a tangent line to unlock optical bisector and pedal-circle theorems.
+  \end{itemize}
+\end{chaptersummary}

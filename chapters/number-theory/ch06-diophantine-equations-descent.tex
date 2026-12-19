@@ -1,0 +1,367 @@
+% ============================================================================
+% chapters/number-theory/ch06-diophantine-equations-descent.tex
+% Part II, Chapter 6 — Synthesis of N1–N7 + Elementary Vieta Jumping
+% ============================================================================
+
+\chapter{Diophantine Equations and Synthesis in Number Theory}
+\label{ch:diophantine}
+
+\begin{chapterintro}
+  \noindent{\sffamily\bfseries\small\color{olympNavy}MOTIVATION.}\enspace
+  A \term{Diophantine equation} is a polynomial or exponential equation whose solutions must be \emph{integers} (or positive integers). Unlike ordinary school equations, there is no single universal formula—instead, solving a Diophantine equation means combining every tool from Part~II: factoring, size bounding, modular obstructions, infinite descent, LTE, and the astonishing technique of \emph{Vieta jumping}.
+
+  \medskip
+  \noindent{\sffamily\bfseries\small\color{olympNavy}LEARNING OBJECTIVES.}\enspace
+  After studying this chapter, you will be able to:
+  \begin{enumerate}[leftmargin=1.8em, itemsep=1pt, topsep=3pt]
+    \item Solve integer equations using Simon's Favorite Factoring Trick, squeezing between consecutive powers, and modular obstructions.
+    \item Parametrize linear Diophantine equations and primitive Pythagorean triples, and apply Fermat's infinite descent.
+    \item Solve exponential Diophantine equations using modular arithmetic, orders, and LTE.
+    \item Execute \emph{Vieta jumping} (root flipping) cleanly on symmetric quadratic divisibility problems.
+  \end{enumerate}
+
+  \medskip
+  \noindent{\sffamily\bfseries\small\color{olympNavy}PREREQUISITES.}\enspace
+  Chapters~1--5 (Well-Ordering, Extremal Principle, divisibility, modular arithmetic, orders, LTE, sums of two squares), plus elementary quadratic root-sum/product relations ($r_1 + r_2 = -b/a$, $r_1 r_2 = c/a$).
+
+  \medskip
+  \noindent{\sffamily\bfseries\small\color{olympNavy}MOTIVATING PROBLEM.}\enspace
+  Let $a, b \in \N$ be positive integers such that $ab + 1$ divides $a^2 + b^2$. Prove that the quotient $\frac{a^2 + b^2}{ab + 1}$ is always a perfect square. (\emph{IMO 1988, Problem 6} — solved in \cref{exmp:ch06-imo1988}.)
+\end{chapterintro}
+
+% ============================================================================
+\section{Factoring, Squeezing, and Modular Obstructions}
+\label{sec:dioph-basic}
+
+Three workhorse strategies solve a huge fraction of introductory and intermediate Diophantine equations:
+
+\begin{enumerate}[leftmargin=1.6em, itemsep=3pt]
+  \item \textbf{Factoring:} Rearrange the equation into $(\text{expr}_1)(\text{expr}_2) = C$ for an integer constant $C$ (e.g., via \emph{Simon's Favorite Factoring Trick}: $xy + ax + by = c \iff (x + b)(y + a) = c + ab$), then list the finitely many factor pairs of $C$. Remember to include \emph{negative} factor pairs whenever variables lie in $\Z$!
+  \item \textbf{Squeezing between consecutive powers:} To show $P(n) = y^2$ has only finitely many solutions, bracket $P(n)$ strictly between two consecutive squares: $k^2 < P(n) < (k + 1)^2$ for all sufficiently large $\abs{n}$. Then only finitely many small values of $n$ remain to check by hand!
+  \item \textbf{Modular obstructions:} Choose a small modulus $m$ where squares, cubes, or powers take very few values:
+  \begin{itemize}[leftmargin=1.5em, itemsep=1pt, topsep=2pt]
+    \item $x^2 \in \{0, 1\} \pmod{3, 4}$ and $x^2 \in \{0, 1, 4\} \pmod{8}$.
+    \item $x^3 \in \{0, 1, 8\} \pmod{9}$ (i.e., $0, \pm 1 \pmod{9}$).
+    \item $x^4 \in \{0, 1\} \pmod{16}$.
+  \end{itemize}
+  If the two sides can never match modulo $m$, the equation has \emph{no} integer solutions (or every variable is forced into a strict congruence class, often triggering descent).
+\end{enumerate}
+
+% ============================================================================
+\section{Linear Diophantine Equations and Pythagorean Triples}
+\label{sec:dioph-linear-pyth}
+
+\begin{proposition}[Linear Diophantine Equations]\label{prop:linear-dioph}
+  Let $a, b, c \in \Z$ with $a, b$ not both zero, and let $d = \gcd(a, b)$. The equation $ax + by = c$ has integer solutions if and only if $d \mid c$. If $(x_0, y_0)$ is one particular solution, then \emph{all} integer solutions are given by
+  \[
+    x = x_0 + \frac{b}{d}t, \qquad y = y_0 - \frac{a}{d}t \qquad (t \in \Z).
+  \]
+\end{proposition}
+
+\begin{proof}
+  Existence follows directly from B\'ezout's Identity (\cref{thm:bezout}). For the general solution, let $(x, y)$ be any integer solution. Subtracting $ax_0 + by_0 = c$ yields $a(x - x_0) = -b(y - y_0)$. Dividing by $d$ gives $\frac{a}{d}(x - x_0) = -\frac{b}{d}(y - y_0)$. Since $\gcd(a/d, b/d) = 1$, Euclid's Lemma implies $\frac{b}{d} \mid (x - x_0)$, so $x - x_0 = \frac{b}{d}t$ for some $t \in \Z$, and substituting back gives $y - y_0 = -\frac{a}{d}t$. Conversely, every such pair satisfies $ax + by = ax_0 + by_0 = c$.
+\end{proof}
+
+\begin{theorem}[Primitive Pythagorean Triples]\label{thm:ppt}
+  A triple $(a, b, c) \in \N^3$ with $\gcd(a, b, c) = 1$ and $a$ odd, $b$ even satisfies $a^2 + b^2 = c^2$ if and only if there exist coprime positive integers $m > n$ of opposite parity such that
+  \[
+    a = m^2 - n^2, \qquad b = 2mn, \qquad c = m^2 + n^2.
+  \]
+\end{theorem}
+
+\begin{proof}
+  \emph{($\Leftarrow$)} Direct algebra verifies $(m^2 - n^2)^2 + (2mn)^2 = (m^2 + n^2)^2$, with $a, c$ odd and $b$ even. Any prime $p$ dividing both $a$ and $c$ divides $c + a = 2m^2$ and $c - a = 2n^2$; since $a, c$ are odd, $p$ is odd, so $p \mid m$ and $p \mid n$, contradicting $\gcd(m, n) = 1$.
+
+  \emph{($\Rightarrow$)} Note first that in any primitive Pythagorean triple, $a$ and $b$ cannot both be odd (else $c^2 \equiv 1 + 1 = 2 \pmod{4}$, impossible), nor both even (else $2 \mid \gcd(a, b, c)$). Thus exactly one is even; WLOG $a$ is odd, $b$ is even, and $c$ is odd. Rewrite as
+  \[
+    \left(\frac{b}{2}\right)^2 = \left(\frac{c + a}{2}\right)\left(\frac{c - a}{2}\right).
+  \]
+  Check the gcd of the two right-hand factors: any common divisor divides their sum $c$ and their difference $a$, and since $\gcd(a, c) = 1$ (any prime dividing $a, c$ divides $b$), the two factors are coprime! By \cref{exmp:ch03-coprime-pow}, both are perfect squares: $\frac{c+a}{2} = m^2$ and $\frac{c-a}{2} = n^2$ for positive integers $m > n$. Solving gives $c = m^2 + n^2$, $a = m^2 - n^2$, and $b = 2mn$. Clearly $\gcd(m, n) = 1$ (else it divides $a, b, c$), and $m, n$ have opposite parity (since $c = m^2 + n^2$ is odd).
+\end{proof}
+
+% ============================================================================
+\section{Exponential Diophantine Equations}
+\label{sec:dioph-exp}
+
+When unknown variables sit in the \emph{exponents} (like $2^x - 3^y = 1$ or $3^x + 4^y = 5^z$), you cannot simply factor out a constant. Follow this systematic workflow:
+\begin{enumerate}[leftmargin=1.6em, itemsep=2pt]
+  \item \textbf{Test small solutions} carefully (remember to check $0$ if the domain is $\Znn$!).
+  \item \textbf{Apply small moduli} (mod $3, 4, 5, 7, 8, 9$) to determine the \emph{parity} of exponents (e.g., $x$ even lets you factor a difference of squares!).
+  \item \textbf{Factor} whenever an exponent turns even, or pull out powers of a prime base.
+  \item \textbf{Use orders or LTE} (Chapters~4 and~5) to bound any remaining exponents strictly from above.
+\end{enumerate}
+
+% ============================================================================
+\section{Vieta Jumping (Root Flipping)}
+\label{sec:vieta-jumping}
+
+\term{Vieta jumping} combines quadratic equations (Vieta's formulas: sum and product of roots) with the Extremal Principle (minimal solution). Suppose you have a symmetric quadratic divisibility relation of the form
+\[
+  a^2 - kab + b^2 = c,
+\]
+where $k$ is fixed (often a putative non-square counterexample) and $(a, b)$ is chosen among all positive integer solutions to \emph{minimize} $a + b$ (with $a \ge b$). Treating the equation as a quadratic in $a$ with $b$ fixed, one root is $a$; Vieta's formulas instantly hand you a \emph{second integer root}
+\[
+  a' = kb - a = \frac{b^2 - c}{a}!
+\]
+Look at the two miraculous properties of $a'$:
+\begin{itemize}[leftmargin=1.6em, itemsep=2pt]
+  \item Because $a' = kb - a$, $a'$ is guaranteed to be an \emph{integer}!
+  \item Because $a' = \frac{b^2 - c}{a}$, you can control the \emph{size} and \emph{sign} of $a'$ effortlessly!
+\end{itemize}
+If $a' > 0$ and $a' < a$, then $(a', b)$ is a strictly smaller positive integer solution—contradicting minimality! Thus $a' \le 0$ (or $a' \ge a$) is forced, trapping the equation in a tiny boundary case (see \cref{fig:vieta-jumping}).
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/ch06/vieta-jumping.tex}
+  \caption{Geometric picture of Vieta jumping on the hyperbola $a^2 - 4ab + b^2 = 4$. Starting from $(30, 8)$, flipping $a \mapsto 4b - a$ jumps horizontally to $(2, 8)$; swapping coordinates gives $(8, 2)$, and one more flip lands directly on the boundary point $(0, 2)$, revealing $k = 2^2 = 4$!}
+  \label{fig:vieta-jumping}
+\end{figure}
+
+\begin{strategy}[Diophantine Equation Trigger Table]
+  \begin{tabularx}{\linewidth}{@{}l X@{}}
+    \toprule
+    \textbf{Equation Type} & \textbf{First Move} \\
+    \midrule
+    $xy + ax + by = c$ or $x^2 - y^2 = c$ & \textbf{Factor} into $(\text{expr}_1)(\text{expr}_2) = \text{const}$. \\
+    $\text{quadratic}(n) = y^2$ & \textbf{Squeeze} between consecutive squares $k^2 < P(n) < (k+1)^2$. \\
+    High powers or $x^2 + y^2 = 3z^2$, $x^3 + y^3 + z^3 = 4$ & \textbf{Modular obstruction} (mod $3, 4, 8, 9$) $\to$ descent. \\
+    $a^4 \pm b^4 = c^2$ & Parametrize \textbf{Pythagorean triples} (\cref{thm:ppt}) + \textbf{infinite descent}. \\
+    $p^x \pm q^y = r^z$ (variables in exponents) & Parity via mod $3, 4, 8$ $\to$ factor difference of squares $\to$ \textbf{LTE}. \\
+    $(ab + c) \mid (a^2 + b^2)$ or $xy \mid (x^2 + y^2 + c)$ & \textbf{Vieta jumping} (minimize $a + b$, flip $a \mapsto kb - a$). \\
+    \bottomrule
+  \end{tabularx}
+\end{strategy}
+
+% ============================================================================
+\section{Worked Examples}
+\label{sec:ch06-examples}
+
+\begin{workedexample}{Squeezing Between Squares and Modular Obstructions}
+  (a) Find all integers $x$ such that $x^2 + 3x + 1$ is a perfect square. \quad (b) Prove that $x^2 - 3y^2 = 17$ has no integer solutions.
+  \obs
+  For (a), compare $x^2 + 3x + 1$ with $(x + 1)^2 = x^2 + 2x + 1$ and $(x + 2)^2 = x^2 + 4x + 4$. For (b), reduce modulo $3$!
+  \solution
+  \textbf{(a)} We check the sign of the two differences:
+  \begin{align*}
+    (x^2 + 3x + 1) - (x + 1)^2 &= x, \\
+    (x + 2)^2 - (x^2 + 3x + 1) &= x + 3.
+  \end{align*}
+  \begin{itemize}[leftmargin=1.5em, itemsep=1.5pt]
+    \item If $x > 0$, then both $x > 0$ and $x + 3 > 0$, so $(x + 1)^2 < x^2 + 3x + 1 < (x + 2)^2$, impossible for a square!
+    \item If $x < -3$, then both $x < 0$ and $x + 3 < 0$, so $(x + 2)^2 < x^2 + 3x + 1 < (x + 1)^2$, again strictly between two consecutive squares, impossible!
+    \item Check the remaining four values $x \in \{-3, -2, -1, 0\}$: they give $1, -1, -1, 1$ respectively. Only $x = -3$ and $x = 0$ produce a perfect square ($1 = 1^2$).
+  \end{itemize}
+  \textbf{(b)} Reducing $x^2 - 3y^2 = 17$ modulo $3$ gives $x^2 \equiv 17 \equiv 2 \pmod{3}$. However, the only squares modulo $3$ are $0^2 \equiv 0$ and $(\pm 1)^2 \equiv 1 \pmod{3}$. Since $2$ is never a square modulo $3$, no integer solution exists.
+  \whyworks
+  Comparing against $(x+1)^2$ and $(x+2)^2$ traps $x^2+3x+1$ for \emph{all} integers outside the tiny interval $[-3, 0]$.
+  \lesson
+  For any monic quadratic $x^2 + bx + c = y^2$, complete the square (or bracket between $(x + \floor{b/2})^2$ and $(x + \floor{b/2} + 1)^2$) to reduce instantly to finitely many values!
+\end{workedexample}
+
+\begin{workedexample}{Fermat's Infinite Descent on $x^4 + y^4 = z^2$}
+  Prove that the equation $x^4 + y^4 = z^2$ has no solutions in positive integers $x, y, z$. (In particular, this proves Fermat's Last Theorem for exponent $4$.)
+  \obs
+  Rewrite the equation as $(x^2)^2 + (y^2)^2 = z^2$—it is a Pythagorean triple!
+  \insight
+  By minimizing $z$, we may assume $\gcd(x, y, z) = 1$, parametrize $(x^2, y^2, z)$ with \cref{thm:ppt}, and apply \cref{thm:ppt} a \emph{second time} to produce a strictly smaller positive solution!
+  \solution
+  Suppose for contradiction that positive integer solutions exist, and choose a solution $(x, y, z) \in \N^3$ with $z$ \emph{minimal}.
+
+  First, $\gcd(x, y) = 1$: if a prime $p$ divided both $x$ and $y$, then $p^4 \mid (x^4 + y^4) = z^2$, forcing $p^2 \mid z$, so $(x/p, y/p, z/p^2)$ would be a positive integer solution with strictly smaller $z$. Hence $(x^2, y^2, z)$ is a primitive Pythagorean triple!
+
+  By symmetry, assume $x$ is odd and $y$ is even. By \cref{thm:ppt}, there exist coprime positive integers $m > n$ of opposite parity such that
+  \[
+    x^2 = m^2 - n^2, \qquad y^2 = 2mn, \qquad z = m^2 + n^2.
+  \]
+  From $x^2 + n^2 = m^2$ (with $x$ odd), $m$ must be odd and $n$ must be even (since $m$ and $n$ have opposite parity; if $m$ were even and $n$ odd, then $m^2 - n^2 \equiv 3 \pmod{4}$, impossible for $x^2$). Since $\gcd(m, n) = 1$, $(x, n, m)$ is itself a primitive Pythagorean triple with $n$ even! Applying \cref{thm:ppt} a second time gives coprime positive integers $u > v$ of opposite parity such that
+  \[
+    x = u^2 - v^2, \qquad n = 2uv, \qquad m = u^2 + v^2.
+  \]
+  Now substitute $n = 2uv$ into $y^2 = 2mn$:
+  \[
+    y^2 = 4 m u v \implies \left(\frac{y}{2}\right)^2 = m \cdot u \cdot v.
+  \]
+  Check that $m, u, v$ are \emph{pairwise coprime}: we know $\gcd(u, v) = 1$, and any prime dividing both $m = u^2 + v^2$ and $u$ also divides $v^2$ (hence $v$), impossible; similarly $\gcd(m, v) = 1$. By \cref{exmp:ch03-coprime-pow}, all three of $m, u, v$ are perfect squares:
+  \[
+    u = x_1^2, \qquad v = y_1^2, \qquad m = z_1^2 \qquad (x_1, y_1, z_1 \in \N).
+  \]
+  Substituting these into $u^2 + v^2 = m$ yields
+  \[
+    x_1^4 + y_1^4 = z_1^2!
+  \]
+  Finally, $z_1 \le z_1^2 = m < m^2 + n^2 = z$ (since $n \ge 1$), contradicting the minimality of $z$! Thus no positive integer solution exists.
+  \whyworks
+  Proving the slightly stronger statement $x^4 + y^4 = z^2$ (instead of $x^4 + y^4 = z^4$) makes the descent close back onto itself smoothly because $m$ only turns out to be a square, not a fourth power!
+  \lesson
+  In infinite descent, if $x^4 + y^4 = z^4$ refuses to close, weaken the RHS to $z^2$—that gives a stronger non-existence theorem that actually descends!
+\end{workedexample}
+
+\begin{workedexample}{Exponential Diophantine: $2^x - 3^y = 1$}
+  Find all pairs of non-negative integers $(x, y) \in \Znn^2$ such that $2^x - 3^y = 1$.
+  \obs
+  Check small values: $(x, y) = (1, 0)$ gives $2 - 1 = 1$; $(x, y) = (2, 1)$ gives $4 - 3 = 1$. Are there any others?
+  \insight
+  Reduce modulo $3$ to force $x$ even, then factor $2^x - 1$ as a difference of squares!
+  \solution
+  If $y = 0$, then $2^x = 2 \implies x = 1$, giving $(1, 0)$. Now assume $y \ge 1$. Reducing $2^x = 3^y + 1$ modulo $3$ gives
+  \[
+    (-1)^x \equiv 2^x \equiv 1 \pmod{3},
+  \]
+  so $x$ must be \emph{even}. Write $x = 2k$ with $k \in \N$. Then
+  \[
+    3^y = 2^{2k} - 1 = (2^k - 1)(2^k + 1).
+  \]
+  Since the product is a power of $3$, both positive factors $2^k - 1$ and $2^k + 1$ are powers of $3$: say $2^k - 1 = 3^a$ and $2^k + 1 = 3^b$ with $0 \le a < b$. Subtracting gives
+  \[
+    3^b - 3^a = 2 \implies 3^a(3^{b-a} - 1) = 2.
+  \]
+  Because $3$ does not divide $2$, we must have $3^a = 1$, i.e., $a = 0$. Then $2^k - 1 = 1 \implies 2^k = 2 \implies k = 1$, which gives $x = 2$ and $3^y = 3 \implies y = 1$.
+
+  Thus the only solutions in $\Znn^2$ are $(1, 0)$ and $(2, 1)$.
+  \whyworks
+  Once $x = 2k$ is forced even, the factors $(2^k - 1)$ and $(2^k + 1)$ differ by only $2$, pinning down their powers of $3$ immediately.
+  \lesson
+  For any equation $2^x \pm 1 = 3^y$, reducing modulo $3$ (and modulo $4$ or $8$) is the fastest route to factoring.
+\end{workedexample}
+
+\begin{workedexample}[label=exmp:ch06-imo1988]{Vieta Jumping Masterclass: IMO 1988, Problem 6}
+  Let $a$ and $b$ be positive integers such that $ab + 1$ divides $a^2 + b^2$. Show that $\dfrac{a^2 + b^2}{ab + 1}$ is the square of an integer.
+  \obs
+  Test small solutions: $(1, 1) \to \frac{2}{2} = 1 = 1^2$; $(2, 8) \to \frac{68}{17} = 4 = 2^2$; $(8, 30) \to \frac{964}{241} = 4 = 2^2$; $(3, 27) \to \frac{738}{82} = 9 = 3^2$. Every single quotient is a square! And notice the pairs $(2, 8), (8, 30)$ sit on the \emph{exact same} hyperbola from \cref{fig:vieta-jumping}!
+  \explore
+  Suppose for contradiction that some quotient $k = \frac{a^2 + b^2}{ab + 1}$ is \emph{not} a perfect square. Fix that integer $k > 0$, and look at the equation $a^2 + b^2 = k(ab + 1)$ over all pairs $(a, b) \in \Znn^2$! Notice that $(a, b) = (0, \sqrt{k})$ would be a solution \emph{if} $k$ were a square—so when $k$ is \emph{not} a square, NO solution can have $a = 0$ or $b = 0$!
+  \insight
+  Choose a solution $(a, b) \in \N^2$ minimizing $a + b$ (WLOG $a \ge b$), treat $a^2 - (kb)a + (b^2 - k) = 0$ as a quadratic in $a$, and jump to its second root $a' = kb - a = \frac{b^2 - k}{a}$!
+  \solution
+  Suppose for contradiction that there exists a positive integer $k$ that is \emph{not} a perfect square such that the equation
+  \[
+    a^2 - kab + b^2 = k
+  \]
+  has at least one solution in positive integers. By the Well-Ordering Principle, choose a solution $(a, b) \in \N^2$ minimizing the sum $a + b$. By symmetry between $a$ and $b$, assume $a \ge b \ge 1$.
+
+  Fix $b$ and view the equation as a quadratic in the variable $x$:
+  \[
+    x^2 - (kb)x + (b^2 - k) = 0.
+  \]
+  One root is $x_1 = a$. Let $x_2$ be the second root. By Vieta's formulas,
+  \[
+    x_2 = kb - a \qquad \text{and} \qquad x_2 = \frac{b^2 - k}{a}.
+  \]
+  We analyze the value of $x_2$ step by step:
+  \begin{enumerate}[leftmargin=1.6em, itemsep=2pt]
+    \item \emph{$x_2$ is an integer:} Immediate from $x_2 = kb - a \in \Z$.
+    \item \emph{$x_2$ cannot be $0$:} If $x_2 = 0$, then $b^2 - k = 0 \implies k = b^2$, contradicting that $k$ is not a perfect square!
+    \item \emph{$x_2$ cannot be negative:} If $x_2 < 0$ (so $x_2 \le -1$), then since $x_2$ satisfies the quadratic,
+    \[
+      x_2^2 - kb x_2 + (b^2 - k) = 0 \implies x_2^2 + b^2 + k(-x_2 b - 1) = 0.
+    \]
+    Because $x_2 \le -1$ and $b \ge 1$, we have $-x_2 b - 1 \ge 1 \cdot 1 - 1 = 0$, and $k > 0$, while $x_2^2 + b^2 > 0$. Thus the left-hand side is strictly positive, contradicting $0$!
+    \item \emph{Therefore $x_2 \ge 1$:} Hence $(x_2, b) \in \N^2$ is a valid positive integer solution!
+    \item \emph{$x_2$ is strictly smaller than $a$:} Using $x_2 = \frac{b^2 - k}{a}$, $b \le a$, and $k > 0$:
+    \[
+      x_2 = \frac{b^2 - k}{a} < \frac{b^2}{a} \le \frac{a^2}{a} = a.
+    \]
+  \end{enumerate}
+  Thus $(x_2, b) \in \N^2$ is a solution with $x_2 + b < a + b$, contradicting the minimality of $a + b$! Therefore $k$ must be a perfect square.
+  \whyworks
+  Every single step checks out with surgical precision: $x_2 = kb - a$ ensures integrality, plugging $x_2 \le -1$ into the quadratic kills negativity, $x_2 = 0$ exposes $k = b^2$, and $x_2 = \frac{b^2 - k}{a} < a$ forces strict descent!
+  \lesson
+  Whenever you set up a Vieta jump, \emph{always} explicitly check all three possibilities for the new root: $x_2 < 0$, $x_2 = 0$, and $0 < x_2 < a$.
+\end{workedexample}
+
+\begin{commonmistakes}[Typical Diophantine Equation Errors]
+  \begin{itemize}[leftmargin=1.5em, itemsep=2.5pt, topsep=2pt]
+    \item \textbf{Dropping negative or zero solutions.} When the domain is $\Z$ (not $\N$), remember negative factor pairs in $AB = C$, and remember negative roots when squeezing quadratics!
+    \item \textbf{Forgetting to prove the new Vieta root is positive.} You cannot invoke minimality over $\N^2$ without rigorously ruling out $x_2 < 0$ and $x_2 = 0$!
+    \item \textbf{Assuming $\gcd(x, y) = 1$ in descent without proving reduction.} Always verify that dividing by $d = \gcd(x, y)$ preserves the equation (or note why $\gcd(x, y) = 1$ holds for the minimal solution).
+    \item \textbf{Forgetting to verify solutions at the end.} Finding candidate values via necessary conditions is only half a proof—always plug them back in to confirm they satisfy the equation!
+  \end{itemize}
+\end{commonmistakes}
+
+% ============================================================================
+\section{Exercises}
+\label{sec:ch06-exercises}
+
+\begin{exercises}
+  \exitem{1}{ch06-01}{Original}
+  Find all pairs of integers $(x, y) \in \Z^2$ satisfying $xy - 3x + 2y = 11$.
+  \hfill\hintref{ch06-01}
+
+  \exitem{1}{ch06-02}{Original}
+  Find all pairs of positive integers $(x, y) \in \N^2$ satisfying $7x + 11y = 100$.
+  \hfill\hintref{ch06-02}
+
+  \exitem{2}{ch06-03}{Classical}
+  Find all pairs of positive integers $(x, y) \in \N^2$ satisfying $\dfrac{1}{x} + \dfrac{1}{y} = \dfrac{1}{6}$.
+  \hfill\hintref{ch06-03}
+
+  \exitem{2}{ch06-04}{Classical}
+  Prove that the equation $x^3 + y^3 + z^3 = 4$ has no solutions in integers $x, y, z \in \Z$.
+  \hfill\hintref{ch06-04}
+
+  \exitem{2}{ch06-05}{Original}
+  Find all integers $n \in \Z$ such that $n^2 + 5n + 1$ is a perfect square.
+  \hfill\hintref{ch06-05}
+
+  \exitem{2}{ch06-06}{Original}
+  List all primitive Pythagorean triples $(a, b, c)$ with $a < b < c < 30$. Then prove that in \emph{every} Pythagorean triple $(a, b, c)$, at least one of $a, b$ is divisible by $3$ and at least one of $a, b, c$ is divisible by $5$.
+  \hfill\hintref{ch06-06}
+
+  \exitem{3}{ch06-07}{Classical}
+  Find all pairs of non-negative integers $(x, y) \in \Znn^2$ such that $3^x - 2^y = 1$.
+  \hfill\hintref{ch06-07}
+
+  \exitem{3}{ch06-08}{Original}
+  Prove that the equation $x^2 - y^2 = 2026$ has no integer solutions $(x, y) \in \Z^2$.
+  \hfill\hintref{ch06-08}
+
+  \exitem{3}{ch06-09}{Classical}
+  Find all pairs of positive integers $(x, y) \in \N^2$ such that
+  \[
+    1! + 2! + 3! + \dots + x! = y^2.
+  \]
+  \hfill\hintref{ch06-09}
+
+  \exitem{3}{ch06-10}{Classical}
+  Prove that the equation $y^2 = x^3 + 7$ has no solutions in integers $(x, y) \in \Z^2$.
+  \hfill\hintref{ch06-10}
+\end{exercises}
+
+\subsection*{Challenge Problems}
+
+\begin{exercises}
+  \exitem{4}{ch06-11}{Classical — Vieta Jumping}
+  Let $x, y \in \N$ be positive integers such that $xy$ divides $x^2 + y^2 + 1$. Prove that
+  \[
+    \frac{x^2 + y^2 + 1}{xy} = 3.
+  \]
+  \hfill\hintref{ch06-11}
+
+  \exitem{4}{ch06-12}{Classical — Infinite Descent}
+  Prove that the equation $x^4 - y^4 = z^2$ has no solutions in positive integers $x, y, z \in \N$.
+  \hfill\hintref{ch06-12}
+
+  \exitem{4}{ch06-13}{Classical}
+  Find all triples of positive integers $(x, y, z) \in \N^3$ such that $3^x + 4^y = 5^z$.
+  \hfill\hintref{ch06-13}
+
+  \exitem{5}{ch06-14}{Classical — Vieta Jumping}
+  Let $a, b \in \N$ be positive integers with $ab > 1$ such that $ab - 1$ divides $a^2 + b^2$. Prove that
+  \[
+    \frac{a^2 + b^2}{ab - 1} = 5.
+  \]
+  \hfill\hintref{ch06-14}
+
+  \exitem{5}{ch06-15}{Classical}
+  Find all triples of positive integers $(x, y, z) \in \N^3$ such that $2^x + 3^y = z^2$.
+  \hfill\hintref{ch06-15}
+\end{exercises}
+
+\begin{chaptersummary}
+  \begin{itemize}[leftmargin=1.5em, itemsep=2pt, topsep=2pt]
+    \item \textbf{Core Toolkit:} Factoring (SFFT), squeezing between consecutive powers, and modular obstructions ($3, 4, 8, 9$).
+    \item \textbf{Linear \& Pythagorean:} \cref{prop:linear-dioph} characterizes $ax + by = c$; \cref{thm:ppt} parametrizes primitive Pythagorean triples as $(m^2-n^2, 2mn, m^2+n^2)$.
+    \item \textbf{Exponential Equations:} Combine small moduli (to force even exponents) $\to$ difference-of-squares factoring $\to$ orders and LTE.
+    \item \textbf{Vieta Jumping:} Minimize $a + b$, flip $a \mapsto x_2 = kb - a = (b^2 - c)/a$, and rigorously verify $x_2 \in \Z$, $x_2 \neq 0$, $x_2 > 0$, and $x_2 < a$.
+  \end{itemize}
+\end{chaptersummary}

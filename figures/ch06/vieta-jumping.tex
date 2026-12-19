@@ -1,0 +1,53 @@
+% ============================================================================
+% figures/ch06/vieta-jumping.tex — Exact Vieta jumping descent on x^2 - 4xy + y^2 = 4
+% Integer points: (30, 8) -> (2, 8) [flip x] -> (8, 2) [swap] -> (0, 2) [flip x]
+% ============================================================================
+\begin{tikzpicture}[scale=1]
+  \begin{axis}[
+    width=0.72\textwidth,
+    height=5.6cm,
+    axis lines=middle,
+    xlabel={$a$},
+    ylabel={$b$},
+    xlabel style={at={(ticklabel* cs:1)}, anchor=west, font=\small},
+    ylabel style={at={(ticklabel* cs:1)}, anchor=south, font=\small},
+    xmin=-1, xmax=34,
+    ymin=-0.5, ymax=10.5,
+    xtick={0, 2, 8, 30},
+    ytick={2, 8},
+    tick label style={font=\scriptsize, text=olympSlate},
+    axis line style={draw=olympSlate, line width=0.6pt, -{Latex[length=4pt]}},
+    grid=major,
+    major grid style={draw=olympRule!45, line width=0.35pt},
+    clip=false
+  ]
+    % Exact hyperbola branch: a = 2b + sqrt(3b^2 + 4) (upper root) and 2b - sqrt(3b^2 + 4) (lower root)
+    \addplot[domain=0:9.6, samples=80, color=olympNavy, line width=1.0pt]
+      ({2*x + sqrt(3*x^2 + 4)}, {x});
+    \addplot[domain=1.2:9.6, samples=80, color=olympNavy, line width=1.0pt]
+      ({2*x - sqrt(3*x^2 + 4)}, {x});
+
+    % Symmetry line a = b
+    \addplot[domain=0:10.0, samples=2, color=olympRule, line width=0.7pt, densely dotted]
+      {x} node[above right, font=\scriptsize, text=olympSlate] {$a = b$};
+
+    % Vieta jump arrows
+    \draw[-{Latex[length=4.5pt]}, olympTeal, line width=1.0pt, densely dashed]
+      (axis cs:30,8) -- (axis cs:2.45,8)
+      node[midway, above=2pt, font=\scriptsize\sffamily, text=olympTeal] {Vieta flip: $a \mapsto 4b - a$};
+
+    \draw[-{Latex[length=4.5pt]}, olympSlate, line width=0.85pt, dash dot]
+      (axis cs:2,8) -- (axis cs:7.7,2.3)
+      node[midway, above right=0pt, font=\scriptsize\sffamily, text=olympSlate] {swap};
+
+    \draw[-{Latex[length=4.5pt]}, olympBurgundy, line width=1.0pt, densely dashed]
+      (axis cs:8,2) -- (axis cs:0.45,2)
+      node[midway, above=3pt, fill=white, inner sep=1pt, font=\scriptsize\sffamily, text=olympBurgundy] {flip to $a'=0$};
+
+    % Lattice points
+    \fill[olympNavy] (axis cs:30,8) circle (2.3pt) node[below right=1pt, font=\scriptsize] {$(30,8)$};
+    \fill[olympTeal] (axis cs:2,8)  circle (2.3pt) node[above=3pt, fill=white, inner sep=1pt, font=\scriptsize] {$(2,8)$};
+    \fill[olympNavy] (axis cs:8,2)  circle (2.3pt) node[right=2pt, font=\scriptsize] {$(8,2)$};
+    \fill[olympBurgundy] (axis cs:0,2) circle (2.3pt) node[above left=2pt, fill=white, inner sep=1pt, font=\scriptsize] {$(0,2)$};
+  \end{axis}
+\end{tikzpicture}

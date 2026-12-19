@@ -1,0 +1,60 @@
+% ============================================================================
+% figures/ch15/convex-hull.tex — Convex hull of a finite set of points
+% ============================================================================
+\begin{tikzpicture}[scale=0.95]
+  % Hull vertices in counterclockwise order (verified strictly convex)
+  \coordinate (H1) at (0.0, 1.2);
+  \coordinate (H2) at (1.3, 0.0);
+  \coordinate (H3) at (3.7, 0.2);
+  \coordinate (H4) at (4.8, 1.6);
+  \coordinate (H5) at (3.9, 3.2);
+  \coordinate (H6) at (1.7, 3.5);
+  \coordinate (H7) at (0.3, 2.7);
+
+  % Interior points
+  \coordinate (P1) at (1.2, 1.4);
+  \coordinate (P2) at (2.1, 0.9);
+  \coordinate (P3) at (2.5, 2.1);
+  \coordinate (P4) at (3.3, 1.5);
+  \coordinate (P5) at (1.6, 2.6);
+  \coordinate (P6) at (3.0, 2.6);
+
+  % Shaded convex hull
+  \fill[olympBgTeal, opacity=0.85] (H1)--(H2)--(H3)--(H4)--(H5)--(H6)--(H7)--cycle;
+
+  % Sample internal chord illustrating convexity
+  \draw[olympTeal, densely dashed, line width=0.75pt] (P1) -- (P6);
+  \draw[olympBurgundy, densely dotted, line width=0.8pt] (H2) -- (H6);
+
+  % Boundary edges
+  \draw[olympNavy, line width=1.15pt] (H1)--(H2)--(H3)--(H4)--(H5)--(H6)--(H7)--cycle;
+
+  % Hull vertices
+  \foreach \k in {1,...,7} {
+    \fill[olympNavy] (H\k) circle (0.075);
+  }
+  \node[left=3pt, font=\scriptsize, text=olympNavy] at (H1) {$v_1$};
+  \node[below=3pt, font=\scriptsize, text=olympNavy] at (H2) {$v_2$};
+  \node[below right=2pt, font=\scriptsize, text=olympNavy] at (H3) {$v_3$};
+  \node[right=3pt, font=\scriptsize, text=olympNavy] at (H4) {$v_4$};
+  \node[above right=2pt, font=\scriptsize, text=olympNavy] at (H5) {$v_5$};
+  \node[above=3pt, font=\scriptsize, text=olympNavy] at (H6) {$v_6$};
+  \node[above left=2pt, font=\scriptsize, text=olympNavy] at (H7) {$v_7$};
+
+  % Interior points
+  \foreach \k in {1,...,6} {
+    \fill[olympSlate] (P\k) circle (0.06);
+  }
+
+  % Subtle explanatory callout
+  \node[right, font=\scriptsize, text=black, align=left] at (5.45, 1.85)
+    {{\color{olympNavy}\textbf{Hull boundary}} $v_1 v_2 \cdots v_7$\\
+     Every point of $S$ lies on\\
+     or inside the polygon.\\[6pt]
+     {\color{olympTeal}\textbf{Convexity:}} any segment\\
+     joining two points of the hull\\
+     stays entirely inside it.\\[6pt]
+     {\color{olympBurgundy}\textbf{Extremal view:}} every\\
+     hull edge defines a supporting\\
+     half-plane containing all of $S$.};
+\end{tikzpicture}

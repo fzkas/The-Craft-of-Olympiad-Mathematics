@@ -1,0 +1,268 @@
+% ============================================================================
+% solutions/sol-ch01.tex — Complete pedagogical solutions for Chapter 1
+% ============================================================================
+
+\section*{Chapter 1: Proof, Sets, Functions, and Induction}
+
+\begin{solblock}{ch01-01}{1.1}{\diff{1}\enspace\origtag}
+  \noindent{\sffamily\bfseries\small\color{olympTeal}Discovery Note.}\enspace
+  Both parts become effortless once you write an odd integer explicitly as $2k + 1$.
+
+  \medskip
+  \noindent{\sffamily\bfseries\small\color{olympNavy}Proof.}\enspace
+  \textbf{(a)} We prove the contrapositive: if $n$ is odd, then $n^2$ is odd. Write $n = 2k + 1$ for some $k \in \Z$. Then
+  \[
+    n^2 = (2k+1)^2 = 4k^2 + 4k + 1 = 2(2k^2 + 2k) + 1,
+  \]
+  which is odd. Hence if $n^2$ is even, $n$ must be even.
+
+  \textbf{(b)} Writing $n = 2k + 1$ with $k \in \Z$, we obtain
+  \[
+    n^2 - 1 = (2k+1)^2 - 1 = 4k^2 + 4k = 4k(k+1).
+  \]
+  Among any two consecutive integers $k$ and $k+1$, one is even, so $2 \mid k(k+1)$. Therefore $8 = 4 \cdot 2$ divides $4k(k+1) = n^2 - 1$.
+  \hfill\qedsymbol
+\end{solblock}
+
+\begin{solblock}{ch01-02}{1.2}{\diff{1}\enspace\origtag}
+  \noindent{\sffamily\bfseries\small\color{olympNavy}Proof.}\enspace
+  For the example, define $f : \{1, 2, 3\} \to \{1, 2, 3\}$ by $f(1) = f(2) = f(3) = 1$. It is not injective because $f(1) = f(2)$ while $1 \neq 2$, and it is not surjective because $2$ is never achieved as an output.
+
+  Now we prove by induction on $n \in \Znn$ that every $n$-element set $A$ has $\abs{\mathcal{P}(A)} = 2^n$.
+  \begin{itemize}[leftmargin=1.5em, itemsep=2pt]
+    \item \textbf{Base case ($n = 0$):} The only set with $0$ elements is $\emptyset$. Its only subset is $\emptyset$ itself, so $\mathcal{P}(\emptyset) = \{\emptyset\}$ has size $1 = 2^0$.
+    \item \textbf{Inductive step:} Assume every $k$-element set has $2^k$ subsets. Let $A$ be a set with $k+1$ elements, pick any $x \in A$, and let $A' = A \setminus \{x\}$, so $\abs{A'} = k$. Every subset $T \subseteq A$ falls into exactly one of two disjoint categories:
+    \begin{enumerate}[leftmargin=1.6em, itemsep=1pt]
+      \item $x \notin T$: these are precisely the subsets of $A'$, of which there are $2^k$ by the inductive hypothesis.
+      \item $x \in T$: removing $x$ gives a bijection with the subsets of $A'$, so there are also $2^k$ such subsets.
+    \end{enumerate}
+    Hence $\abs{\mathcal{P}(A)} = 2^k + 2^k = 2^{k+1}$.
+  \end{itemize}
+  By induction, $\abs{\mathcal{P}(A)} = 2^n$ for all $n \in \Znn$.
+  \hfill\qedsymbol
+\end{solblock}
+
+\begin{solblock}{ch01-03}{1.3}{\diff{2}\enspace\exsource{Classical}}
+  \noindent{\sffamily\bfseries\small\color{olympNavy}Proof.}\enspace
+  First, observe that for any integer $m$, if $3 \mid m^2$ then $3 \mid m$. Indeed, by contrapositive, if $3 \nmid m$ then $m = 3q + 1$ or $m = 3q + 2$ for some $q \in \Z$, giving $m^2 = 3(3q^2+2q)+1$ or $m^2 = 3(3q^2+4q+1)+1$, neither of which is divisible by $3$.
+
+  Suppose for contradiction that $\sqrt{3} = \frac{a}{b}$ with $a, b \in \N$ and $\gcd(a, b) = 1$ (achieved by dividing out any common factor). Squaring gives $a^2 = 3b^2$, so $3 \mid a^2$ and therefore $3 \mid a$. Writing $a = 3m$ yields $9m^2 = 3b^2$, so $b^2 = 3m^2$. Thus $3 \mid b^2$, forcing $3 \mid b$. Then $3$ divides both $a$ and $b$, contradicting $\gcd(a, b) = 1$. Hence $\sqrt{3}$ is irrational.
+
+  For the second claim, suppose for contradiction that there exists a smallest positive rational number $r > 0$. Then $r/2$ is also a rational number (since $r = a/b \implies r/2 = a/(2b)$) and satisfies $0 < r/2 < r$, contradicting the minimality of $r$.
+  \hfill\qedsymbol
+\end{solblock}
+
+\begin{solblock}{ch01-04}{1.4}{\diff{2}\enspace\origtag}
+  \noindent{\sffamily\bfseries\small\color{olympNavy}Proof.}\enspace
+  \textbf{(a)} Assume $g \circ f$ is injective. Let $x_1, x_2 \in X$ satisfy $f(x_1) = f(x_2)$. Applying $g$ to both sides yields $g(f(x_1)) = g(f(x_2))$, i.e., $(g \circ f)(x_1) = (g \circ f)(x_2)$. Since $g \circ f$ is injective, $x_1 = x_2$. Thus $f$ is injective.
+
+  \textbf{(b)} Assume $g \circ f$ is surjective. Let $z \in Z$ be arbitrary. By surjectivity of $g \circ f$, there exists $x \in X$ such that $g(f(x)) = z$. Setting $y = f(x) \in Y$ gives $g(y) = z$. Thus $g$ is surjective.
+
+  \textbf{(c)} One single example serves as a counterexample to both! Let $X = \{1\}$, $Y = \{1, 2\}$, and $Z = \{1\}$. Define $f : X \to Y$ by $f(1) = 1$, and $g : Y \to Z$ by $g(1) = g(2) = 1$. Then $(g \circ f)(1) = 1$, so $g \circ f : \{1\} \to \{1\}$ is bijective (both injective and surjective). Yet $g$ is \emph{not} injective ($g(1) = g(2)$) and $f$ is \emph{not} surjective ($2 \notin f(X)$).
+  \hfill\qedsymbol
+\end{solblock}
+
+\begin{solblock}{ch01-05}{1.5}{\diff{2}\enspace\exsource{Classical}}
+  \noindent{\sffamily\bfseries\small\color{olympNavy}Proof.}\enspace
+  We use induction on $n \in \N$.
+  \begin{itemize}[leftmargin=1.5em, itemsep=2pt]
+    \item \textbf{Base case ($n = 1$):} $\text{LHS} = 1^3 = 1$, and $\text{RHS} = \left(\frac{1\cdot 2}{2}\right)^2 = 1^2 = 1$. True.
+    \item \textbf{Inductive step:} Assume the identity holds for $n = k$. Then
+    \begin{align*}
+      \sum_{j=1}^{k+1} j^3
+      &= \left(\frac{k(k+1)}{2}\right)^2 + (k+1)^3 \\
+      &= (k+1)^2 \left(\frac{k^2}{4} + k + 1\right)
+       = (k+1)^2 \cdot \frac{k^2 + 4k + 4}{4}
+       = \left(\frac{(k+1)(k+2)}{2}\right)^2.
+    \end{align*}
+  \end{itemize}
+  By induction, the identity holds for all $n \in \N$.
+  \hfill\qedsymbol
+\end{solblock}
+
+\begin{solblock}{ch01-06}{1.6}{\diff{2}\enspace\exsource{Classical}}
+  \noindent{\sffamily\bfseries\small\color{olympNavy}Proof.}\enspace
+  We prove the claim by strong induction on $n \ge 12$, checking four base cases:
+  \[
+    12 = 4(3) + 5(0), \quad
+    13 = 4(2) + 5(1), \quad
+    14 = 4(1) + 5(2), \quad
+    15 = 4(0) + 5(3).
+  \]
+  Now assume that for some $k \ge 15$, every integer $m$ with $12 \le m \le k$ can be written as $4a + 5b$ with $a, b \in \Znn$. Consider $k + 1$. Since $k \ge 15$, we have $12 \le (k+1) - 4 \le k$, so by the inductive hypothesis $(k+1) - 4 = 4a + 5b$ for some $a, b \in \Znn$. Adding $4$ gives $k + 1 = 4(a+1) + 5b$ with $a+1, b \in \Znn$. By strong induction, the claim holds for all $n \ge 12$.
+  \hfill\qedsymbol
+\end{solblock}
+
+\begin{solblock}{ch01-07}{1.7}{\diff{3}\enspace\origtag}
+  \noindent{\sffamily\bfseries\small\color{olympNavy}Proof 1 (Induction).}\enspace
+  For $n = 1$, $1^3 + 5(1) = 6$, which is divisible by $6$. Assume $6 \mid (k^3 + 5k)$ for some $k \in \N$. Then
+  \[
+    (k+1)^3 + 5(k+1) = (k^3 + 5k) + 3k^2 + 3k + 6 = (k^3 + 5k) + 3k(k+1) + 6.
+  \]
+  Because $k(k+1)$ is a product of two consecutive integers, $2 \mid k(k+1)$, so $6 \mid 3k(k+1)$. Since $6 \mid (k^3 + 5k)$ and $6 \mid 6$, the sum is divisible by $6$. By induction, $6 \mid (n^3 + 5n)$ for all $n \in \N$.
+
+  \medskip
+  \noindent{\sffamily\bfseries\small\color{olympNavy}Proof 2 (Direct Factoring).}\enspace
+  Rewrite
+  \[
+    n^3 + 5n = (n^3 - n) + 6n = (n-1)n(n+1) + 6n.
+  \]
+  Among three consecutive integers $n-1, n, n+1$, at least one is even and exactly one is divisible by $3$, so $6 \mid (n-1)n(n+1)$. Since $6 \mid 6n$, we conclude $6 \mid (n^3 + 5n)$.
+  \hfill\qedsymbol
+\end{solblock}
+
+\begin{solblock}{ch01-08}{1.8}{\diff{3}\enspace\exsource{Classical}}
+  \noindent{\sffamily\bfseries\small\color{olympTeal}Discovery Note.}\enspace
+  Attempting to prove $P_n < \frac{1}{\sqrt{3n}}$ directly fails at the inductive step because $(2k+1)^2 < 4k(k+1)$ is false by $1$. Shifting the denominator from $3n$ to $3n + 1$ creates just enough room!
+
+  \medskip
+  \noindent{\sffamily\bfseries\small\color{olympNavy}Proof.}\enspace
+  We prove the stronger inequality
+  \[
+    \frac{1}{2} \cdot \frac{3}{4} \cdots \frac{2n-1}{2n} \le \frac{1}{\sqrt{3n+1}} \qquad \text{for all } n \in \N.
+  \]
+  \begin{itemize}[leftmargin=1.5em, itemsep=2pt]
+    \item \textbf{Base case ($n = 1$):} $\frac{1}{2} \le \frac{1}{\sqrt{4}} = \frac{1}{2}$, which holds with equality.
+    \item \textbf{Inductive step:} Assume the bound holds for $n = k$. Multiplying by $\frac{2k+1}{2k+2}$ gives
+    \[
+      \frac{1}{2} \cdot \frac{3}{4} \cdots \frac{2k+1}{2k+2} \le \frac{2k+1}{(2k+2)\sqrt{3k+1}}.
+    \]
+    To show this is at most $\frac{1}{\sqrt{3k+4}}$, square both positive sides and cross-multiply: we need
+    \[
+      (2k+1)^2(3k+4) \le (2k+2)^2(3k+1).
+    \]
+    Expanding both sides gives
+    \[
+      \text{LHS} = (4k^2 + 4k + 1)(3k+4) = 12k^3 + 28k^2 + 19k + 4,
+    \]
+    \[
+      \text{RHS} = (4k^2 + 8k + 4)(3k+1) = 12k^3 + 28k^2 + 20k + 4.
+    \]
+    Since $k \ge 1 > 0$, we have $\text{LHS} < \text{RHS}$, so the inductive step succeeds.
+  \end{itemize}
+  By induction, the stronger inequality holds for all $n \in \N$. Since $\frac{1}{\sqrt{3n+1}} < \frac{1}{\sqrt{3n}}$, the desired result follows.
+  \hfill\qedsymbol
+\end{solblock}
+
+\begin{solblock}{ch01-09}{1.9}{\diff{3}\enspace\exsource{Classical}}
+  \noindent{\sffamily\bfseries\small\color{olympNavy}Proof.}\enspace
+  Let $S$ be the set of all integers $n \ge 2$ that \emph{cannot} be written as a product of one or more prime numbers. Suppose for contradiction that $S$ is non-empty. By the Well-Ordering Principle, $S$ contains a smallest element $m \ge 2$.
+
+  Since every prime number is trivially a product of one prime, $m$ cannot be prime. Thus $m$ is composite, meaning there exist integers $a, b$ with $m = ab$ and $2 \le a, b < m$. Because $a$ and $b$ are strictly smaller than $m$ (the least element of $S$), neither $a$ nor $b$ belongs to $S$. Hence both $a$ and $b$ can be expressed as products of primes. Multiplying these two products together expresses $m = ab$ as a product of primes, contradicting $m \in S$. Therefore $S = \emptyset$.
+  \hfill\qedsymbol
+\end{solblock}
+
+\begin{solblock}{ch01-10}{1.10}{\diff{3}\enspace\exsource{Classical}}
+  \noindent{\sffamily\bfseries\small\color{olympNavy}Proof.}\enspace
+  Notice $F_1 = F_2 = 1$, $F_3 = 2$, $F_4 = 3$, $F_5 = 5, \dots$, so every distinct Fibonacci value from $1$ upward appears with a unique index $m \ge 2$ (using $F_2 = 1$ avoids duplicating $F_1 = 1$). We prove by strong induction on $n \in \N$ that $n$ is a sum of distinct, non-consecutive terms from $\{F_2, F_3, F_4, \dots\}$.
+
+  \textbf{Base case ($n = 1$):} $1 = F_2$, a single term.
+
+  \textbf{Inductive step:} Assume the statement holds for all integers $1, 2, \dots, k$ (with $k \ge 1$), and consider $n = k + 1$. Since the Fibonacci sequence is unbounded and strictly increasing for indices $m \ge 2$, there is a unique index $m \ge 2$ such that
+  \[
+    F_m \le n < F_{m+1}.
+  \]
+  If $n = F_m$, we are done with a single term. Otherwise, let $r = n - F_m$, so $1 \le r < n$. By the inductive hypothesis, $r$ can be written as a sum of distinct, non-consecutive Fibonacci numbers $F_{i_1} + F_{i_2} + \dots + F_{i_t}$ with $2 \le i_1 < i_2 < \dots < i_t$. Moreover,
+  \[
+    F_{i_t} \le r = n - F_m < F_{m+1} - F_m = F_{m-1}.
+  \]
+  (Note that $m \ge 3$ here, because if $m = 2$ then $F_2 = 1$ and $F_3 = 2$, forcing $n = 1 = F_2$.) Since $F_{i_t} < F_{m-1}$ and $(F_j)_{j \ge 2}$ is strictly increasing, we have $i_t \le m - 2$. Thus $F_m$ is strictly larger and non-consecutive with every term in the representation of $r$. Adding $F_m$ gives $n = F_{i_1} + \dots + F_{i_t} + F_m$, a valid representation. By strong induction, the result holds for all $n \in \N$.
+  \hfill\qedsymbol
+\end{solblock}
+
+\begin{solblock}{ch01-11}{1.11}{\diff{4}\enspace\exsource{Classical --- Cauchy Induction}}
+  \noindent{\sffamily\bfseries\small\color{olympNavy}Proof.}\enspace
+  Let $P(n)$ be the statement: for all $a_1, \dots, a_n \in \Rpos$, $\frac{a_1+\dots+a_n}{n} \ge (a_1\cdots a_n)^{1/n}$, with equality if and only if $a_1 = \dots = a_n$.
+
+  \textbf{Step 1 ($n = 2$):} For any $a, b > 0$, $(\sqrt{a} - \sqrt{b})^2 \ge 0$ expands to $a + b - 2\sqrt{ab} \ge 0$, so $\frac{a+b}{2} \ge \sqrt{ab}$, with equality iff $\sqrt{a} = \sqrt{b} \iff a = b$. (Also $P(1)$ is trivially true.)
+
+  \textbf{Step 2 (Forward step: $P(n) \implies P(2n)$):} Assume $P(n)$ holds, and let $a_1, \dots, a_{2n} > 0$. Applying $P(2)$ to the two averages and then $P(n)$ to each half:
+  \begin{align*}
+    \frac{a_1 + \dots + a_{2n}}{2n}
+    &= \frac{1}{2}\left(\frac{a_1 + \dots + a_n}{n} + \frac{a_{n+1} + \dots + a_{2n}}{n}\right) \\
+    &\ge \sqrt{\frac{a_1 + \dots + a_n}{n} \cdot \frac{a_{n+1} + \dots + a_{2n}}{n}} \\
+    &\ge \sqrt{(a_1\cdots a_n)^{1/n} \cdot (a_{n+1}\cdots a_{2n})^{1/n}}
+     = (a_1 \cdots a_{2n})^{1/(2n)}.
+  \end{align*}
+  Equality holds iff equality holds in both applications of $P(n)$ (forcing $a_1 = \dots = a_n$ and $a_{n+1} = \dots = a_{2n}$) \emph{and} in $P(2)$ (forcing those two common values to be equal), i.e., iff all $2n$ numbers are equal. By induction on $m$, $P(2^m)$ holds for all $m \ge 0$.
+
+  \textbf{Step 3 (Backward step: $P(n) \implies P(n-1)$ for $n \ge 2$):} Assume $P(n)$ holds, and let $a_1, \dots, a_{n-1} > 0$. Set $A = \frac{a_1 + \dots + a_{n-1}}{n-1} > 0$, and apply $P(n)$ to $(a_1, \dots, a_{n-1}, A)$:
+  \[
+    \frac{a_1 + \dots + a_{n-1} + A}{n} = \frac{(n-1)A + A}{n} = A \ge (a_1 \cdots a_{n-1} A)^{1/n}.
+  \]
+  Raising both positive sides to the $n$th power gives $A^n \ge a_1 \cdots a_{n-1} A$. Dividing by $A > 0$ yields $A^{n-1} \ge a_1 \cdots a_{n-1}$, so $A \ge (a_1 \cdots a_{n-1})^{1/(n-1)}$. Equality holds iff equality held in $P(n)$, i.e., iff $a_1 = \dots = a_{n-1} = A$, which is equivalent to $a_1 = \dots = a_{n-1}$.
+
+  \textbf{Conclusion:} For any $n \in \N$, pick $m$ with $2^m \ge n$. Starting from $P(2^m)$ and applying the backward step $2^m - n$ times establishes $P(n)$.
+  \hfill\qedsymbol
+\end{solblock}
+
+\begin{solblock}{ch01-12}{1.12}{\diff{4}\enspace\exsource{Classical --- Infinite Descent}}
+  \noindent{\sffamily\bfseries\small\color{olympTeal}Discovery Note.}\enspace
+  Watch the exponent of $2$! Because $x^2 + y^2 + z^2 = 2xyz$ forces $x, y, z$ all even, dividing out $2$ does \emph{not} reproduce the same equation—it makes the right-hand side gain an extra factor of $2$, producing $2^t xyz$!
+
+  \medskip
+  \noindent{\sffamily\bfseries\small\color{olympNavy}Proof.}\enspace
+  The only integer solution is $(x, y, z) = (0, 0, 0)$. To prove this, we prove the slightly stronger statement: for \emph{every} integer $t \ge 1$, the equation
+  \[
+    x^2 + y^2 + z^2 = 2^t xyz
+  \]
+  has no nonzero integer solutions.
+
+  Suppose for contradiction that some nonzero integer solution $(x, y, z)$ exists for some $t \ge 1$. Among all such tuples $(x, y, z, t)$ with $t \ge 1$ and $(x, y, z) \neq (0, 0, 0)$, pick one minimizing the positive integer $S = \abs{x} + \abs{y} + \abs{z}$.
+
+  Observe that any integer square leaves remainder $0$ (if even) or $1$ (if odd) when divided by $4$. Since the right-hand side $2^t xyz$ is even, the number of odd integers among $x, y, z$ must be even: either $0$ or $2$. If exactly $2$ of them were odd, then $x^2 + y^2 + z^2$ would leave remainder $1 + 1 + 0 = 2$ upon division by $4$. That forces $4 \nmid 2^t xyz$; yet since $t \ge 1$ and one of $x, y, z$ is even, $2^t xyz$ is divisible by $2 \cdot 2 = 4$, a contradiction!
+
+  Therefore all three of $x, y, z$ must be even. Writing $x = 2x_1$, $y = 2y_1$, $z = 2z_1$ with $x_1, y_1, z_1 \in \Z$ and dividing by $4$ gives
+  \[
+    x_1^2 + y_1^2 + z_1^2 = 2^{t+1} x_1 y_1 z_1.
+  \]
+  This is a nonzero integer solution with $t' = t + 1 \ge 1$ and $\abs{x_1} + \abs{y_1} + \abs{z_1} = S/2 < S$, contradicting the minimality of $S$. Setting $t = 1$ proves $(0, 0, 0)$ is the sole solution to $x^2 + y^2 + z^2 = 2xyz$.
+  \hfill\qedsymbol
+
+  \medskip
+  \noindent{\sffamily\bfseries\small\color{olympSlate}Remark.}\enspace
+  Equivalently, once you know $x, y, z$ are all even, you can show by induction on $m$ that $2^m$ divides each of $x, y, z$ for every $m \ge 1$—impossible for any nonzero integer!
+\end{solblock}
+
+\begin{solblock}{ch01-13}{1.13}{\diff{4}\enspace\origtag}
+  \noindent{\sffamily\bfseries\small\color{olympNavy}Proof.}\enspace
+  Since $f : S \to S$ is a bijection, it is in particular injective. By the second worked example of Chapter~1, for every element $x \in S$ there exists a positive integer $k_x \ge 1$ such that $f^{k_x}(x) = x$.
+
+  We observe by induction on $q \in \N$ that $f^{q k_x}(x) = x$: the base case $q = 1$ holds by definition of $k_x$, and if $f^{q k_x}(x) = x$, then
+  \[
+    f^{(q+1) k_x}(x) = f^{k_x}\!\bigl(f^{q k_x}(x)\bigr) = f^{k_x}(x) = x.
+  \]
+  Now define $K = \lcm(k_1, k_2, \dots, k_n) \in \N$ (the product $k_1 k_2 \cdots k_n$ also works). For every $x \in S$, $k_x \mid K$, so $K = q_x k_x$ for some $q_x \in \N$. Therefore $f^K(x) = f^{q_x k_x}(x) = x$ simultaneously for all $x \in S$.
+  \hfill\qedsymbol
+\end{solblock}
+
+\begin{solblock}{ch01-14}{1.14}{\diff{5}\enspace\exsource{Classical}}
+  \noindent{\sffamily\bfseries\small\color{olympTeal}Discovery Note.}\enspace
+  Because $n! = n \cdot (n-1)!$, every divisor $d$ of $(n-1)!$ scales up to a divisor $nd$ of $n!$—and \emph{every single remainder} $1, 2, \dots, n-1$ is itself a divisor of $n!$ strictly smaller than $nd$!
+
+  \medskip
+  \noindent{\sffamily\bfseries\small\color{olympNavy}Proof.}\enspace
+  We proceed by induction on $n \in \N$.
+
+  \textbf{Base case ($n = 1$):} Here $n! = 1$, and the only integer $k$ is $k = 1$, which is a sum of $1$ divisor of $1!$ (itself).
+
+  \textbf{Inductive step:} Assume that for some $n \ge 2$, every integer in $\{1, 2, \dots, (n-1)!\}$ is a sum of at most $n - 1$ distinct positive divisors of $(n-1)!$. Now let $k$ be any integer with $1 \le k \le n!$. By the division algorithm, write
+  \[
+    k = qn + r, \qquad q \in \Znn,\quad 0 \le r \le n - 1.
+  \]
+  Since $qn \le k \le n! = n \cdot (n-1)!$, we have $0 \le q \le (n-1)!$. We consider two cases:
+  \begin{itemize}[leftmargin=1.5em, itemsep=2pt]
+    \item \textbf{Case 1: $q = 0$.} Then $1 \le k = r \le n - 1$. Since $r$ is a positive integer less than $n$, $r$ divides $n!$, so $k = r$ is a sum of $1 \le n$ divisor of $n!$.
+    \item \textbf{Case 2: $q \ge 1$.} Then $1 \le q \le (n-1)!$. By the inductive hypothesis, we can write
+    \[
+      q = d_1 + d_2 + \dots + d_m,
+    \]
+    where $1 \le m \le n - 1$ and $d_1, \dots, d_m$ are distinct positive divisors of $(n-1)!$. Multiplying by $n$ gives
+    \[
+      k = nd_1 + nd_2 + \dots + nd_m + r.
+    \]
+    Each $nd_i$ is a positive divisor of $n \cdot (n-1)! = n!$, and since $d_1, \dots, d_m$ are distinct, $nd_1, \dots, nd_m$ are also distinct. If $r = 0$, we omit $r$ and use $m \le n - 1 < n$ divisors. If $r > 0$, then $r$ is a positive divisor of $n!$ (since $1 \le r \le n - 1$), and because $r < n \le nd_i$ for every $i$, the divisor $r$ is strictly smaller than—hence distinct from—all of $nd_1, \dots, nd_m$. In total, we use $m + 1 \le (n-1) + 1 = n$ distinct positive divisors of $n!$.
+  \end{itemize}
+  By induction, the statement holds for all $n \in \N$.
+  \hfill\qedsymbol
+\end{solblock}

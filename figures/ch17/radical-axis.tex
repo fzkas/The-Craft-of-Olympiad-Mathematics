@@ -1,0 +1,47 @@
+% ============================================================================
+% figures/ch17/radical-axis.tex — Three pairwise radical axes concur at radical center K
+% ============================================================================
+\begin{tikzpicture}[scale=0.80]
+  % Three circles in general position (pairwise intersecting)
+  \tkzDefPoint(-0.2, 1.45){O1}
+  \tkzDefPoint(-1.45, -0.8){O2}
+  \tkzDefPoint(1.55, -0.55){O3}
+
+  \tkzDefPoint(1.45, 1.45){R1}   % r1 = 1.65
+  \tkzDefPoint(0.15, -0.8){R2}   % r2 = 1.60
+  \tkzDefPoint(3.35, -0.55){R3}  % r3 = 1.80
+
+  % Circle intersections
+  \tkzInterCC(O1,R1)(O2,R2) \tkzGetPoints{A1}{A2}
+  \tkzInterCC(O2,R2)(O3,R3) \tkzGetPoints{B1}{B2}
+  \tkzInterCC(O3,R3)(O1,R1) \tkzGetPoints{C1}{C2}
+
+  % Radical center K = intersection of radical axes
+  \tkzInterLL(A1,A2)(B1,B2) \tkzGetPoint{K}
+
+  % Draw circles
+  \tkzDrawCircle[draw=olympNavy, line width=0.8pt](O1,R1)
+  \tkzDrawCircle[draw=olympNavy, line width=0.8pt](O2,R2)
+  \tkzDrawCircle[draw=olympNavy, line width=0.8pt](O3,R3)
+
+  % Draw extended pairwise radical axes
+  \tkzDrawLine[add=0.22 and 0.22, draw=olympTeal, line width=0.75pt, densely dashed](A1,A2)
+  \tkzDrawLine[add=0.22 and 0.22, draw=olympTeal, line width=0.75pt, densely dashed](B1,B2)
+  \tkzDrawLine[add=0.22 and 0.22, draw=olympTeal, line width=0.75pt, densely dashed](C1,C2)
+
+  % Circle labels
+  \node[font=\footnotesize, text=olympNavy] at (-0.2, 3.35) {$\omega_1$};
+  \node[font=\footnotesize, text=olympNavy] at (-2.95, -2.05) {$\omega_2$};
+  \node[font=\footnotesize, text=olympNavy] at (3.20, -2.00) {$\omega_3$};
+
+  % Points
+  \tkzDrawPoints[size=2.2, fill=olympSlate, draw=white, line width=0.4pt](O1,O2,O3)
+  \tkzDrawPoints[size=2.4, fill=olympTeal, draw=white, line width=0.4pt](A1,A2,B1,B2,C1,C2)
+  \tkzDrawPoint[size=3.4, fill=olympBurgundy, draw=white, line width=0.6pt](K)
+
+  % Center labels
+  \tkzLabelPoint[above=2pt](O1){$O_1$}
+  \tkzLabelPoint[below left=2pt](O2){$O_2$}
+  \tkzLabelPoint[below right=2pt](O3){$O_3$}
+  \node[above right=2pt, font=\footnotesize, text=olympBurgundy, fill=white, inner sep=0.8pt] at (K) {$K$};
+\end{tikzpicture}

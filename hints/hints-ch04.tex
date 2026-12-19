@@ -1,0 +1,59 @@
+% ============================================================================
+% hints/hints-ch04.tex — Three-tier progressive hints for Chapter 4
+% ============================================================================
+
+\section*{Chapter 4: Modular Arithmetic and Multiplicative Structure}
+
+\subsection*{Tier 1 Hints (Direction)}
+\hintentry{1}{ch04-01}{4.1}{Compute $7^2, 7^3, 7^4$ modulo $100$.}
+\hintentry{1}{ch04-02}{4.2}{Find an integer $u$ with $7u \equiv 1 \pmod{19}$, then multiply both sides of $7x \equiv 5$ by $u$.}
+\hintentry{1}{ch04-03}{4.3}{Factor $1000 = 2^3 \cdot 5^3$. For $3^{4001} \bmod 10$, compute $3^4 \bmod 10$.}
+\hintentry{1}{ch04-04}{4.4}{Write $x = 7k + 2$ from the third congruence and plug into the second.}
+\hintentry{1}{ch04-05}{4.5}{Notice $10 \equiv 1 \pmod 9$ and $10 \equiv -1 \pmod{11}$.}
+\hintentry{1}{ch04-06}{4.6}{Factor $30 = 2 \cdot 3 \cdot 5$ and check $n^5 \equiv n$ modulo each prime separately.}
+\hintentry{1}{ch04-07}{4.7}{Multiply $(p-2)!$ by $(p-1) \equiv -1 \pmod p$ to get $(p-1)!$.}
+\hintentry{1}{ch04-08}{4.8}{Check pairwise compatibility modulo $\gcd(6, 15) = 3$.}
+\hintentry{1}{ch04-09}{4.9}{Compute powers of $2$ modulo $13$ and $17$ directly until you first hit $1$.}
+\hintentry{1}{ch04-10}{4.10}{For ($\Rightarrow$), find the multiplicative order of $a$ modulo $p$. For ($\Leftarrow$), check the first worked example of Chapter~4.}
+\hintentry{1}{ch04-11}{4.11}{Given a finite list $p_1, \dots, p_k$ of primes $\equiv 1 \pmod 4$, test $N = (2p_1\cdots p_k)^2 + 1$.}
+\hintentry{1}{ch04-12}{4.12}{For the first part, compute $(n+1)! + 1 - (n+1)(n!+1)$. For the second, look at $p! = k!(p-k)!\binom{p}{k}$.}
+\hintentry{1}{ch04-13}{4.13}{Generalize \cref{ex:ch04-11}: consider $N = (p_1 \cdots p_r)^{2^{k-1}} + 1$ and find the order of $P = p_1\cdots p_r$ modulo any prime divisor $q \mid N$.}
+\hintentry{1}{ch04-14}{4.14}{From $q \mid (2^{2^n} + 1)$, deduce $2^{2^n} \equiv -1 \pmod q$, so $2^{2^{n+1}} \equiv 1 \pmod q$.}
+\hintentry{1}{ch04-15}{4.15}{If $(p-1) \mid k$, apply FLT to every term. Otherwise, multiply the sum $S$ by $g^k$ where $g$ is a primitive root mod $p$.}
+\hintentry{1}{ch04-16}{4.16}{Pair $j$ with $p - j$: $\frac{1}{j} + \frac{1}{p-j} = \frac{p}{j(p-j)}$. This immediately gives $p \mid a$; to get $p^2 \mid a$, reduce the remaining sum modulo $p$!}
+
+\subsection*{Tier 2 Hints (Technique)}
+\hintentry{2}{ch04-01}{4.1}{$7^4 = 2401 \equiv 1 \pmod{100}$, so write $2026 = 4 \cdot 506 + 2$.}
+\hintentry{2}{ch04-02}{4.2}{Note $19 \cdot 4 + 1 = 77 = 7 \cdot 11$, so $7^{-1} \equiv 11 \pmod{19}$.}
+\hintentry{2}{ch04-03}{4.3}{$\varphi(1000) = 1000(1 - 1/2)(1 - 1/5) = 400$. Use $\varphi(10) = 4$ for $3^{4001} \bmod 10$.}
+\hintentry{2}{ch04-04}{4.4}{$7k + 2 \equiv 3 \pmod 5 \implies 2k \equiv 1 \pmod 5 \implies k \equiv 3 \pmod 5$.}
+\hintentry{2}{ch04-05}{4.5}{Write a decimal integer $N = \sum_{j=0}^d c_j 10^j$ and replace $10^j$ by $1^j$ mod $9$ and $(-1)^j$ mod $11$.}
+\hintentry{2}{ch04-06}{4.6}{Show $p \mid (n^5 - n)$ for $p = 2, 3, 5$ using FLT ($p-1 \in \{1,2,4\}$ all divide $4$).}
+\hintentry{2}{ch04-07}{4.7}{From $(p-2)!(-1) \equiv -1$, get $(p-2)! \equiv 1 \pmod p$; then multiply $(p-3)!$ by $(p-2) \equiv -2$.}
+\hintentry{2}{ch04-08}{4.8}{For the first system, write $x = 15k + 13$ and reduce mod $6$.}
+\hintentry{2}{ch04-09}{4.9}{You only need to check divisors of $12$ and $16$ respectively (by \cref{thm:order-div}).}
+\hintentry{2}{ch04-10}{4.10}{If $a^2 \equiv -1 \pmod p$, then $a^4 \equiv 1$ while $a^2 \not\equiv 1$, so $\ord_p(a) = 4 \mid (p-1)$.}
+\hintentry{2}{ch04-11}{4.11}{Let $q$ be any prime divisor of $N = (2p_1\cdots p_k)^2 + 1$. Note $q$ is odd and $q \mid (a^2 + 1)$, so by \cref{ex:ch04-10}, $q \equiv 1 \pmod 4$.}
+\hintentry{2}{ch04-12}{4.12}{Since $p$ is prime and $1 \le k \le p-1$, $p$ divides neither $k!$ nor $(p-k)!$, so $\gcd(p, k!(p-k)!) = 1$.}
+\hintentry{2}{ch04-13}{4.13}{Show $\ord_q(P) = 2^k$ (since $P^{2^k} \equiv 1$ while $P^{2^{k-1}} \equiv -1 \not\equiv 1 \pmod q$, as $q$ is odd!).}
+\hintentry{2}{ch04-14}{4.14}{Since $q$ is odd, $-1 \not\equiv 1 \pmod q$, so $\ord_q(2) = 2^{n+1}$. For pairwise coprimality, prove $F_m \equiv 2 \pmod{F_n}$ for $m > n$ (or $F_m - 2 = F_0 F_1 \cdots F_{m-1}$).}
+\hintentry{2}{ch04-15}{4.15}{If $(p-1) \nmid k$, then $g^k \not\equiv 1 \pmod p$. Since multiplication by $g$ permutes $\{1,\dots,p-1\} \bmod p$, we have $g^k S \equiv S \pmod p$.}
+\hintentry{2}{ch04-16}{4.16}{Modulo $p$, $j(p-j) \equiv -j^2$, so we need to show $\sum_{j=1}^{(p-1)/2} j^{-2} \equiv 0 \pmod p$. Notice $j^{-2} \equiv (p-j)^{-2} \pmod p$, so twice this sum equals $\sum_{j=1}^{p-1} j^{-2} \equiv \sum_{t=1}^{p-1} t^2 \pmod p$.}
+
+\subsection*{Tier 3 Hints (Key Insight)}
+\hintentry{3}{ch04-01}{4.1}{$7^{2026} = (7^4)^{506} \cdot 7^2 \equiv 1^{506} \cdot 49 = 49 \pmod{100}$.}
+\hintentry{3}{ch04-02}{4.2}{$x \equiv 11 \cdot 5 = 55 \equiv 17 \pmod{19}$.}
+\hintentry{3}{ch04-03}{4.3}{$\varphi(1000) = 400$; $3^{4001} = (3^4)^{1000} \cdot 3 \equiv 1 \cdot 3 = 3 \pmod{10}$.}
+\hintentry{3}{ch04-04}{4.4}{$x = 7(5t+3) + 2 = 35t + 23$; checking mod $3$ gives $2t + 2 \equiv 2 \implies t \equiv 0 \pmod 3$, so $x \equiv 23 \pmod{105}$.}
+\hintentry{3}{ch04-05}{4.5}{$N \equiv \sum c_j \pmod 9$ and $N \equiv \sum (-1)^j c_j \pmod{11}$.}
+\hintentry{3}{ch04-06}{4.6}{$2, 3, 5$ are pairwise coprime and each divides $n^5 - n$, so $30 \mid (n^5 - n)$.}
+\hintentry{3}{ch04-07}{4.7}{$(p-2)! \equiv 1 \pmod p$, and $(p-3)! \equiv \frac{p-1}{2} \pmod p$ (since $-2 \cdot \frac{p-1}{2} = 1 - p \equiv 1 \pmod p$).}
+\hintentry{3}{ch04-08}{4.8}{First system: $x \equiv 28 \pmod{30}$. Second system: $4 \equiv 1 \not\equiv 0 \equiv 12 \pmod 3$, impossible.}
+\hintentry{3}{ch04-09}{4.9}{$\ord_{13}(2) = 12$ ($2^4=16\equiv 3$, $2^6=64\equiv -1$); $\ord_{17}(2) = 8$ ($2^4=16\equiv -1$).}
+\hintentry{3}{ch04-10}{4.10}{($\Rightarrow$) $4 \mid (p-1) \implies p \equiv 1 \pmod 4$. ($\Leftarrow$) Take $a = \left(\frac{p-1}{2}\right)!$.}
+\hintentry{3}{ch04-11}{4.11}{$q$ cannot be any $p_i$ (else $q \mid 1$), giving a new prime $\equiv 1 \pmod 4$.}
+\hintentry{3}{ch04-12}{4.12}{$(n+1)! + 1 - (n+1)(n!+1) = -n$; since $\gcd(n!+1, n) = 1$, their gcd is $1$.}
+\hintentry{3}{ch04-13}{4.13}{$N = P^{2^{k-1}}+1$ is odd (if we include $2$? No, $2 \nmid N$ only if $P$ is even, so let $P = 2p_1\cdots p_r$!), hence $q$ is odd and $2^k \mid (q-1)$, and $q \notin \{p_1,\dots,p_r\}$.}
+\hintentry{3}{ch04-14}{4.14}{$2^{n+1} \mid (q-1) \implies q \equiv 1 \pmod{2^{n+1}}$. For pairwise coprimality, prove $F_m = F_0 F_1 \cdots F_{m-1} + 2$ by induction, so any common divisor of $F_m, F_n$ ($n < m$) divides $2$, impossible since Fermat numbers are odd.}
+\hintentry{3}{ch04-15}{4.15}{$(g^k - 1)S \equiv 0 \pmod p$ with $p \nmid (g^k - 1)$ implies $S \equiv 0 \pmod p$.}
+\hintentry{3}{ch04-16}{4.16}{Since $p \ge 5$, $\gcd(p, 6) = 1$ and $\sum_{t=1}^{p-1} t^2 = \frac{(p-1)p(2p-1)}{6} \equiv 0 \pmod p$, hence $2\sum_{j=1}^{(p-1)/2} j^{-2} \equiv 0 \pmod p$, so $p^2$ divides the numerator $a$.}

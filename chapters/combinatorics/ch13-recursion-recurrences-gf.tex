@@ -1,0 +1,355 @@
+% ============================================================================
+% chapters/combinatorics/ch13-recursion-recurrences-gf.tex
+% Part IV, Chapter 13 — Covers Syllabus C3 (✔), A10 (!! [Advanced])
+% ============================================================================
+
+\chapter{Recursion, Recurrences, and Generating Functions}
+\label{ch:recurrences-gf}
+
+\begin{chapterintro}
+  \noindent{\sffamily\bfseries\small\color{olympNavy}MOTIVATION.}\enspace
+  When a combinatorial quantity $a_n$ looks impossible to count directly, count it in terms of \emph{smaller instances} $a_{n-1}, a_{n-2}, \dots$—turning a messy global problem into a crisp algebraic recurrence. From Fibonacci tilings and linear characteristic equations to Catalan paths via reflection and formal power series (generating functions), this chapter builds a complete bridge between combinatorics and algebra.
+
+  \medskip
+  \noindent{\sffamily\bfseries\small\color{olympNavy}LEARNING OBJECTIVES.}\enspace
+  After studying this chapter, you will be able to:
+  \begin{enumerate}[leftmargin=1.8em, itemsep=1pt, topsep=3pt]
+    \item Set up combinatorial recurrences by conditioning on the first or last element (and systems of recurrences).
+    \item Solve linear homogeneous recurrences with constant coefficients (distinct and repeated roots).
+    \item Derive and recognize the Catalan numbers $C_n = \frac{1}{n+1}\binom{2n}{n}$ via Andr\'e's reflection principle.
+    \item Use ordinary generating functions (\advanced) to solve recurrences, count partitions/coins, and prove identities.
+  \end{enumerate}
+
+  \medskip
+  \noindent{\sffamily\bfseries\small\color{olympNavy}PREREQUISITES.}\enspace
+  Chapter~1 (induction), Chapter~7 (roots of unity, geometric sums), Chapter~9 (polynomial roots and multiplicity), and Chapter~12 (binomial identities).
+
+  \medskip
+  \noindent{\sffamily\bfseries\small\color{olympNavy}MOTIVATING PROBLEM.}\enspace
+  How many ways are there to write $n$ pairs of balanced parentheses—such as $(()())$ for $n = 3$—so that no closing parenthesis ever precedes its matching opening parenthesis? (Solved via reflection in \cref{thm:catalan}.)
+\end{chapterintro}
+
+% ============================================================================
+\section{Combinatorial Recurrences \texorpdfstring{\reqtag}{[Required]}}
+\label{sec:comb-recurrences}
+
+To find a recurrence for $a_n$, ask one of three questions:
+\begin{enumerate}[leftmargin=1.8em, itemsep=1.5pt]
+  \item \textbf{Peel off the last element:} How does a valid object of size $n$ end? Removing that ending leaves a smaller valid object of size $n - 1$, $n - 2$, \dots
+  \item \textbf{Split at a pivot:} In structures like trees, triangulations, or balanced parentheses, locate the \emph{first return} or \emph{root edge}, splitting size $n$ into sizes $k$ and $n - 1 - k$ (convolution!).
+  \item \textbf{Track state (coupled recurrences):} If peeling off the last element changes what is allowed next, introduce two (or more) sequences $a_n, b_n$ counting objects ending in each state, write the coupled system, and eliminate.
+\end{enumerate}
+Always compute the first few terms $a_0, a_1, a_2, a_3$ by hand—this catches off-by-one errors immediately and verifies base cases!
+
+% ============================================================================
+\section{Solving Linear Recurrences \texorpdfstring{\reqtag}{[Required]}}
+\label{sec:linear-recurrences}
+
+A sequence $(a_n)_{n \ge 0}$ satisfies a \term{linear homogeneous recurrence of order $d$} with constant coefficients if
+\[
+  a_n + c_1 a_{n-1} + c_2 a_{n-2} + \dots + c_d a_{n-d} = 0 \qquad (n \ge d),
+\]
+with $c_d \neq 0$. Its \term{characteristic polynomial} is $P(r) = r^d + c_1 r^{d-1} + \dots + c_d$.
+
+\begin{theorem}[Characteristic Equation Method]
+  \label{thm:char-eq}
+  Let $r_1, r_2, \dots, r_s \in \C \setminus \{0\}$ be the distinct roots of the characteristic polynomial $P(r)$ with multiplicities $m_1, \dots, m_s$ ($\sum m_i = d$). Then a sequence $(a_n)_{n \ge 0}$ satisfies the recurrence for all $n \ge d$ if and only if there exist unique constants $\alpha_{i,j} \in \C$ such that
+  \[
+    a_n = \sum_{i=1}^s \bigl(\alpha_{i,0} + \alpha_{i,1} n + \dots + \alpha_{i, m_i - 1} n^{m_i - 1}\bigr) r_i^n \qquad \text{for all } n \ge 0.
+  \]
+\end{theorem}
+
+\begin{proof}
+  Let us give the complete proof for the ubiquitous second-order case $a_n = p a_{n-1} + q a_{n-2}$ ($q \neq 0$), whose characteristic equation is $r^2 - pr - q = 0$ with roots $r_1, r_2$ (so $r_1 + r_2 = p$, $r_1 r_2 = -q$). Notice the recurrence is \emph{linear}: any linear combination of solutions is a solution, and $(a_n)_{n \ge 0}$ is uniquely determined by $(a_0, a_1)$.
+
+  \emph{Case 1 ($r_1 \neq r_2$):} Check that $a_n = r_i^n$ satisfies $r_i^n - p r_i^{n-1} - q r_i^{n-2} = r_i^{n-2}(r_i^2 - pr_i - q) = 0$. Thus $b_n = A r_1^n + B r_2^n$ satisfies the recurrence. Matching $b_0 = a_0$ and $b_1 = a_1$ gives the linear system $A + B = a_0$ and $A r_1 + B r_2 = a_1$, which has a unique solution because its determinant $r_2 - r_1 \neq 0$. By strong induction, $a_n = b_n$ for all $n \ge 0$.
+
+  \emph{Case 2 ($r_1 = r_2 = r \neq 0$):} Here $p = 2r$ and $q = -r^2$. Check that $n r^n$ is also a solution:
+  \[
+    n r^n - 2r(n - 1)r^{n-1} + r^2(n - 2)r^{n-2} = \bigl(n - 2(n - 1) + (n - 2)\bigr)r^n = 0.
+  \]
+  Thus $b_n = (A + Bn)r^n$ satisfies the recurrence. Matching $b_0 = a_0$ and $b_1 = a_1$ gives $A = a_0$ and $B = \frac{a_1}{r} - a_0$, uniquely determined since $r \neq 0$. By strong induction, $a_n = b_n$ for all $n \ge 0$.
+
+  For general order $d$, the exact same check verifies that $n^j r_i^n$ ($0 \le j < m_i$) are solutions (using the binomial/derivative operator $(r\frac{d}{dr})^j P(r) = 0$ at a root of multiplicity $m_i$); the $d$ initial values $(a_0, \dots, a_{d-1})$ uniquely fix the $d$ constants $\alpha_{i,j}$ (by induction on $d$, factoring out $(E - r_1)$ where $E$ is the shift operator $(Ea)_n = a_{n+1}$).
+\end{proof}
+
+\noindent\textbf{Non-homogeneous tip:} If $a_n - p a_{n-1} - q a_{n-2} = f(n)$ (e.g., $f(n)$ is a constant, polynomial, or $c^n$), find \emph{one} particular solution $a_n^{(p)}$ by guessing the same form as $f(n)$ (multiply by $n$ if it collides with a characteristic root), and add it to the general homogeneous solution!
+
+\noindent\textbf{Classic result — Fibonacci Binet formula:} $F_0 = 0, F_1 = 1, F_n = F_{n-1} + F_{n-2}$ has characteristic roots $\phi = \frac{1+\sqrt{5}}{2}$ and $\psi = \frac{1-\sqrt{5}}{2}$, giving
+\[
+  F_n = \frac{1}{\sqrt{5}}\left[\left(\frac{1 + \sqrt{5}}{2}\right)^n - \left(\frac{1 - \sqrt{5}}{2}\right)^n\right].
+\]
+
+% ============================================================================
+\section{Catalan Numbers and the Reflection Principle \texorpdfstring{\reqtag}{[Required]}}
+\label{sec:catalan}
+
+A \term{Dyck path} of semilength $n$ is a lattice path from $(0, 0)$ to $(n, n)$ using steps $R = (1, 0)$ and $U = (0, 1)$ that \emph{never rises above the main diagonal $y = x$} (i.e., always satisfies $y \le x$).
+
+\begin{theorem}[Catalan Numbers]
+  \label{thm:catalan}
+  The number $C_n$ of Dyck paths of semilength $n$ satisfies the convolution recurrence
+  \[
+    C_0 = 1, \qquad C_n = \sum_{k=0}^{n-1} C_k C_{n-1-k} \quad (n \ge 1),
+  \]
+  and has the closed form
+  \[
+    C_n = \frac{1}{n + 1}\binom{2n}{n} = \binom{2n}{n} - \binom{2n}{n + 1}.
+  \]
+  The first terms are $C_0 = 1, C_1 = 1, C_2 = 2, C_3 = 5, C_4 = 14, C_5 = 42$.
+\end{theorem}
+
+\begin{proof}
+  \emph{Recurrence:} Every non-empty Dyck path starts at $(0, 0)$ with an $R$ step and returns to the diagonal $y = x$ for the \emph{first} time at some point $(k + 1, k + 1)$ ($0 \le k \le n - 1$). Between $(1, 0)$ and $(k + 1, k)$, the path stays on or below $y = x - 1$—a shifted Dyck path of semilength $k$ ($C_k$ choices). The remaining tail from $(k + 1, k + 1)$ to $(n, n)$ is a Dyck path of semilength $n - 1 - k$ ($C_{n-1-k}$ choices). Summing over $k$ yields $C_n = \sum_{k=0}^{n-1} C_k C_{n-1-k}$.
+
+  \emph{Closed form (Andr\'e's Reflection Principle):} There are $\binom{2n}{n}$ unconstrained lattice paths from $(0, 0)$ to $(n, n)$. A path is \emph{bad} if and only if it touches the barrier line $y = x + 1$ at least once.
+
+  Let $\mathcal{B}$ be the set of bad paths to $(n, n)$, and let $\mathcal{A}$ be the set of \emph{all} lattice paths from $(0, 0)$ to $(n - 1, n + 1)$. Define a map $\Phi : \mathcal{B} \to \mathcal{A}$ as follows: find the \emph{first} point $P = (x_0, x_0 + 1)$ where the bad path touches $y = x + 1$, keep the prefix from $(0, 0)$ to $P$ unchanged, and \emph{reflect} the remaining tail across the line $y = x + 1$ (equivalently, swap every $R$ step and $U$ step after $P$; see \cref{fig:catalan-reflection}).
+
+  Since reflection across $y = x + 1$ sends $(x, y) \mapsto (y - 1, x + 1)$, the endpoint $(n, n)$ maps to $(n - 1, n + 1)$, so $\Phi(\text{path}) \in \mathcal{A}$. Conversely, every path in $\mathcal{A}$ starts below $y = x + 1$ (at $(0, 0)$) and ends above it (at $(n - 1, n + 1)$), so by discrete continuity it \emph{must} cross $y = x + 1$ at some first point $P$; reflecting the tail after $P$ recovers a unique bad path in $\mathcal{B}$. Thus $\Phi$ is a bijection, giving $\abs{\mathcal{B}} = \abs{\mathcal{A}} = \binom{2n}{n + 1}$. Therefore
+  \[
+    C_n = \binom{2n}{n} - \binom{2n}{n + 1} = \binom{2n}{n} - \frac{n}{n + 1}\binom{2n}{n} = \frac{1}{n + 1}\binom{2n}{n}. \qedhere
+  \]
+\end{proof}
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/ch13/catalan-reflection}
+  \caption{Andr\'e's reflection principle for Catalan paths ($n = 4$): reflecting the tail after the first contact $P = (1, 2)$ with $y = x + 1$ bijectively maps bad paths ending at $(n, n)$ to \emph{all} lattice paths ending at $(n - 1, n + 1)$.}
+  \label{fig:catalan-reflection}
+\end{figure}
+
+\noindent\textbf{Five faces of $C_n$ (via instant bijections):} (1) Dyck paths of semilength $n$; (2) balanced strings of $n$ pairs of parentheses (`(` $\leftrightarrow R$, `)` $\leftrightarrow U$); (3) triangulations of a convex $(n + 2)$-gon; (4) full binary trees with $n$ internal nodes; (5) permutations of $\{1, \dots, n\}$ avoiding the pattern $231$ (stack-sortable permutations).
+
+% ============================================================================
+\section{Generating Functions \texorpdfstring{\advanced}{[Advanced]}}
+\label{sec:generating-functions}
+
+Given a sequence $(a_n)_{n \ge 0}$, its \term{ordinary generating function (OGF)} is the formal power series
+\[
+  A(x) = \sum_{n=0}^{\infty} a_n x^n.
+\]
+Here $x$ is purely a formal placeholder (convergence is irrelevant for coefficient extraction, denoted $[x^n] A(x) = a_n$). Multiplication of power series automatically performs \emph{convolution}:
+\[
+  [x^n]\bigl(A(x)B(x)\bigr) = \sum_{k=0}^n a_k b_{n-k}.
+\]
+Keep this core dictionary handy:
+\begin{align*}
+  \frac{1}{1 - cx} &= \sum_{n=0}^{\infty} c^n x^n, &
+  \frac{1}{(1 - x)^k} &= \sum_{n=0}^{\infty} \binom{n + k - 1}{k - 1} x^n, \\
+  (1 + x)^\alpha &= \sum_{n=0}^{\infty} \binom{\alpha}{n} x^n, &
+  \frac{1 - \sqrt{1 - 4x}}{2x} &= \sum_{n=0}^{\infty} C_n x^n,
+\end{align*}
+where the \emph{Generalized Binomial Coefficient} is $\binom{\alpha}{n} = \frac{\alpha(\alpha - 1)\cdots(\alpha - n + 1)}{n!}$ for any $\alpha \in \R$.
+
+\noindent\textbf{Bonus link to Chapter~7 (Roots of Unity Filter):} To sum every $d$-th term of a generating function $A(x) = \sum a_n x^n$, average over the $d$-th roots of unity $\omega = e^{2\pi i / d}$:
+\[
+  \sum_{k=0}^{\infty} a_{dk} x^{dk} = \frac{1}{d}\sum_{j=0}^{d-1} A(\omega^j x).
+\]
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \renewcommand{\arraystretch}{1.3}
+  \begin{tabular}{@{}p{0.34\textwidth}p{0.62\textwidth}@{}}
+    \toprule
+    \textbf{Signal in the Problem} & \textbf{Best Tool to Try} \\
+    \midrule
+    Linearly constrained strings / tilings of length $n$ & Peel off the end; set up linear recurrence (+ states if needed). \\
+    $a_n = p a_{n-1} + q a_{n-2}$ & \textbf{Characteristic equation} (\cref{thm:char-eq}). \\
+    $a_n = \sum a_k a_{n-1-k}$ or non-crossing objects & \textbf{Catalan numbers} $C_n = \frac{1}{n+1}\binom{2n}{n}$ (\cref{thm:catalan}). \\
+    ``Count subsets/coins with sum $n$'' & \textbf{Generating function}: multiply $\prod (1 + x^{s_i})$ or $\prod \frac{1}{1 - x^{c_i}}$. \\
+    ``Count ways with sum $\equiv r \pmod{d}$'' & \textbf{OGF + Roots of Unity Filter} ($\omega = e^{2\pi i / d}$). \\
+    \bottomrule
+  \end{tabular}
+  \caption{Recognition guide for recurrences, Catalan numbers, and generating functions.}
+  \label{tab:ch13-strategy}
+\end{table}
+
+% ============================================================================
+\section{Worked Examples}
+\label{sec:ch13-examples}
+
+\begin{workedexample}[label=exmp:ch13-tiling]{Domino Tilings and Coupled Recurrences}
+  Find a recurrence (and closed form) for the number $a_n$ of ways to tile a $3 \times n$ board with $1 \times 2$ dominoes.
+  \obs
+  By parity of area, $a_n = 0$ whenever $n$ is odd. Let $b_n$ count tilings of a $3 \times n$ board with \emph{one corner square removed} (so $n$ odd is valid!).
+  \solution
+  Set $a_0 = 1$ (empty tiling) and $a_2 = 3$ (three horizontal, or two horizontal + one vertical on either side). For a $3 \times n$ board ($n \ge 2$ even), look at the rightmost column:
+  \begin{itemize}[leftmargin=1.5em, itemsep=1.5pt]
+    \item \emph{Case 1:} One vertical domino covers two cells and one horizontal domino sticks left; removing the horizontal domino leaves a $3 \times (n - 1)$ board missing a corner ($2$ choices: top or bottom corner): $2 b_{n-1}$ ways.
+    \item \emph{Case 2:} Three horizontal dominoes fill the last two columns: $a_{n-2}$ ways.
+  \end{itemize}
+  Thus $a_n = a_{n-2} + 2 b_{n-1}$. Next, for $b_{n-1}$ (missing, say, the bottom-right corner): either place a vertical domino in the last column leaving a full $3 \times (n - 2)$ board ($a_{n-2}$ ways), or place two horizontal dominoes leaving a $3 \times (n - 3)$ board missing a corner ($b_{n-3}$ ways). Thus $b_{n-1} = a_{n-2} + b_{n-3}$.
+
+  Now eliminate $b$: from $a_n = a_{n-2} + 2b_{n-1}$, shift to get $a_{n-2} = a_{n-4} + 2b_{n-3}$, so $2b_{n-3} = a_{n-2} - a_{n-4}$. Substitute into $a_n = a_{n-2} + 2(a_{n-2} + b_{n-3})$:
+  \[
+    a_n = 3a_{n-2} + (a_{n-2} - a_{n-4}) = 4a_{n-2} - a_{n-4} \qquad (n \ge 4).
+  \]
+  Write $t_m = a_{2m}$: then $t_0 = 1$, $t_1 = 3$, and $t_m = 4t_{m-1} - t_{m-2}$. Characteristic equation $r^2 - 4r + 1 = 0$ has roots $2 \pm \sqrt{3}$. Matching $t_0 = 1$ and $t_1 = 3$ yields
+  \[
+    t_m = \frac{3 + \sqrt{3}}{6}(2 + \sqrt{3})^m + \frac{3 - \sqrt{3}}{6}(2 - \sqrt{3})^m.
+  \]
+  (Check $m = 0$: $\frac{6}{6} = 1$; $m = 1$: $\frac{(9 + 5\sqrt{3}) + (9 - 5\sqrt{3})}{6} = \frac{18}{6} = 3$!)
+  \lesson
+  Whenever a single sequence $a_n$ fails to close neatly, add an auxiliary state $b_n$, write the coupled system, and subtract shifted equations to eliminate $b_n$.
+\end{workedexample}
+
+\begin{workedexample}[label=exmp:ch13-repeated]{Solving a Linear Recurrence with Repeated Roots}
+  Solve $a_0 = 1$, $a_1 = 4$, and $a_n = 4a_{n-1} - 4a_{n-2} + 1$ for all $n \ge 2$.
+  \solution
+  First eliminate the constant $+1$ by finding a constant particular solution $a_n^{(p)} = c$: plugging in gives $c = 4c - 4c + 1 \implies c = 1$. Define $b_n = a_n - 1$; then $b_0 = 0$, $b_1 = 3$, and
+  \[
+    b_n - 4b_{n-1} + 4b_{n-2} = 0.
+  \]
+  The characteristic polynomial is $r^2 - 4r + 4 = (r - 2)^2$, a \emph{double root} $r = 2$! By \cref{thm:char-eq}, $b_n = (A + Bn)2^n$. Matching initial conditions:
+  \begin{itemize}[leftmargin=1.5em, itemsep=1pt]
+    \item $n = 0$: $A = 0$.
+    \item $n = 1$: $2B = 3 \implies B = \frac{3}{2}$.
+  \end{itemize}
+  Thus $b_n = \frac{3}{2} n \cdot 2^n = 3n \cdot 2^{n-1}$, so $a_n = 3n \cdot 2^{n-1} + 1$. (Check $n = 2$: $3(2)(2) + 1 = 13$, vs.\ $4(4) - 4(1) + 1 = 13$!)
+  \lesson
+  Handle constant non-homogeneous terms by shifting $b_n = a_n - c$, and whenever a characteristic root $r$ has multiplicity $2$, remember the extra $n r^n$ term!
+\end{workedexample}
+
+\begin{workedexample}[label=exmp:ch13-gf-catalan]{Deriving Catalan's Formula via Generating Functions \texorpdfstring{\advanced}{[Advanced]}}
+  Let $C(x) = \sum_{n=0}^{\infty} C_n x^n$, where $C_0 = 1$ and $C_n = \sum_{k=0}^{n-1} C_k C_{n-1-k}$ for $n \ge 1$. Derive $C_n = \frac{1}{n+1}\binom{2n}{n}$ algebraically.
+  \solution
+  Notice that $\sum_{k=0}^{n-1} C_k C_{n-1-k} = [x^{n-1}] C(x)^2$. Multiplying by $x^n$ and summing over $n \ge 1$ yields
+  \[
+    C(x) - 1 = x C(x)^2 \implies x C(x)^2 - C(x) + 1 = 0.
+  \]
+  By the quadratic formula, $C(x) = \frac{1 \pm \sqrt{1 - 4x}}{2x}$. Since $C(0) = C_0 = 1$ (finite as $x \to 0$), we must choose the \emph{minus} sign (the plus sign blows up as $1/x$):
+  \[
+    C(x) = \frac{1 - \sqrt{1 - 4x}}{2x}.
+  \]
+  Expand $(1 - 4x)^{1/2} = \sum_{m=0}^{\infty} \binom{1/2}{m}(-4x)^m$. Extracting $[x^n] C(x) = -\frac{1}{2}[x^{n+1}](1 - 4x)^{1/2}$:
+  \[
+    C_n = -\frac{1}{2}\binom{1/2}{n+1}(-4)^{n+1}
+        = -\frac{1}{2} \cdot \frac{\frac{1}{2}(-\frac{1}{2})(-\frac{3}{2})\cdots(\frac{1}{2} - n)}{(n+1)!} \cdot (-1)^{n+1} 4^{n+1}.
+  \]
+  The signs cancel to $+1$, the factors of $\frac{1}{2}$ combine with $4^{n+1}$ to leave $2^n$, and the odd product $1 \cdot 3 \cdot 5 \cdots (2n - 1) = \frac{(2n)!}{2^n n!}$. Thus
+  \[
+    C_n = \frac{2^n \cdot \frac{(2n)!}{2^n n!}}{(n + 1)!} = \frac{(2n)!}{(n + 1)! n!} = \frac{1}{n + 1}\binom{2n}{n}. \qedhere
+  \]
+  \lesson
+  Convolution recurrences $a_n = \sum a_k a_{n-1-k}$ become polynomial equations in $A(x)$—turning combinatorics into a quadratic formula!
+\end{workedexample}
+
+\begin{workedexample}[label=exmp:ch13-gf-rou]{Counting Subsets Whose Sum Is Divisible by $5$ \texorpdfstring{\advanced}{[Advanced]}}
+  How many subsets of $\{1, 2, \dots, 2000\}$ (including the empty set) have the sum of their elements divisible by $5$?
+  \solution
+  Consider the generating polynomial
+  \[
+    P(x) = \prod_{k=1}^{2000} (1 + x^k) = \sum_{s} a_s x^s,
+  \]
+  where $a_s$ is the exact number of subsets summing to $s$. By the roots-of-unity filter with $\omega = e^{2\pi i / 5}$, the desired count is
+  \[
+    \frac{1}{5}\sum_{j=0}^{4} P(\omega^j) = \frac{1}{5}\Bigl(P(1) + P(\omega) + P(\omega^2) + P(\omega^3) + P(\omega^4)\Bigr).
+  \]
+  Clearly $P(1) = 2^{2000}$. For each $j \in \{1, 2, 3, 4\}$, since $5$ is prime, the powers $\omega^{jk}$ cycle through $\{1, \omega, \omega^2, \omega^3, \omega^4\}$ once every $5$ consecutive values of $k$! Therefore
+  \[
+    P(\omega^j) = \left(\prod_{m=0}^{4} (1 + \omega^m)\right)^{400}.
+  \]
+  Recall that $z^5 - 1 = \prod_{m=0}^4 (z - \omega^m)$. Plugging $z = -1$ gives $-2 = (-1)^5 \prod_{m=0}^4 (1 + \omega^m) = -\prod_{m=0}^4 (1 + \omega^m)$, so $\prod_{m=0}^4 (1 + \omega^m) = 2$! Thus $P(\omega^j) = 2^{400}$ for each $j = 1, 2, 3, 4$. Hence the answer is
+  \[
+    \frac{2^{2000} + 4 \cdot 2^{400}}{5}.
+  \]
+  (Sanity check: $2^4 \equiv 1 \pmod 5 \implies 2^{2000} \equiv 1$ and $2^{400} \equiv 1$, so numerator $\equiv 1 + 4 \equiv 0 \pmod 5$!)
+  \lesson
+  To count subsets whose sum is $0 \pmod{p}$, build $\prod(1 + x^k)$ and plug in $p$-th roots of unity—the evaluation reduces to $(z^p - 1)$ at $z = -1$!
+\end{workedexample}
+
+\begin{commonmistakes}[Common Recurrence and GF Mistakes]
+  \begin{itemize}[leftmargin=1.5em, itemsep=2.5pt, topsep=2pt]
+    \item \textbf{Off-by-one indexing.} Always test your closed form on $n = 0, 1, 2, 3$ against brute-force enumeration.
+    \item \textbf{Forgetting repeated-root terms.} A double root $r$ contributes $(A + Bn)r^n$, \emph{not} $Ar^n + Br^n$.
+    \item \textbf{Miscounting the empty set.} Check whether the problem allows the empty subset (or $0$ pairs of parentheses) before finalizing $a_0$ or subtracting $1$.
+    \item \textbf{Choosing the wrong branch in generating functions.} In $xC^2 - C + 1 = 0$, only the minus sign yields a finite limit as $x \to 0$.
+  \end{itemize}
+\end{commonmistakes}
+
+% ============================================================================
+\section{Exercises}
+\label{sec:ch13-exercises}
+
+\begin{exercises}
+  \exitem{1}{ch13-01}{Original}
+  Find the number of binary strings of length $n$ containing no two consecutive $1$'s (for $n = 1, 2, 3, \dots$). Express the answer in terms of the Fibonacci numbers ($F_0 = 0, F_1 = 1, F_2 = 1, \dots$).
+  \hfill\hintref{ch13-01}
+
+  \exitem{1}{ch13-02}{Original}
+  Solve the recurrence $a_0 = 2$, $a_1 = 5$, and $a_n = 5a_{n-1} - 6a_{n-2}$ for all $n \ge 2$.
+  \hfill\hintref{ch13-02}
+
+  \exitem{2}{ch13-03}{Original}
+  Find the number of ways to tile a $2 \times n$ rectangle using $1 \times 2$ dominoes and $2 \times 2$ squares. Give an explicit closed form.
+  \hfill\hintref{ch13-03}
+
+  \exitem{2}{ch13-04}{Original}
+  Solve the recurrence $a_0 = 0$, $a_1 = 1$, and $a_n = 6a_{n-1} - 9a_{n-2}$ for all $n \ge 2$.
+  \hfill\hintref{ch13-04}
+
+  \exitem{2}{ch13-05}{Original}
+  Prove that the derangement numbers $D_n$ satisfy the recurrence $D_n = (n - 1)(D_{n-1} + D_{n-2})$ for $n \ge 2$ (with $D_0 = 1, D_1 = 0$), and also $D_n = n D_{n-1} + (-1)^n$ for $n \ge 1$.
+  \hfill\hintref{ch13-05}
+
+  \exitem{2}{ch13-06}{Classical}
+  Show that the number of ways to triangulate a convex $(n + 2)$-gon into $n$ triangles using $n - 1$ non-crossing diagonals equals the Catalan number $C_n$. Compute the count for a regular octagon ($n = 6$).
+  \hfill\hintref{ch13-06}
+
+  \exitem{3}{ch13-07}{Classical}
+  Prove the Fibonacci identity $F_{n+1} F_{n-1} - F_n^2 = (-1)^n$ (Cassini's identity) and $F_1 + F_2 + \dots + F_n = F_{n+2} - 1$ for all $n \ge 1$.
+  \hfill\hintref{ch13-07}
+
+  \exitem{3}{ch13-08}{Original}
+  How many ternary strings of length $n$ (over $\{0, 1, 2\}$) contain an \emph{even} number of $0$'s? Find both a recurrence and a closed form.
+  \hfill\hintref{ch13-08}
+
+  \exitem{3}{ch13-09}{Classical}
+  In an election, candidate A receives $a$ votes and candidate B receives $b$ votes, with $a > b$. If the $a + b$ ballots are counted in a uniformly random order, prove \emph{Bertrand's Ballot Theorem}: the probability that candidate A is \emph{strictly ahead} of candidate B at every moment during the count is
+  \[
+    \frac{a - b}{a + b}.
+  \]
+  \hfill\hintref{ch13-09}
+
+  \exitem{3}{ch13-10}{Original}
+  Find the number of non-negative integer solutions to $x_1 + x_2 + x_3 = 10$ with $x_1 \le 4$, $x_2 \le 4$, and $x_3 \le 4$ using generating functions (and double-check with PIE).
+  \hfill\hintref{ch13-10}
+
+  \exitem{4}{ch13-11}{Classical}
+  Prove that $C_n = \frac{1}{n+1}\binom{2n}{n}$ is divisible by $2$ if and only if $n + 1$ is \emph{not} a power of $2$ (i.e., $C_n$ is odd iff $n = 2^k - 1$ for some $k \ge 0$).
+  \hfill\hintref{ch13-11}
+
+  \exitem{4}{ch13-12}{Classical}
+  Using generating functions, prove the identity
+  \[
+    \sum_{k=0}^{\floor{n/2}} \binom{n - k}{k} = F_{n+1} \qquad (n \ge 0).
+  \]
+  And prove using generating functions that the number of partitions of $n$ into \emph{distinct} parts equals the number of partitions of $n$ into \emph{odd} parts (Euler's Partition Theorem)!
+  \hfill\hintref{ch13-12}
+
+  \exitem{4}{ch13-13}{Classical}
+  A bug walks on a regular hexagon, jumping to an adjacent vertex each second. Starting at vertex $A$, find the exact number of walks of length $n$ (in closed form) that end back at $A$.
+  \hfill\hintref{ch13-13}
+\end{exercises}
+
+\subsection*{Challenge Problem}
+\begin{exercises}
+  \exitem{5}{ch13-14}{Classical}
+  \textbf{(Divisibility of Subsets via Generating Functions / Roots of Unity.)} Let $p$ be an odd prime, and count the number of $p$-element subsets of $\{1, 2, \dots, 2p\}$ whose sum of elements is divisible by $p$. Prove that this count equals
+  \[
+    \frac{1}{p}\left[\binom{2p}{p} + 2(p - 1)\right].
+  \]
+  \hfill\hintref{ch13-14}
+\end{exercises}
+
+% ============================================================================
+\begin{chaptersummary}
+  \begin{itemize}[leftmargin=1.5em, itemsep=2pt]
+    \item \textbf{Setting up Recurrences:} Peel off the last element, split at a first return/pivot, or introduce coupled states.
+    \item \textbf{Characteristic Equation (\cref{thm:char-eq}):} Distinct roots $r_i$ give $c_i r_i^n$; multiplicity-$m_i$ roots add $n^j r_i^n$ ($0 \le j < m_i$). Shift by a particular solution for non-homogeneous terms.
+    \item \textbf{Catalan Numbers (\cref{thm:catalan}):} $C_n = \frac{1}{n+1}\binom{2n}{n} = \binom{2n}{n} - \binom{2n}{n+1}$ counts Dyck paths, balanced parentheses, triangulations, and binary trees.
+    \item \textbf{Generating Functions (\advanced):} Turn convolutions into products of formal power series; extract coefficients via generalized binomials or roots-of-unity filters.
+  \end{itemize}
+\end{chaptersummary}

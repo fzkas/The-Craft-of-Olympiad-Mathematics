@@ -1,0 +1,53 @@
+% ============================================================================
+% hints/hints-ch19.tex — Three-tier progressive hints for Chapter 19
+% ============================================================================
+
+\section*{Chapter 19: Inversive Geometry}
+
+\subsection*{Tier 1 Hints (Direction)}
+\hintentry{1}{ch19-01}{19.1}{Use $z^* = \frac{R^2}{\bar{z}} = \frac{36}{\bar{z}}$ (or $(x^*, y^*) = \frac{36}{x^2+y^2}(x, y)$).}
+\hintentry{1}{ch19-02}{19.2}{Use $OP \cdot OP^* = R^2$ and \cref{thm:inversion-dist}(2).}
+\hintentry{1}{ch19-03}{19.3}{Apply \cref{thm:inversion-rules}(2) directly to the circle $(ABCD)$ passing through $O$.}
+\hintentry{1}{ch19-04}{19.4}{Use the homothety relation $\gamma^* = \mathcal{H}(O, k)(\gamma)$ from the proof of \cref{thm:inversion-rules}(3)!}
+\hintentry{1}{ch19-05}{19.5}{Invert about a circle centered at the tangency point $A$!}
+\hintentry{1}{ch19-06}{19.6}{Invert about a circle centered at $A$ with any convenient radius $R$ (say $R = AB$)!}
+\hintentry{1}{ch19-07}{19.7}{Recall $\Phi$ sends $B \leftrightarrow C$ and $I \leftrightarrow I_A$ (\cref{thm:sqrt-bc})!}
+\hintentry{1}{ch19-08}{19.8}{Apply the inversion distance formula (\cref{thm:inversion-dist}(2)) to all four segment lengths in the numerator and denominator!}
+\hintentry{1}{ch19-09}{19.9}{For the first part, recall the tangent to $\omega_1$ at $A$ is perpendicular to the radius $O_1 A$. For the second, set $R = \sqrt{\Pow(K, \omega_1)}$.}
+\hintentry{1}{ch19-10}{19.10}{Invert about a circle centered at $A$ (where $\omega_1$ and $\omega_2$ are tangent)!}
+\hintentry{1}{ch19-11}{19.11}{Under inversion about $(I, r)$, the touchpoints $D, E, F$ are fixed, and the sidelines $BC, CA, AB$ map to the circles with diameters $IA, IB, IC$!}
+\hintentry{1}{ch19-12}{19.12}{Use cyclic $BFEC$ and $AFHE$ (or right triangles $\triangle BDH \sim \triangle ADC$) to verify $AH \cdot HD = BH \cdot HE = CH \cdot HF$!}
+\hintentry{1}{ch19-13}{19.13}{Invert about a circle centered at the midpoint $M_A$ of $BC$ with radius $R = M_A D$ (where $D$ is the incircle touchpoint on $BC$)!}
+\hintentry{1}{ch19-14}{19.14}{Apply $\sqrt{bc}$-inversion $\Phi$ at $A$ (or use homothety at $T$ and Fact~5 via Ex.~17.12)!}
+
+\subsection*{Tier 2 Hints (Technique)}
+\hintentry{2}{ch19-01}{19.1}{(a) $OP^2 = 25 \implies P^* = (\frac{108}{25}, \frac{144}{25})$. (b) $x = 3$ passes through $(3, 0) \mapsto (12, 0)$, so it maps to the circle with diameter from $(0,0)$ to $(12,0)$. (c) Circle passes through $O$ with diameter $(0,0)$ to $(4,0)$, which maps to $x = \frac{36}{4} = 9$.}
+\hintentry{2}{ch19-02}{19.2}{$OA^* = 144/4 = 36$, $OB^* = 144/6 = 24$, $A^* B^* = \frac{144}{4 \cdot 6} \cdot 5$.}
+\hintentry{2}{ch19-03}{19.3}{Since $O \in (ABCD)$, the image of $(ABCD)$ is a line not through $O$ containing $A^*, B^*, C^*, D^*$. The converse holds since inversion is self-inverse.}
+\hintentry{2}{ch19-04}{19.4}{$k = \frac{R^2}{d^2 - r^2}$, so the image circle has center $kC$ (on line $OC$) and radius $r^* = \abs{k} r = \frac{R^2 r}{\abs{d^2 - r^2}}$.}
+\hintentry{2}{ch19-05}{19.5}{$\omega_1^*, \omega_2^*$ are parallel lines, and line $ABC$ maps to itself (passing through $A$). By angle preservation, the tangent at $B$ (a circle through $A$ tangent to $\omega_1$ at $B$)—even simpler, chase $\dang$ between the lines using $\omega_1^*, \omega_2^*$!}
+\hintentry{2}{ch19-06}{19.6}{Under inversion at $A$, the two semicircles on $AB$ and $AM$ become two \emph{parallel lines} perpendicular to $AB$ (at distances $R^2/AB$ and $R^2/AM = 2R^2/AB$). Every circle $c_n^*$ sits strictly between those parallel lines with the exact same radius $r^*$, stacked vertically at height $2n r^*$ above $AB$!}
+\hintentry{2}{ch19-07}{19.7}{Because $\Phi$ maps $B \leftrightarrow C$ and $I \leftrightarrow I_A$, it sends the circle $(BIC)$ to $(CI_A B)$, which is the exact same circle by Fact~5! And $AI \cdot AI_A = bc$ directly from $\triangle ABI \sim \triangle AI_A C$!}
+\hintentry{2}{ch19-08}{19.8}{Every factor $OA, OB, OC, OD$ appears once in the numerator and once in the denominator, along with $R^4$—all cancel completely!}
+\hintentry{2}{ch19-09}{19.9}{If $\gamma$ passes through $A, B$ and $\gamma \perp \omega_1$, its radius $O_\gamma A$ is perpendicular to $O_1 A$, so $O_\gamma$ lies on the tangent to $\omega_1$ at $A$ (and symmetrically at $B$). For three circles, $\Pow(K, \omega_1) = \Pow(K, \omega_2) = \Pow(K, \omega_3) = R^2 > 0$, so apply \cref{prop:ortho-inv}!}
+\hintentry{2}{ch19-10}{19.10}{$\omega_1^*, \omega_2^*$ are parallel lines; $\omega_3^*, \omega_4^*$ are two circles tangent to each other at $C^*$, with $\omega_3^*$ tangent to $\omega_2^*$ at $B^*$ and $\omega_4^*$ tangent to $\omega_1^*$ at $D^*$. Prove $B^*, C^*, D^*$ are collinear!}
+\hintentry{2}{ch19-11}{19.11}{The lines $AB$ and $AC$ are tangent to $(I, r)$ at $F$ and $E$. In right $\triangle IEA$, $IA \cdot IM_{EF} = IE^2 = r^2$, so $A^*$ is the midpoint $M_{EF}$ of $EF$!}
+\hintentry{2}{ch19-12}{19.12}{Inversion at $(H, R_H)$ swaps $A \leftrightarrow D$, $B \leftrightarrow E$, $C \leftrightarrow F$! Therefore it maps the circle $(ABC)$ directly onto $(DEF) = \omega_9$!}
+\hintentry{2}{ch19-13}{19.13}{This inversion fixes the incircle $\omega$ (since $M_A D$ is tangent to $\omega$!) and fixes the $A$-excircle $\omega_A$ (since $M_A Q = M_A D$ is tangent to $\omega_A$!). What does it do to the nine-point circle $\omega_9$ (which passes through $M_A$!)? It turns $\omega_9$ into a \emph{straight line} $\ell$!}
+\hintentry{2}{ch19-14}{19.14}{By Ex.~17.12, line $TE$ passes through arc midpoint $M_C$ of $AB$, and line $TF$ passes through arc midpoint $M_B$ of $AC$. Apply a quick angle chase (using cyclic $B, E, I, T$ or $M_C, I, M_B$) or Pascal's Theorem!}
+
+\subsection*{Tier 3 Hints (Key Insight)}
+\hintentry{3}{ch19-01}{19.1}{(a) $\frac{36}{25}(3, 4) = (\frac{108}{25}, \frac{144}{25})$. (b) $(x - 6)^2 + y^2 = 36$. (c) $x = 9$.}
+\hintentry{3}{ch19-02}{19.2}{$OA^* = 36$, $OB^* = 24$, $A^* B^* = 6 \cdot 5 = 30$.}
+\hintentry{3}{ch19-03}{19.3}{Follows directly from the bijection property of inversion and \cref{thm:inversion-rules}(2).}
+\hintentry{3}{ch19-04}{19.4}{$r^* = \dfrac{R^2 r}{\abs{d^2 - r^2}}$, center at $\dfrac{R^2}{d^2 - r^2} C$ (taking $O$ as the origin).}
+\hintentry{3}{ch19-05}{19.5}{Note the radii to $B$ and $C$ are proportional under the homothety centered at $A$ sending $\omega_1 \to \omega_2$—or simply invert: the tangent circles through $A$ become parallel lines with $B^*, C^*$ corresponding!}
+\hintentry{3}{ch19-06}{19.6}{For each $c_n$, the angle between ray $\ray{A O_n}$ and line $AB$ equals the angle between ray $\ray{A O_n^*}$ and $AB$; in the inverted picture, $\frac{h_n^*}{r_n^*} = 2n$, and since $\frac{h_n}{r_n} = \frac{h_n^*}{r_n^*}$ (by homothety from $A$!), we immediately get $h_n = 2n r_n$!}
+\hintentry{3}{ch19-07}{19.7}{Inversion + reflection $\Phi$ keeps $(BIC)$ invariant and preserves tangency/incidences, giving $AI \cdot AI_A = bc$ directly.}
+\hintentry{3}{ch19-08}{19.8}{$\frac{\frac{R^2}{OA\cdot OC}AC \cdot \frac{R^2}{OB\cdot OD}BD}{\frac{R^2}{OA\cdot OB}AB \cdot \frac{R^2}{OC\cdot OD}CD} = \frac{AC\cdot BD}{AB\cdot CD}$.}
+\hintentry{3}{ch19-09}{19.9}{Since $\Pow(K, \omega_i) = R^2$ for all $i = 1, 2, 3$, circle $\Gamma(K, R)$ is orthogonal to all three circles.}
+\hintentry{3}{ch19-10}{19.10}{Let $O_3^*, O_4^*$ be the centers of $\omega_3^*, \omega_4^*$. Then $O_3^* B^* \perp \ell_2$, $O_4^* D^* \perp \ell_1$, so $O_3^* B^* \parallel O_4^* D^*$. Because $C^* \in O_3^* O_4^*$, alternate/corresponding angles in isosceles $\triangle O_3^* B^* C^*$ and $\triangle O_4^* C^* D^*$ show $\angle B^* C^* O_3^* = \angle D^* C^* O_4^*$, so $B^*, C^*, D^*$ are collinear! Inverting back proves $A, B, C, D$ are concyclic!}
+\hintentry{3}{ch19-11}{19.11}{In right $\triangle IEA$, $IA \cdot IM_{EF} = IE^2 = r^2$, so $A^*$ is the midpoint of $EF$ (and $B^*, C^*$ are midpoints of $FD, DE$). Thus $(ABC)^*$ passes through the three side midpoints of $\triangle DEF$—so it is the nine-point circle of $\triangle DEF$, whose center lies on the Euler line of $\triangle DEF$, which is line $IO$!}
+\hintentry{3}{ch19-12}{19.12}{Notice this also works in an obtuse triangle using \emph{signed} powers $\seg{HA}\cdot\seg{HD} = \seg{HB}\cdot\seg{HE} = \seg{HC}\cdot\seg{HF}$ (just negate $R_H^2$ if negative!).}
+\hintentry{3}{ch19-13}{19.13}{The image line $\ell$ of $\omega_9$ is precisely the \emph{fourth common tangent} to $\omega$ and $\omega_A$—namely, the reflection of line $BC$ across the line of centers $II_A$ (the internal angle bisector of $\angle A$), which makes the exact same angle with $BC$ as the tangent to $\omega_9$ at $M_A$! Since $\omega, \omega_A$ are fixed and $\ell$ is tangent to both, inverting back proves $\omega_9$ is tangent to both $\omega$ and $\omega_A$.}
+\hintentry{3}{ch19-14}{19.14}{Since $AE = AF$ and $AI$ bisects $\angle A$, it suffices to show $I \in EF$. Apply Pascal's Theorem (Chapter~20) to the cyclic hexagon $T M_C B A C M_B$ (or prove $M_C E \cdot M_C T$ via Power of a Point: $\triangle M_C E B \sim \triangle M_C B T$ gives $M_C E \cdot M_C T = M_C B^2 = M_C I^2$, so $I$ lies on the radical axis / satisfies $B, E, I, T$ cyclic, and similarly $C, F, I, T$ cyclic!).}

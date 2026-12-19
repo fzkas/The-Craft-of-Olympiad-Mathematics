@@ -1,0 +1,405 @@
+% ============================================================================
+% chapters/number-theory/ch04-modular-arithmetic-orders.tex
+% Part II, Chapter 4 — Covers Syllabus N2 (✔)
+% ============================================================================
+
+\chapter{Modular Arithmetic and Multiplicative Structure}
+\label{ch:modular-arithmetic}
+
+\begin{chapterintro}
+  \noindent{\sffamily\bfseries\small\color{olympNavy}MOTIVATION.}\enspace
+  Divisibility tells you whether a number leaves remainder $0$; \emph{modular arithmetic} tracks \emph{all} remainders at once and turns divisibility statements into ordinary algebra. Layered on top of modular arithmetic sit the four cornerstones of Olympiad number theory: Fermat's Little Theorem, Euler's Totient Theorem, the Chinese Remainder Theorem, and multiplicative orders.
+
+  \medskip
+  \noindent{\sffamily\bfseries\small\color{olympNavy}LEARNING OBJECTIVES.}\enspace
+  After studying this chapter, you will be able to:
+  \begin{enumerate}[leftmargin=1.8em, itemsep=1pt, topsep=3pt]
+    \item Compute fluently with congruences, apply the modular cancellation law correctly, and find modular inverses.
+    \item State, prove, and apply Fermat's Little Theorem, Euler's Totient Theorem, and Wilson's Theorem.
+    \item Solve systems of simultaneous congruences using the Chinese Remainder Theorem (coprime and general forms).
+    \item Analyze exponential divisibility using multiplicative orders $\ord_n(a)$ and primitive roots modulo primes.
+  \end{enumerate}
+
+  \medskip
+  \noindent{\sffamily\bfseries\small\color{olympNavy}PREREQUISITES.}\enspace
+  Chapter~3 (Division Algorithm, B\'ezout's Identity, Euclid's Lemma, Fundamental Theorem of Arithmetic).
+
+  \medskip
+  \noindent{\sffamily\bfseries\small\color{olympNavy}MOTIVATING PROBLEM.}\enspace
+  Prove that no integer $n > 1$ divides $2^n - 1$. (Solved using minimal prime divisors and orders in \cref{exmp:ch04-no-div}.)
+\end{chapterintro}
+
+% ============================================================================
+\section{Congruences and Modular Inverses \texorpdfstring{\reqtag}{[Required]}}
+\label{sec:congruences}
+
+\begin{definition}[Congruence]
+  Let $m \in \N$ and $a, b \in \Z$. We say that $a$ is \term{congruent} to $b$ \emph{modulo $m$}, written
+  \[
+    a \equiv b \pmod{m},
+  \]
+  if $m \mid (a - b)$. Equivalently, $a$ and $b$ leave the same remainder upon division by $m$.
+\end{definition}
+
+Congruences obey addition, subtraction, multiplication, and exponentiation identically to equalities: if $a \equiv b \pmod{m}$ and $c \equiv d \pmod{m}$, then $a \pm c \equiv b \pm d \pmod{m}$, $ac \equiv bd \pmod{m}$, and $a^k \equiv b^k \pmod{m}$ for every $k \in \Znn$.
+
+\textbf{Warning on cancellation and exponents:} You may \emph{not} divide both sides of a congruence by $c$ blindly, and you may \emph{not} reduce exponents modulo $m$! Instead:
+\begin{equation}\label{eq:mod-cancel}
+  ac \equiv bc \pmod{m} \iff a \equiv b \!\pmod{\tfrac{m}{\gcd(c, m)}}.
+\end{equation}
+In particular, if $\gcd(c, m) = 1$, then $ac \equiv bc \pmod{m} \implies a \equiv b \pmod{m}$.
+
+\begin{proposition}[Modular Inverses]\label{prop:mod-inverse}
+  Let $m \in \N$ and $a \in \Z$. There exists an integer $x$ such that $ax \equiv 1 \pmod{m}$ (called a \term{modular inverse} of $a$ modulo $m$, often written $a^{-1}$) if and only if $\gcd(a, m) = 1$. When it exists, it is unique modulo $m$.
+\end{proposition}
+
+\begin{proof}
+  The congruence $ax \equiv 1 \pmod{m}$ holds iff $ax + my = 1$ for some $y \in \Z$. By B\'ezout's Identity (\cref{thm:bezout}), such integers exist iff $\gcd(a, m) \mid 1$, i.e., iff $\gcd(a, m) = 1$. For uniqueness, if $ax_1 \equiv ax_2 \equiv 1 \pmod{m}$, then $ax_1 \equiv ax_2 \pmod{m}$, and canceling $a$ (valid since $\gcd(a, m) = 1$) gives $x_1 \equiv x_2 \pmod{m}$.
+\end{proof}
+
+% ============================================================================
+\section{Fermat's Little Theorem, Euler's Theorem, and Wilson's Theorem \texorpdfstring{\reqtag}{[Required]}}
+\label{sec:flt-euler-wilson}
+
+A \term{complete residue system} modulo $m$ is any set of $m$ integers leaving all $m$ distinct remainders modulo $m$ (e.g., $\{0, 1, \dots, m-1\}$). For any integer $n \in \N$, \term{Euler's totient function} $\varphi(n)$ counts the number of integers in $\{1, 2, \dots, n\}$ coprime to $n$. A \term{reduced residue system} modulo $n$ is a set of $\varphi(n)$ integers pairwise incongruent modulo $n$ and each coprime to $n$.
+
+\begin{lemma}[Multiplication Permutes Residues]\label{lem:perm-res}
+  Let $a \in \Z$ satisfy $\gcd(a, n) = 1$. If $\{r_1, \dots, r_{\varphi(n)}\}$ is a reduced residue system modulo $n$, then so is $\{ar_1, \dots, ar_{\varphi(n)}\}$.
+\end{lemma}
+
+\begin{proof}
+  Each $ar_i$ is coprime to $n$ since both $a$ and $r_i$ are. If $ar_i \equiv ar_j \pmod{n}$, canceling $a$ (valid since $\gcd(a, n) = 1$) gives $r_i \equiv r_j \pmod{n}$, so $i = j$. Thus the $\varphi(n)$ values $ar_i$ are pairwise incongruent modulo $n$ and coprime to $n$, forming a reduced residue system.
+\end{proof}
+
+\begin{theorem}[Euler's Totient Theorem and Fermat's Little Theorem]\label{thm:euler-flt}
+  Let $n \in \N$ and $a \in \Z$ with $\gcd(a, n) = 1$. Then
+  \[
+    a^{\varphi(n)} \equiv 1 \pmod{n}.
+  \]
+  In particular, if $p$ is prime, then $\varphi(p) = p - 1$, so for every $a \in \Z$ with $p \nmid a$,
+  \[
+    a^{p-1} \equiv 1 \pmod{p}, \qquad \text{and for \emph{all} } a \in \Z,\quad a^p \equiv a \pmod{p}.
+  \]
+\end{theorem}
+
+\begin{proof}
+  Let $R = \{r_1, \dots, r_k\}$ be a reduced residue system modulo $n$ (with $k = \varphi(n)$). By \cref{lem:perm-res}, $\{ar_1, \dots, ar_k\}$ represents the exact same set of residue classes modulo $n$ in some permuted order. Multiplying all elements of each set together yields
+  \[
+    (ar_1)(ar_2)\cdots(ar_k) \equiv r_1 r_2 \cdots r_k \pmod{n}
+    \implies a^k (r_1 \cdots r_k) \equiv r_1 \cdots r_k \pmod{n}.
+  \]
+  Because every $r_i$ is coprime to $n$, their product $r_1 \cdots r_k$ is also coprime to $n$. Canceling $r_1 \cdots r_k$ yields $a^{\varphi(n)} \equiv 1 \pmod{n}$. For a prime $p$, all $p-1$ integers $1, 2, \dots, p-1$ are coprime to $p$, so $\varphi(p) = p-1$. Multiplying $a^{p-1} \equiv 1 \pmod{p}$ by $a$ gives $a^p \equiv a \pmod{p}$, which also holds trivially when $p \mid a$ ($0 \equiv 0$).
+\end{proof}
+
+If $n = p_1^{e_1} \cdots p_k^{e_k}$, Euler's totient satisfies the product formula
+\begin{equation}\label{eq:phi-formula}
+  \varphi(n) = n \prod_{i=1}^k \left(1 - \frac{1}{p_i}\right) = \prod_{i=1}^k p_i^{e_i - 1}(p_i - 1).
+\end{equation}
+(This follows from the Chinese Remainder Theorem below, or from Inclusion--Exclusion in Chapter~12.)
+
+\begin{theorem}[Wilson's Theorem]\label{thm:wilson}
+  An integer $p \ge 2$ is prime if and only if $(p - 1)! \equiv -1 \pmod{p}$.
+\end{theorem}
+
+\begin{proof}
+  \emph{($\Leftarrow$)} If $p$ is composite, pick a prime divisor $q \mid p$ with $1 < q < p$. Then $q \mid (p - 1)!$. If $(p - 1)! \equiv -1 \pmod{p}$, then $q \mid ((p-1)! + 1)$, forcing $q \mid 1$, impossible.
+
+  \emph{($\Rightarrow$)} For $p = 2$, $1! = 1 \equiv -1 \pmod{2}$. For odd prime $p$, every $a \in \{1, 2, \dots, p-1\}$ has a unique modular inverse $a^{-1} \in \{1, 2, \dots, p-1\}$ (\cref{prop:mod-inverse}). When is $a$ its own inverse?
+  \[
+    a^2 \equiv 1 \pmod{p} \iff p \mid (a - 1)(a + 1) \iff a \equiv 1 \text{ or } a \equiv p - 1 \pmod{p}.
+  \]
+  Thus the remaining $p - 3$ integers $\{2, 3, \dots, p-2\}$ pair up into $(p - 3)/2$ disjoint pairs $\{a, a^{-1}\}$, each multiplying to $1 \pmod{p}$. Hence
+  \[
+    (p - 1)! \equiv 1 \cdot \underbrace{1 \cdot 1 \cdots 1}_{(p-3)/2} \cdot (p - 1) \equiv -1 \pmod{p}. \qedhere
+  \]
+\end{proof}
+
+% ============================================================================
+\section{The Chinese Remainder Theorem \texorpdfstring{\reqtag}{[Required]}}
+\label{sec:crt}
+
+\begin{theorem}[Chinese Remainder Theorem --- Coprime Form]\label{thm:crt}
+  Let $m_1, m_2, \dots, m_k \in \N$ be pairwise coprime positive integers ($\gcd(m_i, m_j) = 1$ for $i \neq j$), and let $a_1, a_2, \dots, a_k \in \Z$. Then the system of congruences
+  \[
+    x \equiv a_1 \pmod{m_1},\quad x \equiv a_2 \pmod{m_2},\quad \dots,\quad x \equiv a_k \pmod{m_k}
+  \]
+  has a \emph{unique} solution modulo $M = m_1 m_2 \cdots m_k$.
+\end{theorem}
+
+\begin{proof}
+  \emph{Existence (explicit construction):} For each $i \in \{1, \dots, k\}$, let $M_i = M / m_i$. Because the moduli are pairwise coprime, $\gcd(M_i, m_i) = 1$. By \cref{prop:mod-inverse}, let $y_i$ be the modular inverse of $M_i$ modulo $m_i$ (so $M_i y_i \equiv 1 \pmod{m_i}$). Define
+  \[
+    x = \sum_{i=1}^k a_i M_i y_i.
+  \]
+  For any fixed $j$, every term with $i \neq j$ has $m_j \mid M_i$, so it vanishes modulo $m_j$; the $j$-th term leaves $a_j (M_j y_j) \equiv a_j \cdot 1 = a_j \pmod{m_j}$. Thus $x$ satisfies all $k$ congruences.
+
+  \emph{Uniqueness:} If $x$ and $x'$ are both solutions, then $m_i \mid (x - x')$ for every $i$. Since the $m_i$ are pairwise coprime, their product $M$ divides $x - x'$, i.e., $x \equiv x' \pmod{M}$.
+\end{proof}
+
+\textbf{General (non-coprime) CRT:} A system $x \equiv a_i \pmod{m_i}$ ($i = 1, \dots, k$) has a solution if and only if the pairwise compatibility condition
+\[
+  a_i \equiv a_j \pmod{\gcd(m_i, m_j)}
+\]
+holds for every pair $(i, j)$. When solvable, the solution is unique modulo $\lcm(m_1, \dots, m_k)$. (In practice, solve two congruences at a time by substitution, or split each modulus into its prime powers and resolve duplicates.)
+
+% ============================================================================
+\section{Multiplicative Orders and Primitive Roots \texorpdfstring{\reqtag}{[Required]}}
+\label{sec:orders}
+
+Fermat's Little Theorem says $a^{p-1} \equiv 1 \pmod{p}$, but often a \emph{smaller} positive exponent already hits $1$. For example, modulo $7$: $2^1 \equiv 2$, $2^2 \equiv 4$, $2^3 \equiv 1$!
+
+\begin{definition}[Multiplicative Order]
+  Let $n \in \N$ and $a \in \Z$ with $\gcd(a, n) = 1$. The \term{multiplicative order} of $a$ modulo $n$, denoted $\ord_n(a)$, is the \emph{smallest positive integer} $d$ such that $a^d \equiv 1 \pmod{n}$.
+\end{definition}
+
+Euler's Theorem guarantees such a $d \ge 1$ exists (since $a^{\varphi(n)} \equiv 1 \pmod{n}$). The single most important property of orders is exact divisibility:
+
+\begin{theorem}[Order Divisibility Theorem]\label{thm:order-div}
+  Let $\gcd(a, n) = 1$ and $d = \ord_n(a)$. For any integer $k \in \Znn$,
+  \[
+    a^k \equiv 1 \pmod{n} \iff d \mid k.
+  \]
+  In particular, $\ord_n(a) \mid \varphi(n)$, and for any prime $p \nmid a$, $\ord_p(a) \mid (p - 1)$.
+\end{theorem}
+
+\begin{proof}
+  If $d \mid k$, write $k = dq$; then $a^k = (a^d)^q \equiv 1^q = 1 \pmod{n}$.
+
+  Conversely, suppose $a^k \equiv 1 \pmod{n}$. By the Division Algorithm, write $k = dq + r$ with $0 \le r < d$. Then
+  \[
+    1 \equiv a^k = (a^d)^q \cdot a^r \equiv 1^q \cdot a^r = a^r \pmod{n}.
+  \]
+  If $r > 0$, this contradicts the minimality of $d = \ord_n(a)$. Hence $r = 0$, so $d \mid k$. Taking $k = \varphi(n)$ in Euler's Theorem gives $d \mid \varphi(n)$.
+\end{proof}
+
+An element $g$ with $\gcd(g, n) = 1$ and $\ord_n(g) = \varphi(n)$ is called a \term{primitive root} modulo $n$: its powers $g^0, g^1, \dots, g^{\varphi(n)-1}$ sweep through \emph{every} reduced residue class modulo $n$ (see \cref{fig:mod-clock}). A classic theorem (whose full proof we omit to stay focused on Olympiad applications, though we note it freely) states that \textbf{every prime $p$ possesses at least one primitive root} (in fact, $\varphi(p-1)$ of them).
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/ch04/mod-clock.tex}
+  \caption{Multiplicative cycles modulo $7$. Left: $2$ has order $3$ and only visits $\{1, 2, 4\}$. Right: $3$ has order $6 = \varphi(7)$, cycling through all six nonzero residues—so $3$ is a primitive root modulo $7$.}
+  \label{fig:mod-clock}
+\end{figure}
+
+\begin{strategy}[Modular Arithmetic and Orders Trigger Table]
+  \begin{tabularx}{\linewidth}{@{}l X@{}}
+    \toprule
+    \textbf{Problem Feature} & \textbf{First Tool to Try} \\
+    \midrule
+    Huge power $a^N \pmod{m}$ & Reduce exponent via $\varphi(m)$ (if $\gcd(a,m)=1$) or split $m$ with CRT. \\
+    $(p-1)!$, $(p-2)!$, or $\left(\frac{p-1}{2}\right)! \pmod{p}$ & \textbf{Wilson's Theorem} (\cref{thm:wilson}) + pairing $k$ with $p-k$. \\
+    Prime divisor $q$ of $a^p - 1$ or $a^{2^n} + 1$ & \textbf{Order Divisibility} (\cref{thm:order-div}): pinpoint $\ord_q(a)$, then $\ord_q(a) \mid (q-1)$. \\
+    ``There exist $k$ consecutive integers such that\dots'' & \textbf{CRT} (\cref{thm:crt}) assigning distinct prime-power moduli to each $n+i$. \\
+    Smallest prime divisor $p$ of $n$ with $n \mid (a^n - 1)$ & Compare $\ord_p(a) \mid n$ and $\ord_p(a) \mid (p-1) \implies \ord_p(a) \mid \gcd(n, p-1) = 1$! \\
+    \bottomrule
+  \end{tabularx}
+\end{strategy}
+
+% ============================================================================
+\section{Worked Examples}
+\label{sec:ch04-examples}
+
+\begin{workedexample}{Wilson's Theorem and $-1$ as a Square Modulo $p$}
+  Let $p$ be a prime with $p \equiv 1 \pmod{4}$. Prove that $\left(\left(\frac{p-1}{2}\right)!\right)^2 \equiv -1 \pmod{p}$.
+  \obs
+  Write out $(p-1)!$ as two halves: $1, 2, \dots, \frac{p-1}{2}$ and $\frac{p+1}{2}, \dots, p-1$. Notice that each term in the second half is the negative of a term in the first half modulo $p$!
+  \insight
+  Because $\frac{p-1}{2}$ is \emph{even} (as $p \equiv 1 \pmod{4}$), multiplying together all $\frac{p-1}{2}$ minus signs gives $+1$!
+  \solution
+  Let $m = \frac{p-1}{2}$. Since $p \equiv 1 \pmod{4}$, $m$ is even. In $(p-1)!$, pair the terms as
+  \[
+    (p-1)! = \bigl(1 \cdot 2 \cdots m\bigr) \cdot \bigl((p-m)(p-m+1)\cdots(p-1)\bigr).
+  \]
+  Modulo $p$, each factor $p - j$ is congruent to $-j$, so the second block is congruent to
+  \[
+    (-m)(-(m-1))\cdots(-1) = (-1)^m m! = m!,
+  \]
+  because $m$ is even! By Wilson's Theorem (\cref{thm:wilson}),
+  \[
+    -1 \equiv (p-1)! \equiv m! \cdot m! = (m!)^2 = \left(\left(\frac{p-1}{2}\right)!\right)^2 \pmod{p}.
+  \]
+  \whyworks
+  For $p \equiv 3 \pmod{4}$, $m$ is odd, giving $(m!)^2 \equiv +1 \pmod{p}$ instead (hence $m! \equiv \pm 1 \pmod{p}$). That sign flip is the exact reason primes $\equiv 1 \pmod 4$ and $\equiv 3 \pmod 4$ behave oppositely in sums of two squares (Chapter~5)!
+  \lesson
+  Whenever you see $(p-1)!$ modulo an odd prime $p$, immediately try folding the second half onto the first via $p - j \equiv -j \pmod{p}$.
+\end{workedexample}
+
+\begin{workedexample}{Splitting Composite Moduli with FLT}
+  Prove that $2730 \mid (a^{13} - a)$ for every integer $a \in \Z$.
+  \obs
+  Factor $2730 = 2 \cdot 3 \cdot 5 \cdot 7 \cdot 13$. Look at the primes: $2, 3, 5, 7, 13$. Subtract $1$ from each:
+  \[
+    1,\quad 2,\quad 4,\quad 6,\quad 12.
+  \]
+  Every single one divides $12 = 13 - 1$!
+  \insight
+  By Fermat's Little Theorem, $a^{p} \equiv a \pmod{p}$ extends automatically to $a^{k(p-1)+1} \equiv a \pmod{p}$ for every $k \in \N$!
+  \solution
+  First verify the prime factorization: $2730 = 2 \cdot 1365 = 2 \cdot 3 \cdot 455 = 2 \cdot 3 \cdot 5 \cdot 91 = 2 \cdot 3 \cdot 5 \cdot 7 \cdot 13$, a product of five distinct primes.
+
+  We show $p \mid (a^{13} - a)$ for each $p \in \{2, 3, 5, 7, 13\}$. If $p \mid a$, this is immediate. If $p \nmid a$, then by Fermat's Little Theorem (\cref{thm:euler-flt}), $a^{p-1} \equiv 1 \pmod{p}$. Since $(p-1) \mid 12$ for all five primes ($12 = 12\cdot 1 = 6\cdot 2 = 3\cdot 4 = 2\cdot 6 = 1\cdot 12$), raising to the power $\frac{12}{p-1}$ gives $a^{12} \equiv 1 \pmod{p}$. Multiplying by $a$ yields $a^{13} \equiv a \pmod{p}$, i.e., $p \mid (a^{13} - a)$.
+
+  Since the five primes $2, 3, 5, 7, 13$ are pairwise coprime, their product $2730$ divides $a^{13} - a$.
+  \whyworks
+  CRT uniqueness (or repeated coprime divisibility) lets you verify divisibility by a square-free composite modulus one prime at a time.
+  \lesson
+  Whenever asked to prove $M \mid (a^k - a)$ for all $a$, factor $M$ first and check whether $(p-1) \mid (k-1)$ for every prime $p \mid M$.
+\end{workedexample}
+
+\begin{workedexample}{CRT Construction: Consecutive Non-Square-Free Integers}
+  An integer is called \emph{square-free} if it is not divisible by the square of any prime. Prove that for every $k \in \N$, there exist $k$ consecutive positive integers none of which is square-free.
+  \obs
+  To guarantee $n + i$ is \emph{not} square-free, simply force $p_i^2 \mid (n + i)$ for some prime $p_i$!
+  \insight
+  Choose $k$ \emph{distinct} primes $p_1, p_2, \dots, p_k$. Then their squares $p_1^2, p_2^2, \dots, p_k^2$ are pairwise coprime—perfect input for the Chinese Remainder Theorem!
+  \solution
+  By Euclid's theorem (\cref{thm:euclid-primes}), pick $k$ distinct prime numbers $p_1, p_2, \dots, p_k$. Their squares $p_1^2, p_2^2, \dots, p_k^2$ are pairwise coprime positive integers. Consider the system of $k$ congruences
+  \[
+    n \equiv -1 \pmod{p_1^2},\qquad n \equiv -2 \pmod{p_2^2},\qquad \dots,\qquad n \equiv -k \pmod{p_k^2}.
+  \]
+  By the Chinese Remainder Theorem (\cref{thm:crt}), this system has a unique solution modulo $M = p_1^2 p_2^2 \cdots p_k^2$. Picking the unique representative $n \in \{1, 2, \dots, M\}$ gives a positive integer $n$ such that $p_i^2 \mid (n + i)$ for every $i = 1, 2, \dots, k$. Therefore none of the $k$ consecutive positive integers $n + 1, n + 2, \dots, n + k$ is square-free.
+  \whyworks
+  CRT turns $k$ independent local divisibility constraints at $n+1, \dots, n+k$ into a single guaranteed global integer $n$.
+  \lesson
+  Whenever a problem asks to prove there exist $k$ consecutive integers each possessing some prime-power property (divisible by $p^2$, $p^3$, etc.), assign distinct primes to each slot and invoke CRT.
+\end{workedexample}
+
+\begin{workedexample}{Order Divisibility: Prime Divisors of $2^p - 1$}
+  Let $p$ be an odd prime, and let $q$ be any prime divisor of $2^p - 1$. Prove that $q \equiv 1 \pmod{2p}$.
+  \obs
+  Since $q \mid (2^p - 1)$, we have $2^p \equiv 1 \pmod{q}$, and clearly $q$ is odd (since $2^p - 1$ is odd).
+  \insight
+  The order $d = \ord_q(2)$ must divide $p$. Because $p$ is prime, $d \in \{1, p\}$—and $d = 1$ would force $q \mid (2^1 - 1) = 1$, impossible!
+  \solution
+  Since $q \mid (2^p - 1)$, we have $2^p \equiv 1 \pmod{q}$. Note $q \neq 2$ because $2^p - 1$ is odd, so $\gcd(2, q) = 1$ and $d = \ord_q(2)$ is defined. By \cref{thm:order-div}, $d \mid p$. Because $p$ is prime, either $d = 1$ or $d = p$. If $d = 1$, then $2^1 \equiv 1 \pmod{q}$, i.e., $q \mid 1$, impossible. Therefore $d = p$.
+
+  By \cref{thm:order-div} again, $d \mid (q - 1)$, so $p \mid (q - 1)$. Moreover, since $q$ is an odd prime, $2 \mid (q - 1)$. Because $p$ is an odd prime, $\gcd(2, p) = 1$, so $2p \mid (q - 1)$, i.e., $q \equiv 1 \pmod{2p}$.
+  \whyworks
+  Prime exponents dramatically collapse the possible values of an order, giving huge congruence restrictions on every prime factor $q$ (this is also why testing $2^{11} - 1 = 2047$ only required checking $q = 23$, the smallest prime $\equiv 1 \pmod{22}$!).
+  \lesson
+  Whenever a prime $q$ divides $a^m - 1$ (or $a^m + 1$, giving $a^{2m} \equiv 1$), immediately compute or constrain $\ord_q(a)$ and use $\ord_q(a) \mid (q - 1)$.
+\end{workedexample}
+
+\begin{workedexample}[label=exmp:ch04-no-div]{Minimal Prime Divisor + Order: $n \nmid (2^n - 1)$}
+  Prove that there is no integer $n > 1$ such that $n \mid (2^n - 1)$.
+  \obs
+  Test $n = 2, 3, 4, 5$: $2^2-1=3$, $2^3-1=7$, $2^4-1=15$, $2^5-1=31$. None is divisible by $n$. Trying a prime $n = p$ gives $2^p \equiv 2 \not\equiv 1 \pmod{p}$ by FLT. What about composite $n$?
+  \insight
+  Take the \emph{smallest} prime divisor $p$ of $n$! Then $\gcd(n, p - 1) = 1$, because every prime divisor of $p - 1$ is strictly smaller than $p$!
+  \solution
+  Suppose for contradiction that some integer $n > 1$ satisfies $n \mid (2^n - 1)$. Clearly $n$ must be odd (since $2^n - 1$ is odd). Let $p$ be the \emph{smallest} prime divisor of $n$; then $p$ is an odd prime and $p \mid (2^n - 1)$, so $2^n \equiv 1 \pmod{p}$.
+
+  Let $d = \ord_p(2)$. By \cref{thm:order-div}, $d$ divides both $n$ and $p - 1$, so $d \mid \gcd(n, p - 1)$. However, every positive divisor of $p - 1$ greater than $1$ has a prime factor strictly smaller than $p$; by minimality of $p$, no such prime divides $n$. Therefore $\gcd(n, p - 1) = 1$, forcing $d = 1$.
+
+  By definition of order, $d = 1$ means $2^1 \equiv 1 \pmod{p}$, i.e., $p \mid 1$, a contradiction! Hence no integer $n > 1$ divides $2^n - 1$.
+  \whyworks
+  Combining the \emph{Extremal Principle} (smallest prime divisor $p$) with \emph{Order Divisibility} ($d \mid \gcd(n, p-1)$) kills every composite $n$ in three lines—one of the cleanest tricks in all of Olympiad number theory!
+  \lesson
+  Whenever you see $n \mid (a^n \pm 1)$ or $n \mid (a^n \pm b^n)$, \emph{immediately} try letting $p$ be the smallest prime divisor of $n$ and bounding $\ord_p(a)$ via $\gcd(n, p - 1) = 1$!
+\end{workedexample}
+
+\begin{commonmistakes}[Typical Modular Arithmetic and Order Errors]
+  \begin{itemize}[leftmargin=1.5em, itemsep=2.5pt, topsep=2pt]
+    \item \textbf{Blind cancellation.} From $2x \equiv 2y \pmod{6}$, you may \emph{not} deduce $x \equiv y \pmod{6}$! You must divide the modulus by $\gcd(2, 6) = 2$, obtaining $x \equiv y \pmod{3}$.
+    \item \textbf{Applying FLT when $p \mid a$.} $a^{p-1} \equiv 1 \pmod{p}$ requires $\gcd(a, p) = 1$; similarly, Euler's Theorem requires $\gcd(a, n) = 1$.
+    \item \textbf{Assuming $\ord_p(a) = p - 1$.} Knowing $a^{p-1} \equiv 1 \pmod{p}$ only guarantees $\ord_p(a) \mid (p - 1)$, \emph{not} equality!
+    \item \textbf{Applying CRT to non-coprime moduli without checking compatibility.} Always verify $a_i \equiv a_j \pmod{\gcd(m_i, m_j)}$ first.
+  \end{itemize}
+\end{commonmistakes}
+
+% ============================================================================
+\section{Exercises}
+\label{sec:ch04-exercises}
+
+\begin{exercises}
+  \exitem{1}{ch04-01}{Original}
+  Find the last two digits of $7^{2026}$ (i.e., compute $7^{2026} \bmod 100$).
+  \hfill\hintref{ch04-01}
+
+  \exitem{1}{ch04-02}{Original}
+  Find the modular inverse of $7$ modulo $19$, and use it to solve $7x \equiv 5 \pmod{19}$.
+  \hfill\hintref{ch04-02}
+
+  \exitem{1}{ch04-03}{Original}
+  Compute $\varphi(1000)$ using \eqref{eq:phi-formula}, and find the last digit of $3^{4001}$.
+  \hfill\hintref{ch04-03}
+
+  \exitem{2}{ch04-04}{Classical}
+  Solve the simultaneous system of congruences
+  \[
+    x \equiv 2 \pmod{3},\qquad x \equiv 3 \pmod{5},\qquad x \equiv 2 \pmod{7}.
+  \]
+  \hfill\hintref{ch04-04}
+
+  \exitem{2}{ch04-05}{Original}
+  Using congruences modulo $9$ and $11$, prove the standard divisibility tests for $9$ (sum of digits) and $11$ (alternating sum of digits) in base $10$.
+  \hfill\hintref{ch04-05}
+
+  \exitem{2}{ch04-06}{Original}
+  Prove that $n^5 \equiv n \pmod{30}$ for every integer $n \in \Z$.
+  \hfill\hintref{ch04-06}
+
+  \exitem{2}{ch04-07}{Classical}
+  Let $p$ be an odd prime. Using Wilson's Theorem, compute $(p - 2)! \bmod p$ and $(p - 3)! \bmod p$ in terms of $p$.
+  \hfill\hintref{ch04-07}
+
+  \exitem{3}{ch04-08}{Classical}
+  Solve the non-coprime system $x \equiv 4 \pmod{6}$ and $x \equiv 13 \pmod{15}$, and show clearly why the system $x \equiv 4 \pmod{6}$ and $x \equiv 12 \pmod{15}$ has no solution.
+  \hfill\hintref{ch04-08}
+
+  \exitem{3}{ch04-09}{Original}
+  Compute $\ord_{13}(2)$ and $\ord_{17}(2)$. Use this to verify that $13$ divides $2^{12} - 1$ while dividing none of $2^k - 1$ for $1 \le k < 12$.
+  \hfill\hintref{ch04-09}
+
+  \exitem{3}{ch04-10}{Classical}
+  Let $p$ be an odd prime. Prove that there exists an integer $a$ such that $p \mid (a^2 + 1)$ if and only if $p \equiv 1 \pmod{4}$.
+  \hfill\hintref{ch04-10}
+
+  \exitem{3}{ch04-11}{Classical}
+  Using \cref{ex:ch04-10} (without Dirichlet's Theorem), prove that there are infinitely many primes congruent to $1$ modulo $4$.
+  \hfill\hintref{ch04-11}
+
+  \exitem{3}{ch04-12}{Classical}
+  Prove that $n! + 1$ and $(n+1)! + 1$ are coprime for every $n \in \N$. Also prove that for any prime $p$ and any $0 \le k \le p$, $\binom{p}{k} \equiv 0 \pmod{p}$ whenever $1 \le k \le p - 1$.
+  \hfill\hintref{ch04-12}
+\end{exercises}
+
+\subsection*{Challenge Problems}
+
+\begin{exercises}
+  \exitem{4}{ch04-13}{Classical}
+  Let $k \in \N$. Prove (without Dirichlet's Theorem) that there are infinitely many primes of the form $2^k m + 1$ ($m \in \N$).
+  \hfill\hintref{ch04-13}
+
+  \exitem{4}{ch04-14}{Classical — Euler}
+  For $n \in \Znn$, define the $n$-th Fermat number $F_n = 2^{2^n} + 1$. Prove that every prime divisor $q$ of $F_n$ satisfies $q \equiv 1 \pmod{2^{n+1}}$. Deduce that distinct Fermat numbers are pairwise coprime.
+  \hfill\hintref{ch04-14}
+
+  \exitem{4}{ch04-15}{Classical}
+  Let $p$ be a prime and $k \in \N$. Assuming the existence of a primitive root modulo $p$, prove that
+  \[
+    1^k + 2^k + \dots + (p - 1)^k \equiv
+    \begin{cases}
+      -1 \pmod{p} & \text{if } (p - 1) \mid k, \\
+      0 \pmod{p}  & \text{if } (p - 1) \nmid k.
+    \end{cases}
+  \]
+  \hfill\hintref{ch04-15}
+
+  \exitem{5}{ch04-16}{Classical — Wolstenholme's Theorem}
+  Let $p \ge 5$ be a prime number. Write the harmonic sum
+  \[
+    1 + \frac{1}{2} + \frac{1}{3} + \dots + \frac{1}{p - 1} = \frac{a}{b}
+  \]
+  in lowest terms (with $a, b \in \N$). Prove that $p^2 \mid a$.
+  \hfill\hintref{ch04-16}
+\end{exercises}
+
+\begin{chaptersummary}
+  \begin{itemize}[leftmargin=1.5em, itemsep=2pt, topsep=2pt]
+    \item \textbf{Core Congruences:} Cancel $c$ only by dividing the modulus by $\gcd(c, m)$; inverses exist mod $m$ iff $\gcd(a, m) = 1$.
+    \item \textbf{Big Three Theorems:} Euler ($a^{\varphi(n)} \equiv 1 \pmod n$), Fermat ($a^{p-1} \equiv 1 \pmod p$), and Wilson ($(p-1)! \equiv -1 \pmod p \iff p$ prime).
+    \item \textbf{CRT (\cref{thm:crt}):} Pairwise coprime moduli combine uniquely mod $\prod m_i$; general CRT requires $a_i \equiv a_j \pmod{\gcd(m_i, m_j)}$.
+    \item \textbf{Orders (\cref{thm:order-div}):} $a^k \equiv 1 \pmod n \iff \ord_n(a) \mid k$; hence $\ord_p(a) \mid (p-1)$. Pair with minimal prime divisors!
+  \end{itemize}
+\end{chaptersummary}

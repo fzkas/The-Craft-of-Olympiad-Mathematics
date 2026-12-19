@@ -1,0 +1,293 @@
+% ============================================================================
+% solutions/sol-ch07.tex — Complete standalone solutions for Chapter 7
+% ============================================================================
+
+\section*{Chapter 7: Algebraic Manipulation, Sums, Complex Numbers, and Trigonometry}
+
+\begin{solblock}{ch07-01}{7.1}{\diff{1}\enspace\origtag}
+  \noindent{\sffamily\bfseries\small\color{olympNavy}Proof.}\enspace
+  Since $64 = 4 \cdot 2^4$, Sophie Germain's identity with $a = x$ and $b = 2$ gives
+  \[
+    x^4 + 64 = (x^2 + 8)^2 - (4x)^2 = (x^2 + 4x + 8)(x^2 - 4x + 8).
+  \]
+  For $n^4 + 4$, apply Sophie Germain with $a = n$ and $b = 1$:
+  \[
+    n^4 + 4 = (n^2 + 2n + 2)(n^2 - 2n + 2) = \bigl((n+1)^2 + 1\bigr)\bigl((n-1)^2 + 1\bigr).
+  \]
+  For every integer $n > 1$, we have $(n - 1)^2 + 1 \ge 1^2 + 1 = 2 > 1$ and $(n + 1)^2 + 1 \ge 10 > 1$. Thus $n^4 + 4$ is a product of two integers strictly greater than $1$, hence composite.
+  \hfill\qedsymbol
+\end{solblock}
+
+\begin{solblock}{ch07-02}{7.2}{\diff{1}\enspace\origtag}
+  \noindent{\sffamily\bfseries\small\color{olympNavy}Proof.}\enspace
+  Rationalize each term:
+  \[
+    \frac{1}{\sqrt{k} + \sqrt{k+1}} = \frac{\sqrt{k+1} - \sqrt{k}}{(k+1) - k} = \sqrt{k+1} - \sqrt{k}.
+  \]
+  Summing from $k = 1$ to $99$ telescopes cleanly:
+  \[
+    \sum_{k=1}^{99} (\sqrt{k+1} - \sqrt{k}) = \sqrt{100} - \sqrt{1} = 10 - 1 = 9.
+  \]
+  \hfill\qedsymbol
+\end{solblock}
+
+\begin{solblock}{ch07-03}{7.3}{\diff{2}\enspace\origtag}
+  \noindent{\sffamily\bfseries\small\color{olympNavy}Proof.}\enspace
+  From the cubic identity $a^3 + b^3 + c^3 - 3abc = (a+b+c)(a^2+b^2+c^2-ab-bc-ca)$, substituting $a + b + c = 0$ immediately yields $a^3 + b^3 + c^3 - 3abc = 0$, so $a^3 + b^3 + c^3 = 3abc$. When $a, b, c$ are all nonzero, $abc \neq 0$, and dividing both sides by $abc$ gives
+  \[
+    \frac{a^2}{bc} + \frac{b^2}{ca} + \frac{c^2}{ab} = \frac{a^3 + b^3 + c^3}{abc} = 3.
+  \]
+  \hfill\qedsymbol
+\end{solblock}
+
+\begin{solblock}{ch07-04}{7.4}{\diff{2}\enspace\origtag}
+  \noindent{\sffamily\bfseries\small\color{olympNavy}Proof.}\enspace
+  Observe the telescoping decomposition:
+  \[
+    \frac{1}{k(k+1)} - \frac{1}{(k+1)(k+2)} = \frac{(k+2) - k}{k(k+1)(k+2)} = \frac{2}{k(k+1)(k+2)}.
+  \]
+  Thus
+  \begin{align*}
+    \sum_{k=1}^n \frac{1}{k(k+1)(k+2)}
+    &= \frac{1}{2}\sum_{k=1}^n \left(\frac{1}{k(k+1)} - \frac{1}{(k+1)(k+2)}\right) \\
+    &= \frac{1}{2}\left(\frac{1}{1\cdot 2} - \frac{1}{(n+1)(n+2)}\right)
+     = \frac{n(n+3)}{4(n+1)(n+2)}.
+  \end{align*}
+  Check $n = 1$: $\frac{1}{6} = \frac{1\cdot 4}{4\cdot 6}$. Check $n = 2$: $\frac{1}{6} + \frac{1}{24} = \frac{5}{24} = \frac{2\cdot 5}{4\cdot 12}$.
+  \hfill\qedsymbol
+\end{solblock}
+
+\begin{solblock}{ch07-05}{7.5}{\diff{2}\enspace\exsource{Classical}}
+  \noindent{\sffamily\bfseries\small\color{olympNavy}Proof.}\enspace
+  Since $\triangle ABC$ is non-right, none of $A, B, C$ equals $\frac{\pi}{2}$, so $\tan A, \tan B, \tan C$ are all defined and $\tan A \tan B \neq 1$ (since $A + B = \pi - C \neq \frac{\pi}{2}$). Using $\tan C = \tan(\pi - (A+B)) = -\tan(A+B)$:
+  \[
+    -\tan C = \frac{\tan A + \tan B}{1 - \tan A \tan B}.
+  \]
+  Multiplying both sides by $1 - \tan A \tan B$ gives $-\tan C + \tan A \tan B \tan C = \tan A + \tan B$, hence
+  \[
+    \tan A + \tan B + \tan C = \tan A \tan B \tan C.
+  \]
+  \hfill\qedsymbol
+\end{solblock}
+
+\begin{solblock}{ch07-06}{7.6}{\diff{2}\enspace\origtag}
+  \noindent{\sffamily\bfseries\small\color{olympNavy}Proof.}\enspace
+  By De Moivre's Theorem,
+  \begin{align*}
+    \cos 3\theta + i\sin 3\theta
+    &= (\cos\theta + i\sin\theta)^3 \\
+    &= (\cos^3\theta - 3\cos\theta\sin^2\theta) + i(3\cos^2\theta\sin\theta - \sin^3\theta).
+  \end{align*}
+  Equating real and imaginary parts and substituting $\sin^2\theta = 1 - \cos^2\theta$ and $\cos^2\theta = 1 - \sin^2\theta$ gives:
+  \[
+    \cos 3\theta = 4\cos^3\theta - 3\cos\theta, \qquad \sin 3\theta = 3\sin\theta - 4\sin^3\theta.
+  \]
+  For $(1 + i\sqrt{3})^{12}$, write $1 + i\sqrt{3} = 2\bigl(\frac{1}{2} + i\frac{\sqrt{3}}{2}\bigr) = 2e^{i\pi/3}$. Raising to the $12$-th power yields
+  \[
+    (1 + i\sqrt{3})^{12} = 2^{12} e^{12 \cdot i\pi/3} = 2^{12} e^{4\pi i} = 2^{12} \cdot 1 = 4096.
+  \]
+  \hfill\qedsymbol
+\end{solblock}
+
+\begin{solblock}{ch07-07}{7.7}{\diff{3}\enspace\origtag}
+  \noindent{\sffamily\bfseries\small\color{olympNavy}Proof.}\enspace
+  \textbf{(a)} Factor $1 - \frac{1}{k^2} = \frac{k^2 - 1}{k^2} = \frac{k-1}{k} \cdot \frac{k+1}{k}$. Both products telescope:
+  \[
+    \prod_{k=2}^n \left(1 - \frac{1}{k^2}\right)
+    = \left(\prod_{k=2}^n \frac{k-1}{k}\right)\left(\prod_{k=2}^n \frac{k+1}{k}\right)
+    = \frac{1}{n} \cdot \frac{n+1}{2} = \frac{n+1}{2n}.
+  \]
+  \textbf{(b)} Rewrite $k \cdot k! = ((k+1) - 1) \cdot k! = (k+1)! - k!$. Summing from $k = 1$ to $n$ telescopes to
+  \[
+    \sum_{k=1}^n \bigl((k+1)! - k!\bigr) = (n+1)! - 1! = (n+1)! - 1.
+  \]
+  \hfill\qedsymbol
+\end{solblock}
+
+\begin{solblock}{ch07-08}{7.8}{\diff{3}\enspace\origtag}
+  \noindent{\sffamily\bfseries\small\color{olympNavy}Proof.}\enspace
+  Rewrite each positive integer $m = \min(i, j)$ as $\sum_{k=1}^m 1 = \sum_{k=1}^n \mathbf{1}_{\{\min(i,j) \ge k\}}$. Swapping the order of summation gives
+  \[
+    \sum_{i=1}^n \sum_{j=1}^n \min(i, j) = \sum_{k=1}^n \#\bigl\{(i, j) \in \{1,\dots,n\}^2 : \min(i, j) \ge k\bigr\}.
+  \]
+  Now $\min(i, j) \ge k$ holds iff \emph{both} $i \ge k$ and $j \ge k$. There are $n - k + 1$ choices for $i \in \{k, \dots, n\}$ and $n - k + 1$ choices for $j \in \{k, \dots, n\}$, giving $(n - k + 1)^2$ pairs. Substituting $m = n - k + 1$ yields
+  \[
+    \sum_{i=1}^n \sum_{j=1}^n \min(i, j) = \sum_{m=1}^n m^2 = \frac{n(n+1)(2n+1)}{6}.
+  \]
+  Check $n = 2$: $1 + 1 + 1 + 2 = 5 = \frac{2\cdot 3\cdot 5}{6}$. Check $n = 3$: $1+1+1+1+2+2+1+2+3 = 14 = \frac{3\cdot 4\cdot 7}{6}$.
+  \hfill\qedsymbol
+\end{solblock}
+
+\begin{solblock}{ch07-09}{7.9}{\diff{3}\enspace\exsource{Classical}}
+  \noindent{\sffamily\bfseries\small\color{olympNavy}Proof.}\enspace
+  Since $x, y, z > 0$, there exist unique angles $\alpha, \beta, \gamma \in (0, \frac{\pi}{2})$ with $x = \tan\alpha$, $y = \tan\beta$, $z = \tan\gamma$. From $xy + yz + zx = 1$, we get $1 - xy = z(x + y)$, and dividing by $1 - xy$ (note $xy < xy+yz+zx = 1$, so $1 - xy > 0$) gives
+  \[
+    \tan(\alpha + \beta) = \frac{x + y}{1 - xy} = \frac{1}{z} = \cot\gamma = \tan\!\left(\frac{\pi}{2} - \gamma\right).
+  \]
+  Because $\alpha + \beta \in (0, \pi)$ and $\frac{\pi}{2} - \gamma \in (0, \frac{\pi}{2})$, we must have $\alpha + \beta + \gamma = \frac{\pi}{2}$. Setting $A = 2\alpha$, $B = 2\beta$, $C = 2\gamma$, we have $A, B, C \in (0, \pi)$ with $A + B + C = \pi$.
+
+  Now substitute $1 + \tan^2\alpha = \frac{1}{\cos^2\alpha}$ (with $\cos\alpha > 0$):
+  \[
+    \frac{x}{1 + x^2} = \tan\alpha\cos^2\alpha = \sin\alpha\cos\alpha = \frac{1}{2}\sin 2\alpha = \frac{1}{2}\sin A,
+  \]
+  and similarly for $y, z$. On the RHS,
+  \[
+    \frac{2}{\sqrt{(1+x^2)(1+y^2)(1+z^2)}} = 2\cos\alpha\cos\beta\cos\gamma = 2\cos\frac{A}{2}\cos\frac{B}{2}\cos\frac{C}{2}.
+  \]
+  Thus the desired equality is equivalent to $\sin A + \sin B + \sin C = 4\cos\frac{A}{2}\cos\frac{B}{2}\cos\frac{C}{2}$. Using sum-to-product and $\frac{A+B}{2} = \frac{\pi}{2} - \frac{C}{2}$:
+  \begin{align*}
+    \sin A + \sin B + \sin C
+    &= 2\sin\frac{A+B}{2}\cos\frac{A-B}{2} + 2\sin\frac{C}{2}\cos\frac{C}{2} \\
+    &= 2\cos\frac{C}{2}\left(\cos\frac{A-B}{2} + \cos\frac{A+B}{2}\right) \\
+    &= 2\cos\frac{C}{2}\left(2\cos\frac{A}{2}\cos\frac{B}{2}\right)
+     = 4\cos\frac{A}{2}\cos\frac{B}{2}\cos\frac{C}{2}.
+  \end{align*}
+  \hfill\qedsymbol
+\end{solblock}
+
+\begin{solblock}{ch07-10}{7.10}{\diff{3}\enspace\exsource{Classical}}
+  \noindent{\sffamily\bfseries\small\color{olympNavy}Proof.}\enspace
+  Since $\omega = e^{2\pi i / 5} \neq 1$ and $\omega^5 = 1$, we have $1 + \omega + \omega^2 + \omega^3 + \omega^4 = 0$. Dividing by $\omega^2 \neq 0$ gives
+  \[
+    \omega^{-2} + \omega^{-1} + 1 + \omega + \omega^2 = 0 \implies (\omega^2 + \omega^{-2}) + (\omega + \omega^{-1}) + 1 = 0.
+  \]
+  Let $t = \omega + \omega^{-1} = e^{2\pi i/5} + e^{-2\pi i/5} = 2\cos\frac{2\pi}{5}$. Then $t^2 = \omega^2 + 2 + \omega^{-2}$, so $\omega^2 + \omega^{-2} = t^2 - 2$. Substituting gives
+  \[
+    (t^2 - 2) + t + 1 = 0 \implies t^2 + t - 1 = 0.
+  \]
+  By the quadratic formula, $t = \frac{-1 \pm \sqrt{5}}{2}$. Since $\frac{2\pi}{5} = 72^\circ \in (0^\circ, 90^\circ)$, we have $t = 2\cos\frac{2\pi}{5} > 0$, selecting $t = \frac{\sqrt{5} - 1}{2}$. Dividing by $2$ gives $\cos\frac{2\pi}{5} = \frac{\sqrt{5} - 1}{4}$.
+  \hfill\qedsymbol
+\end{solblock}
+
+\begin{solblock}{ch07-11}{7.11}{\diff{3}\enspace\exsource{Classical}}
+  \noindent{\sffamily\bfseries\small\color{olympNavy}Proof.}\enspace
+  Because $x$ is not an integer multiple of $2\pi$, $\frac{x}{2}$ is not an integer multiple of $\pi$, so $\sin\frac{x}{2} \neq 0$. Multiply the sum by $2\sin\frac{x}{2}$ and apply $2\sin\alpha\sin\beta = \cos(\alpha - \beta) - \cos(\alpha + \beta)$:
+  \begin{align*}
+    2\sin\frac{x}{2} \sum_{k=1}^n \sin(kx)
+    &= \sum_{k=1}^n \left[\cos\!\left(\Bigl(k - \tfrac{1}{2}\Bigr)x\right) - \cos\!\left(\Bigl(k + \tfrac{1}{2}\Bigr)x\right)\right] \\
+    &= \cos\!\left(\tfrac{x}{2}\right) - \cos\!\left(\Bigl(n + \tfrac{1}{2}\Bigr)x\right).
+  \end{align*}
+  Applying $\cos\alpha - \cos\beta = 2\sin\frac{\alpha+\beta}{2}\sin\frac{\beta-\alpha}{2}$ to the right-hand side yields
+  \[
+    \cos\!\left(\tfrac{x}{2}\right) - \cos\!\left(\Bigl(n + \tfrac{1}{2}\Bigr)x\right)
+    = 2\sin\!\left(\frac{(n+1)x}{2}\right)\sin\!\left(\frac{nx}{2}\right).
+  \]
+  Dividing both sides by $2\sin\frac{x}{2} \neq 0$ completes the proof.
+  \hfill\qedsymbol
+\end{solblock}
+
+\begin{solblock}{ch07-12}{7.12}{\diff{4}\enspace\exsource{Classical}}
+  \noindent{\sffamily\bfseries\small\color{olympNavy}Proof.}\enspace
+  \textbf{Part 1:} Rewrite $z + \frac{1}{z} = 2\cos\theta$ as the quadratic $z^2 - (2\cos\theta)z + 1 = 0$. Using the quadratic formula:
+  \[
+    z = \frac{2\cos\theta \pm \sqrt{4\cos^2\theta - 4}}{2} = \cos\theta \pm i\sin\theta = e^{\pm i\theta}.
+  \]
+  By De Moivre's Theorem, for either sign and every $n \in \N$:
+  \[
+    z^n + \frac{1}{z^n} = e^{\pm in\theta} + e^{\mp in\theta} = 2\cos(n\theta).
+  \]
+
+  \textbf{Part 2:} The roots of $z^4 + z^3 + z^2 + z + 1 = \frac{z^5 - 1}{z - 1} = 0$ are the four non-trivial $5$-th roots of unity:
+  \[
+    e^{2\pi i/5},\quad e^{-2\pi i/5},\quad e^{4\pi i/5},\quad e^{-4\pi i/5}.
+  \]
+  Pairing complex conjugates yields real quadratics:
+  \[
+    (z - e^{2\pi i/5})(z - e^{-2\pi i/5}) = z^2 - 2\cos\tfrac{2\pi}{5}\,z + 1,
+    \qquad
+    (z - e^{4\pi i/5})(z - e^{-4\pi i/5}) = z^2 - 2\cos\tfrac{4\pi}{5}\,z + 1.
+  \]
+  From Exercise~7.10, $2\cos\frac{2\pi}{5}$ and $2\cos\frac{4\pi}{5}$ are the two roots of $t^2 + t - 1 = 0$, namely $\frac{\sqrt{5}-1}{2}$ and $\frac{-\sqrt{5}-1}{2}$. Hence
+  \[
+    z^4 + z^3 + z^2 + z + 1 = \left(z^2 - \frac{\sqrt{5} - 1}{2}z + 1\right)\left(z^2 + \frac{\sqrt{5} + 1}{2}z + 1\right).
+  \]
+  \hfill\qedsymbol
+\end{solblock}
+
+\begin{solblock}{ch07-13}{7.13}{\diff{4}\enspace\exsource{Classical}}
+  \noindent{\sffamily\bfseries\small\color{olympNavy}Proof.}\enspace
+  Let $\omega = e^{2\pi i / 4} = i$. The fourth roots of unity are $1, i, -1, -i$. Evaluating $P(z) = (1 + z)^n = \sum_{k=0}^n \binom{n}{k} z^k$ at all four roots and summing gives
+  \[
+    (1 + 1)^n + (1 + i)^n + (1 - 1)^n + (1 - i)^n
+    = \sum_{k=0}^n \binom{n}{k}\bigl(1 + i^k + (-1)^k + (-i)^k\bigr)
+    = 4 \sum_{4 \mid k} \binom{n}{k},
+  \]
+  by orthogonality (Volume~I, Theorem~7.4.1(2)). Since $n \ge 1$, we have $(1 - 1)^n = 0^n = 0$. Write $1 + i = \sqrt{2} e^{i\pi/4}$ and $1 - i = \sqrt{2} e^{-i\pi/4}$, so
+  \[
+    (1 + i)^n + (1 - i)^n = 2^{n/2}\bigl(e^{in\pi/4} + e^{-in\pi/4}\bigr) = 2^{n/2 + 1} \cos\!\left(\frac{n\pi}{4}\right).
+  \]
+  Dividing by $4$ gives, for every $n \in \N$,
+  \[
+    \sum_{k \ge 0} \binom{n}{4k} = 2^{n-2} + 2^{(n-2)/2}\cos\!\left(\frac{n\pi}{4}\right).
+  \]
+  Check $n = 4$: $\binom{4}{0} + \binom{4}{4} = 2$, and $2^2 + 2^1 \cos\pi = 4 - 2 = 2$. Check $n = 5$: $\binom{5}{0} + \binom{5}{4} = 6$, and $2^3 + 2^{3/2}(-\frac{\sqrt{2}}{2}) = 8 - 2 = 6$.
+  \hfill\qedsymbol
+\end{solblock}
+
+\begin{solblock}{ch07-14}{7.14}{\diff{4}\enspace\exsource{Classical}}
+  \noindent{\sffamily\bfseries\small\color{olympNavy}Proof.}\enspace
+  Let $P = \cos\frac{\pi}{7}\cos\frac{2\pi}{7}\cos\frac{3\pi}{7}$. Multiply by $8\sin\frac{\pi}{7}$ (which is nonzero since $\frac{\pi}{7} \in (0, \pi)$) and apply the double-angle identity $2\sin\theta\cos\theta = \sin 2\theta$ three times:
+  \begin{align*}
+    8\sin\frac{\pi}{7} \cdot P
+    &= 4\left(2\sin\frac{\pi}{7}\cos\frac{\pi}{7}\right)\cos\frac{2\pi}{7}\cos\frac{3\pi}{7} \\
+    &= 4\sin\frac{2\pi}{7}\cos\frac{2\pi}{7}\cos\frac{3\pi}{7} \\
+    &= 2\sin\frac{4\pi}{7}\cos\frac{3\pi}{7}.
+  \end{align*}
+  Since $\sin(\pi - \theta) = \sin\theta$, we have $\sin\frac{4\pi}{7} = \sin\frac{3\pi}{7}$. Applying the double-angle formula one more time:
+  \[
+    2\sin\frac{4\pi}{7}\cos\frac{3\pi}{7} = 2\sin\frac{3\pi}{7}\cos\frac{3\pi}{7} = \sin\frac{6\pi}{7} = \sin\frac{\pi}{7}.
+  \]
+  Dividing both sides by $8\sin\frac{\pi}{7} \neq 0$ yields $P = \frac{1}{8}$.
+  \hfill\qedsymbol
+\end{solblock}
+
+\begin{solblock}{ch07-15}{7.15}{\diff{5}\enspace\exsource{Classical}}
+  \noindent{\sffamily\bfseries\small\color{olympTeal}Discovery Note.}\enspace
+  To manufacture a polynomial whose roots are $\cot\frac{\pi k}{n}$, note that $\cot\theta = \frac{e^{i\theta} + e^{-i\theta}}{e^{i\theta} - e^{-i\theta}} \cdot i$, which means $\frac{\cot\theta + i}{\cot\theta - i} = e^{2i\theta}$! Raising to the $n$-th power produces $1$ precisely when $\theta = \frac{\pi k}{n}$!
+
+  \medskip
+  \noindent{\sffamily\bfseries\small\color{olympNavy}Proof.}\enspace
+  Consider the polynomial
+  \[
+    P(x) = \frac{(x + i)^n - (x - i)^n}{2i}.
+  \]
+  Expanding both terms by the binomial theorem, all even powers of $i$ cancel, leaving a polynomial with \emph{real} coefficients:
+  \[
+    P(x) = \binom{n}{1}x^{n-1} - \binom{n}{3}x^{n-3} + \binom{n}{5}x^{n-5} - \dots.
+  \]
+  Thus $\deg P = n - 1$, with leading coefficient $\binom{n}{1} = n$, coefficient of $x^{n-2}$ equal to $0$, and coefficient of $x^{n-3}$ equal to $-\binom{n}{3}$ (taking $\binom{n}{3} = 0$ when $n = 2$).
+
+  Now find the roots of $P(x) = 0$. Since $x = i$ gives $(2i)^n/(2i) \neq 0$, we have $x \neq i$, so
+  \[
+    P(x) = 0 \iff (x + i)^n = (x - i)^n \iff \left(\frac{x + i}{x - i}\right)^n = 1.
+  \]
+  Thus $\frac{x + i}{x - i} = e^{2\pi i k / n}$ for some $k \in \{0, 1, \dots, n - 1\}$. The value $k = 0$ yields $\frac{x+i}{x-i} = 1$, which has no solution $x \in \C$. For each $k \in \{1, 2, \dots, n - 1\}$, solving for $x$ gives
+  \[
+    x_k = i\,\frac{e^{2\pi i k / n} + 1}{e^{2\pi i k / n} - 1}
+        = i\,\frac{e^{\pi i k / n} + e^{-\pi i k / n}}{e^{\pi i k / n} - e^{-\pi i k / n}}
+        = i\,\frac{2\cos(\pi k/n)}{2i\sin(\pi k/n)}
+        = \cot\!\left(\frac{\pi k}{n}\right).
+  \]
+  Since $\cot$ is strictly decreasing on $(0, \pi)$, these $n - 1$ numbers $x_1, \dots, x_{n-1}$ are all \emph{distinct}, so they are precisely the $n - 1$ roots of $P(x)$!
+
+  By Vieta's formulas applied to $P(x)$ (note that for $n = 2$, $x_1 = \cot\frac{\pi}{2} = 0$, matching both formulas directly; for $n \ge 3$):
+  \[
+    \sum_{k=1}^{n-1} x_k = 0, \qquad
+    \sum_{1 \le j < k \le n-1} x_j x_k = -\frac{\binom{n}{3}}{\binom{n}{1}} = -\frac{(n-1)(n-2)}{6}.
+  \]
+  Therefore,
+  \[
+    \sum_{k=1}^{n-1} \cot^2\!\left(\frac{\pi k}{n}\right)
+    = \left(\sum_{k=1}^{n-1} x_k\right)^2 - 2\sum_{1 \le j < k \le n-1} x_j x_k
+    = 0 - 2\left(-\frac{(n-1)(n-2)}{6}\right)
+    = \frac{(n-1)(n-2)}{3}.
+  \]
+  Finally, using the identity $\csc^2\theta = 1 + \cot^2\theta$ and summing over $k = 1, \dots, n - 1$:
+  \[
+    \sum_{k=1}^{n-1} \csc^2\!\left(\frac{\pi k}{n}\right)
+    = (n - 1) + \frac{(n-1)(n-2)}{3}
+    = \frac{(n-1)(n+1)}{3}
+    = \frac{n^2 - 1}{3}.
+  \]
+  \hfill\qedsymbol
+\end{solblock}

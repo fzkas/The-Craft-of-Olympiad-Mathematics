@@ -1,0 +1,248 @@
+% ============================================================================
+% solutions/sol-ch11.tex — Complete Solutions for Chapter 11
+% ============================================================================
+
+\section*{Chapter 11: Advanced Inequalities}
+
+\begin{solblock}{ch11-01}{11.1}{\diff{1}\enspace\exsource{Original}}
+  \noindent{\sffamily\bfseries\small\color{olympNavy}Proof.}\enspace
+  Apply unweighted three-row H\"older's inequality (Volume~I, Theorem~11.1.1) to the rows $(a, b, c)$, $(1, 1, 1)$, and $(1, 1, 1)$:
+  \[
+    (a^3 + b^3 + c^3)(1^3 + 1^3 + 1^3)(1^3 + 1^3 + 1^3) \ge (a \cdot 1 \cdot 1 + b \cdot 1 \cdot 1 + c \cdot 1 \cdot 1)^3,
+  \]
+  which simplifies to $9(a^3 + b^3 + c^3) \ge (a + b + c)^3$. Dividing both sides by $27$ gives
+  \[
+    \frac{a^3 + b^3 + c^3}{3} \ge \left(\frac{a + b + c}{3}\right)^3.
+  \]
+  Taking cube roots (strictly increasing on $\R$) yields the result, with equality iff $a = b = c$.
+  \hfill\qedsymbol
+\end{solblock}
+
+\begin{solblock}{ch11-02}{11.2}{\diff{1}\enspace\exsource{Original}}
+  \noindent{\sffamily\bfseries\small\color{olympNavy}Proof.}\enspace
+  For $f(x) = -\ln x$ on $(0, \infty)$, we have $f'(x) = -1/x$ and $f''(x) = 1/x^2 > 0$, so $f$ is strictly convex on $(0, \infty)$. By Jensen's inequality (Volume~I, Theorem~11.2.2),
+  \[
+    -\ln\!\left(\sum_{i=1}^n w_i x_i\right) \le \sum_{i=1}^n w_i (-\ln x_i) = -\ln\!\left(\prod_{i=1}^n x_i^{w_i}\right).
+  \]
+  Multiplying by $-1$ reverses the inequality to $\ln\bigl(\sum w_i x_i\bigr) \ge \ln\bigl(\prod x_i^{w_i}\bigr)$. Since $e^t$ is strictly increasing, exponentiating both sides gives $\sum_{i=1}^n w_i x_i \ge \prod_{i=1}^n x_i^{w_i}$, with equality iff $x_1 = \dots = x_n$.
+  \hfill\qedsymbol
+\end{solblock}
+
+\begin{solblock}{ch11-03}{11.3}{\diff{2}\enspace\exsource{Original}}
+  \noindent{\sffamily\bfseries\small\color{olympNavy}Proof.}\enspace
+  Consider $f(x) = x^{-1/2}$ on $(0, \infty)$. Differentiating twice gives $f'(x) = -\frac{1}{2}x^{-3/2}$ and $f''(x) = \frac{3}{4}x^{-5/2} > 0$, so $f$ is strictly convex on $(0, \infty)$. By Jensen's inequality:
+  \[
+    \frac{1}{3}\left(\frac{1}{\sqrt{a}} + \frac{1}{\sqrt{b}} + \frac{1}{\sqrt{c}}\right)
+    \ge f\!\left(\frac{a + b + c}{3}\right)
+    = \left(\frac{1}{3}\right)^{-1/2} = \sqrt{3}.
+  \]
+  Multiplying by $3$ gives $\frac{1}{\sqrt{a}} + \frac{1}{\sqrt{b}} + \frac{1}{\sqrt{c}} \ge 3\sqrt{3}$, with equality iff $a = b = c = \frac{1}{3}$.
+
+  \emph{Alternative (H\"older):} $\bigl(\sum a^{-1/2}\bigr)^2 (a + b + c) \ge (1 + 1 + 1)^3 = 27$, giving $\sum a^{-1/2} \ge \sqrt{27} = 3\sqrt{3}$.
+  \hfill\qedsymbol
+\end{solblock}
+
+\begin{solblock}{ch11-04}{11.4}{\diff{2}\enspace\exsource{Original}}
+  \noindent{\sffamily\bfseries\small\color{olympNavy}Proof.}\enspace
+  In any triangle $ABC$, we have $\frac{A}{2}, \frac{B}{2}, \frac{C}{2} \in (0, \frac{\pi}{2})$ with $\frac{A}{2} + \frac{B}{2} + \frac{C}{2} = \frac{\pi}{2}$. Define $g(x) = \ln(\sin x)$ on $(0, \frac{\pi}{2})$. Then
+  \[
+    g'(x) = \cot x, \qquad g''(x) = -\csc^2 x < 0,
+  \]
+  so $g$ is strictly concave on $(0, \frac{\pi}{2})$. By Jensen's inequality:
+  \[
+    \frac{1}{3}\left(\ln\sin\frac{A}{2} + \ln\sin\frac{B}{2} + \ln\sin\frac{C}{2}\right)
+    \le \ln\sin\!\left(\frac{A + B + C}{6}\right)
+    = \ln\sin\frac{\pi}{6} = \ln\frac{1}{2}.
+  \]
+  Multiplying by $3$ gives $\ln\bigl(\sin\frac{A}{2}\sin\frac{B}{2}\sin\frac{C}{2}\bigr) \le \ln\frac{1}{8}$. Exponentiating yields $\sin\frac{A}{2}\sin\frac{B}{2}\sin\frac{C}{2} \le \frac{1}{8}$, with equality iff $A = B = C = \frac{\pi}{3}$.
+  \hfill\qedsymbol
+\end{solblock}
+
+\begin{solblock}{ch11-05}{11.5}{\diff{2}\enspace\exsource{Classical}}
+  \noindent{\sffamily\bfseries\small\color{olympNavy}Proof.}\enspace
+  Since $a, b, c > 0$ and $a^2 + b^2 + c^2 = 3$, each variable satisfies $0 < x < \sqrt{3} < 2$, so every denominator $2 - x$ is strictly positive.
+
+  Let $u = x^2 \in (0, 3)$ and $g(u) = \frac{1}{2 - \sqrt{u}}$. At the equality point $u = 1$, $g(1) = 1$ and $g'(1) = \frac{1}{2}$, suggesting the linear lower bound $\frac{u + 1}{2} = \frac{x^2 + 1}{2}$. Verify it directly for every $x \in (0, 2)$:
+  \[
+    \frac{1}{2 - x} - \frac{x^2 + 1}{2}
+    = \frac{2 - (x^2 + 1)(2 - x)}{2(2 - x)}
+    = \frac{2 - (2x^2 - x^3 + 2 - x)}{2(2 - x)}
+    = \frac{x^3 - 2x^2 + x}{2(2 - x)}
+    = \frac{x(x - 1)^2}{2(2 - x)} \ge 0.
+  \]
+  Summing this inequality over $x = a, b, c$ yields
+  \[
+    \frac{1}{2 - a} + \frac{1}{2 - b} + \frac{1}{2 - c}
+    \ge \frac{a^2 + b^2 + c^2 + 3}{2} = \frac{3 + 3}{2} = 3.
+  \]
+  Equality holds iff $a = b = c = 1$.
+  \hfill\qedsymbol
+\end{solblock}
+
+\begin{solblock}{ch11-06}{11.6}{\diff{3}\enspace\exsource{Classical}}
+  \noindent{\sffamily\bfseries\small\color{olympNavy}Proof.}\enspace
+  Apply H\"older's inequality (Volume~I, Theorem~11.1.1) with weights $(\frac{1}{3}, \frac{1}{3}, \frac{1}{3})$:
+  \[
+    \left(\cyc \frac{a}{\sqrt{b + c}}\right)^2 \left(\cyc a(b + c)\right)
+    \ge \left(\cyc \sqrt[3]{\frac{a^2}{b + c} \cdot a(b + c)}\right)^3
+    = (a + b + c)^3.
+  \]
+  Now simplify the second factor: $\cyc a(b + c) = 2(ab + bc + ca)$. By $(a + b + c)^2 \ge 3(ab + bc + ca)$, we have
+  \[
+    2(ab + bc + ca) \le \frac{2}{3}(a + b + c)^2.
+  \]
+  Therefore
+  \[
+    \left(\cyc \frac{a}{\sqrt{b + c}}\right)^2
+    \ge \frac{(a + b + c)^3}{2(ab + bc + ca)}
+    \ge \frac{(a + b + c)^3}{\frac{2}{3}(a + b + c)^2}
+    = \frac{3}{2}(a + b + c).
+  \]
+  Taking positive square roots yields the desired inequality, with equality iff $a = b = c$.
+  \hfill\qedsymbol
+\end{solblock}
+
+\begin{solblock}{ch11-07}{11.7}{\diff{3}\enspace\exsource{Classical}}
+  \noindent{\sffamily\bfseries\small\color{olympNavy}Proof.}\enspace
+  Since $a + b + c = 3$, we have $b + c = 3 - a$, so the inequality becomes
+  \[
+    f(a) + f(b) + f(c) \le 1, \qquad \text{where } f(x) = \frac{x}{x^2 - x + 3}.
+  \]
+  Note $x^2 - x + 3 = (x - \frac{1}{2})^2 + \frac{11}{4} > 0$ for all $x \in \R$. Compute the tangent line at the equality point $x = 1$:
+  \[
+    f(1) = \frac{1}{3}, \qquad f'(x) = \frac{(x^2 - x + 3) - x(2x - 1)}{(x^2 - x + 3)^2} = \frac{3 - x^2}{(x^2 - x + 3)^2} \implies f'(1) = \frac{2}{9}.
+  \]
+  Thus $L(x) = \frac{1}{3} + \frac{2}{9}(x - 1) = \frac{2x + 1}{9}$. Verify that $L(x) \ge f(x)$ for \emph{all} $x \ge 0$:
+  \[
+    \frac{2x + 1}{9} - \frac{x}{x^2 - x + 3}
+    = \frac{(2x + 1)(x^2 - x + 3) - 9x}{9(x^2 - x + 3)}
+    = \frac{2x^3 - x^2 - 4x + 3}{9(x^2 - x + 3)}
+    = \frac{(x - 1)^2(2x + 3)}{9(x^2 - x + 3)} \ge 0.
+  \]
+  (Check: $(x^2 - 2x + 1)(2x + 3) = 2x^3 + 3x^2 - 4x^2 - 6x + 2x + 3 = 2x^3 - x^2 - 4x + 3$.) Summing over $a, b, c > 0$ gives
+  \[
+    f(a) + f(b) + f(c) \le \frac{2(a + b + c) + 3}{9} = \frac{2(3) + 3}{9} = 1,
+  \]
+  with equality iff $a = b = c = 1$.
+  \hfill\qedsymbol
+\end{solblock}
+
+\begin{solblock}{ch11-08}{11.8}{\diff{3}\enspace\exsource{Classical}}
+  \noindent{\sffamily\bfseries\small\color{olympNavy}Proof.}\enspace
+  By degree-3 Schur's inequality (Volume~I, Theorem~11.3.1 with $r = 1$):
+  \[
+    a^3 + b^3 + c^3 + 3abc \ge ab(a + b) + bc(b + c) + ca(c + a).
+  \]
+  Notice the identity $ab(a + b) + bc(b + c) + ca(c + a) = (a + b + c)(ab + bc + ca) - 3abc$. Moving $-3abc$ to the left-hand side gives
+  \[
+    a^3 + b^3 + c^3 + 6abc \ge (a + b + c)(ab + bc + ca) = 3(a + b + c).
+  \]
+  Finally, using $(a + b + c)^2 \ge 3(ab + bc + ca) = 9$ and $a + b + c \ge 0$, we obtain $a + b + c \ge 3$, whence
+  \[
+    a^3 + b^3 + c^3 + 6abc \ge 3 \cdot 3 = 9.
+  \]
+  Equality holds iff $a = b = c = 1$.
+  \hfill\qedsymbol
+\end{solblock}
+
+\begin{solblock}{ch11-09}{11.9}{\diff{4}\enspace\exsource{Classical}}
+  \noindent{\sffamily\bfseries\small\color{olympNavy}Proof.}\enspace
+  Apply H\"older's inequality (Volume~I, Theorem~11.1.1) with weights $(\frac{1}{3}, \frac{1}{3}, \frac{1}{3})$:
+  \[
+    \left(\cyc \frac{a}{\sqrt{b^2 + bc + c^2}}\right)^2 \left(\cyc a(b^2 + bc + c^2)\right)
+    \ge \left(\cyc \sqrt[3]{\frac{a^2}{b^2 + bc + c^2} \cdot a(b^2 + bc + c^2)}\right)^3
+    = (a + b + c)^3.
+  \]
+  Thus it suffices to prove $(a + b + c)^3 \ge 3\cyc a(b^2 + bc + c^2)$. Expand both sides:
+  \begin{align*}
+    (a + b + c)^3 &= a^3 + b^3 + c^3 + 3(a^2 b + a^2 c + b^2 c + b^2 a + c^2 a + c^2 b) + 6abc, \\
+    3\cyc a(b^2 + bc + c^2) &= 3(a^2 b + a^2 c + b^2 c + b^2 a + c^2 a + c^2 b) + 9abc.
+  \end{align*}
+  Subtracting the second from the first leaves
+  \[
+    (a + b + c)^3 - 3\cyc a(b^2 + bc + c^2) = a^3 + b^3 + c^3 - 3abc \ge 0,
+  \]
+  which holds by three-variable AM--GM ($a^3 + b^3 + c^3 \ge 3\sqrt[3]{a^3 b^3 c^3} = 3abc$). Consequently,
+  \[
+    \left(\cyc \frac{a}{\sqrt{b^2 + bc + c^2}}\right)^2 \ge 3 \implies \cyc \frac{a}{\sqrt{b^2 + bc + c^2}} \ge \sqrt{3},
+  \]
+  with equality iff $a = b = c$.
+  \hfill\qedsymbol
+\end{solblock}
+
+\begin{solblock}{ch11-10}{11.10}{\diff{4}\enspace\exsource{Classical}}
+  \noindent{\sffamily\bfseries\small\color{olympNavy}Proof.}\enspace
+  The inequality is homogeneous of degree $0$, so normalize by assuming $a + b + c = 3$. Then $b + c = 3 - a$ and $2a + b + c = a + 3$, so each term depends only on one variable:
+  \[
+    \frac{(2a + b + c)^2}{2a^2 + (b + c)^2}
+    = \frac{(a + 3)^2}{2a^2 + (3 - a)^2}
+    = \frac{(a + 3)^2}{3(a^2 - 2a + 3)} =: f(a).
+  \]
+  Notice $a^2 - 2a + 3 = (a - 1)^2 + 2 > 0$ for all $a \in \R$. Compute the tangent line to $f$ at $x = 1$:
+  \begin{align*}
+    f(1) &= \frac{16}{3 \cdot 2} = \frac{8}{3}, \\
+    f'(x) &= \frac{2(x+3)(x^2-2x+3) - (x+3)^2(2x-2)}{3(x^2-2x+3)^2}
+     \implies f'(1) = \frac{2(4)(2) - 0}{3(4)} = \frac{4}{3}.
+  \end{align*}
+  So the tangent line is $L(x) = \frac{8}{3} + \frac{4}{3}(x - 1) = \frac{4}{3}(x + 1)$. Verify $L(x) \ge f(x)$ for \emph{all} $x \ge 0$:
+  \begin{align*}
+    \frac{4}{3}(x + 1) - \frac{(x + 3)^2}{3(x^2 - 2x + 3)}
+    &= \frac{4(x + 1)(x^2 - 2x + 3) - (x^2 + 6x + 9)}{3(x^2 - 2x + 3)} \\
+    &= \frac{(4x^3 - 4x^2 + 4x + 12) - (x^2 + 6x + 9)}{3(x^2 - 2x + 3)} \\
+    &= \frac{4x^3 - 5x^2 - 2x + 3}{3(x^2 - 2x + 3)}
+     = \frac{(x - 1)^2(4x + 3)}{3(x^2 - 2x + 3)} \ge 0.
+  \end{align*}
+  (Check: $(x^2 - 2x + 1)(4x + 3) = 4x^3 + 3x^2 - 8x^2 - 6x + 4x + 3 = 4x^3 - 5x^2 - 2x + 3$.) Summing over $a, b, c > 0$ gives
+  \[
+    f(a) + f(b) + f(c) \le \frac{4}{3}(a + b + c + 3) = \frac{4}{3}(3 + 3) = 8,
+  \]
+  with equality iff $a = b = c$.
+  \hfill\qedsymbol
+\end{solblock}
+
+\begin{solblock}{ch11-11}{11.11}{\diff{4}\enspace\exsource{Classical}}
+  \noindent{\sffamily\bfseries\small\color{olympNavy}Proof.}\enspace
+  \textbf{(a)} Apply Schur's inequality (Volume~I, Theorem~11.3.1) with $r = 2$:
+  \[
+    a^2(a - b)(a - c) + b^2(b - c)(b - a) + c^2(c - a)(c - b) \ge 0.
+  \]
+  Expanding each term:
+  \[
+    a^2(a - b)(a - c) = a^4 - a^3(b + c) + a^2 bc.
+  \]
+  Summing cyclically yields
+  \[
+    a^4 + b^4 + c^4 - \bigl(a^3(b + c) + b^3(c + a) + c^3(a + b)\bigr) + abc(a + b + c) \ge 0,
+  \]
+  which rearranges immediately to $a^4 + b^4 + c^4 + abc(a + b + c) \ge a^3(b + c) + b^3(c + a) + c^3(a + b)$.
+
+  \textbf{(b)} Substituting $a + b + c = 1$ gives $b + c = 1 - a$, $c + a = 1 - b$, and $a + b = 1 - c$. Plugging into part (a) yields
+  \[
+    a^4 + b^4 + c^4 + abc \ge a^3(1 - a) + b^3(1 - b) + c^3(1 - c) = (a^3 + b^3 + c^3) - (a^4 + b^4 + c^4).
+  \]
+  Adding $a^4 + b^4 + c^4$ to both sides gives $2(a^4 + b^4 + c^4) + abc \ge a^3 + b^3 + c^3$. Equality holds when $a = b = c = \frac{1}{3}$ or when $(a, b, c)$ is a permutation of $(\frac{1}{2}, \frac{1}{2}, 0)$.
+  \hfill\qedsymbol
+\end{solblock}
+
+\begin{solblock}{ch11-12}{11.12}{\diff{5}\enspace\exsource{Classical}}
+  \noindent{\sffamily\bfseries\small\color{olympNavy}Proof.}\enspace
+  We prove the stronger sum-of-squares identity that holds identically for \emph{all} real numbers $a, b, c \in \R$:
+  \[
+    2\Bigl((a^2 + b^2 + c^2)^2 - 3(a^3 b + b^3 c + c^3 a)\Bigr)
+    = \cyc (a^2 - b^2 - ab + 2bc - ca)^2.
+  \]
+  Let us verify the expansion term by term using cyclic symmetry:
+  \begin{itemize}[leftmargin=1.5em, itemsep=1.5pt]
+    \item \emph{Coefficient of $a^4$:} from $(a^2)^2$ in the first square and $(-a^2)^2$ in the third: $1 + 1 = 2$. Matches $2a^4$ on the LHS!
+    \item \emph{Coefficient of $a^3 b$:} from $2(a^2)(-ab)$ in the first square, and $2(-a^2)(2ab)$ in the third square: $-2 - 4 = -6$. Matches $2(-3a^3 b) = -6a^3 b$ on the LHS!
+    \item \emph{Coefficient of $a^3 c$:} from $2(a^2)(-ca)$ in the first square, and $2(-a^2)(-ca)$ in the third square: $-2 + 2 = 0$. Matches $0$ on the LHS!
+    \item \emph{Coefficient of $a^2 b^2$:} from $2(a^2)(-b^2) + (-ab)^2 = -1$ in the first square $(a^2 - b^2 - ab + 2bc - ca)^2$, $(-ab)^2 = +1$ in the second square $(b^2 - c^2 - bc + 2ca - ab)^2$, and $(2ab)^2 = +4$ in the third square $(c^2 - a^2 - ca + 2ab - bc)^2$. Total: $-1 + 1 + 4 = 4$. Matches $2(2a^2 b^2) = 4a^2 b^2$ on the LHS!
+    \item \emph{Coefficient of $a^2 bc$:} from $2(a^2)(2bc) + 2(-ab)(-ca) = 4 + 2 = 6$ in the first, $2(2ca)(-ab) = -4$ in the second, and $2(-a^2)(-bc) + 2(-ca)(2ab) = 2 - 4 = -2$ in the third. Total: $6 - 4 - 2 = 0$. Matches $0$ on the LHS!
+  \end{itemize}
+  Every distinct monomial orbit matches identically! Since a sum of squares of real numbers is always non-negative,
+  \[
+    (a^2 + b^2 + c^2)^2 - 3(a^3 b + b^3 c + c^3 a) \ge 0 \qquad \text{for all } a, b, c \in \R.
+  \]
+  (Equality holds clearly when $a = b = c$, and also along the remarkable cyclic family proportional to $(\sin^2\frac{4\pi}{7}, \sin^2\frac{2\pi}{7}, \sin^2\frac{\pi}{7})$!)
+  \hfill\qedsymbol
+\end{solblock}

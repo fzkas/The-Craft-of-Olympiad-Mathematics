@@ -1,0 +1,56 @@
+% ============================================================================
+% hints/hints-ch07.tex — Three-tier progressive hints for Chapter 7
+% ============================================================================
+
+\section*{Chapter 7: Algebraic Manipulation, Sums, Complex Numbers, and Trigonometry}
+
+\subsection*{Tier 1 Hints (Direction)}
+\hintentry{1}{ch07-01}{7.1}{Notice $64 = 4 \cdot 2^4$ and $n^4 + 4 = n^4 + 4 \cdot 1^4$; apply Sophie Germain \eqref{eq:sophie}.}
+\hintentry{1}{ch07-02}{7.2}{Rationalize the denominator of each fraction by multiplying top and bottom by $\sqrt{k+1} - \sqrt{k}$.}
+\hintentry{1}{ch07-03}{7.3}{Plug $a + b + c = 0$ into \eqref{eq:cubic-gauss}, then divide by $abc$.}
+\hintentry{1}{ch07-04}{7.4}{Write $\frac{1}{k(k+1)(k+2)}$ as a constant times $\left(\frac{1}{k(k+1)} - \frac{1}{(k+1)(k+2)}\right)$.}
+\hintentry{1}{ch07-05}{7.5}{Use $C = \pi - (A + B)$ so $\tan C = -\tan(A + B)$, and apply the tangent addition formula.}
+\hintentry{1}{ch07-06}{7.6}{Expand $(\cos\theta + i\sin\theta)^3$ and match real/imaginary parts. Write $1 + i\sqrt{3}$ in polar form.}
+\hintentry{1}{ch07-07}{7.7}{In (a), factor $1 - \frac{1}{k^2} = \frac{(k-1)(k+1)}{k^2}$. In (b), write $k \cdot k! = (k+1)! - k!$.}
+\hintentry{1}{ch07-08}{7.8}{Count how many pairs $(i, j) \in \{1, \dots, n\}^2$ satisfy $\min(i, j) \ge k$ for each $k = 1, \dots, n$.}
+\hintentry{1}{ch07-09}{7.9}{Substitute $x = \tan\frac{A}{2}$, $y = \tan\frac{B}{2}$, $z = \tan\frac{C}{2}$ for triangle angles $A, B, C \in (0, \pi)$ with $A+B+C=\pi$.}
+\hintentry{1}{ch07-10}{7.10}{Start from $1 + \omega + \omega^2 + \omega^3 + \omega^4 = 0$ and divide by $\omega^2$.}
+\hintentry{1}{ch07-11}{7.11}{Multiply the entire sum by $2\sin\frac{x}{2}$ and apply the product-to-sum formula $2\sin\alpha\sin\beta = \cos(\alpha-\beta) - \cos(\alpha+\beta)$.}
+\hintentry{1}{ch07-12}{7.12}{Solve $z + z^{-1} = 2\cos\theta$ as a quadratic in $z$ to get $z = e^{\pm i\theta}$.}
+\hintentry{1}{ch07-13}{7.13}{Apply the roots of unity filter with $d = 4$ and fourth roots $\{1, i, -1, -i\}$.}
+\hintentry{1}{ch07-14}{7.14}{Multiply the product by $\sin\frac{\pi}{7}$ and use $\sin(2\theta) = 2\sin\theta\cos\theta$ repeatedly (noting $\sin\frac{4\pi}{7} = \sin\frac{3\pi}{7}$)!}
+\hintentry{1}{ch07-15}{7.15}{Expand $(x + i)^n - (x - i)^n = 0$ and compare its roots $x = \cot\frac{\pi k}{n}$ ($k = 1, \dots, n-1$) using Vieta's formulas!}
+
+\subsection*{Tier 2 Hints (Technique)}
+\hintentry{2}{ch07-01}{7.1}{$x^4 + 64 = (x^2 + 8)^2 - (4x)^2$; for $n^4 + 4$, check both factors are $> 1$ when $n > 1$.}
+\hintentry{2}{ch07-02}{7.2}{$\frac{1}{\sqrt{k} + \sqrt{k+1}} = \sqrt{k+1} - \sqrt{k}$, which telescopes directly.}
+\hintentry{2}{ch07-03}{7.3}{$\frac{a^2}{bc} + \frac{b^2}{ca} + \frac{c^2}{ab} = \frac{a^3 + b^3 + c^3}{abc}$.}
+\hintentry{2}{ch07-04}{7.4}{$\frac{1}{k(k+1)} - \frac{1}{(k+1)(k+2)} = \frac{2}{k(k+1)(k+2)}$, so multiply by $\frac{1}{2}$ and telescope.}
+\hintentry{2}{ch07-05}{7.5}{Since $\triangle ABC$ is non-right, none of $\tan A, \tan B, \tan C$ is undefined and $\tan A \tan B \neq 1$.}
+\hintentry{2}{ch07-06}{7.6}{$1 + i\sqrt{3} = 2e^{i\pi/3}$, so $(1+i\sqrt{3})^{12} = 2^{12} e^{4\pi i}$.}
+\hintentry{2}{ch07-07}{7.7}{In (a), split $\prod_{k=2}^n \frac{k-1}{k} \cdot \prod_{k=2}^n \frac{k+1}{k}$.}
+\hintentry{2}{ch07-08}{7.8}{$\min(i, j) \ge k \iff i \ge k \text{ and } j \ge k$, giving $(n - k + 1)^2$ pairs!}
+\hintentry{2}{ch07-09}{7.9}{Note $\frac{\tan(A/2)}{1 + \tan^2(A/2)} = \sin\frac{A}{2}\cos\frac{A}{2} = \frac{1}{2}\sin A$, and $\frac{1}{\sqrt{1+\tan^2(A/2)}} = \cos\frac{A}{2}$.}
+\hintentry{2}{ch07-10}{7.10}{Dividing by $\omega^2$ gives $(\omega^2 + \omega^{-2}) + (\omega + \omega^{-1}) + 1 = 0$; substitute $\omega^2 + \omega^{-2} = t^2 - 2$.}
+\hintentry{2}{ch07-11}{7.11}{$2\sin\frac{x}{2}\sin(kx) = \cos\!\left((k-\frac{1}{2})x\right) - \cos\!\left((k+\frac{1}{2})x\right)$.}
+\hintentry{2}{ch07-12}{7.12}{For $z^4+z^3+z^2+z+1 = 0$, divide by $z^2$ and set $t = z + z^{-1}$ to obtain $t^2 + t - 1 = 0$.}
+\hintentry{2}{ch07-13}{7.13}{$\sum_{4\mid k}\binom{n}{k} = \frac{1}{4}\bigl(2^n + 0^n + (1+i)^n + (1-i)^n\bigr)$, and $1 + i = \sqrt{2} e^{i\pi/4}$.}
+\hintentry{2}{ch07-14}{7.14}{Note $\cos\frac{2\pi}{7}\cos\frac{4\pi}{7}\cos\frac{8\pi}{7} = -\cos\frac{\pi}{7}\cos\frac{2\pi}{7}\cos\frac{3\pi}{7}$ (since $\cos\frac{8\pi}{7} = -\cos\frac{\pi}{7}$, $\cos\frac{4\pi}{7} = -\cos\frac{3\pi}{7}$).}
+\hintentry{2}{ch07-15}{7.15}{In $P(x) = \frac{(x+i)^n - (x-i)^n}{2i} = \binom{n}{1}x^{n-1} - \binom{n}{3}x^{n-3} + \binom{n}{5}x^{n-5} - \dots$, verify the $n - 1$ distinct roots are $r_k = \cot\frac{\pi k}{n}$ ($1 \le k \le n - 1$).}
+
+\subsection*{Tier 3 Hints (Key Insight)}
+\hintentry{3}{ch07-01}{7.1}{$x^4+64 = (x^2+4x+8)(x^2-4x+8)$. For $n^4+4 = (n^2+2n+2)((n-1)^2+1)$, both factors exceed $1$ for $n > 1$.}
+\hintentry{3}{ch07-02}{7.2}{$\sum_{k=1}^{99} (\sqrt{k+1}-\sqrt{k}) = \sqrt{100} - \sqrt{1} = 9$.}
+\hintentry{3}{ch07-03}{7.3}{With $a+b+c=0$, $a^3+b^3+c^3-3abc = 0$; dividing by $abc \neq 0$ yields $3$.}
+\hintentry{3}{ch07-04}{7.4}{$\frac{1}{2}\left(\frac{1}{2} - \frac{1}{(n+1)(n+2)}\right) = \frac{n(n+3)}{4(n+1)(n+2)}$.}
+\hintentry{3}{ch07-05}{7.5}{$-\tan C = \frac{\tan A + \tan B}{1 - \tan A \tan B} \implies \tan A + \tan B = -\tan C + \tan A \tan B \tan C$.}
+\hintentry{3}{ch07-06}{7.6}{$\cos 3\theta = 4\cos^3\theta - 3\cos\theta$, $\sin 3\theta = 3\sin\theta - 4\sin^3\theta$, and $(1+i\sqrt{3})^{12} = 4096$.}
+\hintentry{3}{ch07-07}{7.7}{(a) $\frac{1}{n} \cdot \frac{n+1}{2} = \frac{n+1}{2n}$. (b) $(n+1)! - 1$.}
+\hintentry{3}{ch07-08}{7.8}{$\sum_{k=1}^n (n-k+1)^2 = \sum_{m=1}^n m^2 = \frac{n(n+1)(2n+1)}{6}$.}
+\hintentry{3}{ch07-09}{7.9}{We reduce to $\sin A + \sin B + \sin C = 4\cos\frac{A}{2}\cos\frac{B}{2}\cos\frac{C}{2}$, which follows directly from $\sin A + \sin B = 2\sin\frac{A+B}{2}\cos\frac{A-B}{2} = 2\cos\frac{C}{2}\cos\frac{A-B}{2}$ and $\sin C = 2\sin\frac{C}{2}\cos\frac{C}{2} = 2\cos\frac{C}{2}\cos\frac{A+B}{2}$.}
+\hintentry{3}{ch07-10}{7.10}{$t^2 + t - 1 = 0$ with $t = 2\cos\frac{2\pi}{5} > 0$, giving $t = \frac{\sqrt{5}-1}{2}$ and $\cos\frac{2\pi}{5} = \frac{\sqrt{5}-1}{4}$.}
+\hintentry{3}{ch07-11}{7.11}{Telescoping gives $\frac{\cos(x/2) - \cos((n+1/2)x)}{2\sin(x/2)}$; apply $\cos\alpha - \cos\beta = 2\sin\frac{\alpha+\beta}{2}\sin\frac{\beta-\alpha}{2}$.}
+\hintentry{3}{ch07-12}{7.12}{The roots of $t^2+t-1=0$ are $2\cos\frac{2\pi}{5}$ and $2\cos\frac{4\pi}{5}$, giving $(z^2 - \frac{\sqrt{5}-1}{2}z + 1)(z^2 + \frac{\sqrt{5}+1}{2}z + 1)$.}
+\hintentry{3}{ch07-13}{7.13}{$(1+i)^n + (1-i)^n = 2 \cdot 2^{n/2} \cos\frac{n\pi}{4}$, so $\sum_{4\mid k}\binom{n}{k} = \frac{1}{4}\bigl(2^n + 2^{n/2+1}\cos(n\pi/4)\bigr)$ (for $n \ge 1$).}
+\hintentry{3}{ch07-14}{7.14}{$8\sin\frac{\pi}{7}\cos\frac{\pi}{7}\cos\frac{2\pi}{7}\cos\frac{3\pi}{7} = 4\sin\frac{2\pi}{7}\cos\frac{2\pi}{7}\cos\frac{3\pi}{7} = 2\sin\frac{4\pi}{7}\cos\frac{3\pi}{7} = 2\sin\frac{3\pi}{7}\cos\frac{3\pi}{7} = \sin\frac{6\pi}{7} = \sin\frac{\pi}{7}$; divide by $8\sin\frac{\pi}{7} \neq 0$.}
+\hintentry{3}{ch07-15}{7.15}{By Vieta, $\sum r_k = 0$ and $e_2 = -\binom{n}{3}/\binom{n}{1} = -\frac{(n-1)(n-2)}{6}$, so $\sum r_k^2 = (\sum r_k)^2 - 2e_2 = \frac{(n-1)(n-2)}{3}$; since $\csc^2 = 1 + \cot^2$, add $n - 1$ to get $\frac{n^2-1}{3}$.}

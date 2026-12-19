@@ -1,0 +1,59 @@
+% ============================================================================
+% hints/hints-ch09.tex — Three-tier progressive hints for Chapter 9
+% ============================================================================
+
+\section*{Chapter 9: Polynomials}
+
+\subsection*{Tier 1 Hints (Direction)}
+\hintentry{1}{ch09-01}{9.1}{Write $P(x) = (x^2 - 1)Q(x) + ax + b$, then plug in $x = 1$ and $x = -1$.}
+\hintentry{1}{ch09-02}{9.2}{Read off $e_1, e_2, e_3$ using Vieta's formulas (\cref{thm:vieta}).}
+\hintentry{1}{ch09-03}{9.3}{Let $\omega$ be a complex root of $x^2 + x + 1 = 0$; it suffices to show $\omega$ is a root of the dividend.}
+\hintentry{1}{ch09-04}{9.4}{List all candidates $p/q$ with $p \mid (-4)$ and $q \mid 2$ using the Rational Root Theorem.}
+\hintentry{1}{ch09-05}{9.5}{Apply \cref{thm:int-poly-div} with $a = 15$ and $b = 7$.}
+\hintentry{1}{ch09-06}{9.6}{Define $Q(x) = P(x) - x^2$ and inspect its degree and roots.}
+\hintentry{1}{ch09-07}{9.7}{First check the constant solutions $P \equiv 0$ and $P \equiv 1$; then let $r$ be a complex root of $P$ and look at $r^2$.}
+\hintentry{1}{ch09-08}{9.8}{Clear the denominator by defining $Q(x) = (x + 1)P(x) - x$.}
+\hintentry{1}{ch09-09}{9.9}{Use Newton's sums for $a^4+b^4+c^4$, and rewrite $a + b = e_1 - c$ for $(a+b)(b+c)(c+a)$.}
+\hintentry{1}{ch09-10}{9.10}{Apply \cref{thm:int-poly-div} to all three pairs $(a, b)$, $(b, c)$, $(c, a)$.}
+\hintentry{1}{ch09-11}{9.11}{Both expressions are alternating! Factor out $\Delta = (a - b)(b - c)(c - a)$ and determine the symmetric quotient by degree.}
+\hintentry{1}{ch09-12}{9.12}{Apply Lagrange interpolation (\cref{thm:lagrange}) to the polynomial $P(x) = x^k$ at the nodes $x_1, \dots, x_n$.}
+\hintentry{1}{ch09-13}{9.13}{Factor $P(x)$ over $\R[x]$ using \cref{thm:ftalg}. What must the multiplicity of every real root be?}
+\hintentry{1}{ch09-14}{9.14}{Suppose $P(x) = Q(x)R(x)$ with non-constant $Q, R \in \Z[x]$. Evaluate at each $x = a_i$.}
+\hintentry{1}{ch09-15}{9.15}{For (a), rewrite $\frac{r_i}{1 - r_i} = \frac{1}{1 - r_i} - 1$ and relate $\sum \frac{1}{x - r_i}$ to $P'(x)/P(x)$. For (b), write $r_i^2 + 1 = (r_i - i)(r_i + i)$.}
+\hintentry{1}{ch09-16}{9.16}{Show $T_n(x)$ is a polynomial of degree $n$ with leading coefficient $2^{n-1}$, and inspect $Q_n(x) - P(x)$ at the extrema $x_k = \cos(k\pi/n)$.}
+
+\subsection*{Tier 2 Hints (Technique)}
+\hintentry{2}{ch09-01}{9.1}{From $P(1) = a + b$ and $P(-1) = -a + b$, solve the $2 \times 2$ linear system for $a, b$.}
+\hintentry{2}{ch09-02}{9.2}{$e_1 = 0$, $e_2 = p$, $e_3 = -q$. Note $a^2+b^2+c^2 = e_1^2 - 2e_2$, $a^3+b^3+c^3 = 3abc$ (since $e_1 = 0$), and $\sum \frac{1}{a} = \frac{e_2}{e_3}$.}
+\hintentry{2}{ch09-03}{9.3}{Since $\omega^3 = 1$, we have $\omega^{3m} + \omega^{3n+1} + \omega^{3k+2} = 1 + \omega + \omega^2 = 0$. Since $\omega$ and $\bar{\omega}$ are both simple roots, $(x - \omega)(x - \bar{\omega}) = x^2 + x + 1$ divides the polynomial.}
+\hintentry{2}{ch09-04}{9.4}{Test $x = 1/2$ and $x = 2$ (or $x = -1$); perform synthetic/long division to drop to a quadratic.}
+\hintentry{2}{ch09-05}{9.5}{We would need $(15 - 7) \mid (P(15) - P(7))$, i.e., $8 \mid 4$.}
+\hintentry{2}{ch09-06}{9.6}{$Q(x) = P(x) - x^2$ is monic of degree $3$ with roots $1, 2, 3$, so $Q(x) = (x - 1)(x - 2)(x - 3)$.}
+\hintentry{2}{ch09-07}{9.7}{If $P$ is non-constant and $r \neq 0$ is a root, then $r^2, r^4, r^8, \dots$ are all roots—forcing $|r| = 1$ (since $0$ can be handled separately). Even simpler: compare leading coefficients, then factor out $x^k$ so $P(x) = x^k Q(x)$ with $Q(0) \neq 0$.}
+\hintentry{2}{ch09-08}{9.8}{$Q(x) = (x + 1)P(x) - x$ has degree $\le n + 1$ and vanishes at $0, 1, \dots, n$, so $Q(x) = c\,x(x - 1)\cdots(x - n)$. Find $c$ by plugging $x = -1$.}
+\hintentry{2}{ch09-09}{9.9}{Use $p_k = 2p_{k-1} + 3p_{k-2} - 5p_{k-3}$, and use $(e_1 - a)(e_1 - b)(e_1 - c) = e_1 e_2 - e_3$.}
+\hintentry{2}{ch09-10}{9.10}{We get $(a - b) \mid (b - c)$, $(b - c) \mid (c - a)$, and $(c - a) \mid (a - b)$. Compare absolute values!}
+\hintentry{2}{ch09-11}{9.11}{For $\cyc a^2(b - c)$, the quotient has degree $0$ (a constant). For $\cyc a^4(b - c)$, the quotient is a symmetric homogeneous quadratic: $A(a^2+b^2+c^2) + B(ab+bc+ca)$.}
+\hintentry{2}{ch09-12}{9.12}{Because $\deg(x^k) = k \le n - 1$, Lagrange interpolation reproduces $x^k$ \emph{identically}! Compare the coefficient of $x^{n-1}$ on both sides.}
+\hintentry{2}{ch09-13}{9.13}{Each real root has even multiplicity (giving a square), and each conjugate pair gives $(x - u)^2 + v^2$. Combine pairs using the Brahmagupta--Fibonacci identity $(X^2 + Y^2)(U^2 + V^2) = (XU - YV)^2 + (XV + YU)^2$.}
+\hintentry{2}{ch09-14}{9.14}{Since $Q(a_i) R(a_i) = -1$ in $\Z$, we have $Q(a_i) + R(a_i) = 0$ for all $i = 1, \dots, n$. Look at $\deg(Q + R)$.}
+\hintentry{2}{ch09-15}{9.15}{Taking the logarithmic derivative of $P(x) = \prod_{i=1}^n(x - r_i)$ gives $\frac{P'(x)}{P(x)} = \sum_{i=1}^n \frac{1}{x - r_i}$. Evaluate at $x = 1$. For (b), $\prod(r_i^2 + 1) = P(i)P(-i) = \abs{P(i)}^2$.}
+\hintentry{2}{ch09-16}{9.16}{Assume for contradiction $\max_{[-1,1]} |P(x)| \le 2^{1-n}$ with $P \not\equiv Q_n$. Check the sign of $D(x) = Q_n(x) - P(x)$ at $x_0 > x_1 > \dots > x_n$ (carefully handling the weak inequality if $P(x_k) = \pm 2^{1-n}$ via local extrema/multiplicity!).}
+
+\subsection*{Tier 3 Hints (Key Insight)}
+\hintentry{3}{ch09-01}{9.1}{$P(1) = 0$, $P(-1) = 4$, so $a = -2, b = 2$: remainder is $-2x + 2$.}
+\hintentry{3}{ch09-02}{9.2}{$a^2+b^2+c^2 = -2p$, $a^3+b^3+c^3 = -3q$, $\frac{1}{a}+\frac{1}{b}+\frac{1}{c} = -\frac{p}{q}$.}
+\hintentry{3}{ch09-03}{9.3}{Since the polynomial has real coefficients and vanishes at both distinct roots $\omega, \omega^2$ of $x^2 + x + 1$, it is divisible by $x^2 + x + 1$ in $\C[x]$, and hence in $\Z[x]$ because $x^2 + x + 1$ is monic (\cref{thm:poly-div}).}
+\hintentry{3}{ch09-04}{9.4}{$2x^4 - 7x^3 + 3x^2 + 8x - 4 = (2x - 1)(x + 1)(x - 2)^2$; rational roots are $-1, \frac{1}{2}, 2$.}
+\hintentry{3}{ch09-05}{9.5}{$8 \nmid 4$, contradiction.}
+\hintentry{3}{ch09-06}{9.6}{$P(x) = (x - 1)(x - 2)(x - 3) + x^2$, so $P(4) = 6 + 16 = 22$.}
+\hintentry{3}{ch09-07}{9.7}{Write $P(x) = x^k Q(x)$ with $Q(0) \neq 0$; then $Q(x^2) = Q(x)^2$. Setting $x = 0$ gives $Q(0) = Q(0)^2 \implies Q(0) = 1$. Comparing degrees/coefficients, let $Q(x) = 1 + c x^d + \dots$ ($d \ge 1$): LHS $= 1 + c x^{2d} + \dots$, RHS $= 1 + 2c x^d + \dots$, impossible unless $Q \equiv 1$! Hence $P \equiv 0$ or $P(x) = x^k$ ($k \in \Znn$).}
+\hintentry{3}{ch09-08}{9.8}{$c = \frac{(-1)^{n+1}}{(n+1)!}$, so $(n+2)P(n+1) - (n+1) = (-1)^{n+1} \implies P(n+1) = \frac{n + 1 + (-1)^{n+1}}{n + 2}$.}
+\hintentry{3}{ch09-09}{9.9}{$e_1=2, e_2=-3, e_3=-5$; $p_1=2, p_2=10, p_3=11, p_4=37$; $(a+b)(b+c)(c+a) = -6 + 5 = -1$.}
+\hintentry{3}{ch09-10}{9.10}{$|a-b| = |b-c| = |c-a| > 0$, impossible for three distinct real numbers (the largest minus smallest is the sum of the other two positive gaps).}
+\hintentry{3}{ch09-11}{9.11}{$\cyc a^2(b - c) = -(a-b)(b-c)(c-a)$, and $\cyc a^4(b - c) = -(a-b)(b-c)(c-a)(a^2+b^2+c^2+ab+bc+ca)$.}
+\hintentry{3}{ch09-12}{9.12}{$x^k = \sum_{i=1}^n x_i^k \prod_{j \neq i} \frac{x - x_j}{x_i - x_j}$. The coefficient of $x^{n-1}$ on the RHS is precisely $\sum_{i=1}^n \frac{x_i^k}{\prod_{j \neq i}(x_i - x_j)}$, while on the LHS it is $0$ for $k \le n - 2$ and $1$ for $k = n - 1$.}
+\hintentry{3}{ch09-13}{9.13}{Induction on the number of irreducible quadratic factors $(x - u_j)^2 + v_j^2$, multiplied by the real square $c \prod (x - r_i)^{2m_i}$.}
+\hintentry{3}{ch09-14}{9.14}{Since $\deg(Q+R) < n$ and $Q(a_i)+R(a_i)=0$ for $n$ distinct $a_i$, we get $R = -Q$, so $P = -Q^2$, contradicting that the leading coefficient of $P$ is $+1$ while that of $-Q^2$ is $-(\text{lc}(Q))^2 < 0$.}
+\hintentry{3}{ch09-15}{9.15}{(a) $\frac{P'(1)}{P(1)} - n = \frac{n-1}{-1} - n = 1 - 2n$. (b) $\abs{i^n - 1 - i}^2 = 1$ if $n \equiv 0, 1 \pmod{4}$, and $5$ if $n \equiv 2, 3 \pmod{4}$.}
+\hintentry{3}{ch09-16}{9.16}{For uniqueness: if $\max_{[-1,1]} |P| \le 2^{1-n}$ and $P \not\equiv Q_n$, then $D(x) = Q_n(x) - P(x)$ has degree $\le n-1$, satisfies $(-1)^k D(x_k) \ge 0$ for $k = 0, \dots, n$, and at any interior point $x_k$ ($1 \le k \le n-1$) where $D(x_k) = 0$, $P(x_k) = Q_n(x_k) = \pm 2^{1-n}$ is a local extremum of $P$ (so $P'(x_k) = 0 = Q_n'(x_k)$, making $x_k$ a \emph{double} root of $D$!). Carefully counting roots with multiplicity gives $\ge n$ roots in $[-1, 1]$, contradicting $\deg D \le n - 1$!}

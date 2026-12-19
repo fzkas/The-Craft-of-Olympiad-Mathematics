@@ -1,0 +1,407 @@
+% ============================================================================
+% chapters/number-theory/ch03-divisibility-primes-euclid.tex
+% Part II, Chapter 3 — Covers Syllabus N1 (✔), N4 (✔), N5 (O), N8 (!!)
+% ============================================================================
+
+\chapter{Divisibility, Primes, and the Euclidean Algorithm}
+\label{ch:divisibility-primes}
+
+\begin{chapterintro}
+  \noindent{\sffamily\bfseries\small\color{olympNavy}MOTIVATION.}\enspace
+  The integers $\Z$ are the simplest objects in mathematics, yet their multiplicative structure—built from prime numbers—produces some of the deepest and most charming Olympiad problems. Almost every number theory proof begins with the same bedrock tools: divisibility, greatest common divisors, the Euclidean algorithm, and unique prime factorization.
+
+  \medskip
+  \noindent{\sffamily\bfseries\small\color{olympNavy}LEARNING OBJECTIVES.}\enspace
+  After studying this chapter, you will be able to:
+  \begin{enumerate}[leftmargin=1.8em, itemsep=1pt, topsep=3pt]
+    \item Use the Division Algorithm, Euclidean Algorithm, and B\'ezout's Identity to analyze greatest common divisors.
+    \item Apply Euclid's Lemma and the Fundamental Theorem of Arithmetic rigorously.
+    \item Compute and exploit the divisor functions $\tau(n)$ and $\sigma(n)$ and perfect-power criteria.
+    \item Prove the infinitude of primes in general and in special arithmetic progressions, and state Dirichlet's Theorem accurately.
+    \item Recall the asymptotic statement of the Prime Number Theorem and Bertrand's Postulate.
+  \end{enumerate}
+
+  \medskip
+  \noindent{\sffamily\bfseries\small\color{olympNavy}PREREQUISITES.}\enspace
+  Chapter~1 (proof techniques, Well-Ordering Principle, induction).
+
+  \medskip
+  \noindent{\sffamily\bfseries\small\color{olympNavy}MOTIVATING PROBLEM.}\enspace
+  Prove that the fraction $\frac{21n + 4}{14n + 3}$ is irreducible for every natural number $n$. (\emph{IMO 1959, Problem 1} — solved in \cref{exmp:ch03-imo1959}.)
+\end{chapterintro}
+
+% ============================================================================
+\section{Divisibility, the Division Algorithm, and Primes \texorpdfstring{\reqtag}{[Required]}}
+\label{sec:divisibility}
+
+\begin{definition}[Divisibility and Primes]
+  Let $a, b \in \Z$. We say that $a$ \term{divides} $b$ (written $a \mid b$) if there exists $q \in \Z$ such that $b = aq$; otherwise we write $a \nmid b$. An integer $p \ge 2$ is \term[prime number]{prime} if its only positive divisors are $1$ and $p$; an integer $n \ge 2$ that is not prime is \term{composite}. (Note that $1$ is neither prime nor composite.)
+\end{definition}
+
+The following elementary properties follow directly from the definition:
+\begin{enumerate}[leftmargin=1.6em, itemsep=1.5pt, topsep=2pt]
+  \item \textbf{Transitivity:} If $a \mid b$ and $b \mid c$, then $a \mid c$.
+  \item \textbf{Linear combinations:} If $d \mid a$ and $d \mid b$, then $d \mid (ax + by)$ for all $x, y \in \Z$.
+  \item \textbf{Size bound:} If $a \mid b$ and $b \neq 0$, then $\abs{a} \le \abs{b}$.
+\end{enumerate}
+Do not underestimate property~(3)! In Diophantine equations (Chapter~6), bounding $\abs{a} \le \abs{b}$ often collapses an infinite search into a tiny finite check.
+
+\begin{theorem}[Division Algorithm]\label{thm:div-alg}
+  For any integer $a \in \Z$ and any positive integer $b \in \N$, there exist \emph{unique} integers $q$ (the \emph{quotient}) and $r$ (the \emph{remainder}) such that
+  \[
+    a = bq + r \qquad \text{and} \qquad 0 \le r < b.
+  \]
+\end{theorem}
+
+\begin{proof}
+  \emph{Existence:} Consider the set $S = \{a - bk : k \in \Z,\; a - bk \ge 0\} \subseteq \Znn$. Picking $k = -\abs{a}$ ensures $a - bk = a + b\abs{a} \ge a + \abs{a} \ge 0$, so $S$ is non-empty. By the Well-Ordering Principle, $S$ has a least element $r = a - bq \ge 0$. If $r \ge b$, then $r - b = a - b(q+1)$ would belong to $S$ and be strictly smaller than $r$, contradicting minimality. Hence $0 \le r < b$.
+
+  \emph{Uniqueness:} If $a = bq_1 + r_1 = bq_2 + r_2$ with $0 \le r_1, r_2 < b$, then $b(q_1 - q_2) = r_2 - r_1$. Thus $b \mid (r_2 - r_1)$, while $\abs{r_2 - r_1} < b$. By the size bound, $r_2 - r_1 = 0$, so $r_1 = r_2$ and consequently $q_1 = q_2$.
+\end{proof}
+
+% ============================================================================
+\section{The Euclidean Algorithm and B\'ezout's Identity \texorpdfstring{\reqtag}{[Required]}}
+\label{sec:euclid}
+
+For integers $a, b$ not both zero, the \term{greatest common divisor} $\gcd(a, b)$ is the largest positive integer dividing both $a$ and $b$. Two integers are \term{coprime} (or \emph{relatively prime}) if $\gcd(a, b) = 1$. For nonzero $a, b$, the \term{least common multiple} $\lcm(a, b)$ is the smallest positive integer divisible by both $a$ and $b$.
+
+The engine powering $\gcd$ computations is a remarkably simple identity:
+\begin{equation}\label{eq:gcd-shift}
+  \gcd(a, b) = \gcd(a - bq, b) \qquad \text{for every } q \in \Z.
+\end{equation}
+Why does \eqref{eq:gcd-shift} hold? Any common divisor $d$ of $a$ and $b$ also divides $a - bq$, and conversely any common divisor $d$ of $a - bq$ and $b$ also divides $(a - bq) + bq = a$. Thus the two pairs share the \emph{exact same set of common divisors}, hence the exact same maximum!
+
+Repeatedly applying \eqref{eq:gcd-shift} with the Division Algorithm (replacing $(a, b)$ by $(b, r)$ where $a = bq + r$ and $0 \le r < b$) strictly decreases the second entry in $\Znn$, so it terminates at a zero remainder. The last \emph{nonzero} remainder equals $\gcd(a, b)$. This is the \term{Euclidean algorithm}.
+
+\begin{theorem}[B\'ezout's Identity]\label{thm:bezout}
+  Let $a, b \in \Z$ be not both zero, and let $d = \gcd(a, b)$. Then there exist integers $x, y \in \Z$ such that
+  \[
+    ax + by = d.
+  \]
+  In fact, the set $\{ax + by : x, y \in \Z\}$ is precisely the set of all integer multiples of $d$.
+\end{theorem}
+
+\begin{proof}
+  Let $S = \{ax + by : x, y \in \Z,\; ax + by > 0\}$. Since $a, b$ are not both zero, $a^2 + b^2 \in S$, so $S$ is non-empty. By the Well-Ordering Principle, let $m = ax_0 + by_0$ be the smallest element of $S$.
+
+  First, since $d \mid a$ and $d \mid b$, we have $d \mid (ax_0 + by_0) = m$, so $d \le m$. Next, divide $a$ by $m$: write $a = mq + r$ with $0 \le r < m$. Then
+  \[
+    r = a - mq = a(1 - qx_0) + b(-qy_0).
+  \]
+  If $r > 0$, then $r \in S$ with $r < m$, contradicting minimality of $m$. Thus $r = 0$, so $m \mid a$. By the same argument, $m \mid b$. Hence $m$ is a common divisor of $a$ and $b$, so $m \le d$. Combining $d \le m$ and $m \le d$ yields $m = d$. Finally, every integer multiple $kd = a(kx_0) + b(ky_0)$ belongs to $\{ax + by\}$, and every $ax + by$ is divisible by $d$.
+\end{proof}
+
+\begin{corollary}[Euclid's Lemma]\label{cor:euclid-lemma}
+  If $a \mid bc$ and $\gcd(a, b) = 1$, then $a \mid c$. In particular, if a prime $p$ divides $bc$, then $p \mid b$ or $p \mid c$.
+\end{corollary}
+
+\begin{proof}
+  By \cref{thm:bezout}, there exist $x, y \in \Z$ such that $ax + by = 1$. Multiplying by $c$ gives $acx + bcy = c$. Since $a \mid acx$ and $a \mid bc$ (hence $a \mid bcy$), we deduce $a \mid c$. For the second statement, if $p \nmid b$, then $\gcd(p, b) = 1$ (since $p$'s only positive divisors are $1$ and $p$), so $p \mid c$.
+\end{proof}
+
+% ============================================================================
+\section{The Fundamental Theorem of Arithmetic and Divisor Functions \texorpdfstring{\reqtag}{[Required]}}
+\label{sec:fta}
+
+\begin{theorem}[Fundamental Theorem of Arithmetic]\label{thm:fta}
+  Every integer $n \ge 2$ can be written as a product of prime numbers,
+  \[
+    n = p_1^{e_1} p_2^{e_2} \cdots p_k^{e_k},
+  \]
+  where $p_1 < p_2 < \dots < p_k$ are distinct primes and $e_1, \dots, e_k \in \N$. This factorization is \emph{unique}.
+\end{theorem}
+
+\begin{proof}
+  \emph{Existence} was proved using the Well-Ordering Principle in Exercise~1.9.
+
+  \emph{Uniqueness:} Suppose for contradiction that some integer $\ge 2$ has two distinct prime factorizations (ignoring ordering). By the Well-Ordering Principle, pick the smallest such integer $m$:
+  \[
+    m = p_1 p_2 \cdots p_r = q_1 q_2 \cdots q_s,
+  \]
+  where all $p_i, q_j$ are primes (not necessarily distinct). Since $p_1 \mid q_1 q_2 \cdots q_s$, repeated application of \cref{cor:euclid-lemma} forces $p_1 \mid q_j$ for some index $j$. Because both $p_1$ and $q_j$ are primes, $p_1 = q_j$. Canceling $p_1$ from both sides produces $m / p_1 < m$ with two distinct prime factorizations (note $r, s \ge 2$, since if $r = 1$ then $m = p_1 = q_1$, contradicting distinctness). This contradicts the minimality of $m$.
+\end{proof}
+
+From the unique factorization $n = p_1^{e_1} p_2^{e_2} \cdots p_k^{e_k}$, several essential facts fall out immediately:
+\begin{itemize}[leftmargin=1.6em, itemsep=2pt]
+  \item Every positive divisor $d$ of $n$ has the form $d = p_1^{f_1} \cdots p_k^{f_k}$ with $0 \le f_i \le e_i$.
+  \item The \term{number of positive divisors} is
+  \[
+    \tau(n) = (e_1 + 1)(e_2 + 1) \cdots (e_k + 1).
+  \]
+  \item The \term{sum of positive divisors} is
+  \[
+    \sigma(n) = \prod_{i=1}^k \left(1 + p_i + p_i^2 + \dots + p_i^{e_i}\right) = \prod_{i=1}^k \frac{p_i^{e_i + 1} - 1}{p_i - 1}.
+  \]
+  \item For $a = \prod p_i^{\alpha_i}$ and $b = \prod p_i^{\beta_i}$ (allowing zero exponents),
+  \[
+    \gcd(a, b) = \prod p_i^{\min(\alpha_i, \beta_i)}, \qquad
+    \lcm(a, b) = \prod p_i^{\max(\alpha_i, \beta_i)}, \qquad
+    \gcd(a, b) \cdot \lcm(a, b) = ab.
+  \]
+  \item $n$ is a perfect $m$-th power if and only if $m \mid e_i$ for every $i$.
+\end{itemize}
+
+% ============================================================================
+\section{Infinitude of Primes and Dirichlet's Theorem \texorpdfstring{\reqtag}{[Required]}}
+\label{sec:infinitude-primes}
+
+\begin{theorem}[Euclid]\label{thm:euclid-primes}
+  There are infinitely many prime numbers.
+\end{theorem}
+
+\begin{proof}
+  Suppose for contradiction that there are only finitely many primes $p_1, p_2, \dots, p_k$. Consider the integer $N = p_1 p_2 \cdots p_k + 1 > 1$. By \cref{thm:fta}, $N$ has some prime divisor $p$. Then $p$ must equal some $p_i$, so $p \mid p_1 p_2 \cdots p_k$. Since also $p \mid N$, we get $p \mid (N - p_1 p_2 \cdots p_k) = 1$, impossible.
+\end{proof}
+
+A celebrated theorem generalizes this idea to arithmetic progressions. Its proof requires analytic machinery well beyond Olympiad scope, so in competitions you may quote its \emph{statement} freely (syllabus item `N5`, marked \emph{Useful for solution}).
+
+\begin{theorem}[Dirichlet's Theorem on Primes in Arithmetic Progression]\label{thm:dirichlet}
+  Let $a, d \in \N$ be coprime integers ($\gcd(a, d) = 1$). Then the arithmetic progression
+  \[
+    a,\; a + d,\; a + 2d,\; a + 3d,\; \dots
+  \]
+  contains infinitely many prime numbers.
+\end{theorem}
+
+Remember to verify the hypothesis $\gcd(a, d) = 1$ every time you invoke \cref{thm:dirichlet}! (For instance, $4k + 2$ contains only the single prime $2$.)
+
+% ============================================================================
+\section{Prime Distribution and the Prime Number Theorem \texorpdfstring{\advanced}{[Advanced]}}
+\label{sec:pnt}
+
+Let $\pi(x)$ denote the number of prime numbers less than or equal to a real number $x$. The \term{Prime Number Theorem} (syllabus item `N8`, marked \emph{Advanced}) states that primes thin out at rate $1 / \ln x$:
+\[
+  \lim_{x \to \infty} \frac{\pi(x)}{x / \ln x} = 1 \qquad \bigl(\text{written } \pi(x) \sim \tfrac{x}{\ln x}\bigr).
+\]
+Equivalently, the $n$-th prime satisfies $p_n \sim n \ln n$. Another handy bounding tool is \term{Bertrand's Postulate}: for every integer $n \ge 1$, there exists a prime $p$ with $n < p \le 2n$. (In Olympiad problems, prefer elementary arguments whenever possible; these theorems are primarily used for asymptotic bounds or existence checks when elementary constructions become unwieldy.)
+
+\begin{strategy}[Divisibility and $\gcd$ Trigger Table]
+  \begin{tabularx}{\linewidth}{@{}l X@{}}
+    \toprule
+    \textbf{Problem Feature} & \textbf{First Tool to Try} \\
+    \midrule
+    $\gcd(an+b, cn+d)$ for variable $n$ & Subtract multiples to eliminate $n$ (\eqref{eq:gcd-shift}). \\
+    Coprime factors with product $= c^k$ & Each factor is individually a $k$-th power (\cref{exmp:ch03-coprime-pow}). \\
+    $\gcd(a^m - 1, a^n - 1)$ & Euclidean algorithm on the exponents (\cref{exmp:ch03-mersenne-gcd}). \\
+    Parity of $\tau(n)$ or product of divisors & Pair each divisor $d$ with $n/d$ (\cref{exmp:ch03-tau-odd}). \\
+    Prove infinitely many primes $\equiv r \pmod d$ & Construct $N$ forced to have a prime factor $\equiv r \pmod d$. \\
+    \bottomrule
+  \end{tabularx}
+\end{strategy}
+
+% ============================================================================
+\section{Worked Examples}
+\label{sec:ch03-examples}
+
+\begin{workedexample}[label=exmp:ch03-imo1959]{Eliminating the Variable (IMO 1959/1)}
+  Prove that the fraction $\dfrac{21n + 4}{14n + 3}$ is irreducible for every natural number $n$.
+  \obs
+  A fraction is irreducible if and only if $\gcd(21n + 4, 14n + 3) = 1$.
+  \explore
+  If a positive integer $d$ divides both $21n + 4$ and $14n + 3$, we can take linear combinations to kill the $n$ term! Since $\lcm(21, 14) = 42$, multiply the first by $2$ and the second by $3$.
+  \insight
+  $3(14n + 3) - 2(21n + 4) = (42n + 9) - (42n + 8) = 1$.
+  \solution
+  Let $d = \gcd(21n + 4, 14n + 3)$. Then $d$ divides both $21n + 4$ and $14n + 3$, so it divides their linear combination
+  \[
+    3(14n + 3) - 2(21n + 4) = (42n + 9) - (42n + 8) = 1.
+  \]
+  Since $d$ is a positive divisor of $1$, we must have $d = 1$. Thus the fraction is irreducible for every $n \in \N$.
+  \whyworks
+  Any common divisor of two linear expressions $an+b$ and $cn+d$ must divide $ad - bc$ (eliminating $n$ completely). Here $21 \cdot 3 - 4 \cdot 14 = 7$, and dividing out $\gcd(21, 14) = 7$ yields the sharper combination $3(14n + 3) - 2(21n + 4) = 1$.
+  \lesson
+  To bound $\gcd(an+b, cn+d)$, always multiply by $\lcm(a,c)/a$ and $\lcm(a,c)/c$ to eliminate $n$ with the smallest possible constant!
+\end{workedexample}
+
+\begin{workedexample}[label=exmp:ch03-mersenne-gcd]{Euclidean Algorithm in Exponents}
+  Let $a > 1$ and $m, n \in \N$. Prove that
+  \[
+    \gcd(a^m - 1, a^n - 1) = a^{\gcd(m, n)} - 1.
+  \]
+  \obs
+  Test $a = 2, m = 6, n = 4$: $\gcd(63, 15) = 3 = 2^2 - 1 = 2^{\gcd(6,4)} - 1$. Notice $2^6 - 1 - 2^2(2^4 - 1) = 2^2 - 1$!
+  \insight
+  Subtracting $a^{m-n}(a^n - 1)$ from $a^m - 1$ directly performs one subtraction step of the Euclidean algorithm on the \emph{exponents}!
+  \solution
+  We first prove the shift identity: for $m > n$,
+  \[
+    \gcd(a^m - 1, a^n - 1) = \gcd(a^{m-n} - 1, a^n - 1).
+  \]
+  Indeed, observe that
+  \[
+    (a^m - 1) - a^{m-n}(a^n - 1) = a^{m-n} - 1.
+  \]
+  Because we subtracted an integer multiple of $a^n - 1$, \eqref{eq:gcd-shift} directly gives
+  \[
+    \gcd(a^m - 1, a^n - 1) = \gcd(a^{m-n} - 1, a^n - 1).
+  \]
+  Now run strong induction on $m + n$ (or simply note the Euclidean algorithm runs identically on the exponent pair $(m, n)$):
+  \begin{itemize}[leftmargin=1.5em, itemsep=1.5pt]
+    \item If $m = n$, then $\gcd(a^m - 1, a^m - 1) = a^m - 1 = a^{\gcd(m, m)} - 1$.
+    \item If $m \neq n$, assume without loss of generality that $m > n$. By the shift identity,
+    \[
+      \gcd(a^m - 1, a^n - 1) = \gcd(a^{m-n} - 1, a^n - 1) = a^{\gcd(m-n, n)} - 1 = a^{\gcd(m, n)} - 1,
+    \]
+    where the second equality uses the inductive hypothesis (since $(m-n)+n < m+n$).
+  \end{itemize}
+  \whyworks
+  Wait: notice we didn't even need $\gcd(a^{m-n}, a^n - 1) = 1$! Subtracting $a^{m-n}(a^n - 1)$ leaves $a^{m-n} - 1$ directly with coefficient $1$! (We \emph{would} need coprimality if we had factored out $a^{m-n}$ from $a^{m-n}(a^n - 1)$—here we didn't!)
+  \lesson
+  Whenever an identity relates $f(m)$ and $f(n)$ to $f(m-n)$ via $f(m) - k f(n) = f(m-n)$, the Euclidean algorithm automatically transfers from the arguments $(m, n)$ to $(f(m), f(n))$.
+\end{workedexample}
+
+\begin{workedexample}[label=exmp:ch03-coprime-pow]{Coprime Factors Whose Product Is a $k$-th Power}
+  Let $a, b, c, k \in \N$ satisfy $\gcd(a, b) = 1$ and $ab = c^k$. Prove that both $a$ and $b$ are perfect $k$-th powers.
+  \obs
+  Because $\gcd(a, b) = 1$, no prime number can appear in the prime factorization of \emph{both} $a$ and $b$.
+  \insight
+  Every prime exponent in $ab$ comes exclusively from $a$ \emph{or} exclusively from $b$—so every prime exponent of $a$ and $b$ individually must be divisible by $k$!
+  \solution
+  If $a = 1$, then $a = 1^k$ and $b = c^k$, done. Similarly if $b = 1$. Now assume $a, b \ge 2$, and write their prime factorizations as
+  \[
+    a = p_1^{\alpha_1} \cdots p_r^{\alpha_r}, \qquad b = q_1^{\beta_1} \cdots q_s^{\beta_s},
+  \]
+  where $\alpha_i, \beta_j \in \N$. Since $\gcd(a, b) = 1$, the primes $\{p_1, \dots, p_r\}$ and $\{q_1, \dots, q_s\}$ are completely disjoint. Hence the unique prime factorization of $ab$ is simply
+  \[
+    ab = p_1^{\alpha_1} \cdots p_r^{\alpha_r} q_1^{\beta_1} \cdots q_s^{\beta_s}.
+  \]
+  On the other hand, writing $c = \prod \ell_t^{\gamma_t}$, we have $c^k = \prod \ell_t^{k\gamma_t}$. By uniqueness in \cref{thm:fta}, every exponent in the factorization of $ab$ must be divisible by $k$. Thus $k \mid \alpha_i$ for all $i$ and $k \mid \beta_j$ for all $j$, so $a = \bigl(\prod p_i^{\alpha_i/k}\bigr)^k$ and $b = \bigl(\prod q_j^{\beta_j/k}\bigr)^k$ are both perfect $k$-th powers.
+  \whyworks
+  Disjoint prime supports prevent exponents from combining; uniqueness of prime factorization lets us read off divisibility of each exponent by $k$ separately.
+  \lesson
+  Whenever a Diophantine equation yields $AB = C^k$, factor out $d = \gcd(A, B)$ so that $A/d$ and $B/d$ become coprime.
+\end{workedexample}
+
+\begin{workedexample}{Infinitely Many Primes of the Form $4k + 3$}
+  Prove (without using Dirichlet's Theorem) that there are infinitely many prime numbers congruent to $3$ modulo $4$.
+  \obs
+  Every odd prime is either of the form $4k + 1$ or $4k + 3$. Moreover, a product of integers all of the form $4k + 1$ is again of the form $4k + 1$!
+  \explore
+  \emph{Natural (failing) attempt:} Copy Euclid's proof literally using $N = 4p_1 p_2 \cdots p_k + 3$. Wait—if we include $3$ among the $p_i$, then $3 \mid N$! Instead drop $3$? Then $N = 4p_2 \cdots p_k + 3$ works, \emph{Wait}: check $p_2 = 7$: $4(7) + 3 = 31$ (ok). Even cleaner: use $N = 4p_1 p_2 \cdots p_k - 1$! Notice $N$ leaves remainder $3$ when divided by $4$, and is \emph{not} divisible by \emph{any} of $p_1, \dots, p_k$ (even $p_1 = 3$!).
+  \insight
+  Since $N = 4p_1\cdots p_k - 1$ is odd and leaves remainder $3$ upon division by $4$, it cannot be a product solely of primes of the form $4m + 1$—it \emph{must} have at least one prime factor of the form $4m + 3$!
+  \solution
+  Suppose for contradiction that there are only finitely many primes of the form $4m + 3$, say $p_1, p_2, \dots, p_k$ (note $k \ge 1$ since $3$ is such a prime). Set
+  \[
+    N = 4p_1 p_2 \cdots p_k - 1.
+  \]
+  Since $N \ge 4(3) - 1 = 11 > 1$, $N$ has a prime factorization $N = q_1 q_2 \cdots q_r$. Because $N$ is odd, every $q_i$ is odd, so each $q_i$ is of the form $4m + 1$ or $4m + 3$.
+
+  If every $q_i$ were of the form $4m + 1$, then their product $N$ would also be of the form $4m + 1$ (since $(4a+1)(4b+1) = 4(4ab+a+b)+1$). However, $N = 4(p_1 \cdots p_k - 1) + 3$ leaves remainder $3$ upon division by $4$, a contradiction!
+
+  Hence at least one prime factor $q_j$ of $N$ must be of the form $4m + 3$. By assumption, $q_j$ must be one of $p_1, \dots, p_k$, so $q_j \mid 4p_1 \cdots p_k$. Since also $q_j \mid N$, we get $q_j \mid (4p_1 \cdots p_k - N) = 1$, impossible. Thus there are infinitely many primes of the form $4m + 3$.
+  \whyworks
+  Using $-1$ instead of $+3$ guarantees that \emph{every} listed prime (including $3$) leaves remainder $-1$ when dividing $N$, while preserving $N \equiv 3 \pmod 4$.
+  \lesson
+  Note carefully: this trick does \emph{not} prove $N$ itself is prime—it only proves $N$ has \emph{some} prime factor of the form $4m + 3$.
+\end{workedexample}
+
+\begin{workedexample}[label=exmp:ch03-tau-odd]{When Is $\tau(n)$ Odd?}
+  Prove that a positive integer $n$ has an odd number of positive divisors ($\tau(n)$ is odd) if and only if $n$ is a perfect square.
+  \obs
+  Test $n = 1, 2, 3, 4, 6, 9$: $\tau = 1, 2, 2, 3, 4, 3$. Only $1, 4, 9$ have odd $\tau(n)$!
+  \insight
+  Positive divisors of $n$ naturally come in pairs $(d, n/d)$. A pair contains \emph{one} distinct divisor instead of two if and only if $d = n/d$, i.e., $n = d^2$!
+  \solution
+  We give a direct pairing proof (and note the immediate FTA proof below). Group the positive divisors of $n$ into pairs $\{d, n/d\}$. If $d \neq n/d$, the pair contributes $2$ distinct divisors to $\tau(n)$. A divisor is unpaired ($d = n/d$) if and only if $n = d^2$.
+  \begin{itemize}[leftmargin=1.5em, itemsep=1.5pt]
+    \item If $n$ is not a perfect square, every divisor is paired with a distinct partner, so $\tau(n)$ is a sum of $2$s, hence even.
+    \item If $n = m^2$ is a perfect square, the divisor $m$ is unpaired and all other divisors come in pairs of size $2$, so $\tau(n)$ is odd.
+  \end{itemize}
+  \whyworks
+  Equivalently, from $\tau(n) = \prod (e_i + 1)$, a product of integers is odd iff every factor $e_i + 1$ is odd, iff every exponent $e_i$ is even, iff $n$ is a perfect square.
+  \lesson
+  Both divisor pairing and prime-exponent parity give crisp one-paragraph proofs; pairing is also the key to computing the product of divisors (\cref{ex:ch03-09}).
+\end{workedexample}
+
+\begin{commonmistakes}[Typical Divisibility and Prime Errors]
+  \begin{itemize}[leftmargin=1.5em, itemsep=2.5pt, topsep=2pt]
+    \item \textbf{Assuming $a \mid bc \implies a \mid b$ or $a \mid c$.} False unless $a$ is prime! (Counterexample: $6 \mid 3 \cdot 4$.) For composite $a$, you can only conclude $a \mid c$ if $\gcd(a, b) = 1$.
+    \item \textbf{Assuming Euclid's number $p_1 \cdots p_k + 1$ is prime.} False! For example, $2\cdot 3\cdot 5\cdot 7\cdot 11\cdot 13 + 1 = 30031 = 59 \cdot 509$ is composite. It only guarantees a \emph{new prime divisor} outside the list.
+    \item \textbf{Calling $1$ a prime number.} Never! If $1$ were prime, unique factorization would fail immediately ($6 = 2\cdot 3 = 1\cdot 2\cdot 3$).
+    \item \textbf{Invoking Dirichlet's Theorem when $\gcd(a, d) > 1$.} Always check coprimality before quoting \cref{thm:dirichlet}.
+  \end{itemize}
+\end{commonmistakes}
+
+% ============================================================================
+\section{Exercises}
+\label{sec:ch03-exercises}
+
+\begin{exercises}
+  \exitem{1}{ch03-01}{Original}
+  Prove that if $d \mid a$ and $d \mid b$, then $d \mid (ax + by)$ for all $x, y \in \Z$. Deduce that $\gcd(a, a+1) = 1$ for every integer $a$.
+  \hfill\hintref{ch03-01}
+
+  \exitem{1}{ch03-02}{Original}
+  Use the Euclidean algorithm to compute $\gcd(2028, 1287)$, and then work backwards through the steps to find integers $x, y \in \Z$ with $2028x + 1287y = \gcd(2028, 1287)$.
+  \hfill\hintref{ch03-02}
+
+  \exitem{2}{ch03-03}{Original}
+  Prove that $\gcd(5n + 3, 7n + 4) = 1$ for every integer $n \in \Z$.
+  \hfill\hintref{ch03-03}
+
+  \exitem{2}{ch03-04}{Original}
+  Compute $\tau(360)$ and $\sigma(360)$. Then characterize all positive integers $n$ such that $\tau(n) = 4$.
+  \hfill\hintref{ch03-04}
+
+  \exitem{2}{ch03-05}{Classical}
+  Prove (without Dirichlet's Theorem) that there are infinitely many prime numbers of the form $6k + 5$.
+  \hfill\hintref{ch03-05}
+
+  \exitem{2}{ch03-06}{Original}
+  Prove that if $\gcd(a, b) = 1$, $a \mid c$, and $b \mid c$, then $ab \mid c$. Give an explicit counterexample showing the statement fails if $\gcd(a, b) > 1$.
+  \hfill\hintref{ch03-06}
+
+  \exitem{3}{ch03-07}{Classical}
+  Let $m, k \in \N$. Prove using the Fundamental Theorem of Arithmetic that $\sqrt[k]{m}$ is either an integer or an irrational number.
+  \hfill\hintref{ch03-07}
+
+  \exitem{3}{ch03-08}{Original}
+  Find all possible values of $\gcd\bigl(n^2 + 3,\; (n+1)^2 + 3\bigr)$ as $n$ ranges over $\N$, and prove that every value you list actually occurs.
+  \hfill\hintref{ch03-08}
+
+  \exitem{3}{ch03-09}{Classical}
+  Prove that for every positive integer $n$, the product of all positive divisors of $n$ equals $n^{\tau(n)/2}$.
+  \hfill\hintref{ch03-09}
+
+  \exitem{3}{ch03-10}{Classical}
+  Prove that for every positive integer $k$, there exist $k$ consecutive positive integers all of which are composite.
+  \hfill\hintref{ch03-10}
+
+  \exitem{3}{ch03-11}{Classical}
+  Prove that if $2^m - 1$ is prime ($m \ge 2$), then $m$ must be prime. Show by finding a prime factor of $2^{11} - 1$ that the converse is false.
+  \hfill\hintref{ch03-11}
+\end{exercises}
+
+\subsection*{Challenge Problems}
+
+\begin{exercises}
+  \exitem{4}{ch03-12}{Classical}
+  Let $a > 1$ and $m, n \in \N$, and let $d = \gcd(m, n)$. Find and prove a closed-form formula for $\gcd(a^m + 1, a^n - 1)$ in terms of $a, m, n,$ and $d$.
+  \hfill\hintref{ch03-12}
+
+  \exitem{4}{ch03-13}{Classical}
+  Let $P(x)$ be a non-constant polynomial with integer coefficients. Prove that there exist infinitely many positive integers $n$ such that $\abs{P(n)}$ is composite.
+  \hfill\hintref{ch03-13}
+
+  \exitem{4}{ch03-14}{Classical}
+  Find all pairs of positive integers $(a, b)$ such that
+  \[
+    a \mid b^2,\qquad b^2 \mid a^3,\qquad a^3 \mid b^4,\qquad b^4 \mid a^5,\qquad \dots
+  \]
+  (that is, $a^{2k-1} \mid b^{2k}$ and $b^{2k} \mid a^{2k+1}$ for every $k \in \N$).
+  \hfill\hintref{ch03-14}
+
+  \exitem{5}{ch03-15}{Classical}
+  Prove that there exist infinitely many pairs of distinct positive integers $(m, n)$ such that $m$ and $n$ have the exact same set of prime divisors, \emph{and} $m + 1$ and $n + 1$ also have the exact same set of prime divisors.
+  \hfill\hintref{ch03-15}
+\end{exercises}
+
+\begin{chaptersummary}
+  \begin{itemize}[leftmargin=1.5em, itemsep=2pt, topsep=2pt]
+    \item \textbf{Euclidean Algorithm \& B\'ezout:} $\gcd(a, b) = \gcd(a - bq, b)$, and $\gcd(a, b) = ax + by$ for some $x, y \in \Z$ (\cref{thm:bezout}).
+    \item \textbf{Euclid's Lemma \& FTA:} If $p \mid ab$, then $p \mid a$ or $p \mid b$; every $n \ge 2$ factors uniquely into primes (\cref{thm:fta}).
+    \item \textbf{Divisor Functions:} For $n = \prod p_i^{e_i}$, $\tau(n) = \prod (e_i + 1)$ and $\sigma(n) = \prod \frac{p_i^{e_i+1}-1}{p_i-1}$; $\tau(n)$ is odd iff $n$ is a perfect square.
+    \item \textbf{Prime Distribution:} Infinitely many primes exist overall (Euclid) and in every progression $a + kd$ with $\gcd(a, d) = 1$ (Dirichlet, \cref{thm:dirichlet}); asymptotically $\pi(x) \sim x / \ln x$ (PNT).
+  \end{itemize}
+\end{chaptersummary}

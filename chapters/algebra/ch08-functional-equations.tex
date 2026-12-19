@@ -1,0 +1,385 @@
+% ============================================================================
+% chapters/algebra/ch08-functional-equations.tex
+% Part III, Chapter 8 — Covers Syllabus A3 (✔), A4 (✔)
+% ============================================================================
+
+\chapter{Functional Equations}
+\label{ch:functional-equations}
+
+\begin{chapterintro}
+  \noindent{\sffamily\bfseries\small\color{olympNavy}MOTIVATION.}\enspace
+  A \term{functional equation} gives you a condition that an unknown function $f$ must satisfy for \emph{every} choice of inputs, and asks you to find \emph{all} such functions. Think of it as an algebra detective puzzle: each clever substitution extracts a new clue—injectivity, surjectivity, $f(0) = 0$, monotonicity, or Cauchy's additivity—until only the true solutions remain standing.
+
+  \medskip
+  \noindent{\sffamily\bfseries\small\color{olympNavy}LEARNING OBJECTIVES.}\enspace
+  After studying this chapter, you will be able to:
+  \begin{enumerate}[leftmargin=1.8em, itemsep=1pt, topsep=3pt]
+    \item Use systematic substitutions ($P(x, y)$ notation), involutions, injectivity, and surjectivity effectively.
+    \item Prove Cauchy's functional equation over $\Q$ and over $\R$ under monotonicity, boundedness, or continuity.
+    \item Recognize and reduce classical Cauchy variants (Jensen, exponential, multiplicative, logarithmic).
+    \item Avoid the pointwise-versus-global trap when combining equations like $f(x)^2 = x^2$.
+    \item Solve functional equations on $\N$ and $\Z$ using induction and the Well-Ordering Principle.
+  \end{enumerate}
+
+  \medskip
+  \noindent{\sffamily\bfseries\small\color{olympNavy}PREREQUISITES.}\enspace
+  Chapter~1 (functions, injectivity, surjectivity, induction, Well-Ordering Principle).
+
+  \medskip
+  \noindent{\sffamily\bfseries\small\color{olympNavy}MOTIVATING PROBLEM.}\enspace
+  Find all functions $f : \R \to \R$ such that $f\bigl(x^2 + f(y)\bigr) = y + f(x)^2$ for all $x, y \in \R$. (\emph{IMO 1992, Problem 2} — solved in \cref{exmp:ch08-imo1992}.)
+\end{chapterintro}
+
+% ============================================================================
+\section{Systematic Substitutions, Injectivity, and Surjectivity \texorpdfstring{\reqtag}{[Required]}}
+\label{sec:fe-basics}
+
+When writing a functional-equation solution, always begin by naming the assertion:
+\[
+  P(x, y) : \quad \text{the given equation evaluated at } (x, y).
+\]
+Then run this standard checklist of opening moves:
+\begin{enumerate}[leftmargin=1.6em, itemsep=2pt]
+  \item \textbf{Guess all solutions first!} Test $f(x) = 0$, $f(x) = c$, $f(x) = x$, $f(x) = -x$, $f(x) = ax + b$, $f(x) = 1/x$. Knowing the target tells you which properties (e.g., $f(0) = 0$, oddness, injectivity) are actually true!
+  \item \textbf{Plug in simple constants:} $x = 0$, $y = 0$, $x = y$, $y = -x$, or $y = 1$.
+  \item \textbf{Cancel terms or force fixed inputs:} Choose $y$ so that an expression inside $f(\dots)$ equals $0$ or $x$.
+  \item \textbf{Exploit \term[involutive]{involutions}:} If $g(g(x)) = x$ (like $1 - x$, $-x$, or $1/x$), substituting $x \mapsto g(x)$ gives a $2 \times 2$ linear system for $f(x)$ and $f(g(x))$!
+  \item \textbf{Prove injectivity or surjectivity:}
+  \begin{itemize}[leftmargin=1.5em, itemsep=1pt]
+    \item If a ``lonely variable'' $y$ appears outside $f$ (e.g., $f(\dots) = y + \text{expr}(x)$), $f$ is automatically \textbf{surjective}!
+    \item If a lonely $y$ appears with $f(y)$ inside an expression (e.g., $f(x + f(y)) = y + \dots$), $f(y_1) = f(y_2)$ implies $y_1 = y_2$, so $f$ is \textbf{injective}!
+  \end{itemize}
+\end{enumerate}
+
+\textbf{Always check your answers!} Finding necessary conditions only narrows down the candidate functions. Never finish a functional-equation proof without substituting every claimed solution back into the original equation and verifying it works for \emph{all} inputs in the domain!
+
+% ============================================================================
+\section{Cauchy's Functional Equation \texorpdfstring{\reqtag}{[Required]}}
+\label{sec:cauchy}
+
+A function $f$ is called \term{additive} if it satisfies \term{Cauchy's functional equation}:
+\begin{equation}\label{eq:cauchy}
+  f(x + y) = f(x) + f(y) \qquad \text{for all } x, y \text{ in the domain.}
+\end{equation}
+
+\begin{theorem}[Cauchy's Functional Equation over $\Q$]\label{thm:cauchy-q}
+  Let $f : \Q \to \R$ satisfy $f(x + y) = f(x) + f(y)$ for all $x, y \in \Q$. Then there exists a constant $c \in \R$ (namely $c = f(1)$) such that
+  \[
+    f(x) = cx \qquad \text{for all } x \in \Q.
+  \]
+\end{theorem}
+
+\begin{proof}
+  Let $c = f(1)$. We extend $f(x) = cx$ step by step from $\N$ to $\Z$ to $\Q$:
+  \begin{enumerate}[leftmargin=1.6em, itemsep=2pt]
+    \item \textbf{Zero:} Putting $x = y = 0$ gives $f(0) = f(0) + f(0)$, so $f(0) = 0 = c \cdot 0$.
+    \item \textbf{Positive integers ($\N$):} By induction on $n \in \N$. Base case $n = 1$: $f(1) = c = c \cdot 1$. Step: $f(n+1) = f(n) + f(1) = cn + c = c(n+1)$.
+    \item \textbf{Negative integers ($\Z$):} For any $n \in \N$, $0 = f(0) = f(n + (-n)) = f(n) + f(-n)$, so $f(-n) = -f(n) = -cn = c(-n)$. (In fact, $f(-x) = -f(x)$ holds for every $x$ in the domain.)
+    \item \textbf{Rationals ($\Q$):} First note by induction that $f(qx) = qf(x)$ for every $q \in \N$ and every $x \in \Q$. Now take any $r = \frac{p}{q} \in \Q$ with $p \in \Z$ and $q \in \N$. Then
+    \[
+      q f\!\left(\frac{p}{q}\right) = f\!\left(q \cdot \frac{p}{q}\right) = f(p) = cp \implies f\!\left(\frac{p}{q}\right) = c \cdot \frac{p}{q}. \qedhere
+    \]
+  \end{enumerate}
+\end{proof}
+
+What happens if the domain is $\R$ instead of $\Q$? Over $\R$ \emph{without extra conditions}, there actually exist bizarre, wildly discontinuous non-linear solutions (constructed using a Hamel basis of $\R$ over $\Q$, far outside Olympiad scope). However, \textbf{almost any mild regularity condition} immediately forces $f(x) = cx$ for all $x \in \R$!
+
+\begin{theorem}[Cauchy's Functional Equation over $\R$ with Regularity]\label{thm:cauchy-r}
+  Let $f : \R \to \R$ satisfy $f(x + y) = f(x) + f(y)$ for all $x, y \in \R$, and let $c = f(1)$. If $f$ satisfies \emph{any one} of the following conditions, then $f(x) = cx$ for all $x \in \R$:
+  \begin{enumerate}[leftmargin=1.6em, itemsep=1.5pt, topsep=2pt]
+    \item $f$ is non-decreasing (or non-increasing) on $\R$;
+    \item $f(x) \ge 0$ for all $x \ge 0$ (which implies (1)!);
+    \item $f$ is bounded above (or bounded below) on some non-empty open interval $(a, b)$;
+    \item $f$ is continuous at even a single point $x_0 \in \R$.
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+  By \cref{thm:cauchy-q}, $f(r) = cr$ holds for every $r \in \Q$ (note the exact same proof applies to the restriction of $f$ to $\Q$).
+
+  \emph{Under (2):} If $x \ge y$, then $x - y \ge 0$, so $f(x) = f(y) + f(x - y) \ge f(y)$. Thus (2) implies (1).
+
+  \emph{Under (1):} Assume $f$ is non-decreasing (if non-increasing, replace $f$ by $-f$). Suppose for contradiction that $f(x) \neq cx$ for some $x \in \R$. If $f(x) > cx$, notice that $c \ge 0$ (since $f(1) \ge f(0) = 0$). Pick a rational number $r \in \Q$ with $x < r$ close enough that $cr < f(x)$ (possible since $\Q$ is dense in $\R$: if $c = 0$, any $r > x$ gives $0 < f(x)$; if $c > 0$, choose $x < r < f(x)/c$). Then $x < r$ implies $f(x) \le f(r) = cr < f(x)$, contradiction! The case $f(x) < cx$ is symmetric using a rational $r < x$. Hence $f(x) = cx$ for all $x \in \R$.
+
+  \emph{Under (3):} Define $g(x) = f(x) - cx$. Then $g$ is additive, $g(r) = 0$ for all $r \in \Q$, and $g$ is bounded above on $(a, b)$ by some $M$ (say $g(t) \le M$ for $t \in (a, b)$). Since $g$ is periodic modulo every rational ($g(x + r) = g(x)$ for $r \in \Q$), shifting any $x \in \R$ by a suitable rational puts $x + r \in (a, b)$, so $g(x) \le M$ for \emph{all} $x \in \R$! If $g(x_0) \neq 0$ for some $x_0$, then picking $n \in \Z$ with $n g(x_0) > M$ gives $g(n x_0) = n g(x_0) > M$, contradiction! Thus $g \equiv 0$, i.e., $f(x) = cx$.
+
+  \emph{Under (4):} If $f$ is continuous at $x_0$, then taking $\varepsilon = 1$ in the definition of continuity yields $\delta > 0$ such that $|f(t) - f(x_0)| < 1$ for all $t \in (x_0 - \delta, x_0 + \delta)$. In particular, $f$ is bounded above on $(x_0 - \delta, x_0 + \delta)$ by $f(x_0) + 1$, so (4) follows immediately from (3).
+\end{proof}
+
+% ============================================================================
+\section{Classical Variants of Cauchy's Equation}
+\label{sec:cauchy-variants}
+
+Whenever a functional equation resembles addition or multiplication, reduce it directly to $g(x + y) = g(x) + g(y)$:
+\begin{itemize}[leftmargin=1.6em, itemsep=2.5pt]
+  \item \textbf{Jensen's equation:} $f\!\left(\frac{x+y}{2}\right) = \frac{f(x)+f(y)}{2}$. Setting $g(x) = f(x) - f(0)$ gives $g(0) = 0$; putting $y = 0$ yields $g(x/2) = g(x)/2$, so $g(x+y) = 2g((x+y)/2) = g(x) + g(y)$—Cauchy! Thus regular solutions are $f(x) = cx + d$.
+  \item \textbf{Multiplicative:} $f(xy) = f(x)f(y)$ for $x, y > 0$ with $f(x) > 0$. Setting $g(t) = \ln f(e^t)$ gives $g(u + v) = g(u) + g(v)$. Regular solutions: $f(x) = x^c$ (or $f \equiv 0$).
+  \item \textbf{Exponential:} $f(x + y) = f(x)f(y)$ with $f(x) > 0$. Setting $g(x) = \ln f(x)$ gives $g(x + y) = g(x) + g(y)$. Regular solutions: $f(x) = a^x$ for $a > 0$ (or $f \equiv 0$).
+  \item \textbf{Logarithmic:} $f(xy) = f(x) + f(y)$ for $x, y > 0$. Setting $g(t) = f(e^t)$ gives $g(u + v) = g(u) + g(v)$. Regular solutions: $f(x) = c\ln x$.
+\end{itemize}
+
+% ============================================================================
+\section{The Pointwise vs.\ Global Trap}
+\label{sec:pointwise-trap}
+
+Suppose you deduce from a functional equation that
+\[
+  f(x)^2 = x^2 \qquad \text{for all } x \in \R.
+\]
+It is \textbf{FATAL} to write: ``Therefore either $f(x) = x$ for all $x$, or $f(x) = -x$ for all $x$!'' Why? Because the sign choice $\pm$ can depend on $x$ \emph{pointwise}: for instance, $f(x) = x$ if $x \in \Q$ and $f(x) = -x$ if $x \notin \Q$ satisfies $f(x)^2 = x^2$ for every $x \in \R$! To conclude $f(x) \equiv x$ or $f(x) \equiv -x$ \emph{globally}, you must go back to the \emph{original} functional equation, assume for contradiction that $f(a) = a$ and $f(b) = -b$ for some nonzero $a, b$, and derive a contradiction (see \cref{exmp:ch08-pointwise}).
+
+\begin{strategy}[Functional Equation Trigger Table]
+  \begin{tabularx}{\linewidth}{@{}l X@{}}
+    \toprule
+    \textbf{Feature of the Equation} & \textbf{First Move} \\
+    \midrule
+    Contains $f(x)$ and $f(g(x))$ where $g(g(x)) = x$ & Substitute $x \mapsto g(x)$ to solve a $2 \times 2$ linear system. \\
+    Contains $f(x + y)$ and $f(xy)$ on $\R$ & Prove Cauchy + non-negativity via $f(t^2) = f(t)^2 \ge 0$! \\
+    A free variable $y$ stands alone outside $f$ & Prove \textbf{surjectivity} (and/or injectivity) immediately. \\
+    Domain is $\N$ or $\Znn$ with inequalities like $f(n+1) > f(f(n))$ & Find the \textbf{minimum value} of $f$ (Well-Ordering) + induct! \\
+    You prove $f(x) \in \{x, -x\}$ for each $x$ & Assume $f(a)=a, f(b)=-b$ ($a,b\neq 0$) and plug into $P(a,b)$! \\
+    \bottomrule
+  \end{tabularx}
+\end{strategy}
+
+% ============================================================================
+\section{Worked Examples}
+\label{sec:ch08-examples}
+
+\begin{workedexample}{Solving an Involution System}
+  Find all functions $f : \R \to \R$ satisfying $2f(x) + f(1 - x) = x^2$ for all $x \in \R$.
+  \obs
+  The substitution $x \mapsto 1 - x$ is an involution: replacing $x$ by $1 - x$ turns $1 - x$ right back into $x$!
+  \solution
+  We have the equation
+  \[
+    2f(x) + f(1 - x) = x^2. \tag{1}
+  \]
+  Replacing $x$ by $1 - x$ yields
+  \[
+    2f(1 - x) + f(x) = (1 - x)^2 = 1 - 2x + x^2. \tag{2}
+  \]
+  Eliminate $f(1 - x)$ by computing $2 \times (1) - (2)$:
+  \[
+    3f(x) = 2x^2 - (1 - 2x + x^2) = x^2 + 2x - 1 \implies f(x) = \frac{x^2 + 2x - 1}{3}.
+  \]
+  \textbf{Verification:} Plugging back into the LHS gives
+  \[
+    \frac{2(x^2+2x-1) + ((1-x)^2 + 2(1-x) - 1)}{3} = \frac{(2x^2+4x-2) + (x^2-4x+2)}{3} = \frac{3x^2}{3} = x^2.
+  \]
+  Thus $f(x) = \frac{x^2 + 2x - 1}{3}$ is the unique solution.
+  \lesson
+  Always verify the solution after solving an involution system—and make sure the $2 \times 2$ determinant is nonzero (if the equation were $f(x) + f(1 - x) = x^2$, substituting $x \mapsto 1 - x$ would give $x^2 = (1 - x)^2$, proving \emph{no} solution exists!).
+\end{workedexample}
+
+\begin{workedexample}[label=exmp:ch08-imo1992]{Injectivity, Surjectivity, and Monotonicity (IMO 1992/2)}
+  Find all functions $f : \R \to \R$ such that
+  \[
+    f\bigl(x^2 + f(y)\bigr) = y + f(x)^2 \qquad \text{for all } x, y \in \R.
+  \]
+  \obs
+  Test simple functions: $f(x) = x$ gives $x^2 + y = y + x^2$ (works!). $f(x) = -x$ gives $-x^2 + y = y + x^2$ (fails!). Look at $y$ standing completely alone on the RHS—instant \textbf{injectivity AND surjectivity}!
+  \solution
+  The unique solution is $f(x) = x$ for all $x \in \R$ (clearly valid).
+
+  Let $P(x, y)$ denote the assertion $f(x^2 + f(y)) = y + f(x)^2$.
+
+  \textbf{Step 1 (Injectivity and surjectivity):} Consider $P(0, y)$: $f(f(y)) = y + f(0)^2$.
+  \begin{itemize}[leftmargin=1.5em, itemsep=1pt]
+    \item If $f(y_1) = f(y_2)$, then $y_1 + f(0)^2 = f(f(y_1)) = f(f(y_2)) = y_2 + f(0)^2$, so $y_1 = y_2$. Thus $f$ is \textbf{injective}.
+    \item For any $z \in \R$, taking $y = z - f(0)^2$ gives $f(f(y)) = z$. Thus $f$ is \textbf{surjective}.
+  \end{itemize}
+
+  \textbf{Step 2 (Find $f(0) = 0$):} By surjectivity, pick $x_0 \in \R$ such that $f(x_0) = 0$. Comparing $P(x_0, y)$ and $P(-x_0, y)$:
+  \[
+    y = y + f(x_0)^2 = f\bigl(x_0^2 + f(y)\bigr) = f\bigl((-x_0)^2 + f(y)\bigr) = y + f(-x_0)^2.
+  \]
+  Hence $f(-x_0)^2 = 0 \implies f(-x_0) = 0 = f(x_0)$. By injectivity, $-x_0 = x_0$, so $x_0 = 0$, and therefore $f(0) = 0$.
+
+  \textbf{Step 3 (Immediate consequences):}
+  \begin{itemize}[leftmargin=1.5em, itemsep=1pt]
+    \item $P(0, y)$ now becomes $f(f(y)) = y$ for all $y \in \R$.
+    \item $P(x, 0)$ becomes $f(x^2) = f(x)^2$ for all $x \in \R$. In particular, for every $u \ge 0$, $f(u) = f(\sqrt{u})^2 \ge 0$!
+  \end{itemize}
+
+  \textbf{Step 4 (Reduce to Cauchy's equation):} Replace $y$ by $f(y)$ in $P(x, y)$ (using $f(f(y)) = y$):
+  \[
+    f(x^2 + y) = f(y) + f(x)^2 = f(y) + f(x^2).
+  \]
+  Thus $f(u + v) = f(u) + f(v)$ holds for all $u \ge 0$ and all $v \in \R$. For $u < 0$, set $v = -u > 0$: $0 = f(0) = f(v + u) = f(v) + f(u)$, so $f(-u) = -f(u)$ (i.e., $f$ is \emph{odd}). Then for any $u < 0$ and $v \in \R$,
+  \[
+    f(u + v) = -f((-u) + (-v)) = -\bigl(f(-u) + f(-v)\bigr) = f(u) + f(v).
+  \]
+  Hence $f$ satisfies Cauchy's equation on \emph{all} of $\R$, and satisfies $f(u) \ge 0$ for all $u \ge 0$! By \cref{thm:cauchy-r}(2), $f(x) = cx$ for some $c \in \R$. Substituting into $f(x^2) = f(x)^2$ gives $c = c^2$, so $c \in \{0, 1\}$. Since $f$ is surjective, $c \neq 0$, leaving $f(x) = x$.
+  \lesson
+  Whenever an equation contains $x^2$ inside $f$, compare $P(x, y)$ with $P(-x, y)$ immediately—that symmetry almost always proves $f(x)^2 = f(-x)^2$ and pins down $f(0) = 0$!
+\end{workedexample}
+
+\begin{workedexample}{Multiplicative + Additive on $\R$ (No Continuity Needed!)}
+  Find all functions $f : \R \to \R$ satisfying both $f(x + y) = f(x) + f(y)$ and $f(xy) = f(x)f(y)$ for all $x, y \in \R$.
+  \obs
+  This says $f$ preserves both addition and multiplication (a ring endomorphism of $\R$). Notice that \emph{squares map to squares}!
+  \insight
+  Because $f(x^2) = f(x)^2 \ge 0$ for every $x \in \R$, we get $f(u) \ge 0$ for all $u \ge 0$—triggering \cref{thm:cauchy-r}(2) automatically without assuming continuity!
+  \solution
+  The solutions are $f(x) \equiv 0$ and $f(x) \equiv x$ (both clearly work).
+
+  For any $u \ge 0$, write $u = (\sqrt{u})^2$. By multiplicativity,
+  \[
+    f(u) = f(\sqrt{u} \cdot \sqrt{u}) = f(\sqrt{u})^2 \ge 0.
+  \]
+  Thus $f$ satisfies Cauchy's functional equation on $\R$ with $f(u) \ge 0$ for all $u \ge 0$. By \cref{thm:cauchy-r}(2), there exists $c \in \R$ such that $f(x) = cx$ for all $x \in \R$. Plugging $x = y = 1$ into $f(xy) = f(x)f(y)$ gives $c = c^2$, so $c = 0$ or $c = 1$. Hence $f(x) \equiv 0$ or $f(x) \equiv x$.
+  \lesson
+  Over $\R$, \emph{every} non-negative square turns multiplicativity into positivity ($f(u) \ge 0$ for $u \ge 0$), which kills all pathological Hamel-basis solutions of Cauchy's equation instantly!
+\end{workedexample}
+
+\begin{workedexample}[label=exmp:ch08-pointwise]{Defeating a Pointwise Sign Choice}
+  Find all functions $f : \R \to \R$ such that $f(x)^2 = x^2$ and $f(x + y) = f(x) + f(y)$ for all $x, y \in \R$.
+  \obs
+  The equation $f(x)^2 = x^2$ only tells us that \emph{for each individual $x$}, either $f(x) = x$ or $f(x) = -x$. We must use additivity to prove the sign cannot switch between different inputs!
+  \solution
+  The solutions are $f(x) \equiv x$ and $f(x) \equiv -x$ (both clearly work).
+
+  From $f(x)^2 = x^2$, we have $f(0) = 0$ and $f(x) \in \{x, -x\}$ for each $x \in \R$. In particular, $f(1) \in \{1, -1\}$. By replacing $f$ with $-f$ if necessary (which preserves both given equations), we may assume $f(1) = 1$.
+
+  We prove $f(x) = x$ for every $x \in \R$. Suppose for contradiction that there exists $a \in \R$ with $f(a) \neq a$. Since $f(a) \in \{a, -a\}$, we must have $a \neq 0$ and $f(a) = -a$. Now apply additivity to $a$ and $1$:
+  \[
+    f(a + 1) = f(a) + f(1) = -a + 1.
+  \]
+  On the other hand, $f(a + 1)^2 = (a + 1)^2$. Squaring yields
+  \[
+    (-a + 1)^2 = (a + 1)^2 \implies a^2 - 2a + 1 = a^2 + 2a + 1 \implies 4a = 0 \implies a = 0,
+  \]
+  contradicting $a \neq 0$! Hence $f(x) = x$ for all $x \in \R$ (and without the WLOG flip, $f(x) \equiv x$ or $f(x) \equiv -x$).
+  \lesson
+  Never jump from ``$f(x)^2 = x^2$ for all $x$'' to ``$f(x) \equiv x$ or $f(x) \equiv -x$''! Always assume a mixed pair ($f(1) = 1$ and $f(a) = -a$) and plug $(a, 1)$ into the original equation.
+\end{workedexample}
+
+\begin{workedexample}{A Discrete Functional Equation on $\N$ via Well-Ordering}
+  Find all functions $f : \N \to \N$ such that $f(n + 1) > f(f(n))$ for all $n \in \N$.
+  \obs
+  Test $f(n) = n$: $n + 1 > n$ (works!). Can $f(1)$ be anything other than $1$? Notice the right-hand side is always in the \emph{image} of $f$, so $f(n+1)$ is strictly larger than $f(f(n))$—in particular, $f(n+1)$ can \emph{never} be the minimum value of $f$!
+  \insight
+  For every $k \ge 1$, the minimum of $f$ over $\{k, k+1, k+2, \dots\}$ must be achieved at $k$ itself—forcing $f$ to be \emph{strictly increasing} on all of $\N$!
+  \solution
+  The unique solution is $f(n) = n$ for all $n \in \N$ (clearly valid).
+
+  \emph{Step 1 (Show $f$ is strictly increasing):} We prove by induction on $k \in \N$ that $f(m) > f(k)$ for all $m > k$.
+  \begin{itemize}[leftmargin=1.5em, itemsep=1.5pt]
+    \item \emph{Base case ($k = 1$):} By the Well-Ordering Principle, let $M_1 = \min_{n \ge 1} f(n)$. For every $m \ge 2$, write $m = j + 1$ with $j \ge 1$; then $f(m) = f(j + 1) > f(f(j)) \ge M_1$, so $f(m) > M_1$. Thus $M_1$ is achieved exclusively at $n = 1$, meaning $f(1) = M_1 < f(m)$ for all $m > 1$.
+    \item \emph{Inductive step:} Assume that for every $i \in \{1, \dots, k\}$ and every $m > i$, we have $f(m) > f(i)$. In particular, $1 \le f(1) < f(2) < \dots < f(k) < f(t)$ for every $t \ge k + 1$, so since these values are integers, $f(t) \ge k + 1$ for all $t \ge k + 1$. Let $M_{k+1} = \min_{t \ge k+1} f(t)$. For any $m \ge k + 2$, write $m = j + 1$ with $j \ge k + 1$; then $f(j) \ge k + 1$, so by minimality of $M_{k+1}$,
+    \[
+      f(m) = f(j + 1) > f(f(j)) \ge M_{k+1}.
+    \]
+    Hence $M_{k+1}$ can be attained only at $t = k + 1$, so $f(k + 1) = M_{k+1} < f(m)$ for all $m \ge k + 2$.
+  \end{itemize}
+  Thus $f$ is \emph{strictly increasing} on all of $\N$.
+
+  \emph{Step 2 (Show $f(n) = n$):} Because $f : \N \to \N$ is strictly increasing, we have $f(n) \ge n$ for all $n \in \N$ (easy induction: $f(1) \ge 1$, $f(n+1) \ge f(n) + 1 \ge n + 1$). Now suppose for contradiction that $f(n) > n$ for some $n \in \N$, i.e., $f(n) \ge n + 1$. Since $f$ is strictly increasing, applying $f$ gives
+  \[
+    f(f(n)) \ge f(n + 1),
+  \]
+  directly contradicting the given inequality $f(n + 1) > f(f(n))$! Hence $f(n) = n$ for all $n \in \N$.
+  \lesson
+  For functional equations on $\N$, remember the killer lemma: \emph{every strictly increasing function $f : \N \to \N$ satisfies $f(n) \ge n$ for all $n \in \N$}!
+\end{workedexample}
+
+\begin{commonmistakes}[Typical Functional Equation Errors]
+  \begin{itemize}[leftmargin=1.5em, itemsep=2.5pt, topsep=2pt]
+    \item \textbf{Forgetting to check solutions.} Always plug every claimed solution back into the original equation and verify it holds identically on the entire domain.
+    \item \textbf{Assuming $f(x+y) = f(x) + f(y)$ on $\R$ automatically implies $f(x) = cx$.} False! Without monotonicity, boundedness, non-negativity on $\Rpos$, continuity, or an extra coupling equation like $f(xy) = f(x)f(y)$, you cannot claim linearity on $\R$.
+    \item \textbf{Pointwise vs.\ global confusion.} $f(x)^2 = x^2$ does \emph{not} mean ``either $f \equiv x$ or $f \equiv -x$.''
+    \item \textbf{Dropping the degenerate solution $f(x) \equiv 0$.} Always check whether $f(x) \equiv 0$ (or a constant) works before dividing by $f(x)$!
+  \end{itemize}
+\end{commonmistakes}
+
+% ============================================================================
+\section{Exercises}
+\label{sec:ch08-exercises}
+
+\begin{exercises}
+  \exitem{1}{ch08-01}{Original}
+  Find all functions $f : \R \to \R$ satisfying $f(x) + 3f(-x) = 4x^2 + 8x$ for all $x \in \R$.
+  \hfill\hintref{ch08-01}
+
+  \exitem{1}{ch08-02}{Original}
+  Find all functions $f : \R \setminus \{0\} \to \R$ satisfying $f(x) + 2f\!\left(\frac{1}{x}\right) = x$ for all $x \neq 0$.
+  \hfill\hintref{ch08-02}
+
+  \exitem{2}{ch08-03}{Original}
+  Prove that if $f : \Q \to \R$ satisfies $f(x + y) = f(x) + f(y)$ and $f(1) = 3$, then $f(x) = 3x$ for all $x \in \Q$. What if $f$ satisfies Jensen's equation $f\!\left(\frac{x+y}{2}\right) = \frac{f(x)+f(y)}{2}$ on $\Q$ with $f(0) = 2$ and $f(1) = 5$?
+  \hfill\hintref{ch08-03}
+
+  \exitem{2}{ch08-04}{Original}
+  Find all functions $f : \R \to \R$ such that $f(x + y) = f(x) + f(y)$ and $f(x) \ge x$ for all $x \in \R$.
+  \hfill\hintref{ch08-04}
+
+  \exitem{2}{ch08-05}{Original}
+  Find all functions $f : \R \to \R$ such that $f(x + f(y)) = x + y$ for all $x, y \in \R$.
+  \hfill\hintref{ch08-05}
+
+  \exitem{2}{ch08-06}{Original}
+  Find all functions $f : \N \to \N$ such that $f(x + y) = f(x) + f(y)$ for all $x, y \in \N$.
+  \hfill\hintref{ch08-06}
+
+  \exitem{3}{ch08-07}{Classical}
+  Find all functions $f : \R \to \R$ such that $f(x + y) = f(x)f(y)$ for all $x, y \in \R$ and $f$ is non-decreasing on $\R$.
+  \hfill\hintref{ch08-07}
+
+  \exitem{3}{ch08-08}{Classical}
+  Find all functions $f : \R \to \R$ satisfying $f(x^2 - y^2) = (x - y)\bigl(f(x) + f(y)\bigr)$ for all $x, y \in \R$.
+  \hfill\hintref{ch08-08}
+
+  \exitem{3}{ch08-09}{Original}
+  Find all functions $f : \R \to \R$ satisfying $f(x + y) + f(x - y) = 2f(x) + 2f(y)$ for all $x, y \in \R$ and bounded on $[0, 1]$. (This is the \emph{parallelogram} or \emph{quadratic} functional equation.)
+  \hfill\hintref{ch08-09}
+
+  \exitem{3}{ch08-10}{Classical}
+  Find all functions $f : \Rpos \to \Rpos$ satisfying $f(xy) = \frac{f(x)}{y}$ for all $x, y \in \Rpos$. Also determine whether $f : \R \to \R$ with $f(xy) = f(x) + f(y)$ for all $x, y \in \R$ has any solutions other than $f \equiv 0$.
+  \hfill\hintref{ch08-10}
+
+  \exitem{3}{ch08-11}{Classical}
+  Find all functions $f : \R \to \R$ such that $f\bigl(f(x) + y\bigr) = f(x^2 - y) + 4f(x)y$ for all $x, y \in \R$.
+  \hfill\hintref{ch08-11}
+\end{exercises}
+
+\subsection*{Challenge Problems}
+
+\begin{exercises}
+  \exitem{4}{ch08-12}{Classical}
+  Find all functions $f : \R \to \R$ satisfying $f\bigl(x + y\bigr) = f(x) + f(y)$ and $f(1/x) = f(x)/x^2$ for all $x \neq 0$ and $y \in \R$. (Notice: \emph{no} continuity or monotonicity is assumed!)
+  \hfill\hintref{ch08-12}
+
+  \exitem{4}{ch08-13}{Classical}
+  Find all functions $f : \N \to \N$ such that $f(f(n)) + f(n) = 2n + 3$ for all $n \in \N$.
+  \hfill\hintref{ch08-13}
+
+  \exitem{4}{ch08-14}{Classical}
+  Find all functions $f : \R \to \R$ such that $(x - y)f(x + y) - (x + y)f(x - y) = 4xy(x^2 - y^2)$ for all $x, y \in \R$.
+  \hfill\hintref{ch08-14}
+
+  \exitem{5}{ch08-15}{IMO 2002/5}
+  Find all functions $f : \R \to \R$ such that
+  \[
+    \bigl(f(x) + f(z)\bigr)\bigl(f(y) + f(t)\bigr) = f(xy - zt) + f(xt + yz)
+  \]
+  for all $x, y, z, t \in \R$.
+  \hfill\hintref{ch08-15}
+
+  \exitem{5}{ch08-16}{IMO 2010/1}
+  Find all functions $f : \R \to \R$ such that
+  \[
+    f\bigl(\floor{x}y\bigr) = f(x)\floor{f(y)}
+  \]
+  for all $x, y \in \R$.
+  \hfill\hintref{ch08-16}
+\end{exercises}
+
+\begin{chaptersummary}
+  \begin{itemize}[leftmargin=1.5em, itemsep=2pt, topsep=2pt]
+    \item \textbf{Core Workflow:} Guess solutions $\to$ name $P(x, y)$ $\to$ test constants ($0, 1, -x$) $\to$ prove injectivity/surjectivity $\to$ \emph{verify every solution}!
+    \item \textbf{Cauchy (\cref{thm:cauchy-q,thm:cauchy-r}):} Additive $f$ is $cx$ on $\Q$; on $\R$, add monotonicity, non-negativity on $\Rpos$, boundedness on an interval, or continuity at one point.
+    \item \textbf{Avoid Traps:} Never divide by $f(x)$ without checking $f(x) = 0$; never jump from pointwise $f(x)^2 = x^2$ to a global sign choice.
+    \item \textbf{Discrete Equations:} On $\N$, Well-Ordering and ``strictly increasing $\implies f(n) \ge n$'' are lethal tools.
+  \end{itemize}
+\end{chaptersummary}

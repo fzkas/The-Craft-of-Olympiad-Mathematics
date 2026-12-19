@@ -1,0 +1,53 @@
+% ============================================================================
+% hints/hints-ch13.tex — Three-tier progressive hints for Chapter 13
+% ============================================================================
+
+\section*{Chapter 13: Recursion, Recurrences, and Generating Functions}
+
+\subsection*{Tier 1 Hints (Direction)}
+\hintentry{1}{ch13-01}{13.1}{Look at the last bit: if it is $0$, any valid string of length $n - 1$ precedes it; if it is $1$, the previous bit must be $0$.}
+\hintentry{1}{ch13-02}{13.2}{Write the characteristic equation $r^2 - 5r + 6 = 0$ and apply \cref{thm:char-eq}.}
+\hintentry{1}{ch13-03}{13.3}{Look at the rightmost column: either one vertical domino, two horizontal dominoes, or one $2 \times 2$ square.}
+\hintentry{1}{ch13-04}{13.4}{The characteristic polynomial is $r^2 - 6r + 9 = (r - 3)^2$, a repeated root!}
+\hintentry{1}{ch13-05}{13.5}{For the first recurrence, follow where element $1$ maps ($n - 1$ choices, say $1 \mapsto k$); split into cases $k \mapsto 1$ vs.\ $k \not\mapsto 1$.}
+\hintentry{1}{ch13-06}{13.6}{Fix one side $AB$ of the $(n+2)$-gon. It belongs to a unique triangle $ABC$; the remaining two sub-polygons have sizes summing to $n + 3$.}
+\hintentry{1}{ch13-07}{13.7}{Prove both by induction on $n$ (or for Cassini, compare with the product of Binet roots $\phi \psi = -1$).}
+\hintentry{1}{ch13-08}{13.8}{Let $e_n$ and $o_n$ count ternary strings of length $n$ with even and odd numbers of $0$'s, respectively; note $e_n + o_n = 3^n$.}
+\hintentry{1}{ch13-09}{13.9}{The first ballot must be for A (probability $\frac{a}{a+b}$). Now count bad paths from $(1, 0)$ to $(a, b)$ touching $y = x$ using the reflection principle!}
+\hintentry{1}{ch13-10}{13.10}{Extract $[x^{10}]$ from $(1 + x + x^2 + x^3 + x^4)^3 = \left(\frac{1 - x^5}{1 - x}\right)^3$.}
+\hintentry{1}{ch13-11}{13.11}{Use Legendre's formula (\cref{thm:legendre}, Chapter~5) to compute $\nu_2\bigl(\binom{2n}{n}\bigr) = s_2(n)$ (the sum of binary digits of $n$)!}
+\hintentry{1}{ch13-12}{13.12}{For Euler's theorem, write the infinite products for distinct parts $\prod_{k=1}^\infty (1 + x^k)$ and odd parts $\prod_{m=0}^\infty \frac{1}{1 - x^{2m+1}}$, and simplify $1 + x^k = \frac{1 - x^{2k}}{1 - x^k}$!}
+\hintentry{1}{ch13-13}{13.13}{Label the hexagon vertices $0, 1, 2, 3, 4, 5 \pmod 6$. Track the count of walks at distance $0, 1, 2, 3$ from $A$—or use the $6$-th roots of unity filter on $(x + x^{-1})^n$!}
+\hintentry{1}{ch13-14}{13.14}{Use a \emph{two-variable} generating function $F(x, y) = \prod_{k=1}^{2p} (1 + y x^k)$ and extract $[y^p]$ after filtering $x$ by $p$-th roots of unity!}
+
+\subsection*{Tier 2 Hints (Technique)}
+\hintentry{2}{ch13-01}{13.1}{$a_n = a_{n-1} + a_{n-2}$ with $a_1 = 2 = F_3$ and $a_2 = 3 = F_4$.}
+\hintentry{2}{ch13-02}{13.2}{Roots are $2$ and $3$, so $a_n = A \cdot 2^n + B \cdot 3^n$. Solve $A + B = 2$, $2A + 3B = 5$.}
+\hintentry{2}{ch13-03}{13.3}{$a_n = a_{n-1} + 2a_{n-2}$ with $a_0 = 1, a_1 = 1, a_2 = 3$. Characteristic roots: $2$ and $-1$.}
+\hintentry{2}{ch13-04}{13.4}{$a_n = (A + Bn)3^n$ with $a_0 = 0, a_1 = 1$.}
+\hintentry{2}{ch13-05}{13.5}{From $D_n - n D_{n-1} = -(D_{n-1} - (n-1)D_{n-2})$, iterate down to $D_1 - 1\cdot D_0 = -1$ to get $D_n - n D_{n-1} = (-1)^n$!}
+\hintentry{2}{ch13-06}{13.6}{If $C$ splits the polygon into a $(k+2)$-gon and an $(n-k+1)$-gon ($0 \le k \le n - 1$), then $t_n = \sum_{k=0}^{n-1} t_k t_{n-1-k}$ with $t_0 = 1$, matching \cref{thm:catalan}!}
+\hintentry{2}{ch13-07}{13.7}{Inductive step for Cassini: $F_{n+2} F_n - F_{n+1}^2 = (F_{n+1} + F_n)F_n - F_{n+1}(F_n + F_{n-1}) = -(F_{n+1}F_{n-1} - F_n^2)$.}
+\hintentry{2}{ch13-08}{13.8}{$e_n = 2 e_{n-1} + o_{n-1} = 2e_{n-1} + (3^{n-1} - e_{n-1}) = e_{n-1} + 3^{n-1}$! Also notice $e_n - o_n = (2 - 1)^n = 1^n = 1$!}
+\hintentry{2}{ch13-09}{13.9}{Reflecting the tail of any ballot sequence starting with B (from $(0, 1)$) or touching $y = x$ after $(1, 0)$ gives a bijection onto all paths from $(0, 1)$ to $(a, b)$, of which there are $\binom{a+b-1}{a}$!}
+\hintentry{2}{ch13-10}{13.10}{Expand $(1 - x^5)^3(1 - x)^{-3} = (1 - 3x^5 + 3x^{10} - x^{15})\sum \binom{m+2}{2}x^m$ and extract $[x^{10}]$.}
+\hintentry{2}{ch13-11}{13.11}{$\nu_2(C_n) = \nu_2\bigl(\binom{2n}{n}\bigr) - \nu_2(n + 1) = s_2(n) - \nu_2(n + 1)$. Compare $s_2(n)$ and $\nu_2(n + 1)$!}
+\hintentry{2}{ch13-12}{13.12}{In $\prod_{k=1}^\infty \frac{1 - x^{2k}}{1 - x^k}$, every even factor in the denominator cancels with the numerator, leaving only odd denominators $\prod_{m=0}^\infty \frac{1}{1 - x^{2m+1}}$! For the first part, extract $[x^n]$ from $\frac{1}{1 - x - x^2} = \sum_{m=0}^\infty x^m(1 + x)^m$.}
+\hintentry{2}{ch13-13}{13.13}{The count is the constant term $[x^0]$ modulo $x^6 - 1$, i.e., $\frac{1}{6}\sum_{j=0}^5 (2\cos\frac{\pi j}{3})^n$!}
+\hintentry{2}{ch13-14}{13.14}{For $j \in \{1, \dots, p-1\}$, $F(\omega^j, y) = \bigl(\prod_{m=0}^{p-1}(1 + y\omega^m)\bigr)^2 = (1 + y^p)^2 = 1 + 2y^p + y^{2p}$! (Because $p$ is odd, $(-y)^p = -y^p$.)}
+
+\subsection*{Tier 3 Hints (Key Insight)}
+\hintentry{3}{ch13-01}{13.1}{$a_n = F_{n+2}$ for all $n \ge 1$.}
+\hintentry{3}{ch13-02}{13.2}{$A = 1, B = 1$, so $a_n = 2^n + 3^n$.}
+\hintentry{3}{ch13-03}{13.3}{$a_n = \frac{2^{n+1} + (-1)^n}{3}$ (check: $a_0=1, a_1=1, a_2=3, a_3=5$).}
+\hintentry{3}{ch13-04}{13.4}{$A = 0, B = \frac{1}{3}$, so $a_n = n \cdot 3^{n-1}$.}
+\hintentry{3}{ch13-05}{13.5}{If $1 \mapsto k$ ($n-1$ choices): either $k \mapsto 1$ ($D_{n-2}$ ways) or $k \not\mapsto 1$ (treat $k$ as forbidden image of $1$: $D_{n-1}$ ways). Total: $(n-1)(D_{n-1} + D_{n-2})$.}
+\hintentry{3}{ch13-06}{13.6}{For an octagon ($n = 6$): $C_6 = \frac{1}{7}\binom{12}{6} = \frac{924}{7} = 132$.}
+\hintentry{3}{ch13-07}{13.7}{For the sum, telescope $F_k = F_{k+2} - F_{k+1}$ from $k = 1$ to $n$ to get $F_{n+2} - F_2 = F_{n+2} - 1$.}
+\hintentry{3}{ch13-08}{13.8}{Adding $e_n + o_n = 3^n$ and $e_n - o_n = 1$ gives $e_n = \frac{3^n + 1}{2}$.}
+\hintentry{3}{ch13-09}{13.9}{Good paths $= \binom{a+b-1}{a-1} - \binom{a+b-1}{a}$. Dividing by $\binom{a+b}{a}$ yields $\frac{a}{a+b} - \frac{b}{a+b} = \frac{a-b}{a+b}$.}
+\hintentry{3}{ch13-10}{13.10}{$\binom{12}{2} - 3\binom{7}{2} + 3\binom{2}{2} = 66 - 63 + 3 = 6$.}
+\hintentry{3}{ch13-11}{13.11}{Write $n = 2^t - 1 + 2^{t+1} m$ (so $\nu_2(n+1) = t$). Then $s_2(n) = t + s_2(m) \ge t$, with equality iff $m = 0$, i.e., $n = 2^t - 1$!}
+\hintentry{3}{ch13-12}{13.12}{$[x^n]\sum_{m=0}^\infty x^m(1+x)^m = \sum_{m=0}^n \binom{m}{n-m} = \sum_{k=0}^{\floor{n/2}} \binom{n-k}{k}$ (letting $k = n - m$), matching $[x^n]\frac{1}{1-x-x^2} = F_{n+1}$!}
+\hintentry{3}{ch13-13}{13.13}{Cosines are $1, \frac{1}{2}, -\frac{1}{2}, -1, -\frac{1}{2}, \frac{1}{2}$, so $2\cos\frac{\pi j}{3} \in \{2, 1, -1, -2, -1, 1\}$. Answer: $\frac{2^n + (-2)^n + 2 + 2(-1)^n}{6}$ (i.e., $\frac{2^n + 2}{3}$ for even $n \ge 0$, and $0$ for odd $n$)!}
+\hintentry{3}{ch13-14}{13.14}{Extracting $[y^p]$ from $\frac{1}{p}\bigl(F(1, y) + \sum_{j=1}^{p-1} F(\omega^j, y)\bigr)$ gives $\frac{1}{p}\bigl[\binom{2p}{p} + (p - 1)\cdot 2\bigr]$.}

@@ -1,0 +1,373 @@
+% ============================================================================
+% chapters/combinatorics/ch15-graph-theory-convex-hull.tex
+% Part IV, Chapter 15 — Covers Syllabus C8 (O), C9 (O), C10 (!! [Advanced])
+% ============================================================================
+
+\chapter{Graph Theory and Convex Hulls}
+\label{ch:graphs-convex-hull}
+
+\begin{chapterintro}
+  \noindent{\sffamily\bfseries\small\color{olympNavy}MOTIVATION.}\enspace
+  Whenever a problem mentions people and friendships, cities and roads, tournaments, or pairs of objects with a symmetric relation, strip away the story and draw a \emph{graph}. Suddenly Handshaking, trees, bipartiteness, Eulerian tours, Mantel/Tur\'an bounds, and Hall's marriage condition hand you entire theorems ready to fire. We close Part~IV with the geometric sibling of combinatorial extremality: the \emph{convex hull} of a finite point set.
+
+  \medskip
+  \noindent{\sffamily\bfseries\small\color{olympNavy}LEARNING OBJECTIVES.}\enspace
+  After studying this chapter, you will be able to:
+  \begin{enumerate}[leftmargin=1.8em, itemsep=1pt, topsep=3pt]
+    \item Model combinatorial problems as graphs and apply the Handshaking Lemma and fundamental tree characterizations.
+    \item Recognize and prove bipartiteness (no odd cycles), Eulerian circuits, and Mantel's triangle-free bound.
+    \item Construct and exploit the convex hull of a finite set of points in the plane.
+    \item Apply Hall's Marriage Theorem and Tur\'an's Theorem (\advanced) in Olympiad matching and extremal problems.
+  \end{enumerate}
+
+  \medskip
+  \noindent{\sffamily\bfseries\small\color{olympNavy}PREREQUISITES.}\enspace
+  Chapter~1 (induction), Chapter~12 (double counting, pigeonhole principle), and Chapter~14 (extremal principle).
+
+  \medskip
+  \noindent{\sffamily\bfseries\small\color{olympNavy}MOTIVATING PROBLEM.}\enspace
+  A simple graph on $n$ vertices has no triangles ($K_3$). What is the maximum possible number of edges it can have? (Answer: $\floor{n^2/4}$—proved two ways in \cref{thm:mantel} and Exercise~15.10!)
+\end{chapterintro}
+
+% ============================================================================
+\section{Graph Fundamentals, Handshaking, and Trees}
+\label{sec:graph-basics}
+
+A \term{simple graph} $G = (V, E)$ consists of a finite set $V$ of \term{vertices} and a set $E$ of unordered pairs of distinct vertices called \term{edges} (no loops or multiple edges). The \term{degree} $\deg(v)$ of a vertex $v$ is the number of edges incident to $v$.
+
+\begin{theorem}[Handshaking Lemma]
+  \label{thm:handshaking}
+  In every finite simple graph $G = (V, E)$,
+  \[
+    \sum_{v \in V} \deg(v) = 2\abs{E}.
+  \]
+  Consequently, the number of vertices of \emph{odd} degree is always \emph{even}.
+\end{theorem}
+
+\begin{proof}
+  Double-count incidences $(v, e)$ with $v \in e$: summing by vertex gives $\sum_{v \in V} \deg(v)$, while summing by edge gives $2\abs{E}$ (each edge has exactly $2$ endpoints). Reducing modulo $2$ forces the count of odd terms to be even.
+\end{proof}
+
+A \term{path} is a sequence of distinct vertices $v_0, v_1, \dots, v_k$ with each $v_{i-1} v_i \in E$; a \term{cycle} closes back ($v_k = v_0$, $k \ge 3$, other vertices distinct). A graph is \term{connected} if every pair of vertices is joined by a path; its maximal connected subgraphs are its \term{connected components}. A \term{tree} is a connected graph with no cycles.
+
+\begin{theorem}[Fundamental Properties of Trees]
+  \label{thm:trees}
+  Let $T = (V, E)$ be a finite simple graph with $n = \abs{V} \ge 1$. The following are equivalent:
+  \begin{enumerate}[leftmargin=1.8em, itemsep=1.5pt]
+    \item $T$ is a tree (connected and acyclic).
+    \item $T$ is connected and has exactly $n - 1$ edges.
+    \item $T$ is acyclic and has exactly $n - 1$ edges.
+    \item Every pair of vertices in $T$ is joined by a \emph{unique} path.
+  \end{enumerate}
+  Moreover, every tree with $n \ge 2$ vertices has at least \emph{two leaves} (vertices of degree $1$).
+\end{theorem}
+
+\begin{proof}
+  First prove the leaf claim for any tree $T$ with $n \ge 2$: let $v_0, v_1, \dots, v_k$ be a \emph{longest} path in $T$ ($k \ge 1$ since $T$ is connected). Every neighbor of $v_0$ must already lie on this path (else we could extend it), and cannot be any $v_j$ with $j \ge 2$ (else $v_0, v_1, \dots, v_j, v_0$ would be a cycle). Hence $v_1$ is the unique neighbor of $v_0$, so $\deg(v_0) = 1$; symmetrically, $\deg(v_k) = 1$, giving two distinct leaves.
+
+  \emph{(1) $\implies$ (2):} Induct on $n$. Base $n = 1$: $0 = 1 - 1$ edges. For $n \ge 2$, delete a leaf $v$ and its unique incident edge: the remaining graph $T - v$ stays connected and acyclic (no path between other vertices can use a degree-$1$ vertex), so by induction it has $n - 2$ edges, giving $\abs{E(T)} = n - 1$.
+
+  \emph{(2) $\implies$ (1):} If $T$ contained a cycle, deleting one edge from the cycle preserves connectivity. Repeatedly break cycles until an acyclic connected graph (a tree) remains; by $(1)\implies(2)$, it has $n - 1$ edges—so \emph{zero} edges could have been deleted!
+
+  \emph{(3) $\implies$ (1):} Let $T$ have $c$ connected components of sizes $n_1, \dots, n_c$ ($\sum n_i = n$). Each component is a tree, so by $(1)\implies(2)$ total edges $= \sum (n_i - 1) = n - c$. Since $\abs{E} = n - 1$, we get $c = 1$, so $T$ is connected.
+
+  \emph{(1) $\iff$ (4):} Connectivity says at least one path exists between any $u, v$; if two distinct paths connected $u$ and $v$, their symmetric difference would contain a cycle, contradicting acyclicity (and conversely, a cycle provides two distinct paths between any two of its vertices).
+\end{proof}
+
+% ============================================================================
+\section{Bipartite Graphs, Eulerian Tours, and Mantel's Theorem}
+\label{sec:bipartite-euler-mantel}
+
+A graph $G = (V, E)$ is \term{bipartite} if $V$ can be partitioned into two disjoint sets $A, B$ such that every edge joins a vertex in $A$ to a vertex in $B$.
+
+\begin{theorem}[Characterization of Bipartite Graphs]
+  \label{thm:bipartite}
+  A finite graph $G$ is bipartite if and only if it contains no cycle of \emph{odd} length.
+\end{theorem}
+
+\begin{proof}
+  $(\implies)$ Walking along any cycle in a bipartite graph alternates between $A$ and $B$, so returning to the starting set forces even length.
+
+  $(\Longleftarrow)$ It suffices to $2$-color each connected component separately. Fix a root vertex $r$ in a component, and color every vertex $v$ \emph{red} if the shortest-path distance $d(r, v)$ is even, and \emph{blue} if $d(r, v)$ is odd. Suppose for contradiction some edge $uv$ joins two vertices of the same color. Choose shortest paths $P_u$ from $r$ to $u$ and $P_v$ from $r$ to $v$, and let $w$ be the last vertex common to both paths (going from $r$). Since $d(r, u) \equiv d(r, v) \pmod{2}$, the subpaths from $w$ to $u$ and $w$ to $v$ have lengths of the same parity! Together with the edge $uv$, they form an \emph{odd} cycle—contradiction! (Even simpler: in the closed walk $w \to u \to v \to w$, the total length is odd, and every closed walk of odd length contains a simple odd cycle by taking a shortest one!)
+\end{proof}
+
+\begin{theorem}[Eulerian Circuits and Trails]
+  \label{thm:eulerian}
+  Let $G$ be a connected finite graph.
+  \begin{enumerate}[leftmargin=1.8em, itemsep=1.5pt]
+    \item $G$ has a closed walk traversing every edge exactly once (\term{Eulerian circuit}) iff every vertex has \emph{even} degree.
+    \item $G$ has an open walk traversing every edge exactly once (\term{Eulerian trail}) iff exactly $2$ vertices have odd degree (which must be the endpoints).
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+  For (1), necessity is clear (each visit enters and leaves a vertex along distinct edges). For sufficiency, induct on $\abs{E}$ (or take a longest trail $W$ without repeated edges): starting at any vertex $v$ and walking along unused edges until stuck can only get stuck at $v$ itself (every other vertex entered has even degree, leaving an unused exit). This produces a closed tour $C$. If $C$ uses all edges, done. Otherwise delete $C$'s edges; every vertex still has even degree, and by connectivity of $G$ some non-trivial component shares a vertex $u$ with $C$. By induction (or splicing), traverse each remaining component's Eulerian circuit when passing through $u$! Statement (2) follows by temporarily adding an edge between the two odd-degree vertices, finding an Eulerian circuit, and deleting that edge.
+\end{proof}
+
+\begin{theorem}[Mantel's Theorem]
+  \label{thm:mantel}
+  Every simple graph $G$ on $n$ vertices containing no triangle ($K_3$) has at most $\floor{n^2 / 4}$ edges, with equality achieved by the complete bipartite graph $K_{\floor{n/2},\,\ceil{n/2}}$.
+\end{theorem}
+
+\begin{proof}
+  Because $G$ is triangle-free, for every edge $uv \in E$, the vertices $u$ and $v$ share \emph{no common neighbor}! Hence $\deg(u) + \deg(v) \le n$. Summing this inequality over all $\abs{E}$ edges:
+  \[
+    n \abs{E} \ge \sum_{uv \in E} \bigl(\deg(u) + \deg(v)\bigr) = \sum_{v \in V} \deg(v)^2.
+  \]
+  (Each vertex $v$ appears in exactly $\deg(v)$ edges, contributing $\deg(v)^2$!) By Cauchy--Schwarz and the Handshaking Lemma (\cref{thm:handshaking}):
+  \[
+    \sum_{v \in V} \deg(v)^2 \ge \frac{1}{n}\left(\sum_{v \in V} \deg(v)\right)^2 = \frac{4\abs{E}^2}{n}.
+  \]
+  Comparing gives $n\abs{E} \ge \frac{4\abs{E}^2}{n}$, so $\abs{E} \le \frac{n^2}{4}$. Since $\abs{E} \in \Z$, $\abs{E} \le \floor{n^2/4}$! Equality is achieved by $K_{\floor{n/2},\,\ceil{n/2}}$, which is bipartite (hence triangle-free) and has $\floor{n/2}\ceil{n/2} = \floor{n^2/4}$ edges.
+\end{proof}
+
+% ============================================================================
+\section{Convex Hulls of Finite Point Sets}
+\label{sec:convex-hull}
+
+Let $S$ be a finite set of points in the plane (not all collinear). A region $R$ is \term{convex} if for every $P, Q \in R$, the entire line segment $PQ$ lies inside $R$. The \term{convex hull} $\operatorname{conv}(S)$ is the smallest convex polygon containing $S$—physically, the shape snapped into place by stretching a rubber band around pegs placed at all points of $S$ (\cref{fig:convex-hull}).
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/ch15/convex-hull}
+  \caption{The convex hull of a finite point set $S$: the boundary vertices $v_1, \dots, v_7$ form a convex polygon enclosing all remaining points of $S$.}
+  \label{fig:convex-hull}
+\end{figure}
+
+\begin{proposition}[Existence and Extremal Characterization]
+  \label{prop:convex-hull}
+  For any finite set $S$ of at least $3$ non-collinear points in the plane, its convex hull exists and is a convex polygon whose vertices all belong to $S$. In particular:
+  \begin{enumerate}[leftmargin=1.8em, itemsep=1.5pt]
+    \item Every extreme point (e.g., the leftmost point, or the point farthest from any fixed origin) is a hull vertex.
+    \item For every edge $AB$ of the convex hull, all other points of $S$ lie on or to one side of the line $AB$ (supporting half-plane).
+  \end{enumerate}
+\end{proposition}
+
+\begin{proof}
+  Call an ordered pair $(A, B)$ of distinct points in $S$ a \emph{boundary segment} if no point of $S$ lies strictly to the right of the directed ray $\ray{AB}$. Start at the lowest point $v_1 \in S$ (breaking ties by leftmost). Among all points $Q \in S \setminus \{v_1\}$, pick $v_2$ minimizing the counterclockwise polar angle $\angle(\text{pos.\ }x\text{-axis}, \ray{v_1 Q}) \in [0, \pi]$ (choosing farthest if collinear). All of $S$ lies on or to the left of $\ray{v_1 v_2}$. Repeat from $v_2$ (choosing the next vertex minimizing the counterclockwise turn angle from $\ray{v_1 v_2}$). Because $S$ is finite and angles strictly increase modulo $2\pi$ (no point turns back without leaving $S$ on the wrong side), the chain closes back at $v_1$, producing a convex polygon $P$ whose vertices lie in $S$ and containing all of $S$ in the intersection of its supporting half-planes. Any convex set containing $S$ contains all vertices of $P$, hence all of $P$ (by induction on triangulation), so $P$ is the unique minimal convex polygon containing $S$.
+\end{proof}
+
+% ============================================================================
+\section{Hall's Marriage Theorem and Tur\'an's Theorem \texorpdfstring{\advanced}{[Advanced]}}
+\label{sec:hall-turan}
+
+\begin{theorem}[Hall's Marriage Theorem]
+  \label{thm:hall}
+  Let $G = (A \cup B, E)$ be a bipartite graph. There exists a \term{matching covering $A$} (a set of disjoint edges incident to every vertex of $A$) if and only if for every subset $S \subseteq A$,
+  \[
+    \abs{N(S)} \ge \abs{S},
+  \]
+  where $N(S) = \{b \in B : \exists\, a \in S \text{ with } ab \in E\}$ is the neighborhood of $S$.
+\end{theorem}
+
+\begin{proof}
+  $(\implies)$ Clear: the matched partners of $S$ form $\abs{S}$ distinct elements inside $N(S)$.
+
+  $(\Longleftarrow)$ Induct strongly on $\abs{A}$ (base $\abs{A} = 0$ is vacuous; $\abs{A} = 1$ needs one neighbor). For $\abs{A} \ge 2$, split into two cases:
+  \begin{itemize}[leftmargin=1.5em, itemsep=1.5pt]
+    \item \emph{Case 1 (Slack everywhere):} For every non-empty proper subset $S \subsetneq A$, we have $\abs{N(S)} \ge \abs{S} + 1$. Pick any $a \in A$ and any neighbor $b \in N(a)$ (exists since $\abs{N(\{a\})} \ge 1$). Match $a$ to $b$ and delete both! For any remaining non-empty subset $S \subseteq A \setminus \{a\}$, removing $b$ drops $\abs{N(S)}$ by at most $1$, so $\abs{N(S) \setminus \{b\}} \ge (\abs{S} + 1) - 1 = \abs{S}$. By induction, the remaining graph has a matching covering $A \setminus \{a\}$!
+    \item \emph{Case 2 (Tight subset):} There exists a non-empty proper subset $S \subsetneq A$ with $\abs{N(S)} = \abs{S}$. By induction, the induced subgraph on $S \cup N(S)$ has a matching $M_1$ covering $S$ (using all of $N(S)$!). Now delete $S \cup N(S)$ from $G$, leaving $A' = A \setminus S$ and $B' = B \setminus N(S)$. For any $T \subseteq A'$, Hall's condition on $S \cup T$ gives
+    \[
+      \abs{N(S)} + \abs{N_{B'}(T)} = \abs{N(S \cup T)} \ge \abs{S \cup T} = \abs{S} + \abs{T}.
+    \]
+    Since $\abs{N(S)} = \abs{S}$, cancelling yields $\abs{N_{B'}(T)} \ge \abs{T}$! By induction (as $\abs{A'} < \abs{A}$), $A' \cup B'$ has a matching $M_2$ covering $A'$. Then $M_1 \cup M_2$ covers all of $A$! \qedhere
+  \end{itemize}
+\end{proof}
+
+\begin{theorem}[Tur\'an's Theorem — Statement and Idea]
+  \label{thm:turan}
+  For integers $n \ge 1$ and $r \ge 2$, every simple graph on $n$ vertices containing no clique $K_{r+1}$ has at most as many edges as the \term{Tur\'an graph} $T(n, r)$—the complete $r$-partite graph whose $r$ parts are as nearly equal as possible (sizes $\floor{n/r}$ and $\ceil{n/r}$). In particular,
+  \[
+    \abs{E(G)} \le \left(1 - \frac{1}{r}\right)\frac{n^2}{2}.
+  \]
+\end{theorem}
+
+\begin{proof}[Proof (Zykov Symmetrization)]
+  Among all $K_{r+1}$-free graphs on $n$ vertices with the \emph{maximum} possible number of edges, choose one $G$. We first prove non-adjacency is an equivalence relation! Clearly it is reflexive and symmetric. Suppose for contradiction that $uv, vw \notin E(G)$ while $uw \in E(G)$.
+  \begin{itemize}[leftmargin=1.5em, itemsep=1.5pt]
+    \item If $\deg(v) < \deg(u)$, clone $u$ onto $v$ (delete $v$'s edges and connect $v$ to $N(u)$). This creates no $K_{r+1}$ (since $u$ and $v$ are non-adjacent, no clique contains both!) and \emph{strictly increases} $\abs{E(G)}$—contradiction! Symmetrically, $\deg(v) \ge \deg(w)$.
+    \item Thus $\deg(v) \ge \deg(u)$ and $\deg(v) \ge \deg(w)$. Now delete both $u$ and $w$, and replace them with two clones $v_1, v_2$ of $v$ (connected to $N(v)$, non-adjacent to $v$ and each other). Again no $K_{r+1}$ is created, and the edge change is
+    \[
+      \Delta \abs{E} = 2\deg(v) - \bigl(\deg(u) + \deg(w) - 1\bigr) \ge 1 > 0
+    \]
+    (the $-1$ accounts for the edge $uw$ counted twice in $\deg(u) + \deg(w)$!). Contradiction!
+  \end{itemize}
+  Hence non-adjacency is transitive, so $G$ is a complete $k$-partite graph ($k \le r$ since $G$ is $K_{r+1}$-free). Maximizing $\sum_{i < j} n_i n_j = \frac{1}{2}\bigl(n^2 - \sum n_i^2\bigr)$ forces $k = r$ and all parts within $1$ of each other—exactly $T(n, r)$! By QM--AM, $\sum_{i=1}^r n_i^2 \ge \frac{n^2}{r}$, yielding $\abs{E(G)} \le \bigl(1 - \frac{1}{r}\bigr)\frac{n^2}{2}$.
+\end{proof}
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \renewcommand{\arraystretch}{1.3}
+  \begin{tabular}{@{}p{0.34\textwidth}p{0.62\textwidth}@{}}
+    \toprule
+    \textbf{Problem Feature} & \textbf{Graph / Hull Tool to Try} \\
+    \midrule
+    Sum of degrees / ``odd number of people'' & \textbf{Handshaking Lemma} (\cref{thm:handshaking}). \\
+    ``Connected, no cycles'' / ``$n-1$ edges'' & \textbf{Trees} (\cref{thm:trees}) — strip a leaf for induction! \\
+    Two-team partition / no odd cycles & \textbf{Bipartite graphs} (\cref{thm:bipartite}). \\
+    Trace every edge exactly once & \textbf{Eulerian circuits/trails} (\cref{thm:eulerian}). \\
+    Max edges with no $K_3$ (or $K_{r+1}$) & \textbf{Mantel} (\cref{thm:mantel}) or \textbf{Tur\'an} (\cref{thm:turan}). \\
+    Perfect matching in bipartite graph & \textbf{Hall's Marriage Theorem} (\cref{thm:hall}). \\
+    Finite points in plane, extreme/bounding & \textbf{Convex Hull} (\cref{prop:convex-hull}) — start at a hull edge! \\
+    \bottomrule
+  \end{tabular}
+  \caption{Recognition guide for graph theory and convex hull problems.}
+  \label{tab:ch15-strategy}
+\end{table}
+
+% ============================================================================
+\section{Worked Examples}
+\label{sec:ch15-examples}
+
+\begin{workedexample}[label=exmp:ch15-min-deg]{Minimum Degree Implies a Long Path/Cycle}
+  Let $G$ be a simple graph on $n$ vertices such that every vertex has degree at least $\delta \ge 2$. Prove that $G$ contains a simple cycle of length at least $\delta + 1$.
+  \solution
+  By the Extremal Principle, choose a \emph{longest simple path} $P = v_0 v_1 \cdots v_k$ in $G$. Look at the endpoint $v_0$: every neighbor of $v_0$ \emph{must} lie on $P$ (otherwise we could prepend it and get a strictly longer path!). Since $\deg(v_0) \ge \delta$, the vertex $v_0$ has at least $\delta$ distinct neighbors among $\{v_1, v_2, \dots, v_k\}$.
+
+  Let $m = \max\{j : v_0 v_j \in E\}$ be the largest index of a neighbor of $v_0$. Because $v_0$ has at least $\delta$ neighbors in $\{v_1, \dots, v_m\}$, we must have $m \ge \delta$. Then $v_0 v_1 v_2 \cdots v_m v_0$ is a simple cycle of length $m + 1 \ge \delta + 1$!
+  \lesson
+  ``Longest path'' is the single most useful extremal choice in graph theory: both endpoints are trapped with all their neighbors lying inside the path!
+\end{workedexample}
+
+\begin{workedexample}[label=exmp:ch15-hall-reg]{Every Regular Bipartite Graph Has a Perfect Matching \texorpdfstring{\advanced}{[Advanced]}}
+  Let $G = (A \cup B, E)$ be a $k$-regular bipartite graph ($k \ge 1$, meaning every vertex in $A \cup B$ has degree exactly $k$). Prove that $\abs{A} = \abs{B}$ and that $G$ has a perfect matching (in fact, its edges can be partitioned into $k$ disjoint perfect matchings!).
+  \solution
+  Double-count edges: $k\abs{A} = \abs{E} = k\abs{B}$; since $k \ge 1$, $\abs{A} = \abs{B}$. Now check Hall's condition (\cref{thm:hall}) for any subset $S \subseteq A$:
+  \begin{itemize}[leftmargin=1.5em, itemsep=1pt]
+    \item The number of edges leaving $S$ is exactly $k\abs{S}$ (each vertex in $S$ has degree $k$).
+    \item Every such edge enters $N(S)$, and each vertex in $N(S)$ receives at most $k$ edges, so at most $k\abs{N(S)}$ edges enter $N(S)$.
+  \end{itemize}
+  Hence $k\abs{S} \le k\abs{N(S)} \implies \abs{N(S)} \ge \abs{S}$! By Hall's Marriage Theorem, $G$ has a perfect matching $M_1$. Deleting $M_1$'s edges leaves a $(k - 1)$-regular bipartite graph; repeating $k$ times decomposes $E(G)$ into $k$ disjoint perfect matchings!
+  \lesson
+  This instantly decomposes $k \times n$ Latin rectangles into full $n \times n$ Latin squares and solves dozens of scheduling/card-trick Olympiad problems!
+\end{workedexample}
+
+\begin{workedexample}[label=exmp:ch15-hull-diam]{Maximum Distance Points Lie on the Convex Hull}
+  Let $S$ be a finite set of $n \ge 3$ points in the plane, not all collinear. Prove that if $A, B \in S$ achieve the \emph{maximum} pairwise distance $AB$ among all pairs in $S$, then both $A$ and $B$ must be vertices of the convex hull $\operatorname{conv}(S)$.
+  \solution
+  Draw the line $\ell$ through $A$ perpendicular to the segment $AB$. We claim that \emph{every} point of $S$ lies on or to the same side of $\ell$ as $B$.
+
+  Suppose for contradiction that some point $C \in S$ lies strictly on the side of $\ell$ opposite to $B$. Then the angle $\angle CAB$ is strictly obtuse ($\angle CAB > 90^\circ$). By the Law of Cosines (or simply noting that the longest side of an obtuse triangle lies opposite the obtuse angle),
+  \[
+    BC^2 = AB^2 + AC^2 - 2\,AB\cdot AC \cos(\angle CAB) > AB^2,
+  \]
+  so $BC > AB$, contradicting the maximality of $AB$!
+
+  Moreover, no other point $C \in S \setminus \{A\}$ can lie \emph{on} $\ell$ either (since $\angle CAB = 90^\circ$ would give $BC = \sqrt{AB^2 + AC^2} > AB$!). Thus $\ell$ is a supporting line that touches $\operatorname{conv}(S)$ at the unique point $A$, forcing $A$ to be a vertex of $\operatorname{conv}(S)$. By symmetry, $B$ is also a vertex of $\operatorname{conv}(S)$.
+  \lesson
+  Perpendicular lines through extreme-distance points create instant supporting half-planes—the cleanest bridge between metric geometry and the convex hull!
+\end{workedexample}
+
+\begin{workedexample}[label=exmp:ch15-5pts]{Every $5$ Points in General Position Contain a Convex $4$-gon}
+  Five points are placed in the plane with no three collinear. Prove that some four of them are the vertices of a convex quadrilateral.
+  \solution
+  Consider the convex hull $H = \operatorname{conv}(S)$ of the $5$ points (\cref{prop:convex-hull}). Because no three are collinear, $H$ has either $5$, $4$, or $3$ vertices:
+  \begin{itemize}[leftmargin=1.5em, itemsep=1.5pt]
+    \item \emph{Case 1 ($H$ is a pentagon):} Any $4$ of the $5$ vertices form a convex quadrilateral!
+    \item \emph{Case 2 ($H$ is a quadrilateral):} The $4$ hull vertices already form a convex quadrilateral!
+    \item \emph{Case 3 ($H$ is a triangle $ABC$):} The remaining two points $D, E$ lie strictly inside $\triangle ABC$. Draw the line $DE$. Because no three points are collinear, $DE$ avoids all three vertices $A, B, C$. By the Pigeonhole Principle, two of the three vertices—say $A$ and $B$—lie on the \emph{same} side of line $DE$! Then $A, B, D, E$ are the vertices of a convex quadrilateral! (To double-check: the segment $AB$ does not cross $DE$, and since $D, E$ lie strictly inside $\triangle ABC$, neither $D$ nor $E$ can lie inside the triangle formed by the other three: the line $DE$ separates $C$ from $A, B$, so $ABED$ or $ABDE$ is strictly convex!)
+  \end{itemize}
+  All three cases succeed, completing the proof!
+  \lesson
+  In planar combinatorics with small $n$, taking the convex hull immediately splits the entire problem into tiny, clean cases!
+\end{workedexample}
+
+\begin{commonmistakes}[Common Graph Theory Errors]
+  \begin{itemize}[leftmargin=1.5em, itemsep=2.5pt, topsep=2pt]
+    \item \textbf{Assuming a graph is connected.} Always verify connectivity before applying tree/Eulerian theorems (or apply them component-by-component).
+    \item \textbf{Forgetting simple-graph assumptions.} Handshaking counts loops twice; Mantel and Tur\'an forbid multiple edges and loops.
+    \item \textbf{Confusing ``walk,'' ``trail,'' and ``path.''} A path visits distinct vertices; a trail uses distinct edges; a walk may repeat both.
+    \item \textbf{Checking Hall's condition only for $\abs{S} = 1$.} You must verify $\abs{N(S)} \ge \abs{S}$ for \emph{every} subset $S \subseteq A$!
+  \end{itemize}
+\end{commonmistakes}
+
+% ============================================================================
+\section{Exercises}
+\label{sec:ch15-exercises}
+
+\begin{exercises}
+  \exitem{1}{ch15-01}{Original}
+  Can there exist a simple graph on $9$ vertices in which every vertex has degree $5$? What about a simple graph with degree sequence $(4, 4, 3, 3, 2, 0)$?
+  \hfill\hintref{ch15-01}
+
+  \exitem{1}{ch15-02}{Original}
+  A forest is an acyclic simple graph. If a forest has $n$ vertices and $k$ connected components, prove that it has exactly $n - k$ edges.
+  \hfill\hintref{ch15-02}
+
+  \exitem{2}{ch15-03}{Original}
+  Prove that in any simple graph on $n \ge 2$ vertices, there exist at least two vertices of the \emph{same} degree.
+  \hfill\hintref{ch15-03}
+
+  \exitem{2}{ch15-04}{Classical}
+  Prove that the complete graph $K_n$ has an Eulerian circuit if and only if $n \ge 3$ is odd, and compute the number of edges of $K_n$.
+  \hfill\hintref{ch15-04}
+
+  \exitem{2}{ch15-05}{Classical}
+  Every edge of $K_6$ is colored red or blue. Prove that there exists a monochromatic triangle ($K_3$). (And show that $K_5$ can be $2$-colored without a monochromatic triangle!)
+  \hfill\hintref{ch15-05}
+
+  \exitem{2}{ch15-06}{Classical}
+  Let $G$ be a simple graph on $n$ vertices with more than $\binom{n - 1}{2}$ edges. Prove that $G$ must be connected.
+  \hfill\hintref{ch15-06}
+
+  \exitem{3}{ch15-07}{Classical}
+  In a simple graph $G = (V, E)$, prove that if $\abs{E} > \abs{V} - 1$, then $G$ contains a cycle. Moreover, if every vertex has degree at least $2$, prove that $G$ contains a cycle (and in fact at least one cycle of length $\ge 3$).
+  \hfill\hintref{ch15-07}
+
+  \exitem{3}{ch15-08}{Classical}
+  A \emph{tournament} is an orientation of every edge of $K_n$ (for each pair of distinct vertices, either $u \to v$ or $v \to u$). Prove that every tournament contains a \emph{Hamiltonian path} (a directed path $v_1 \to v_2 \to \dots \to v_n$ visiting every vertex exactly once).
+  \hfill\hintref{ch15-08}
+
+  \exitem{3}{ch15-09}{Classical}
+  Prove that a finite simple graph $G$ is \emph{not} connected $\implies$ its complement $\overline{G}$ \emph{is} connected! (Here $\overline{G}$ has the same vertex set, and $uv \in E(\overline{G}) \iff uv \notin E(G)$.)
+  \hfill\hintref{ch15-09}
+
+  \exitem{3}{ch15-10}{Classical}
+  Give a \emph{second} proof of Mantel's Theorem (\cref{thm:mantel}) by induction on $n$ (deleting the two endpoints of an edge!).
+  \hfill\hintref{ch15-10}
+
+  \exitem{3}{ch15-11}{Original}
+  Each vertex of a convex $n$-gon ($n \ge 3$) is colored red or blue, with at least one vertex of each color. Prove that the number of boundary edges with endpoints of \emph{opposite} colors is even and at least $2$. Also, if $n$ points in the plane have distinct $x$-coordinates, prove that connecting them in increasing order of $x$-coordinate yields a non-self-intersecting path.
+  \hfill\hintref{ch15-11}
+
+  \exitem{4}{ch15-12}{Classical}
+  Using Hall's Marriage Theorem (\cref{thm:hall}), prove that a standard $52$-card deck dealt into $13$ piles of $4$ cards each always allows you to pick one card from each pile so that all $13$ chosen cards have \emph{distinct ranks} ($A, 2, \dots, K$).
+  \hfill\hintref{ch15-12}
+
+  \exitem{4}{ch15-13}{Classical}
+  Let $G$ be a simple graph on $n$ vertices containing no $4$-cycle ($C_4$). Using double counting of cherries $(v, \{u, w\})$ and Cauchy--Schwarz, prove that
+  \[
+    \abs{E(G)} \le \frac{n}{4}\left(1 + \sqrt{4n - 3}\right).
+  \]
+  \hfill\hintref{ch15-13}
+
+  \exitem{4}{ch15-14}{Classical}
+  Let $G$ be a simple graph on $n$ vertices with $m > 0$ edges, and let $d = m / n$.
+  \begin{enumerate}[label=(\alph*), leftmargin=2em, itemsep=1pt, topsep=2pt]
+    \item Prove that $G$ contains a non-empty subgraph $H$ in which every vertex has degree strictly greater than $d$ (i.e., $\delta(H) \ge \floor{d} + 1$).
+    \item Deduce that $G$ contains a copy of \emph{every} tree on $\floor{d} + 2$ vertices.
+  \end{enumerate}
+  \hfill\hintref{ch15-14}
+\end{exercises}
+
+\subsection*{Challenge Problems}
+\begin{exercises}
+  \exitem{5}{ch15-15}{Classical}
+  \textbf{(Dirac's Theorem on Hamiltonian Cycles.)} Let $G$ be a simple graph on $n \ge 3$ vertices such that every vertex has degree at least $\frac{n}{2}$. Prove that $G$ contains a \emph{Hamiltonian cycle} (a simple cycle visiting all $n$ vertices).
+  \hfill\hintref{ch15-15}
+
+  \exitem{5}{ch15-16}{Classical}
+  \textbf{(Erd\H{o}s--Szekeres Convex $n$-gon Theorem — Cup/Cap Version.)} Prove that for any integers $r, s \ge 2$, any finite set of at least $\binom{r + s - 4}{r - 2} + 1$ points in the plane with distinct $x$-coordinates and no three collinear contains either an $r$-point \emph{cup} (concave-up chain of increasing slopes) or an $s$-point \emph{cap} (concave-down chain of decreasing slopes). In particular, deduce that any set of $\binom{2k - 4}{k - 2} + 1$ points in general position contains a convex $k$-gon!
+  \hfill\hintref{ch15-16}
+\end{exercises}
+
+% ============================================================================
+\begin{chaptersummary}
+  \begin{itemize}[leftmargin=1.5em, itemsep=2pt]
+    \item \textbf{Handshaking \& Trees (\cref{thm:handshaking,thm:trees}):} $\sum \deg(v) = 2\abs{E}$; trees on $n$ vertices are connected, acyclic, have $n-1$ edges, and have at least $2$ leaves.
+    \item \textbf{Bipartite, Euler, Mantel (\cref{thm:bipartite,thm:eulerian,thm:mantel}):} Bipartite $\iff$ no odd cycles; Eulerian circuit $\iff$ all degrees even; triangle-free $\implies \abs{E} \le \floor{n^2/4}$.
+    \item \textbf{Convex Hull (\cref{prop:convex-hull}):} Smallest convex polygon enclosing $S$, with supporting half-planes along every edge; breaks planar configurations into small cases.
+    \item \textbf{Hall \& Tur\'an (\advanced, \cref{thm:hall,thm:turan}):} Matching covering $A \iff \abs{N(S)} \ge \abs{S}$ for all $S \subseteq A$; $K_{r+1}$-free graphs have at most $\abs{E(T(n,r))} \le \bigl(1-\frac{1}{r}\bigr)\frac{n^2}{2}$ edges.
+  \end{itemize}
+\end{chaptersummary}

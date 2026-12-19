@@ -1,0 +1,47 @@
+% ============================================================================
+% hints/hints-ch11.tex — Three-tier progressive hints for Chapter 11
+% ============================================================================
+
+\section*{Chapter 11: Advanced Inequalities}
+
+\subsection*{Tier 1 Hints (Direction)}
+\hintentry{1}{ch11-01}{11.1}{Apply unweighted 3-row H\"older's inequality with two rows equal to $(1, 1, 1)$.}
+\hintentry{1}{ch11-02}{11.2}{Check that $f''(x) = 1/x^2 > 0$ on $(0, \infty)$, then apply Jensen's inequality.}
+\hintentry{1}{ch11-03}{11.3}{Use Jensen's inequality on $f(x) = x^{-1/2}$ (or H\"older's inequality).}
+\hintentry{1}{ch11-04}{11.4}{Take logarithms: prove $\ln\sin\frac{A}{2} + \ln\sin\frac{B}{2} + \ln\sin\frac{C}{2} \le 3\ln\frac{1}{2}$.}
+\hintentry{1}{ch11-05}{11.5}{Since $a^2 + b^2 + c^2 = 3$, look for a quadratic lower bound $\frac{1}{2 - x} \ge \alpha x^2 + \beta$ tangent at $x = 1$!}
+\hintentry{1}{ch11-06}{11.6}{Apply H\"older's inequality to $\bigl(\cyc \frac{a}{\sqrt{b+c}}\bigr)^2 \bigl(\cyc a(b+c)\bigr)$.}
+\hintentry{1}{ch11-07}{11.7}{Use $b + c = 3 - a$ to turn each term into $f(a) = \frac{a}{a^2 - a + 3}$, then compute the tangent line at $x = 1$.}
+\hintentry{1}{ch11-08}{11.8}{Apply degree-3 Schur's inequality to bound $a^3 + b^3 + c^3 + 3abc$ from below in terms of $e_1$ and $e_2$.}
+\hintentry{1}{ch11-09}{11.9}{Apply H\"older's inequality to $\bigl(\cyc \frac{a}{\sqrt{b^2+bc+c^2}}\bigr)^2 \bigl(\cyc a(b^2+bc+c^2)\bigr)$.}
+\hintentry{1}{ch11-10}{11.10}{Normalize $a + b + c = 3$ so each term becomes a single-variable function $f(a)$!}
+\hintentry{1}{ch11-11}{11.11}{For (a), apply Schur's inequality (\cref{thm:schur}) with $r = 2$.}
+\hintentry{1}{ch11-12}{11.12}{Multiply by $2$ and look for a cyclic sum of squares $\cyc (a^2 - b^2 - \alpha ab + \beta bc - \gamma ca)^2$!}
+
+\subsection*{Tier 2 Hints (Technique)}
+\hintentry{2}{ch11-01}{11.1}{$(a^3 + b^3 + c^3)(1 + 1 + 1)(1 + 1 + 1) \ge (a + b + c)^3$.}
+\hintentry{2}{ch11-02}{11.2}{$-\ln\bigl(\sum w_i x_i\bigr) \le \sum w_i (-\ln x_i) = -\ln\bigl(\prod x_i^{w_i}\bigr)$. Exponentiate!}
+\hintentry{2}{ch11-03}{11.3}{For $f(x) = x^{-1/2}$ on $(0, \infty)$, $f''(x) = \frac{3}{4} x^{-5/2} > 0$, so $f$ is strictly convex. (Or H\"older: $(\sum a^{-1/2})^2(\sum a) \ge 3^3 = 27$.)}
+\hintentry{2}{ch11-04}{11.4}{Let $g(x) = \ln\sin x$ on $(0, \pi/2)$. Then $g'(x) = \cot x$ and $g''(x) = -\csc^2 x < 0$, so $g$ is strictly concave!}
+\hintentry{2}{ch11-05}{11.5}{Set $u = x^2$; the tangent line to $\frac{1}{2 - \sqrt{u}}$ at $u = 1$ is $\frac{u + 1}{2}$. Compare $\frac{1}{2 - x}$ with $\frac{x^2 + 1}{2}$ for $x \in (0, 2)$!}
+\hintentry{2}{ch11-06}{11.6}{H\"older yields $\mathrm{LHS}^2 \cdot 2(ab+bc+ca) \ge (a+b+c)^3$. Now use $3(ab+bc+ca) \le (a+b+c)^2$.}
+\hintentry{2}{ch11-07}{11.7}{$f(1) = \frac{1}{3}$ and $f'(1) = \frac{2}{9}$, giving tangent line $L(x) = \frac{2x + 1}{9}$. Factor $L(x) - f(x)$.}
+\hintentry{2}{ch11-08}{11.8}{Degree-3 Schur gives $a^3+b^3+c^3 + 3abc \ge (a+b+c)(ab+bc+ca) - 3abc$. Plug in $ab+bc+ca = 3$ and move $-3abc$ to the left!}
+\hintentry{2}{ch11-09}{11.9}{$\mathrm{LHS}^2 \cdot \bigl(\cyc a(b^2+bc+c^2)\bigr) \ge (a+b+c)^3$. Expand both $(a+b+c)^3$ and $3\cyc a(b^2+bc+c^2)$ and compare!}
+\hintentry{2}{ch11-10}{11.10}{With $a + b + c = 3$, each term is $f(a) = \frac{(a + 3)^2}{3(a^2 - 2a + 3)}$. Compute $f(1) = \frac{8}{3}$ and $f'(1) = \frac{4}{3}$, giving $L(a) = \frac{4}{3}(a + 1)$.}
+\hintentry{2}{ch11-11}{11.11}{Expanding $a^2(a-b)(a-c) + b^2(b-c)(b-a) + c^2(c-a)(c-b) \ge 0$ immediately gives (a)!}
+\hintentry{2}{ch11-12}{11.12}{Test $\cyc (a^2 - b^2 - ab + 2bc - ca)^2$ and check the coefficients of $a^4$, $a^3 b$, $a^2 b^2$, and $a^2 bc$!}
+
+\subsection*{Tier 3 Hints (Key Insight)}
+\hintentry{3}{ch11-01}{11.1}{Divide by $27$ and take cube roots: $\bigl(\frac{a^3+b^3+c^3}{3}\bigr)^{1/3} \ge \frac{a+b+c}{3}$.}
+\hintentry{3}{ch11-02}{11.2}{Negating flips the inequality to $\ln(\sum w_i x_i) \ge \ln(\prod x_i^{w_i})$; since $e^t$ is strictly increasing, $\sum w_i x_i \ge \prod x_i^{w_i}$.}
+\hintentry{3}{ch11-03}{11.3}{$\frac{1}{3}\sum a^{-1/2} \ge (1/3)^{-1/2} = \sqrt{3}$, so $\sum a^{-1/2} \ge 3\sqrt{3}$.}
+\hintentry{3}{ch11-04}{11.4}{$\frac{1}{3}\sum \ln\sin\frac{A}{2} \le \ln\sin\frac{\pi}{6} = \ln\frac{1}{2}$, so $\prod \sin\frac{A}{2} \le \frac{1}{8}$.}
+\hintentry{3}{ch11-05}{11.5}{$\frac{1}{2 - x} - \frac{x^2 + 1}{2} = \frac{x(x - 1)^2}{2(2 - x)} \ge 0$ for all $x \in (0, 2)$. Since $a^2 + b^2 + c^2 = 3 \implies a, b, c < \sqrt{3} < 2$, summing gives $\ge \frac{3 + 3}{2} = 3$.}
+\hintentry{3}{ch11-06}{11.6}{$\mathrm{LHS}^2 \ge \frac{(a+b+c)^3}{\frac{2}{3}(a+b+c)^2} = \frac{3}{2}(a+b+c)$.}
+\hintentry{3}{ch11-07}{11.7}{$\frac{2x + 1}{9} - \frac{x}{x^2 - x + 3} = \frac{(x - 1)^2(2x + 3)}{9(x^2 - x + 3)} \ge 0$ for all $x \ge 0$. Summing gives $\le \frac{2(3) + 3}{9} = 1$.}
+\hintentry{3}{ch11-08}{11.8}{$a^3+b^3+c^3 + 6abc \ge 3(a+b+c) \ge 3\sqrt{3(ab+bc+ca)} = 3\sqrt{9} = 9$.}
+\hintentry{3}{ch11-09}{11.9}{$(a+b+c)^3 - 3\cyc a(b^2+bc+c^2) = a^3 + b^3 + c^3 - 3abc \ge 0$ by AM--GM, so $\mathrm{LHS}^2 \ge 3$.}
+\hintentry{3}{ch11-10}{11.10}{$\frac{4}{3}(a + 1) - \frac{(a + 3)^2}{3(a^2 - 2a + 3)} = \frac{(a - 1)^2(4a + 3)}{3(a^2 - 2a + 3)} \ge 0$ for all $a \ge 0$. Summing gives $\le \frac{4}{3}(3 + 3) = 8$.}
+\hintentry{3}{ch11-11}{11.11}{(a) Expanding $\cyc a^2(a-b)(a-c)$ yields $a^4+b^4+c^4+abc(a+b+c) - \cyc a^3(b+c) \ge 0$. (b) Substitute $b+c = 1-a$ (and cyclically) into (a)!}
+\hintentry{3}{ch11-12}{11.12}{$2\bigl((a^2+b^2+c^2)^2 - 3(a^3b+b^3c+c^3a)\bigr) = \cyc (a^2 - b^2 - ab + 2bc - ca)^2 \ge 0$ identically for all $a, b, c \in \R$!}

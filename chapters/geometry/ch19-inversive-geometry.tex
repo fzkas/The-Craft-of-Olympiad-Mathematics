@@ -1,0 +1,334 @@
+% ============================================================================
+% chapters/geometry/ch19-inversive-geometry.tex
+% Part V, Chapter 19 — Covers Syllabus G9 (O)
+% ============================================================================
+
+\chapter{Inversive Geometry}
+\label{ch:inversive-geom}
+
+\begin{chapterintro}
+  \noindent{\sffamily\bfseries\small\color{olympNavy}MOTIVATION.}\enspace
+  Imagine a magic mirror bent into a circle $\omega(O, R)$: it turns circles passing through $O$ into straight lines, straight lines into circles, leaves tangency completely intact, preserves angles, and collapses messy clusters of mutually tangent circles into parallel lines and trivial rectangles! Inversion is one of the highest-return transformations in all of Olympiad geometry.
+
+  \medskip
+  \noindent{\sffamily\bfseries\small\color{olympNavy}LEARNING OBJECTIVES.}\enspace
+  After studying this chapter, you will be able to:
+  \begin{enumerate}[leftmargin=1.8em, itemsep=1pt, topsep=3pt]
+    \item Define inversion about $\omega(O, R)$ and apply all four mapping rules between lines and circles.
+    \item Prove and deploy the inversion distance formula $A^* B^* = \frac{R^2}{OA \cdot OB}\,AB$ and angle preservation.
+    \item Recognize orthogonal circles (which invert to themselves!) and pick optimal centers of inversion.
+    \item Master $\sqrt{bc}$-inversion (inversion followed by reflection across the angle bisector of $\angle A$).
+  \end{enumerate}
+
+  \medskip
+  \noindent{\sffamily\bfseries\small\color{olympNavy}PREREQUISITES.}\enspace
+  Chapters~16--17 (directed angles, cyclic quadrilaterals, Power of a Point, homothety, Fact~5).
+
+  \medskip
+  \noindent{\sffamily\bfseries\small\color{olympNavy}MOTIVATING PROBLEM.}\enspace
+  Four points $A, B, C, D$ lie in the plane. Prove Ptolemy's Inequality $AB \cdot CD + AD \cdot BC \ge AC \cdot BD$ (with equality iff cyclic!) in \emph{three lines} using inversion centered at $A$! (Solved in \cref{exmp:ch19-ptolemy}.)
+\end{chapterintro}
+
+% ============================================================================
+\section{Definition and Mapping Rules of Inversion}
+\label{sec:inversion-def}
+
+Fix a center $O$ and radius $R > 0$. \term{Inversion} about the circle $\omega(O, R)$ is the involution sending every point $P \neq O$ to the unique point $P^*$ on the ray $\ray{OP}$ satisfying
+\[
+  OP \cdot OP^* = R^2.
+\]
+(Adding a single ``point at infinity'' $\infty$ to the plane—making the \emph{inversive plane} $\R^2 \cup \{\infty\}$—lets us set $O^* = \infty$ and $\infty^* = O$, making inversion a true self-inverse bijection: $(P^*)^* = P$.)
+
+Notice immediately:
+\begin{itemize}[leftmargin=1.6em, itemsep=1.5pt]
+  \item Every point \emph{on} $\omega$ is fixed ($P^* = P$).
+  \item Points strictly \emph{inside} $\omega$ swap with points strictly \emph{outside} $\omega$.
+  \item In complex numbers (with $O = 0$), inversion is simply $z^* = \dfrac{R^2}{\bar{z}}$!
+\end{itemize}
+
+\begin{theorem}[Mapping Rules of Inversion]
+  \label{thm:inversion-rules}
+  Under inversion about $\omega(O, R)$:
+  \begin{enumerate}[leftmargin=1.8em, itemsep=1.5pt]
+    \item A line passing through $O$ maps to \emph{itself} (excluding $O$, swapping $O \leftrightarrow \infty$).
+    \item A circle passing through $O$ maps to a \emph{line not through $O$} perpendicular to the circle's diameter through $O$ (\cref{fig:inversion-mapping}). Conversely, any line not through $O$ maps to a circle through $O$.
+    \item A circle \emph{not} passing through $O$ maps to a circle \emph{not} passing through $O$ (which is homothetic to the original circle with center $O$—though the center of the circle does \emph{not} map to the center of its image!).
+    \item Tangency and intersections are preserved (two curves are tangent at $P \neq O$ iff their images are tangent at $P^*$; two circles tangent at $O$ map to two \emph{parallel} lines!).
+  \end{enumerate}
+\end{theorem}
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/ch19/inversion-mapping}
+  \caption{Inversion about $\omega(O, R)$ (dashed navy) maps a circle $\gamma$ through $O$ (teal) to a straight line $\gamma^*$ (burgundy) perpendicular to the diameter $OA$, sending $A \mapsto A^*$ and $P \mapsto P^*$ with $OP \cdot OP^* = R^2$.}
+  \label{fig:inversion-mapping}
+\end{figure}
+
+\begin{proof}
+  (1) is immediate because $P^*$ lies on ray $\ray{OP}$.
+
+  For (2), let circle $\gamma$ pass through $O$ with diameter $OA$ (so $OA = 2r$). Pick any point $P \in \gamma \setminus \{O, A\}$. Let $A^*$ and $P^*$ be the inverses of $A$ and $P$. Then $OP \cdot OP^* = R^2 = OA \cdot OA^*$, so $\frac{OP}{OA} = \frac{OA^*}{OP^*}$. With the shared angle $\angle AOP = \angle A^* O P^*$, SAS similarity gives $\triangle OAP \sim \triangle OP^* A^*$! Since $\angle OPA = 90^\circ$ (Thales), we get $\angle O A^* P^* = 90^\circ$! Hence $P^*$ lies on the line $\ell$ through $A^*$ perpendicular to $OA$. Reversing the steps shows every point on $\ell$ maps back onto $\gamma \setminus \{O\}$.
+
+  For (3), let $\gamma$ be a circle centered at $C$ of radius $r$ not through $O$, so $d = OC \neq r$. Set $k = \frac{R^2}{d^2 - r^2}$. For any $P \in \gamma$, let line $OP$ meet $\gamma$ again at $Q$ (with $Q = P$ if tangent). By Power of a Point, $\seg{OP} \cdot \seg{OQ} = \Pow(O, \gamma) = d^2 - r^2$ (signed). Meanwhile $\seg{OP} \cdot \seg{OP^*} = R^2$. Dividing yields
+  \[
+    \frac{\seg{OP^*}}{\seg{OQ}} = \frac{R^2}{d^2 - r^2} = k \quad (\text{constant!}).
+  \]
+  Thus $P^*$ is the image of $Q \in \gamma$ under the \emph{homothety} $\mathcal{H}(O, k)$! Since $\gamma$ is a circle, its homothetic image $\gamma^* = \mathcal{H}(O, k)(\gamma)$ is also a circle! (Notice its center is $kC$, \emph{not} $C^*$!)
+
+  (4) follows immediately because inversion is a bijection on $\R^2 \cup \{\infty\}$ preserving incidence counts (two circles meeting at $O$ and no other point map to two non-intersecting lines—hence parallel!).
+\end{proof}
+
+% ============================================================================
+\section{Distance Formula and Angle Preservation}
+\label{sec:inv-dist-angle}
+
+\begin{theorem}[Inversion Distance Formula and Similarity]
+  \label{thm:inversion-dist}
+  For any two points $A, B \neq O$, their inverses $A^*, B^*$ about $\omega(O, R)$ satisfy:
+  \begin{enumerate}[leftmargin=1.8em, itemsep=1.5pt]
+    \item $\triangle OAB \sim \triangle OB^* A^*$ (\emph{oppositely oriented}), so
+    \[
+      \dang OAB = -\dang OB^* A^* \qquad \text{and} \qquad \dang OBA = -\dang OA^* B^*.
+    \]
+    \item \textbf{Distance Formula:}
+    \[
+      A^* B^* = \frac{R^2}{OA \cdot OB}\,AB.
+    \]
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+  From $OA \cdot OA^* = R^2 = OB \cdot OB^*$, we obtain $\frac{OA}{OB^*} = \frac{OB}{OA^*}$. Together with the shared angle $\angle AOB = \angle B^* O A^*$, SAS similarity gives $\triangle OAB \sim \triangle OB^* A^*$! (Since rays $\ray{OA}, \ray{OA^*}$ coincide and $\ray{OB}, \ray{OB^*}$ coincide while vertices $A, B$ swap positions, orientation reverses!) Therefore
+  \[
+    \frac{A^* B^*}{AB} = \frac{OA^*}{OB} = \frac{R^2 / OA}{OB} = \frac{R^2}{OA \cdot OB}. \qedhere
+  \]
+\end{proof}
+
+\noindent\textbf{Angle preservation (conformality):} Inversion preserves the \emph{magnitude} of the angle between any two intersecting curves (circles or lines) and \emph{reverses} its orientation! In particular, two circles intersect at angle $\theta$ iff their images intersect at angle $\theta$—and \emph{right angles stay right angles}!
+
+\noindent\textbf{Key cyclic consequence:} For any four points $O, A, B, C$, the points $A, B, C$ are collinear iff $O, A^*, B^*, C^*$ are concyclic! And for any four points $A, B, C, D$ (all $\neq O$), $A, B, C, D$ are concyclic iff $A^*, B^*, C^*, D^*$ are concyclic (or collinear)!
+
+% ============================================================================
+\section{Orthogonal Circles and Choosing the Center}
+\label{sec:ortho-circles}
+
+Two circles $\omega(O, R)$ and $\gamma(C, r)$ are \term{orthogonal} ($\omega \perp \gamma$) if their tangents at an intersection point $T$ are perpendicular—equivalently, $OC^2 = R^2 + r^2$, or $\Pow(O, \gamma) = R^2$!
+
+\begin{proposition}[Fixed Circles Under Inversion]
+  \label{prop:ortho-inv}
+  A circle $\gamma$ (not passing through $O$) is mapped to \emph{itself} under inversion about $\omega(O, R)$ if and only if $\gamma \perp \omega$.
+\end{proposition}
+
+\begin{proof}
+  In the proof of \cref{thm:inversion-rules}(3), $\gamma^* = \mathcal{H}(O, k)(\gamma)$ where $k = \frac{R^2}{\Pow(O, \gamma)}$. Thus $\gamma^* = \gamma \iff k = 1 \iff \Pow(O, \gamma) = R^2 \iff \omega \perp \gamma$!
+\end{proof}
+
+\noindent\textbf{How to choose the center $O$ of inversion:}
+\begin{enumerate}[leftmargin=1.8em, itemsep=1.5pt]
+  \item Choose the point where the \textbf{most circles pass through} (ideally $3+$ circles—all become straight lines simultaneously!).
+  \item Choose a \textbf{tangency point} of two circles (they become \emph{parallel lines}!).
+  \item Choose a vertex $A$ of a triangle and invert about a circle of radius $\sqrt{AB \cdot AC}$ (next section!).
+  \item Choose $O$ with equal power to multiple circles (their radical center $K$!)—all those circles are \emph{orthogonal} to the inversion circle and remain \textbf{completely fixed}!
+\end{enumerate}
+
+% ============================================================================
+\section{$\sqrt{bc}$-Inversion (Inversion + Reflection)}
+\label{sec:sqrt-bc-inv}
+
+One of the single most devastating tricks in modern Olympiad geometry combines inversion about $\omega\bigl(A, \sqrt{bc}\bigr)$ with reflection across the internal angle bisector $\ell_A$ of $\angle A$! Call this composition $\Phi$.
+
+\begin{theorem}[Properties of $\sqrt{bc}$-Inversion]
+  \label{thm:sqrt-bc}
+  Let $\triangle ABC$ have circumcircle $\omega$, side lengths $b = AC, c = AB$, and let $\Phi$ be inversion centered at $A$ with radius $\sqrt{bc}$ followed by reflection across the internal angle bisector of $\angle A$. Then:
+  \begin{enumerate}[leftmargin=1.8em, itemsep=1.5pt]
+    \item $\Phi$ \textbf{swaps $B \leftrightarrow C$}.
+    \item $\Phi$ swaps the \textbf{circumcircle $(ABC) \leftrightarrow$ line $BC$}!
+    \item For any point $D$ on line $BC$, $\Phi(D)$ is the second intersection of the \emph{isogonal ray} of $AD$ with $(ABC)$!
+    \item $\Phi$ sends the \textbf{incenter $I \leftrightarrow$ $A$-excenter $I_A$}, and sends the midpoint $M_A$ of minor arc $BC \leftrightarrow$ the point $L = AI \cap BC$!
+    \item $\Phi$ sends the \textbf{$A$-mixtilinear incircle} $\leftrightarrow$ the \textbf{$A$-excircle}!
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+  (1) Under inversion about $(A, \sqrt{bc})$, $B$ moves along ray $\ray{AB}$ to distance $\frac{bc}{c} = b = AC$; reflecting across the angle bisector swings ray $\ray{AB}$ onto ray $\ray{AC}$, landing directly on $C$! Since $\Phi$ is an involution ($\Phi^2 = \mathrm{id}$), $\Phi(C) = B$.
+
+  (2) By \cref{thm:inversion-rules}(2), circle $(ABC)$ passes through $A$, so $\Phi((ABC))$ is a straight line—and since it contains $\Phi(B) = C$ and $\Phi(C) = B$, it must be the exact line $BC$!
+
+  (3) Since $D \in BC$, $\Phi(D) \in \Phi(BC) = (ABC)$; reflection across $\ell_A$ sends ray $\ray{AD}$ to its isogonal ray.
+
+  (4) Both $I$ and $I_A$ lie on the angle bisector $\ell_A$ (fixed by reflection!), and by Fact~5 (\cref{lem:fact5}), $B, I, C, I_A$ are concyclic, so Power of a Point from $A$ gives
+  \[
+    AI \cdot AI_A = \Pow(A, (BIC I_A)).
+  \]
+  In fact, $\triangle ABI \sim \triangle AI_A C$: we have $\angle BAI = \angle I_A AC = \frac{A}{2}$, and $\angle ACI_A = \angle ACB + \angle BCI_A = C + \bigl(90^\circ - \frac{C}{2}\bigr) = 90^\circ + \frac{C}{2} = 180^\circ - \frac{A + B}{2} = \angle AIB$! Therefore $\frac{AI}{AB} = \frac{AC}{AI_A}$, i.e., $AI \cdot AI_A = bc$, so $\Phi(I) = I_A$! And since $L = AI \cap BC$, (3) maps $L \mapsto M_A$!
+
+  (5) The $A$-excircle is tangent to $AB, AC,$ and $BC$; applying $\Phi$ keeps lines $AB, AC$ (swapped) and maps line $BC$ to $(ABC)$, so the image is the unique circle on the same side of $BC$ tangent to $AB, AC,$ and internally tangent to $(ABC)$—the $A$-mixtilinear incircle!
+\end{proof}
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \renewcommand{\arraystretch}{1.3}
+  \begin{tabular}{@{}p{0.35\textwidth}p{0.61\textwidth}@{}}
+    \toprule
+    \textbf{Diagram Feature} & \textbf{Inversion Center to Try} \\
+    \midrule
+    Several circles meet at a common point $P$ & Invert at $P$ — every circle through $P$ becomes a line! \\
+    Two circles are tangent at $T$ & Invert at $T$ — they become \emph{parallel lines}! \\
+    $AB \cdot CD + AD \cdot BC = AC \cdot BD$ (metric) & Invert at $A$ using \cref{thm:inversion-dist}! \\
+    Circles centered at triangle vertices / ortho & Invert at radical center $K$ (keeps circles fixed!). \\
+    Triangle $ABC$ with $I$, $I_A$, arc midpoint, mixtilinear & Fire \textbf{$\sqrt{bc}$-inversion} $\Phi$ at $A$ (\cref{thm:sqrt-bc})! \\
+    \bottomrule
+  \end{tabular}
+  \caption{Recognition guide for inversive geometry.}
+  \label{tab:ch19-strategy}
+\end{table}
+
+% ============================================================================
+\section{Worked Examples}
+\label{sec:ch19-examples}
+
+\begin{workedexample}[label=exmp:ch19-ptolemy]{Ptolemy's Theorem and Inequality in 3 Lines}
+  For any four points $A, B, C, D$ in the plane, prove $AB \cdot CD + AD \cdot BC \ge AC \cdot BD$, with equality iff $A, B, C, D$ lie in cyclic order on a circle (or line).
+  \solution
+  Invert about a circle centered at $A$ with arbitrary radius $R > 0$, mapping $B \mapsto B^*$, $C \mapsto C^*$, $D \mapsto D^*$. By the triangle inequality on points $B^*, C^*, D^*$:
+  \[
+    B^* C^* + C^* D^* \ge B^* D^*.
+  \]
+  Apply the inversion distance formula (\cref{thm:inversion-dist}(2)) to every term:
+  \[
+    \frac{R^2}{AB \cdot AC}\,BC + \frac{R^2}{AC \cdot AD}\,CD \ge \frac{R^2}{AB \cdot AD}\,BD.
+  \]
+  Multiply both sides by $\dfrac{AB \cdot AC \cdot AD}{R^2}$:
+  \[
+    AD \cdot BC + AB \cdot CD \ge AC \cdot BD!
+  \]
+  Equality holds iff $C^*$ lies on segment $B^* D^*$, which (since $A, B^*, C^*, D^*$ lie on a line iff $A, B, C, D$ are concyclic or collinear!) happens iff $A, B, C, D$ lie in cyclic order on a circle or line!
+  \lesson
+  Inversion transforms Ptolemy's intimidating product inequality into the humble triangle inequality $B^* C^* + C^* D^* \ge B^* D^*$!
+\end{workedexample}
+
+\begin{workedexample}[label=exmp:ch19-tangent-chain]{Four Mutually Tangent Circles (Descartes-Style)}
+  Circles $\omega_1$ and $\omega_2$ are internally tangent at $T$, with a crescent between them. A chain of circles $\gamma_1, \gamma_2, \gamma_3$ is inscribed in the crescent, each tangent to both $\omega_1$ and $\omega_2$, and with $\gamma_2$ tangent to both $\gamma_1$ and $\gamma_3$. Prove that the tangency points of $\gamma_1$ with $\omega_1, \omega_2$ and of $\gamma_3$ with $\omega_1, \omega_2$ satisfy a clean symmetry—specifically, prove that if $P_1, P_2$ are the tangency points of $\gamma_1, \gamma_2$ with $\omega_1$ and $Q_1, Q_2$ with $\omega_2$, then $P_1, Q_1, P_2, Q_2$ are concyclic!
+  \solution
+  Invert about the tangency point $T$ of $\omega_1$ and $\omega_2$ with any radius $R$! Look at the instant magic:
+  \begin{itemize}[leftmargin=1.5em, itemsep=1pt]
+    \item $\omega_1$ and $\omega_2$ both pass through $T$ and are tangent there, so they map to two \emph{parallel lines} $\ell_1$ and $\ell_2$!
+    \item Circles $\gamma_1$ and $\gamma_2$ are trapped between $\ell_1$ and $\ell_2$ and tangent to each other, so their images $\gamma_1^*$ and $\gamma_2^*$ are two \emph{congruent tangent circles} sandwiched between $\ell_1$ and $\ell_2$!
+    \item Their touchpoints $P_1^*, P_2^* \in \ell_1$ and $Q_1^*, Q_2^* \in \ell_2$ form a \emph{rectangle} $P_1^* P_2^* Q_2^* Q_1^*$!
+  \end{itemize}
+  Every rectangle is cyclic! Inverting back (circles map to circles or lines!) immediately proves $P_1, P_2, Q_2, Q_1$ are concyclic!
+  \lesson
+  Whenever two circles are tangent at $T$ and a chain of tangent circles lives between them, invert at $T$—the entire problem collapses into congruent circles between parallel rails!
+\end{workedexample}
+
+\begin{workedexample}[label=exmp:ch19-sqrtbc-app]{The $A$-Mixtilinear Incircle via $\sqrt{bc}$-Inversion}
+  Let $\triangle ABC$ have circumcircle $\omega$, incenter $I$, and $A$-excircle $\omega_A$ touching $BC$ at $Q$. Let the $A$-mixtilinear incircle $\omega_m$ touch $AB, AC$ at $E, F$ and touch $\omega$ internally at $T$. Prove that $AT$ and $AQ$ are isogonal conjugates with respect to $\angle A$!
+  \solution
+  Apply $\sqrt{bc}$-inversion $\Phi$ centered at $A$ (\cref{thm:sqrt-bc})!
+  \begin{itemize}[leftmargin=1.5em, itemsep=1pt]
+    \item By \cref{thm:sqrt-bc}(5), $\Phi$ maps the $A$-mixtilinear incircle $\omega_m$ onto the $A$-excircle $\omega_A$!
+    \item By \cref{thm:sqrt-bc}(2), $\Phi$ maps the circumcircle $\omega$ onto line $BC$!
+    \item Because inversion preserves tangency, the tangency point $T$ of $\omega_m$ with $\omega$ must map to the tangency point $Q$ of $\omega_A$ with $BC$: $\Phi(T) = Q$!
+  \end{itemize}
+  Recall $\Phi$ consists of inversion centered at $A$ (which keeps every ray from $A$ fixed) followed by reflection across the angle bisector of $\angle A$. Therefore rays $\ray{AT}$ and $\ray{AQ}$ are reflections of each other across the angle bisector of $\angle A$—i.e., isogonal conjugates!
+  \lesson
+  In just three sentences, $\sqrt{bc}$-inversion obliterates mixtilinear-incircle problems that would take pages synthetically!
+\end{workedexample}
+
+\begin{workedexample}[label=exmp:ch19-ortho-fix]{Preserving a Circle by Orthogonal Inversion}
+  Let $P$ be a point outside a circle $\omega(O, r)$, and let $PT_1, PT_2$ be the tangents to $\omega$. Prove that under inversion about the circle $\gamma(P, PT_1)$, the circle $\omega$ maps to itself, and $T_1 T_2$ is the image of the circle $(OPT_1 T_2)$!
+  \solution
+  Since $OT_1 \perp PT_1$, the circles $\gamma(P, PT_1)$ and $\omega(O, r)$ meet at $90^\circ$ at $T_1$ (and $T_2$), so $\gamma \perp \omega$. By \cref{prop:ortho-inv}, inversion about $\gamma$ maps $\omega$ onto \emph{itself}!
+
+  Next, the circle $(OPT_1 T_2)$ has diameter $OP$ and passes through the center of inversion $P$, so its image is a straight line! Since both $T_1$ and $T_2$ lie on $\gamma$, they are \emph{fixed} points of the inversion—so the image line passes through both $T_1$ and $T_2$, hence is the exact line $T_1 T_2$! (In particular, if $M = OP \cap T_1 T_2$, then $OM \cdot OP = r^2$ and $PM \cdot PO = PT_1^2$!)
+  \lesson
+  Inversion about $(P, PT_1)$ swaps the chord of contact $T_1 T_2$ and the circle $(OPT_1 T_2)$ while keeping $\omega$ frozen!
+\end{workedexample}
+
+\begin{commonmistakes}[Common Inversive Geometry Errors]
+  \begin{itemize}[leftmargin=1.5em, itemsep=2.5pt, topsep=2pt]
+    \item \textbf{Thinking the center of a circle inverts to the center of the image circle.} False! Never assume $(O')^* = \text{center}(\omega^*)$ unless the circle is centered at the inversion center itself.
+    \item \textbf{Forgetting the case where an image becomes a line.} When inverting four concyclic points $A, B, C, D$, remember $A^*, B^*, C^*, D^*$ are concyclic \emph{or collinear} (if $O$ lies on $(ABCD)$).
+    \item \textbf{Forgetting reflection in $\sqrt{bc}$-inversion.} Pure inversion at $(A, \sqrt{bc})$ does \emph{not} swap $B$ and $C$—you must also reflect across the angle bisector of $\angle A$!
+    \item \textbf{Dropping the $R^2$ or denominators in the distance formula.} $A^* B^* = \frac{R^2}{OA \cdot OB} AB$, not $\frac{R^2}{AB}$.
+  \end{itemize}
+\end{commonmistakes}
+
+% ============================================================================
+\section{Exercises}
+\label{sec:ch19-exercises}
+
+\begin{exercises}
+  \exitem{1}{ch19-01}{Original}
+  Under inversion about the circle centered at $O = (0, 0)$ with radius $R = 6$, find the image of: (a) the point $P = (3, 4)$; (b) the line $x = 3$; (c) the circle $(x - 2)^2 + y^2 = 4$.
+  \hfill\hintref{ch19-01}
+
+  \exitem{1}{ch19-02}{Original}
+  Let $O, A, B$ be non-collinear points, with $OA = 4$, $OB = 6$, $AB = 5$. Under inversion centered at $O$ with radius $R = 12$, compute $OA^*$, $OB^*$, and $A^* B^*$.
+  \hfill\hintref{ch19-02}
+
+  \exitem{2}{ch19-03}{Classical}
+  Prove that if $A, B, C, D$ are four distinct points such that $A, B, C, D$ are concyclic, and $O$ is a point \emph{on} the circle $(ABCD)$ (distinct from $A, B, C, D$), then under inversion centered at $O$, $A^*, B^*, C^*, D^*$ are collinear—and conversely.
+  \hfill\hintref{ch19-03}
+
+  \exitem{2}{ch19-04}{Classical}
+  Let $\gamma$ be a circle with center $C$ and radius $r$, and let $\omega(O, R)$ be an inversion circle with $O \notin \gamma$. Prove that the center of the image circle $\gamma^*$ lies on line $OC$, and find its exact radius $r^*$ in terms of $R, r,$ and $d = OC$.
+  \hfill\hintref{ch19-04}
+
+  \exitem{2}{ch19-05}{Classical}
+  Using inversion centered at $A$, prove that if two circles $\omega_1, \omega_2$ are externally tangent at $A$, and a line through $A$ meets $\omega_1, \omega_2$ again at $B, C$, then the tangents to $\omega_1$ at $B$ and $\omega_2$ at $C$ are parallel!
+  \hfill\hintref{ch19-05}
+
+  \exitem{3}{ch19-06}{Classical}
+  \textbf{(Pappus's Chain Theorem.)} A semicircle has diameter $AB$ with midpoint $M$. Two smaller semicircles with diameters $AM$ and $MB$ sit inside it, forming an \emph{arbelos}. A chain of circles $c_0, c_1, c_2, \dots$ is inscribed in the arbelos: $c_0$ is tangent to all three semicircles, and each $c_n$ is tangent to the two semicircles on $AB$ and $AM$ as well as to $c_{n-1}$. Prove that the distance $h_n$ from the center of $c_n$ to line $AB$ equals $2n \cdot r_n$, where $r_n$ is the radius of $c_n$!
+  \hfill\hintref{ch19-06}
+
+  \exitem{3}{ch19-07}{Classical}
+  Using $\sqrt{bc}$-inversion $\Phi$ at $A$ (\cref{thm:sqrt-bc}), prove that the circle $(BIC)$ is mapped to itself by $\Phi$, and deduce that $AI \cdot AI_A = AB \cdot AC$.
+  \hfill\hintref{ch19-07}
+
+  \exitem{3}{ch19-08}{Classical}
+  Let $A, B, C, D$ be four distinct points, and let $O$ be any point distinct from all four. Let $A', B', C', D'$ be the inverses of $A, B, C, D$ about a circle $\omega(O, R)$. Prove the \emph{cross-ratio invariance under inversion}:
+  \[
+    \frac{A'C' \cdot B'D'}{A'B' \cdot C'D'} = \frac{AC \cdot BD}{AB \cdot CD}.
+  \]
+  \hfill\hintref{ch19-08}
+
+  \exitem{3}{ch19-09}{Classical}
+  Two circles $\omega_1, \omega_2$ intersect at $A$ and $B$. Prove that any circle $\gamma$ passing through $A, B$ and orthogonal to $\omega_1$ has its center on the tangent to $\omega_1$ at $A$ (and at $B$). Then prove that for any three circles $\omega_1, \omega_2, \omega_3$ whose radical center $K$ lies outside all three, there is a unique circle $\Gamma$ centered at $K$ orthogonal to all three.
+  \hfill\hintref{ch19-09}
+
+  \exitem{4}{ch19-10}{Classical}
+  \textbf{(Four-Circle Tangency / Soddy-Style.)} Circles $\omega_1, \omega_2, \omega_3, \omega_4$ lie in the plane such that $\omega_1$ touches $\omega_2$ at $A$, $\omega_2$ touches $\omega_3$ at $B$, $\omega_3$ touches $\omega_4$ at $C$, and $\omega_4$ touches $\omega_1$ at $D$ (all externally). Prove that the four tangency points $A, B, C, D$ are concyclic!
+  \hfill\hintref{ch19-10}
+
+  \exitem{4}{ch19-11}{Classical}
+  In $\triangle ABC$, let the incircle touch $BC, CA, AB$ at $D, E, F$, and let $I$ be the incenter. Prove using inversion about the \textbf{incircle} $(I, r)$ that the circumcenter of $\triangle DEF$ is $I$, the vertices of $\triangle ABC$ map to the midpoints of the sides of $\triangle DEF$, and therefore the circumcircle $(ABC)$ maps to the \textbf{nine-point circle of $\triangle DEF$}! (Hence the Euler line $OI$ of $\triangle ABC$ passes through the orthocenter of $\triangle DEF$!)
+  \hfill\hintref{ch19-11}
+
+  \exitem{4}{ch19-12}{Classical}
+  Let $\triangle ABC$ be an acute triangle with altitude feet $D, E, F$ and orthocenter $H$. Prove that $AH \cdot HD = BH \cdot HE = CH \cdot HF$, and that under inversion centered at $H$ with radius $R_H = \sqrt{AH \cdot HD}$, the circumcircle $(ABC)$ maps to the nine-point circle $(DEF)$.
+  \hfill\hintref{ch19-12}
+\end{exercises}
+
+\subsection*{Challenge Problems}
+\begin{exercises}
+  \exitem{5}{ch19-13}{Classical}
+  \textbf{(Feuerbach's Theorem.)} Prove that in any non-equilateral triangle $\triangle ABC$, the nine-point circle $\omega_9$ is \emph{internally tangent} to the incircle $\omega$ (and externally tangent to all three excircles)!
+  \hfill\hintref{ch19-13}
+
+  \exitem{5}{ch19-14}{Classical}
+  \textbf{(Mixtilinear Incenter Lemma.)} Let $E$ and $F$ be the tangency points of the $A$-mixtilinear incircle $\omega_m$ with sides $AB$ and $AC$ of $\triangle ABC$, and let $I$ be the incenter of $\triangle ABC$. Prove that $I$ is the \emph{midpoint of segment $EF$}.
+  \hfill\hintref{ch19-14}
+\end{exercises}
+
+% ============================================================================
+\begin{chaptersummary}
+  \begin{itemize}[leftmargin=1.5em, itemsep=2pt]
+    \item \textbf{Inversion Mapping (\cref{thm:inversion-rules}):} Fixes $\omega(O, R)$; swaps lines not through $O \leftrightarrow$ circles through $O$; sends other circles to circles; preserves tangency and angles (reversing orientation).
+    \item \textbf{Distance Formula (\cref{thm:inversion-dist}):} $A^* B^* = \frac{R^2}{OA \cdot OB}\,AB$, from $\triangle OAB \sim \triangle OB^* A^*$.
+    \item \textbf{Orthogonal Circles (\cref{prop:ortho-inv}):} $\gamma \perp \omega \iff \gamma^* = \gamma$; invert at radical center $K$ to freeze $3$ circles simultaneously.
+    \item \textbf{$\sqrt{bc}$-Inversion (\cref{thm:sqrt-bc}):} Inversion at $(A, \sqrt{bc})$ + reflection across $\ell_A$ swaps $B \leftrightarrow C$, $(ABC) \leftrightarrow BC$, $I \leftrightarrow I_A$, and $A$-mixtilinear $\leftrightarrow$ $A$-excircle!
+  \end{itemize}
+\end{chaptersummary}

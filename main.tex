@@ -1,0 +1,91 @@
+% ============================================================================
+% main.tex — Volume I: Main Textbook, Progressive Hints, and Appendices
+% Compile with: latexmk -lualatex main.tex
+% ============================================================================
+
+\input{preamble.tex}
+
+\begin{document}
+
+% --- Front Matter ---
+\frontmatter
+\input{frontmatter/cover.tex}
+\tableofcontents
+\input{frontmatter/preface.tex}
+\input{frontmatter/notation.tex}
+
+% --- Main Matter ---
+\mainmatter
+
+\part{Foundations of Olympiad Thinking}
+\include{chapters/foundations/ch01-proof-sets-functions-induction}
+\include{chapters/foundations/ch02-universal-heuristics}
+
+\part{Number Theory}
+\include{chapters/number-theory/ch03-divisibility-primes-euclid}
+\include{chapters/number-theory/ch04-modular-arithmetic-orders}
+\include{chapters/number-theory/ch05-valuations-two-squares-reciprocity}
+\include{chapters/number-theory/ch06-diophantine-equations-descent}
+
+\part{Algebra}
+\include{chapters/algebra/ch07-manipulation-sums-complex-trig}
+\include{chapters/algebra/ch08-functional-equations}
+\include{chapters/algebra/ch09-polynomials}
+\include{chapters/algebra/ch10-foundational-inequalities}
+\include{chapters/algebra/ch11-advanced-inequalities}
+
+\part{Combinatorics}
+\include{chapters/combinatorics/ch12-counting-pigeonhole-probability}
+\include{chapters/combinatorics/ch13-recursion-recurrences-gf}
+\include{chapters/combinatorics/ch14-invariants-extremal-constructions}
+\include{chapters/combinatorics/ch15-graph-theory-convex-hull}
+
+\part{Euclidean Geometry}
+\include{chapters/geometry/ch16-synthetic-geometry-1}
+\include{chapters/geometry/ch17-synthetic-geometry-2}
+\include{chapters/geometry/ch18-trig-analytic-geometry}
+\include{chapters/geometry/ch19-inversive-geometry}
+\include{chapters/geometry/ch20-projective-geometry-conics}
+
+\part{Olympiad Synthesis: Mixed Problem Sets}
+\include{chapters/mixed-problems/part6-mixed-sets}
+
+% --- Appendices (MUST precede \backmatter so scrbook keeps A-D letters!) ---
+\appendix
+\include{appendices/app-a-theorem-summary}
+\include{appendices/app-b-calculus-toolkit}
+\include{appendices/app-c-proof-writing-guide}
+\include{appendices/app-d-contest-abbreviations}
+
+% --- Back Matter ---
+\backmatter
+\chapter*{Progressive Hints}
+\addcontentsline{toc}{chapter}{Progressive Hints}
+\markboth{Progressive Hints}{Progressive Hints}
+\input{hints/hints-ch01}
+\input{hints/hints-ch02}
+\input{hints/hints-ch03}
+\input{hints/hints-ch04}
+\input{hints/hints-ch05}
+\input{hints/hints-ch06}
+\input{hints/hints-ch07}
+\input{hints/hints-ch08}
+\input{hints/hints-ch09}
+\input{hints/hints-ch10}
+\input{hints/hints-ch11}
+\input{hints/hints-ch12}
+\input{hints/hints-ch13}
+\input{hints/hints-ch14}
+\input{hints/hints-ch15}
+\input{hints/hints-ch16}
+\input{hints/hints-ch17}
+\input{hints/hints-ch18}
+\input{hints/hints-ch19}
+\input{hints/hints-ch20}
+\input{hints/hints-part6}
+
+\nocite{chen2023syllabus,zeitz2017acps,chen2016egmo,engel1998pss}
+\printbibliography[heading=bibintoc, title={Bibliography}]
+\printindex
+
+\end{document}

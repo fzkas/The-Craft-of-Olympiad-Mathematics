@@ -1,0 +1,248 @@
+% ============================================================================
+% sample.tex — Phase 2 Representative Sample Pages (Visual & Architectural Prototype)
+% Demonstrates every textbook component: cover, chapter opener, theorems,
+% [Advanced] pill, tkz-euclide, pgfplots, 8-step worked example, strategy &
+% common mistakes boxes, graded exercises, summary, 3-tier hints, sample
+% solution, bibliography, and index.
+% ============================================================================
+
+\input{preamble.tex}
+\KOMAoptions{open=any} % Keep sample prototype compact without blank verso pages
+
+\begin{document}
+
+% --- 1. Cover Page ---
+\frontmatter
+\input{frontmatter/cover.tex}
+
+% --- 2. Sample Chapter Opener ---
+\mainmatter
+\setcounter{chapter}{15} % Display as Chapter 16 (representative Geometry chapter)
+
+\chapter{Sample Chapter: Centers, Angles, and Convexity}
+\label{ch:sample}
+
+\begin{chapterintro}
+  \noindent{\sffamily\bfseries\small\color{olympNavy}MOTIVATION.}\enspace
+  Many Olympiad geometry proofs look miraculous until you recognize a small library of recurring configurations. One of the single highest-yield lemmas in contest geometry connects a triangle's incenter, its excenter, and its circumcircle in a single hidden circle. In parallel, algebraic convexity transforms messy inequalities into two-line geometric comparisons between curves, chords, and tangents.
+
+  \medskip
+  \noindent{\sffamily\bfseries\small\color{olympNavy}LEARNING OBJECTIVES.}\enspace
+  After studying this sample chapter, you will be able to:
+  \begin{enumerate}[leftmargin=1.8em, itemsep=1pt, topsep=3pt]
+    \item State and prove the Incenter/Excenter (Fact 5) Lemma using directed angles modulo $180^\circ$.
+    \item Recognize hidden circles centered on the circumcircle whenever angle bisectors appear.
+    \item Interpret Jensen's inequality geometrically via chords and supporting tangent lines.
+  \end{enumerate}
+
+  \medskip
+  \noindent{\sffamily\bfseries\small\color{olympNavy}PREREQUISITES.}\enspace
+  Inscribed angle theorem, cyclic quadrilaterals, and the definition of the incenter and excenters (see \emph{Notation and Conventions}).
+
+  \medskip
+  \noindent{\sffamily\bfseries\small\color{olympNavy}MOTIVATING PROBLEM.}\enspace
+  Let $\triangle ABC$ have incenter $I$, circumcircle $\omega$, and let ray $AI$ meet $\omega$ again at $M$. If $I_A$ is the $A$-excenter, why do the four points $B, I, C, I_A$ all lie on a single circle whose center is $M$?
+\end{chapterintro}
+
+% --- 3. Definitions, Theorem, Proof & tkz-euclide Diagram ---
+\section{The Incenter/Excenter Configuration}
+
+\begin{definition}[Directed Angle Modulo $180^\circ$]
+  For two lines $\ell_1$ and $\ell_2$ in the plane, the \term{directed angle} $\dang(\ell_1, \ell_2)$ is the counterclockwise rotation angle needed to map line $\ell_1$ parallel to line $\ell_2$, taken modulo $180^\circ$. For three non-collinear points $A, B, C$, we write $\dang ABC = \dang(BA, BC)$.
+\end{definition}
+
+Directed angles eliminate configuration casework: four non-collinear points $A, B, C, D$ are \term{concyclic} if and only if
+\[
+  \dang ABC = \dang ADC \pmod{180^\circ}.
+\]
+Throughout Part~V, equalities involving $\dang$ are understood modulo $180^\circ$ unless stated otherwise.
+
+\begin{lemma}[Incenter/Excenter Lemma --- ``Fact 5'']\label{lem:fact5}
+  Let $\triangle ABC$ be a triangle with incenter $I$, $A$-excenter $I_A$, and circumcircle $\omega$. Let $M$ be the midpoint of the arc $BC$ of $\omega$ not containing $A$. Then $M$ is the circumcenter of quadrilateral $BICI_A$; equivalently,
+  \[
+    MB = MC = MI = MI_A.
+  \]
+  Moreover, $A, I, M, I_A$ are collinear and $BI \perp BI_A$, $CI \perp CI_A$.
+\end{lemma}
+
+\begin{proof}
+  Since $M$ bisects arc $BC$ not containing $A$, we have $MB = MC$ and line $AM$ is the internal angle bisector of $\angle BAC$. Because both $I$ and $I_A$ lie on the internal angle bisector of $\angle BAC$, the points $A, I, M, I_A$ are collinear.
+
+  Let $\alpha = \frac{1}{2}\angle BAC$, $\beta = \frac{1}{2}\angle ABC$, and $\gamma = \frac{1}{2}\angle ACB$. Using standard undirected angles in the acute/internal configuration:
+  \begin{align*}
+    \angle MIB &= \angle IAB + \angle IBA = \alpha + \beta, \\
+    \angle MBI &= \angle MBC + \angle CBI = \angle MAC + \beta = \alpha + \beta.
+  \end{align*}
+  Hence $\angle MIB = \angle MBI$, so triangle $MBI$ is isosceles with $MI = MB$. By the symmetric argument on the other side, $MI = MC$.
+
+  Finally, $BI$ is the internal bisector of $\angle B$ and $BI_A$ is the external bisector of $\angle B$, so $\angle IBI_A = 90^\circ$. Likewise $\angle ICI_A = 90^\circ$. Therefore $B$ and $C$ both lie on the circle $\Gamma$ with diameter $II_A$. If $AB \neq AC$, then the perpendicular bisector of $BC$ is distinct from line $II_A$, and it meets line $II_A$ uniquely at the center of $\Gamma$; since $M$ lies on both line $II_A$ and the perpendicular bisector of $BC$ (as $MB = MC$), $M$ is the center of $\Gamma$. If $AB = AC$, then symmetry across line $AI$ directly yields that $M$ is the midpoint of $BC$, and since $\angle IBI_A = 90^\circ$, the midpoint of the hypotenuse $II_A$ is equidistant from $B, I, I_A$ and lies on the perpendicular bisector of $BC$, so it coincides with $M$. In both cases, $MB = MC = MI = MI_A$.
+\end{proof}
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/sample/fact5-diagram.tex}
+  \caption{The Incenter/Excenter (Fact 5) configuration constructed in \texttt{tkz-euclide} with exact coordinates verified numerically to precision $< 10^{-12}$. Dashed teal elements highlight the hidden circle centered at $M$ passing through $B, I, C, I_A$ and the right angle $\angle IBI_A = 90^\circ$.}
+  \label{fig:fact5}
+\end{figure}
+
+% --- 4. Strategy Box & Common Mistakes Box ---
+\begin{strategy}[Recognition Guide: When to Invoke Fact 5]
+  Look for these visual and algebraic triggers in a problem statement:
+  \begin{itemize}[leftmargin=1.5em, itemsep=2pt, topsep=2pt]
+    \item The problem mentions the incenter $I$ (or excenter $I_A$) \emph{and} the circumcircle $(ABC)$.
+    \item An angle bisector $AI$ is extended to meet $(ABC)$ at a second point $M$.
+    \item You need to relate lengths $IB, IC$ to the circumcircle, or prove a circle centered on $(ABC)$ passes through $I$.
+  \end{itemize}
+\end{strategy}
+
+\begin{commonmistakes}[Typical Configuration and Angle-Chasing Errors]
+  \begin{itemize}[leftmargin=1.5em, itemsep=2pt, topsep=2pt]
+    \item \textbf{Confusing the two arc midpoints.} Line $AI$ hits $(ABC)$ at the midpoint $M$ of arc $BC$ \emph{not} containing $A$. The external bisector hits the \emph{opposite} arc midpoint $N$ (with $MN$ a diameter of $(ABC)$).
+    \item \textbf{Ignoring the isosceles case $AB = AC$.} When saying ``the perpendicular bisector of $BC$ meets line $II_A$ uniquely at $M$,'' check whether the two lines coincide! When $AB = AC$, the proof simplifies directly via symmetry and right triangle $IBI_A$.
+    \item \textbf{Overusing undirected angles.} When points cross segments (e.g., obtuse triangles), switch to directed angles $\dang$ modulo $180^\circ$ so the same equation holds across all configurations.
+  \end{itemize}
+\end{commonmistakes}
+
+% --- 5. Worked Example (8-Step Discovery Protocol) ---
+\begin{workedexample}{Radius and Diameter of the Fact 5 Circle}
+  Let $\triangle ABC$ be a triangle with side length $a = BC$, circumradius $R$, incenter $I$, and $A$-excenter $I_A$. Prove that the circle $(BICI_A)$ has diameter $II_A = 4R\sin(A/2)$.
+  \obs
+  By \cref{lem:fact5}, the midpoint $M$ of minor arc $BC$ of $(ABC)$ is the center of $(BICI_A)$, and $II_A$ is a diameter of this circle. Thus $II_A = 2MB$.
+  \explore
+  \emph{First attempt:} Compute $MB$ using the Law of Cosines in $\triangle MBC$. Since $ABMC$ is cyclic, $\angle BMC = 180^\circ - A$, so
+  \[
+    a^2 = MB^2 + MC^2 - 2MB\cdot MC\cos(180^\circ - A) = 2MB^2(1 + \cos A) = 4MB^2\cos^2(A/2).
+  \]
+  This works, giving $MB = \frac{a}{2\cos(A/2)}$! Yet the prompt asks for an answer in terms of $R$ and $\sin(A/2)$, which hints at a simpler trigonometric connection.
+  \insight
+  Substitute the Extended Law of Sines $a = 2R\sin A = 4R\sin(A/2)\cos(A/2)$---or even more directly, apply the Extended Law of Sines to chord $MB$ inside $(ABC)$!
+  \solution
+  By \cref{lem:fact5}, $M$ is the center of $(BICI_A)$ with diameter $II_A = 2MB$. Because $AM$ bisects $\angle BAC$, we have $\angle BAM = A/2$. Applying the Extended Law of Sines to $\triangle ABM$ (whose circumcircle is $(ABC)$ with radius $R$) yields
+  \[
+    MB = 2R\sin(\angle BAM) = 2R\sin(A/2).
+  \]
+  Therefore $II_A = 2MB = 4R\sin(A/2)$.
+  \whyworks
+  Dropping the perpendicular from $M$ to the midpoint $D$ of $BC$ gives the equivalent expression $MB = a / (2\cos(A/2))$. Since $a = 2R\sin A = 4R\sin(A/2)\cos(A/2)$ and $\cos(A/2) > 0$ (as $0^\circ < A/2 < 90^\circ$), the factor $\cos(A/2)$ cancels cleanly to yield $2R\sin(A/2)$.
+  \lesson
+  Whenever you derive a geometric length two ways---once via side lengths and once via the circumcircle---comparing the two expressions frequently uncovers a dramatic simplification.
+\end{workedexample}
+
+% --- 6. [Advanced] Proposition & pgfplots Diagram ---
+\section{Convexity and Jensen's Inequality \texorpdfstring{\advanced}{[Advanced]}}
+
+To demonstrate our \advanced{} styling and vector plotting via \texttt{pgfplots}, we preview one key theorem from Chapter~11.
+
+\begin{proposition}[Jensen's Inequality for Convex Functions]\label{prop:jensen}
+  Let $f : [u, v] \to \R$ be a \term{convex function} (for example, a twice-differentiable function with $f''(x) \ge 0$ on $[u,v]$). Then for any $x_1, \dots, x_n \in [u, v]$ and non-negative weights $w_1, \dots, w_n$ with $\sum_{i=1}^n w_i = 1$,
+  \[
+    f\!\left(\sum_{i=1}^n w_i x_i\right) \le \sum_{i=1}^n w_i f(x_i).
+  \]
+  If $f$ is strictly convex, equality holds if and only if all $x_i$ with $w_i > 0$ are equal.
+\end{proposition}
+
+Geometrically, convexity means that every \emph{chord} lies on or above the graph of $f$, while every \emph{supporting tangent line} lies on or below it, as illustrated in \cref{fig:jensen}. This duality motivates both Jensen's inequality and the tangent-line method used heavily in Olympiad inequalities \cite{manfrino2009ineq}.
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/sample/jensen-diagram.tex}
+  \caption{Geometric meaning of convexity for $f(x) = e^{x/2}$: the secant chord (dashed teal) lies above the curve, giving $\frac{f(a)+f(b)}{2} \ge f\!\left(\frac{a+b}{2}\right)$, while the tangent line at the midpoint (dash-dot burgundy) stays below the curve.}
+  \label{fig:jensen}
+\end{figure}
+
+% --- 7. Graded Exercise Showcase ---
+\section{Exercises}
+
+\begin{exercises}
+  \exitem{1}{sample-01}{Original}
+  Prove that for every odd integer $n$, the integer $n^2 - 1$ is divisible by $8$.
+  \hfill\hintref{sample-01}
+
+  \exitem{2}{sample-02}{Original}
+  Let $a, b, c \in \Rpos$. Prove that $(a+b+c)\left(\frac{1}{a}+\frac{1}{b}+\frac{1}{c}\right) \ge 9$, and determine all cases of equality.
+  \exlinks{sample-02}
+
+  \exitem{3}{sample-03}{Original}
+  Let $M$ be the midpoint of the arc $BC$ of $(ABC)$ not containing $A$, and let $I, I_A$ be the incenter and $A$-excenter of $\triangle ABC$. Prove that $I_A$ is the reflection of $I$ across $M$, and that $OM \perp BC$.
+  \hfill\hintref{sample-03}
+
+  \exitem{4}{sample-04}{Original}
+  For positive real numbers $a_1, \dots, a_n$ with $a_1 + \dots + a_n = n$, prove that
+  \[
+    \frac{1}{a_1^2} + \frac{1}{a_2^2} + \dots + \frac{1}{a_n^2} \ge n
+  \]
+  using the supporting tangent line to $f(x) = x^{-2}$ at $x = 1$.
+  \hfill\hintref{sample-04}
+
+  \exitem{5}{sample-05}{Original}
+  Let $\triangle ABC$ be a triangle with excenters $I_A, I_B, I_C$. Prove that the circumcircle $(ABC)$ is the nine-point circle of the excentral triangle $\triangle I_A I_B I_C$, and that the circumcenter of $\triangle I_A I_B I_C$ is the reflection of the incenter $I$ across $O$.
+  \hfill\hintref{sample-05}
+\end{exercises}
+
+% --- 8. Chapter Summary ---
+\begin{chaptersummary}
+  \begin{itemize}[leftmargin=1.5em, itemsep=2pt, topsep=2pt]
+    \item \textbf{Core Lemma:} \cref{lem:fact5} (Fact 5) states $MB = MC = MI = MI_A$, placing $B, I, C, I_A$ on a circle centered at the midpoint $M$ of minor arc $BC$ with diameter $II_A = 4R\sin(A/2)$.
+    \item \textbf{Directed Angles:} Using $\dang$ modulo $180^\circ$ prevents configuration casework errors in cyclic quadrilateral proofs (see also \cite{chen2016egmo,coxeter1967gr}).
+    \item \textbf{Convexity Intuition:} Secant chords lie above a convex curve (Jensen's inequality); supporting tangent lines lie below it (tangent-line method).
+  \end{itemize}
+\end{chaptersummary}
+
+% --- 9. Progressive 3-Tier Hints (Separated to prevent accidental spoilers) ---
+\backmatter
+\chapter*{Progressive Hints (Sample Layout)}
+\markboth{Progressive Hints}{Progressive Hints}
+
+\noindent\emph{Hints are intentionally separated into three tiers so you can read one tier at a time without spoiling the next.}
+
+\section*{Tier 1 Hints (Direction)}
+\hintentry{1}{sample-01}{16.1}{Write $n = 2k+1$ and expand $n^2 - 1$.}
+\hintentry{1}{sample-02}{16.2}{Expand the product and pair reciprocal terms $\frac{a}{b} + \frac{b}{a}$.}
+\hintentry{1}{sample-03}{16.3}{Check which points lie on the circle centered at $M$ and on the line $AI$.}
+\hintentry{1}{sample-04}{16.4}{Find the equation of the tangent line to $y = x^{-2}$ at $x = 1$.}
+\hintentry{1}{sample-05}{16.5}{What role does $\triangle ABC$ play inside the excentral triangle $\triangle I_A I_B I_C$?}
+
+\section*{Tier 2 Hints (Technique)}
+\hintentry{2}{sample-01}{16.1}{Use the fact that one of any two consecutive integers is even.}
+\hintentry{2}{sample-02}{16.2}{Apply AM-GM (or write each difference as a square).}
+\hintentry{2}{sample-03}{16.3}{Apply \cref{lem:fact5} together with perpendicular bisectors.}
+\hintentry{2}{sample-04}{16.4}{Factor $x^{-2} - (3 - 2x)$ as a non-negative rational function.}
+\hintentry{2}{sample-05}{16.5}{Prove that $A, B, C$ are the feet of the altitudes of $\triangle I_A I_B I_C$, and recall where the nine-point center lies.}
+
+\section*{Tier 3 Hints (Key Insight)}
+\hintentry{3}{sample-01}{16.1}{$n^2 - 1 = 4k(k+1)$, and $2 \mid k(k+1)$.}
+\hintentry{3}{sample-02}{16.2}{$\frac{a}{b} + \frac{b}{a} - 2 = \frac{(a-b)^2}{ab} \ge 0$.}
+\hintentry{3}{sample-03}{16.3}{$A, I, M, I_A$ are collinear with $MI = MI_A$, so $I_A$ is the reflection of $I$ in $M$; since $OB = OC$ and $MB = MC$, $OM \perp BC$.}
+\hintentry{3}{sample-04}{16.4}{$x^{-2} + 2x - 3 = \frac{(x-1)^2(2x+1)}{x^2} \ge 0$ for all $x > 0$.}
+\hintentry{3}{sample-05}{16.5}{Because $IA \perp I_B I_C$, $\triangle ABC$ is the orthic triangle of $\triangle I_A I_B I_C$ with orthocenter $I$, so $(ABC)$ is its nine-point circle with center $O$ equal to the midpoint of $I$ and the circumcenter of $\triangle I_A I_B I_C$.}
+
+% --- 10. Sample Solution Block ---
+\chapter*{Sample Solution (Volume II Preview)}
+\markboth{Sample Solution}{Sample Solution}
+
+\begin{solblock}{sample-02}{16.2}{\diff{2}\enspace\origtag}
+  \noindent{\sffamily\bfseries\small\color{olympTeal}Discovery Note.}\enspace
+  Expanding a product of sums creates symmetric reciprocal pairs $\frac{a}{b} + \frac{b}{a}$, each naturally bounded below by $2$ via a single square.
+
+  \medskip
+  \noindent{\sffamily\bfseries\small\color{olympNavy}Proof.}\enspace
+  Expanding the left-hand side yields
+  \[
+    (a+b+c)\left(\frac{1}{a}+\frac{1}{b}+\frac{1}{c}\right)
+    = 3 + \left(\frac{a}{b}+\frac{b}{a}\right) + \left(\frac{b}{c}+\frac{c}{b}\right) + \left(\frac{c}{a}+\frac{a}{c}\right).
+  \]
+  Subtracting $9$ and rewriting each pair as a square, we obtain
+  \[
+    (a+b+c)\left(\frac{1}{a}+\frac{1}{b}+\frac{1}{c}\right) - 9
+    = \frac{(a-b)^2}{ab} + \frac{(b-c)^2}{bc} + \frac{(c-a)^2}{ca} \ge 0,
+  \]
+  since $a, b, c > 0$. Thus the inequality holds. Equality occurs if and only if each non-negative summand is zero, i.e., $a = b = c$.
+  \hfill\qedsymbol
+\end{solblock}
+
+% --- 11. Sample Citations, Bibliography & Index ---
+\nocite{chen2023syllabus,zeitz2017acps,engel1998pss,imoarchive,evanchenhandouts}
+\printbibliography[heading=bibintoc, title={Sample Bibliography}]
+\printindex
+
+\end{document}

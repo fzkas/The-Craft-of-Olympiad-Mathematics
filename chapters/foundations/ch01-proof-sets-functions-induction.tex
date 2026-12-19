@@ -1,0 +1,477 @@
+% ============================================================================
+% chapters/foundations/ch01-proof-sets-functions-induction.tex
+% Part I, Chapter 1 — Covers Syllabus A3 (✔), C2 (✔), C5 (✔)
+% ============================================================================
+
+\chapter{Mathematical Proof, Sets, Functions, and Induction}
+\label{ch:proof-induction}
+
+\begin{chapterintro}
+  \noindent{\sffamily\bfseries\small\color{olympNavy}MOTIVATION.}\enspace
+  School mathematics often rewards finding a numerical answer quickly. Olympiad mathematics asks for something deeper: a \emph{proof}—a logically airtight argument that convinces even the most skeptical reader that a statement must be true in every case, with zero hidden gaps. Before exploring number theory, algebra, combinatorics, or geometry, we build the exact vocabulary and proof machinery used in every remaining chapter of this book.
+
+  \medskip
+  \noindent{\sffamily\bfseries\small\color{olympNavy}LEARNING OBJECTIVES.}\enspace
+  After studying this chapter, you will be able to:
+  \begin{enumerate}[leftmargin=1.8em, itemsep=1pt, topsep=3pt]
+    \item Negate quantified statements accurately and construct direct, contrapositive, and contradiction proofs.
+    \item Manipulate sets, subsets, Cartesian products, and power sets with precision.
+    \item Distinguish injective, surjective, and bijective functions, and exploit finiteness.
+    \item Apply weak induction, strong induction, forward--backward induction, and strengthened inductive hypotheses.
+    \item Use the Well-Ordering Principle and Fermat's method of infinite descent to prove non-existence.
+  \end{enumerate}
+
+  \medskip
+  \noindent{\sffamily\bfseries\small\color{olympNavy}PREREQUISITES.}\enspace
+  Ordinary secondary-school arithmetic and algebra (factoring, basic inequalities, even/odd integers, and prime numbers).
+
+  \medskip
+  \noindent{\sffamily\bfseries\small\color{olympNavy}MOTIVATING PROBLEM.}\enspace
+  Remove \emph{any single square} from an $8 \times 8$ chessboard. Can the remaining $63$ squares always be covered completely, without overlaps, by $L$-shaped tiles made of $3$ unit squares? What about a $2^n \times 2^n$ board for every $n \in \N$? (Solved in \cref{exmp:ch01-tromino}.)
+\end{chapterintro}
+
+% ============================================================================
+\section{Logic, Quantifiers, and Core Proof Strategies}
+\label{sec:logic}
+
+A mathematical statement is a declarative sentence that is either \emph{true} or \emph{false}, never both. Most Olympiad problems ask you to prove an implication of the form
+\[
+  P \implies Q \qquad (\text{read: ``if } P \text{, then } Q\text{''}).
+\]
+Here $P$ is the \emph{hypothesis} and $Q$ is the \emph{conclusion}. Note that $P \implies Q$ is only false when $P$ is true and $Q$ is false; if $P$ is false, the implication is considered \emph{vacuously true}.
+
+Two closely related statements are often confused with $P \implies Q$:
+\begin{itemize}[leftmargin=1.6em, itemsep=2pt]
+  \item The \term{converse} is $Q \implies P$. It is \emph{not} logically equivalent to $P \implies Q$. (For instance, ``if $x = 2$, then $x^2 = 4$'' is true, while its converse ``if $x^2 = 4$, then $x = 2$'' is false because $x = -2$.)
+  \item The \term{contrapositive} is $(\neg Q) \implies (\neg P)$, where $\neg$ means ``not.'' It \emph{is} logically equivalent to $P \implies Q$: proving one proves the other.
+\end{itemize}
+
+A statement $P \iff Q$ (``$P$ if and only if $Q$'') means \emph{both} $P \implies Q$ and $Q \implies P$ hold. To prove an ``if and only if,'' you must prove both directions separately.
+
+\subsection*{Quantifiers and Negation}
+
+Mathematical statements constantly use the universal quantifier $\forall$ (``for all'') and the existential quantifier $\exists$ (``there exists''). To negate a quantified statement, flip each quantifier and negate the inner assertion:
+\[
+  \neg\bigl(\forall x,\, P(x)\bigr) \iff \exists x,\, \neg P(x),
+  \qquad
+  \neg\bigl(\exists x,\, P(x)\bigr) \iff \forall x,\, \neg P(x).
+\]
+This explains why a single \term{counterexample} suffices to disprove a ``for all'' claim, whereas proving an ``exists'' claim requires exhibiting (or guaranteeing) an example.
+
+\subsection*{Direct Proof, Contrapositive, and Contradiction}
+
+\begin{itemize}[leftmargin=1.6em, itemsep=3pt]
+  \item \textbf{Direct proof:} Assume $P$ and deduce $Q$ step by step.
+  \item \textbf{Proof by contrapositive:} Assume $\neg Q$ and deduce $\neg P$. Ideal when $\neg Q$ gives a concrete structural assumption (such as ``$n$ is even'' instead of ``$n$ is odd'').
+  \item \textbf{Proof by contradiction:} Assume $P \text{ and } \neg Q$, and derive a logical impossibility (a contradiction with a known fact or with the assumption itself).
+\end{itemize}
+
+\begin{proposition}[Irrationality of $\sqrt{2}$]\label{prop:sqrt2-irrational}
+  There do not exist integers $a, b$ with $b \neq 0$ such that $\sqrt{2} = \frac{a}{b}$.
+\end{proposition}
+
+\begin{proof}
+  Suppose for the sake of contradiction that $\sqrt{2} = \frac{a}{b}$ for some integers $a, b$ with $b \neq 0$. Dividing both numerator and denominator by their greatest common divisor (and adjusting signs if needed), we may assume $a, b \in \N$ and $\gcd(a, b) = 1$, i.e., $a$ and $b$ are not both even.
+
+  Squaring both sides gives $a^2 = 2b^2$, so $a^2$ is even. We claim that $a$ must be even: indeed, by the contrapositive, if $a$ were odd, say $a = 2k+1$, then $a^2 = 4k^2 + 4k + 1$ would be odd. Writing $a = 2m$ for some $m \in \N$ and substituting back yields $4m^2 = 2b^2$, hence $b^2 = 2m^2$. By the same reasoning, $b$ is also even. Thus $2$ divides both $a$ and $b$, contradicting $\gcd(a, b) = 1$.
+\end{proof}
+
+% ============================================================================
+\section{Sets, Subsets, and Cardinality \texorpdfstring{\reqtag}{[Required]}}
+\label{sec:sets}
+
+A \term{set} is an unordered collection of distinct objects, called its \term{elements}. We write $x \in S$ if $x$ belongs to $S$, and $x \notin S$ otherwise. Order and repetition do not change a set: $\{1, 2, 2\} = \{2, 1\}$. The \term{empty set}, denoted $\emptyset$, contains no elements.
+
+\begin{definition}[Subsets and Set Operations]
+  Let $A$ and $B$ be sets.
+  \begin{itemize}[leftmargin=1.5em, itemsep=1.5pt, topsep=2pt]
+    \item $A$ is a \term{subset} of $B$, written $A \subseteq B$, if every element of $A$ is also in $B$. Two sets are equal ($A = B$) if and only if $A \subseteq B$ and $B \subseteq A$.
+    \item The \term{union} is $A \cup B = \{x : x \in A \text{ or } x \in B\}$ (inclusive ``or'').
+    \item The \term{intersection} is $A \cap B = \{x : x \in A \text{ and } x \in B\}$. If $A \cap B = \emptyset$, the sets are \emph{disjoint}.
+    \item The \term{set difference} is $A \setminus B = \{x : x \in A \text{ and } x \notin B\}$.
+    \item The \term{Cartesian product} is $A \times B = \{(a, b) : a \in A,\; b \in B\}$, the set of ordered pairs.
+    \item The \term{power set} $\mathcal{P}(A)$ is the set of all subsets of $A$.
+  \end{itemize}
+\end{definition}
+
+When $A$ is a finite set, its \term{cardinality} $\abs{A}$ is the number of elements in $A$. For finite sets $A$ and $B$, the following counting identities are immediate:
+\[
+  \abs{A \cup B} = \abs{A} + \abs{B} - \abs{A \cap B},
+  \qquad
+  \abs{A \times B} = \abs{A} \cdot \abs{B},
+  \qquad
+  \abs{\mathcal{P}(A)} = 2^{\abs{A}}.
+\]
+The first identity avoids double-counting elements lying in $A \cap B$; you will generalize it to arbitrarily many sets in Chapter~12 (Inclusion--Exclusion). The third identity is proved by induction in \cref{ex:ch01-02} and also by deciding independently for each element whether to include it in a subset.
+
+% ============================================================================
+\section{Functions: Injectivity, Surjectivity, and Bijections \texorpdfstring{\reqtag}{[Required]}}
+\label{sec:functions}
+
+\begin{definition}[Function, Domain, Codomain, and Image]
+  Let $A$ and $B$ be sets. A \term{function} $f : A \to B$ is a rule that assigns to each element $a \in A$ \emph{exactly one} element $f(a) \in B$. The set $A$ is the \term{domain}, $B$ is the \term{codomain}, and the set
+  \[
+    f(A) = \{f(a) : a \in A\} \subseteq B
+  \]
+  is the \term{image} (or \emph{range}) of $f$.
+\end{definition}
+
+Notice the distinction between the \emph{codomain} $B$ (all allowed outputs) and the \emph{image} $f(A)$ (all outputs actually achieved). For example, $f : \R \to \R$ defined by $f(x) = x^2$ has codomain $\R$ but image $[0, \infty)$.
+
+\begin{definition}[Injective, Surjective, and Bijective Functions]
+  Let $f : A \to B$ be a function.
+  \begin{enumerate}[leftmargin=1.6em, itemsep=2pt, topsep=2pt]
+    \item $f$ is \term[injective function]{injective} (one-to-one) if distinct inputs produce distinct outputs:
+    \[
+      \forall a_1, a_2 \in A,\quad f(a_1) = f(a_2) \implies a_1 = a_2.
+    \]
+    \item $f$ is \term[surjective function]{surjective} (onto) if every element of the codomain is achieved:
+    \[
+      \forall b \in B,\quad \exists a \in A \text{ such that } f(a) = b \qquad (\text{i.e., } f(A) = B).
+    \]
+    \item $f$ is \term[bijective function]{bijective} (a one-to-one correspondence) if it is both injective and surjective.
+  \end{enumerate}
+\end{definition}
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/ch01/func-types.tex}
+  \caption{Arrow-diagram comparison of injective, surjective, and bijective functions between finite sets. Injectivity forbids two arrows from sharing a target; surjectivity forbids any target from being missed.}
+  \label{fig:func-types}
+\end{figure}
+
+Given functions $f : A \to B$ and $g : B \to C$, their \term{composition} $g \circ f : A \to C$ is defined by $(g \circ f)(a) = g(f(a))$. A function $f : A \to B$ has an \term{inverse function} $f^{-1} : B \to A$ (satisfying $f^{-1}(f(a)) = a$ for all $a \in A$ and $f(f^{-1}(b)) = b$ for all $b \in B$) if and only if $f$ is bijective.
+
+In Olympiad algebra (Chapter~8, Functional Equations) and combinatorics (Chapter~12, Counting), one of the most frequently used properties of finite sets is the following equivalence.
+
+\begin{proposition}[Self-Maps of a Finite Set]\label{prop:finite-selfmap}
+  Let $S$ be a finite set and let $f : S \to S$ be a function. The following statements are equivalent:
+  \begin{enumerate}[label=(\alph*), leftmargin=2em, itemsep=1pt, topsep=2pt]
+    \item $f$ is injective;
+    \item $f$ is surjective;
+    \item $f$ is bijective.
+  \end{enumerate}
+\end{proposition}
+
+\begin{proof}
+  Let $n = \abs{S}$. Since $f(S) \subseteq S$, we always have $\abs{f(S)} \le \abs{S} = n$.
+  \begin{itemize}[leftmargin=1.5em, itemsep=2pt]
+    \item If $f$ is injective, distinct elements of $S$ map to distinct elements of $f(S)$, so $\abs{f(S)} = \abs{S} = n$. Since $f(S)$ is a subset of the finite set $S$ with the same cardinality, $f(S) = S$, meaning $f$ is surjective.
+    \item Conversely, if $f$ is surjective, then $\abs{f(S)} = \abs{S} = n$. If two distinct elements $x, y \in S$ satisfied $f(x) = f(y)$, then the remaining $n - 1$ elements of $S \setminus \{y\}$ would cover all $n$ elements of $f(S)$, which is impossible since a set of size $n - 1$ has at most $n - 1$ images. Thus $f$ is injective.
+  \end{itemize}
+  Therefore (a) $\iff$ (b), and combining them gives equivalence with (c).
+\end{proof}
+
+Note that \cref{prop:finite-selfmap} fails dramatically for \emph{infinite} sets: $f : \N \to \N$ defined by $f(n) = n + 1$ is injective but misses $1$ (not surjective), while $g(n) = \max(1, n - 1)$ is surjective but maps both $1$ and $2$ to $1$ (not injective).
+
+% ============================================================================
+\section{The Principle of Mathematical Induction \texorpdfstring{\reqtag}{[Required]}}
+\label{sec:induction}
+
+Imagine an infinite row of dominoes. To guarantee that \emph{every} domino falls, two conditions suffice: (1) the first domino falls, and (2) whenever a domino falls, it knocks over the next one. That intuition is the exact content of induction.
+
+\begin{theorem}[Principle of Mathematical Induction]\label{thm:induction}
+  Let $P(n)$ be a mathematical statement defined for every integer $n \ge n_0$.
+  \begin{enumerate}[leftmargin=1.6em, itemsep=2pt, topsep=2pt]
+    \item \textbf{Base case:} $P(n_0)$ is true.
+    \item \textbf{Inductive step:} For every integer $k \ge n_0$, assuming $P(k)$ is true (the \emph{inductive hypothesis}) implies that $P(k + 1)$ is true.
+  \end{enumerate}
+  Then $P(n)$ is true for all integers $n \ge n_0$.
+\end{theorem}
+
+Three indispensable variants appear constantly in Olympiad problem solving:
+
+\begin{enumerate}[leftmargin=1.6em, itemsep=3pt]
+  \item \textbf{\term{Strong induction}:} Replace the inductive step with: \emph{if $P(n_0), P(n_0+1), \dots, P(k)$ are all true, then $P(k+1)$ is true.} This is essential whenever proving $P(k+1)$ requires reaching back to $P(k-1)$, $P(\floor{k/2})$, or a smaller decomposition (see \cref{exmp:ch01-tromino}). Note that you may need \emph{multiple base cases} if the inductive step only kicks in above a threshold.
+  \item \textbf{\term{Strengthening the inductive hypothesis}:} Paradoxically, proving a \emph{stronger} statement by induction is often easier than proving the original one, because the stronger hypothesis hands you more ammunition in the inductive step! (See \cref{exmp:ch01-strengthen}.)
+  \item \textbf{\term{Forward--backward (Cauchy) induction}:} Prove $P(n)$ for a sparse infinite sequence (such as powers of $2$: $n = 2^m$), and then prove $P(k) \implies P(k - 1)$ for all $k \ge 2$. Together, they cover every $n \in \N$. (Featured in \cref{ex:ch01-11}.)
+\end{enumerate}
+
+% ============================================================================
+\section{The Well-Ordering Principle and Infinite Descent}
+\label{sec:wop-descent}
+
+\begin{theorem}[Well-Ordering Principle]\label{thm:wop}
+  Every non-empty subset $S$ of the positive integers $\N$ (or of $\Znn$) contains a \emph{smallest element}.
+\end{theorem}
+
+Logically, the Well-Ordering Principle is equivalent to mathematical induction. Its most elegant Olympiad descendant is \term{Fermat's method of infinite descent}:
+
+\begin{quote}
+  \emph{To prove that no positive integer solution exists to a condition $C(n)$:} assume for contradiction that at least one solution exists. By the Well-Ordering Principle, pick a solution with the \emph{smallest possible} value of some positive integer measure $n$ (a minimal counterexample). Then construct another valid solution with a strictly smaller positive integer measure $n' < n$—contradiction!
+\end{quote}
+
+Notice how crucial the requirement $n \in \N$ (or bounded below in $\Znn$) is! A strictly decreasing sequence of positive integers must eventually terminate, whereas a strictly decreasing sequence of positive \emph{rational} or \emph{real} numbers (such as $1, \frac{1}{2}, \frac{1}{4}, \dots$) need never stop.
+
+\begin{strategy}[Choosing the Right Proof Architecture]
+  \begin{tabularx}{\linewidth}{@{}l X@{}}
+    \toprule
+    \textbf{Signal in the Problem} & \textbf{First Strategy to Try} \\
+    \midrule
+    ``If $P$, then $Q$'' where $\neg Q$ is concrete & \textbf{Contrapositive}: assume $\neg Q$ and derive $\neg P$. \\
+    ``There is no\dots'' or ``$x$ is irrational'' & \textbf{Contradiction} or \textbf{Infinite Descent}. \\
+    ``For all $n \ge n_0$\dots'' with recursive/additive structure & \textbf{Induction} (check if strong induction fits better). \\
+    Naive induction almost works, misses by a tiny gap & \textbf{Strengthen the inductive hypothesis} (subtract $\frac{1}{n}$ or add a sharper bound). \\
+    Self-map $f : S \to S$ on a finite set & \textbf{Bijection test} (\cref{prop:finite-selfmap}): check only injectivity \emph{or} surjectivity. \\
+    Diophantine equation with homogeneity / parity & \textbf{Minimal counterexample / Infinite descent}. \\
+    \bottomrule
+  \end{tabularx}
+\end{strategy}
+
+% ============================================================================
+\section{Worked Examples}
+\label{sec:ch01-examples}
+
+\begin{workedexample}{Divisibility via Contrapositive}
+  Let $a, b \in \Z$. Prove that if $3 \mid (a^2 + b^2)$, then $3 \mid a$ and $3 \mid b$. Deduce that the equation $x^2 + y^2 = 3z^2$ has no solutions in positive integers.
+  \obs
+  Testing small integers, $0^2 = 0$, $(\pm 1)^2 = 1$, and $(\pm 2)^2 = 4$ leave remainders $0, 1, 1$ upon division by $3$. Every square is either a multiple of $3$ or $1$ more than a multiple of $3$.
+  \explore
+  A direct proof starting from $a^2 + b^2 = 3k$ seems awkward because it doesn't immediately factor. What about the \emph{contrapositive}? If ``$3 \mid a$ and $3 \mid b$'' is \emph{false}, then by De Morgan's law, \emph{at least one} of $a, b$ is not divisible by $3$.
+  \insight
+  Squares leave remainder $0$ or $1$ when divided by $3$, so a sum of two squares can leave remainder $0, 1,$ or $2$—and it leaves remainder $0$ \emph{only} when both squares leave remainder $0$.
+  \solution
+  We prove the contrapositive. Suppose at least one of $a, b$ is not divisible by $3$. Notice that any integer $n$ can be written as $3q$, $3q + 1$, or $3q + 2$ for some $q \in \Z$, giving
+  \[
+    (3q)^2 = 3(3q^2), \qquad
+    (3q+1)^2 = 3(3q^2 + 2q) + 1, \qquad
+    (3q+2)^2 = 3(3q^2 + 4q + 1) + 1.
+  \]
+  Thus $n^2$ has remainder $0$ when divided by $3$ if $3 \mid n$, and remainder $1$ if $3 \nmid n$.
+  \begin{itemize}[leftmargin=1.5em, itemsep=1pt]
+    \item If one of $a, b$ is divisible by $3$ and the other is not, then $a^2 + b^2$ leaves remainder $0 + 1 = 1$ modulo $3$, so $3 \nmid (a^2 + b^2)$.
+    \item If neither is divisible by $3$, then $a^2 + b^2$ leaves remainder $1 + 1 = 2$ modulo $3$, so $3 \nmid (a^2 + b^2)$.
+  \end{itemize}
+  In both cases $3 \nmid (a^2 + b^2)$. By contraposition, $3 \mid (a^2 + b^2)$ implies $3 \mid a$ and $3 \mid b$.
+
+  For the deduction, suppose for contradiction that $x^2 + y^2 = 3z^2$ has positive integer solutions, and choose one with $z$ \emph{minimal} (by the Well-Ordering Principle). Since $3 \mid (x^2 + y^2)$, our first result gives $x = 3x_1$ and $y = 3y_1$ for positive integers $x_1, y_1$. Substituting yields $9(x_1^2 + y_1^2) = 3z^2$, so $z^2 = 3(x_1^2 + y_1^2)$. Thus $3 \mid z^2$, and by the same remainder check $3 \mid z$, so $z = 3z_1$ with $z_1 \in \N$. Substituting back gives $x_1^2 + y_1^2 = 3z_1^2$ with $z_1 = z/3 < z$, contradicting minimality of $z$.
+  \whyworks
+  The contrapositive replaces an unfactored constraint ($3 \mid a^2+b^2$) with a clean case split on remainders. Once that lemma exists, infinite descent kills $x^2 + y^2 = 3z^2$ immediately.
+  \lesson
+  Always inspect the negation of a conclusion with ``and'': it becomes an ``or'' statement that lets you analyze concrete non-divisibility cases.
+\end{workedexample}
+
+\begin{workedexample}{Periodic Orbits of a Finite-Set Bijection}
+  Let $S$ be a finite set and let $f : S \to S$ be an injective function. Prove that for every $x \in S$, there exists a positive integer $k \ge 1$ such that $f^k(x) = x$ (where $f^1(x) = f(x)$ and $f^{m+1}(x) = f(f^m(x))$).
+  \obs
+  Consider the sequence of iterates $x, f(x), f^2(x), \dots$ all lying inside the finite set $S$. Since $S$ has only finitely many elements, the sequence cannot consist of all distinct elements forever.
+  \explore
+  Suppose the sequence repeats for the first time: $f^i(x) = f^j(x)$ with $0 \le i < j$ (writing $f^0(x) = x$). If $i = 0$, we are done with $k = j$. What if $i > 0$? That looks like a ``rho-shaped'' tail leading into a cycle—can a tail happen?
+  \insight
+  Injectivity lets us \emph{peel off} one application of $f$ from both sides of $f^i(x) = f^j(x)$!
+  \solution
+  Let $n = \abs{S}$. Consider the $n + 1$ elements $x, f(x), f^2(x), \dots, f^n(x) \in S$. Because $S$ has only $n$ elements, at least two of these $n + 1$ elements must be equal: there exist integers $0 \le i < j \le n$ such that $f^i(x) = f^j(x)$.
+
+  Choose such a pair with $i$ as small as possible. We claim $i = 0$. Suppose for contradiction that $i \ge 1$. Then
+  \[
+    f\bigl(f^{i-1}(x)\bigr) = f^i(x) = f^j(x) = f\bigl(f^{j-1}(x)\bigr).
+  \]
+  Because $f$ is injective, we deduce $f^{i-1}(x) = f^{j-1}(x)$, with $0 \le i - 1 < j - 1 \le n$, contradicting the minimality of $i$! Hence $i = 0$, so $f^j(x) = x$ with $k = j \ge 1$.
+  \whyworks
+  Injectivity prevents two distinct arrows from merging into the same node. Thus a repeated sequence in a finite set cannot have a ``tail''—it must close strictly back onto its starting point $x$.
+  \lesson
+  Whenever you have an injective map $f : S \to S$ on a finite set, think of $f$ as a collection of disjoint directed cycles—never paths with tails.
+\end{workedexample}
+
+\begin{workedexample}[label=exmp:ch01-strengthen]{Strengthening the Inductive Hypothesis}
+  Prove that for every positive integer $n$,
+  \[
+    1 + \frac{1}{2^2} + \frac{1}{3^2} + \dots + \frac{1}{n^2} < 2.
+  \]
+  \obs
+  Check small values: $n=1$ gives $1 < 2$; $n=2$ gives $1.25 < 2$; $n=3$ gives $1.361\dots < 2$. The sum grows ever more slowly, approaching some limit below $2$ (in fact $\pi^2/6 \approx 1.645$).
+  \explore
+  \emph{Naive (failing) attempt:} Let $P(n)$ be the statement $\sum_{k=1}^n \frac{1}{k^2} < 2$. Assuming $P(k)$, we want to show $\sum_{j=1}^{k+1} \frac{1}{j^2} < 2$. From the inductive hypothesis, we only know
+  \[
+    \sum_{j=1}^{k} \frac{1}{j^2} + \frac{1}{(k+1)^2} < 2 + \frac{1}{(k+1)^2},
+  \]
+  which is \emph{useless} because $2 + \frac{1}{(k+1)^2} > 2$! The hypothesis didn't tell us \emph{how much room} remains below $2$.
+  \insight
+  Replace the constant ceiling $2$ by a rising ceiling $2 - \frac{1}{n}$ that approaches $2$ from below! Then adding $\frac{1}{(k+1)^2}$ only has to stay below the gap $\frac{1}{k} - \frac{1}{k+1} = \frac{1}{k(k+1)}$, which is slightly \emph{larger} than $\frac{1}{(k+1)^2}$!
+  \solution
+  We prove the \emph{stronger} statement
+  \[
+    Q(n) : \quad \sum_{j=1}^n \frac{1}{j^2} \le 2 - \frac{1}{n} \qquad \text{for all } n \in \N.
+  \]
+  \textbf{Base case ($n = 1$):} The left-hand side is $1$, and the right-hand side is $2 - \frac{1}{1} = 1$, so $1 \le 1$ holds.
+
+  \textbf{Inductive step:} Assume $Q(k)$ holds for some $k \in \N$. Then
+  \[
+    \sum_{j=1}^{k+1} \frac{1}{j^2}
+    = \left(\sum_{j=1}^k \frac{1}{j^2}\right) + \frac{1}{(k+1)^2}
+    \le 2 - \frac{1}{k} + \frac{1}{(k+1)^2}.
+  \]
+  Since $(k+1)^2 = k^2 + 2k + 1 > k^2 + k = k(k+1) > 0$, we have $\frac{1}{(k+1)^2} < \frac{1}{k(k+1)} = \frac{1}{k} - \frac{1}{k+1}$. Therefore,
+  \[
+    2 - \frac{1}{k} + \frac{1}{(k+1)^2} < 2 - \frac{1}{k} + \left(\frac{1}{k} - \frac{1}{k+1}\right) = 2 - \frac{1}{k+1}.
+  \]
+  This proves $Q(k+1)$. By induction, $Q(n)$ holds for all $n \in \N$, and since $2 - \frac{1}{n} < 2$, the desired inequality follows immediately.
+  \whyworks
+  Comparing $\frac{1}{(k+1)^2}$ against $\frac{1}{k(k+1)}$ mirrors the classic telescoping sum $\sum_{j=2}^n \frac{1}{(j-1)j} = 1 - \frac{1}{n}$. The stronger inequality preserves just enough ``headroom'' at every step.
+  \lesson
+  When an inductive proof of $S_n < C$ fails because $C + (\text{term}) > C$, try proving $S_n \le C - g(n)$ where $g(n) \to 0$ and the gap $g(k) - g(k+1)$ dominates the next term.
+\end{workedexample}
+
+\begin{workedexample}[label=exmp:ch01-tromino]{Strong Induction and Construction: $L$-Tromino Tiling}
+  Let $n \in \N$. Prove that if any single unit square is removed from a $2^n \times 2^n$ chessboard, the remaining $4^n - 1$ squares can be tiled without overlap by $L$-shaped trominoes (each consisting of three unit squares arranged in an $L$).
+  \obs
+  First check divisibility: $4^n - 1 = (4-1)(4^{n-1}+\dots+1)$ is always divisible by $3$. That's necessary, though not sufficient.
+  \explore
+  For $n = 1$, a $2 \times 2$ board missing one square \emph{is} literally one $L$-tromino. For $n = 2$ ($4 \times 4$), splitting into four $2 \times 2$ quadrants puts the removed square in one quadrant, say $Q_1$. We can tile $Q_1$ immediately with one tromino—but the other three quadrants are completely full ($4$ squares each, not divisible by $3$)!
+  \insight
+  Place \emph{one} $L$-tromino right at the center of the board so that it covers one corner square in each of the three full quadrants $Q_2, Q_3, Q_4$. Instantly, all four quadrants become $2^{n-1} \times 2^{n-1}$ boards missing exactly one square!
+  \solution
+  We proceed by induction on $n \in \N$.
+
+  \textbf{Base case ($n = 1$):} A $2 \times 2$ board with any single square removed consists of three unit squares sharing a central vertex, forming exactly one $L$-tromino.
+
+  \textbf{Inductive step:} Assume the result holds for $n = k \ge 1$, and consider a $2^{k+1} \times 2^{k+1}$ board with one removed square. Partition the board into four $2^k \times 2^k$ quadrants $Q_1, Q_2, Q_3, Q_4$, labeled so that the removed square lies in $Q_1$ (see \cref{fig:tromino}). Place a single $L$-tromino at the center of the board covering the unique corner square of each of $Q_2, Q_3, Q_4$ that touches the center of the full board.
+
+  Now, viewing the three covered squares as temporarily ``removed,'' each of the four quadrants $Q_1, Q_2, Q_3, Q_4$ is a $2^k \times 2^k$ board missing exactly one square. By the inductive hypothesis, each quadrant can be tiled independently with $L$-trominoes. Together with the central $L$-tromino, these yield a complete, non-overlapping tiling of the original board. By induction, the claim holds for all $n \in \N$.
+  \whyworks
+  The central tromino acts as an exact bridge that converts a single board of size $2^{k+1}$ into four smaller copies of the \emph{exact same} inductive problem—even though the missing square in $Q_1$ could be anywhere!
+  \lesson
+  In geometric/combinatorial induction, look for a single local move (like placing one central tile) that restores the inductive hypothesis identically on every sub-region.
+\end{workedexample}
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/ch01/tromino.tex}
+  \caption{The inductive step of \cref{exmp:ch01-tromino}. Placing one bridging $L$-tromino at the center reduces the $2^n \times 2^n$ problem to four independent $2^{n-1} \times 2^{n-1}$ subproblems.}
+  \label{fig:tromino}
+\end{figure}
+
+\begin{workedexample}{Infinite Descent: $x^3 + 2y^3 + 4z^3 = 0$}
+  Prove that the only integer solution to $x^3 + 2y^3 + 4z^3 = 0$ is $(x, y, z) = (0, 0, 0)$.
+  \obs
+  The coefficients $1, 2, 4$ are consecutive powers of $2$. This screams \emph{parity} (even vs.\ odd)!
+  \explore
+  If $(x, y, z)$ is a solution, then $x^3 = -2(y^3 + 2z^3)$ is even, so $x$ must be even. Writing $x = 2x_1$ gives $8x_1^3 + 2y^3 + 4z^3 = 0$, and dividing by $2$ produces
+  \[
+    y^3 + 2z^3 + 4x_1^3 = 0.
+  \]
+  Look at that! It is the \emph{exact same equation} with the variables cyclically shifted!
+  \insight
+  Because the equation repeats identically with a smaller integer triple, minimizing $\abs{x} + \abs{y} + \abs{z}$ immediately forces a contradiction.
+  \solution
+  Suppose for contradiction that there exists a nonzero integer solution $(x, y, z) \neq (0, 0, 0)$. Among all nonzero integer solutions, choose one that minimizes the positive integer quantity $S = \abs{x} + \abs{y} + \abs{z}$ (possible by the Well-Ordering Principle).
+
+  From $x^3 = -2(y^3 + 2z^3)$, we see that $x^3$ is even, so $x$ must be even (the cube of an odd integer is odd). Write $x = 2x_1$ for some $x_1 \in \Z$. Substituting and dividing the entire equation by $2$ yields
+  \[
+    4x_1^3 + y^3 + 2z^3 = 0 \implies y^3 + 2z^3 + 4x_1^3 = 0.
+  \]
+  Thus $(y, z, x_1)$ is also an integer solution to the original equation. It is nonzero because if $y = z = x_1 = 0$, then $x = 2x_1 = 0$ too, contradicting $(x, y, z) \neq (0, 0, 0)$. Finally, since $x$ is even and either $x \neq 0$ (in which case $\abs{x_1} = \abs{x}/2 < \abs{x}$) or $x = 0$ (in which case we repeat the same step once more on $y$ and then $z$—wait: check! If $x = 0$, we only have $\abs{x_1} = \abs{x}$!).
+
+  \emph{Refining the check:} Let us verify $x = 0$ carefully! Repeating the step three times:
+  \begin{itemize}[leftmargin=1.5em, itemsep=1pt]
+    \item $x$ is even, write $x = 2x_1 \implies y^3 + 2z^3 + 4x_1^3 = 0$.
+    \item $y$ is even, write $y = 2y_1 \implies z^3 + 2x_1^3 + 4y_1^3 = 0$.
+    \item $z$ is even, write $z = 2z_1 \implies x_1^3 + 2y_1^3 + 4z_1^3 = 0$.
+  \end{itemize}
+  Now $(x_1, y_1, z_1) = (x/2, y/2, z/2)$ is a nonzero integer solution with
+  \[
+    \abs{x_1} + \abs{y_1} + \abs{z_1} = \frac{\abs{x} + \abs{y} + \abs{z}}{2} < \abs{x} + \abs{y} + \abs{z},
+  \]
+  strictly smaller because $S > 0$! This contradicts minimality of $S$. Hence $(0, 0, 0)$ is the only integer solution.
+  \whyworks
+  Performing the descent step three times (or noting that $x, y, z$ are all even simultaneously) guarantees a \emph{strict} decrease in $\abs{x}+\abs{y}+\abs{z}$ even when one or two of $x, y, z$ happen to be zero.
+  \lesson
+  Always verify that your descent quantity decreases \emph{strictly} in every case, including when some variables equal zero!
+\end{workedexample}
+
+\begin{commonmistakes}[Typical Proof and Induction Errors]
+  \begin{itemize}[leftmargin=1.5em, itemsep=2.5pt, topsep=2pt]
+    \item \textbf{The missing base-case link (the ``all horses are the same color'' paradox).} A famous bogus induction claims that in any set of $n$ horses, all have the same color: assume it for $k$ horses; in a set of $k+1$ horses, drop the first (remaining $k$ match) and drop the last (remaining $k$ match), so all $k+1$ match. The flaw hides at $k = 1 \to k + 1 = 2$: the two subsets of size $1$ do not overlap! \emph{Always test whether your inductive step works at the very first transition $n_0 \to n_0 + 1$.}
+    \item \textbf{Proving the converse by mistake.} Starting from the conclusion $Q$ and manipulating it until you reach a true statement does \emph{not} prove $Q$ unless every single step is reversible ($\iff$).
+    \item \textbf{Sloppy quantifiers and domains.} In functions, $f(x) = x^2$ is neither injective nor surjective as $\R \to \R$, yet it \emph{is} bijective as $[0,\infty) \to [0,\infty)$. Always specify domain and codomain.
+    \item \textbf{Circular induction.} Assuming the very statement for $n = k+1$ (or assuming a general case you have not proved) invalidates the proof.
+  \end{itemize}
+\end{commonmistakes}
+
+% ============================================================================
+\section{Exercises}
+\label{sec:ch01-exercises}
+
+\begin{exercises}
+  \exitem{1}{ch01-01}{Original}
+  Let $n \in \Z$. Prove: (a) by contrapositive, if $n^2$ is even then $n$ is even; (b) if $n$ is odd, then $8$ divides $n^2 - 1$.
+  \hfill\hintref{ch01-01}
+
+  \exitem{1}{ch01-02}{Original}
+  Give an explicit example of a function $f : \{1, 2, 3\} \to \{1, 2, 3\}$ that is neither injective nor surjective. Then prove by induction on $n \in \Znn$ that a set $A$ with $\abs{A} = n$ has exactly $2^n$ subsets (i.e., $\abs{\mathcal{P}(A)} = 2^n$).
+  \hfill\hintref{ch01-02}
+
+  \exitem{2}{ch01-03}{Classical}
+  Prove that $\sqrt{3}$ is irrational. Also prove by contradiction that there is no smallest positive rational number.
+  \hfill\hintref{ch01-03}
+
+  \exitem{2}{ch01-04}{Original}
+  Let $f : X \to Y$ and $g : Y \to Z$ be functions. Prove:
+  (a) if $g \circ f$ is injective, then $f$ is injective;
+  (b) if $g \circ f$ is surjective, then $g$ is surjective;
+  (c) construct explicit examples showing that $g$ need not be injective in (a), and $f$ need not be surjective in (b).
+  \hfill\hintref{ch01-04}
+
+  \exitem{2}{ch01-05}{Classical}
+  Prove by induction that for every $n \in \N$,
+  \[
+    1^3 + 2^3 + \dots + n^3 = \left(\frac{n(n+1)}{2}\right)^2.
+  \]
+  \hfill\hintref{ch01-05}
+
+  \exitem{2}{ch01-06}{Classical}
+  Prove by strong induction that every integer $n \ge 12$ can be expressed as $n = 4a + 5b$ for some non-negative integers $a, b \in \Znn$.
+  \hfill\hintref{ch01-06}
+
+  \exitem{3}{ch01-07}{Original}
+  Prove that for every integer $n \in \N$, the integer $n^3 + 5n$ is divisible by $6$. Give two proofs: one using induction and one direct proof using factoring.
+  \hfill\hintref{ch01-07}
+
+  \exitem{3}{ch01-08}{Classical}
+  Prove by strengthening the inductive hypothesis that for every integer $n \in \N$,
+  \[
+    \frac{1}{2} \cdot \frac{3}{4} \cdot \frac{5}{6} \cdots \frac{2n-1}{2n} < \frac{1}{\sqrt{3n}}.
+  \]
+  \hfill\hintref{ch01-08}
+
+  \exitem{3}{ch01-09}{Classical}
+  Using the Well-Ordering Principle (minimal counterexample), prove that every integer $n \ge 2$ can be written as a product of one or more prime numbers. (A single prime counts as a product of one prime.)
+  \hfill\hintref{ch01-09}
+
+  \exitem{3}{ch01-10}{Classical}
+  Define the Fibonacci sequence by $F_1 = 1$, $F_2 = 1$, and $F_{k+2} = F_{k+1} + F_k$ for $k \ge 1$. Prove by strong induction that every positive integer $n \in \N$ can be written as a sum of distinct, non-consecutive Fibonacci numbers (that is, no two chosen indices satisfy $\abs{i - j} = 1$).
+  \hfill\hintref{ch01-10}
+\end{exercises}
+
+\subsection*{Challenge Problems}
+
+\begin{exercises}
+  \exitem{4}{ch01-11}{Classical — Cauchy Induction}
+  Use forward--backward induction to prove the AM--GM inequality: for every integer $n \ge 1$ and all positive real numbers $a_1, a_2, \dots, a_n$,
+  \[
+    \frac{a_1 + a_2 + \dots + a_n}{n} \ge \sqrt[n]{a_1 a_2 \cdots a_n},
+  \]
+  with equality if and only if $a_1 = a_2 = \dots = a_n$.
+  \hfill\hintref{ch01-11}
+
+  \exitem{4}{ch01-12}{Classical — Infinite Descent}
+  Find all triples of integers $(x, y, z) \in \Z^3$ satisfying $x^2 + y^2 + z^2 = 2xyz$, and prove your answer is complete.
+  \hfill\hintref{ch01-12}
+
+  \exitem{4}{ch01-13}{Original}
+  Let $S = \{1, 2, \dots, n\}$ and let $f : S \to S$ be a bijection. Prove that there exists a single positive integer $K \in \N$ such that $f^K(x) = x$ holds \emph{simultaneously} for every $x \in S$.
+  \hfill\hintref{ch01-13}
+
+  \exitem{5}{ch01-14}{Classical}
+  Prove that for every positive integer $n \in \N$, every integer $k$ with $1 \le k \le n!$ can be written as a sum of \emph{at most $n$ distinct} positive divisors of $n!$.
+  \hfill\hintref{ch01-14}
+\end{exercises}
+
+\begin{chaptersummary}
+  \begin{itemize}[leftmargin=1.5em, itemsep=2pt, topsep=2pt]
+    \item \textbf{Logic \& Proofs:} Contrapositive $(\neg Q \implies \neg P)$ is equivalent to $P \implies Q$; negating $\forall$ gives $\exists$ and vice versa. Never confuse converse with contrapositive.
+    \item \textbf{Sets \& Functions:} On a finite set $S$, a self-map $f : S \to S$ is injective $\iff$ surjective $\iff$ bijective (\cref{prop:finite-selfmap}). Injectivity prevents tails in iteration sequences.
+    \item \textbf{Induction Toolkit:} Weak induction, strong induction (check multiple base cases!), strengthening the hypothesis to keep headroom, and Cauchy forward--backward induction.
+    \item \textbf{Well-Ordering \& Descent:} A non-empty subset of $\N$ has a least element. Infinite descent refutes existence by producing a strictly smaller positive integer solution—always verify the decrease is strict in all cases (including zero variables).
+  \end{itemize}
+\end{chaptersummary}

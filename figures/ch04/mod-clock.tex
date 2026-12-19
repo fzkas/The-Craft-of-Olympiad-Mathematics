@@ -1,0 +1,48 @@
+% ============================================================================
+% figures/ch04/mod-clock.tex — Multiplicative cycles mod 7 (order 3 vs. order 6)
+% ============================================================================
+\begin{tikzpicture}[
+  resnode/.style={
+    circle, draw=olympNavy, fill=white, line width=0.7pt,
+    minimum size=16pt, inner sep=0pt, font=\sffamily\footnotesize\bfseries,
+    text=olympNavy
+  },
+  cycarrow/.style={
+    -{Latex[length=4.5pt,width=3.6pt]}, line width=0.95pt
+  }
+]
+  % --- Panel 1: Powers of 2 mod 7 (order 3: 1 -> 2 -> 4 -> 1) ---
+  \begin{scope}[xshift=0cm]
+    \def\R{1.75}
+    \draw[olympRule, line width=0.5pt, densely dotted] (0,0) circle (\R);
+    \foreach \k/\lbl in {0/1, 1/2, 2/3, 3/4, 4/5, 5/6} {
+      \node[resnode] (p\lbl) at ({90 - 60*\k}:\R) {$\lbl$};
+    }
+    % Cycle 1 -> 2 -> 4 -> 1
+    \draw[cycarrow, olympTeal] (p1) to[bend left=18] (p2);
+    \draw[cycarrow, olympTeal] (p2) to[bend left=18] (p4);
+    \draw[cycarrow, olympTeal] (p4) to[bend left=18] (p1);
+    % Label
+    \node[font=\sffamily\footnotesize\bfseries, text=olympTeal, align=center] at (0, -2.55)
+      {$\times 2 \pmod{7}$\\[-1pt]{\normalfont\scriptsize\color{olympSlate}$\ord_7(2) = 3$ (hits $1,2,4$)}};
+  \end{scope}
+
+  % --- Panel 2: Powers of 3 mod 7 (primitive root, order 6) ---
+  \begin{scope}[xshift=5.6cm]
+    \def\R{1.75}
+    \draw[olympRule, line width=0.5pt, densely dotted] (0,0) circle (\R);
+    \foreach \k/\lbl in {0/1, 1/2, 2/3, 3/4, 4/5, 5/6} {
+      \node[resnode] (q\lbl) at ({90 - 60*\k}:\R) {$\lbl$};
+    }
+    % Cycle 1 -> 3 -> 2 -> 6 -> 4 -> 5 -> 1
+    \draw[cycarrow, olympNavy] (q1) to[bend left=14] (q3);
+    \draw[cycarrow, olympNavy] (q3) to[bend right=20] (q2);
+    \draw[cycarrow, olympNavy] (q2) to[bend right=12] (q6);
+    \draw[cycarrow, olympNavy] (q6) to[bend left=16] (q4);
+    \draw[cycarrow, olympNavy] (q4) to[bend right=20] (q5);
+    \draw[cycarrow, olympNavy] (q5) to[bend right=12] (q1);
+    % Label
+    \node[font=\sffamily\footnotesize\bfseries, text=olympNavy, align=center] at (0, -2.55)
+      {$\times 3 \pmod{7}$\\[-1pt]{\normalfont\scriptsize\color{olympSlate}$\ord_7(3) = 6$ (primitive root)}};
+  \end{scope}
+\end{tikzpicture}

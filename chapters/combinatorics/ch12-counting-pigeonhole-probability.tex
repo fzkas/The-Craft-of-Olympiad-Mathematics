@@ -1,0 +1,362 @@
+% ============================================================================
+% chapters/combinatorics/ch12-counting-pigeonhole-probability.tex
+% Part IV, Chapter 12 — Covers Syllabus C1 (✔), C4 (✔), C6 (O), C7 (O)
+% ============================================================================
+
+\chapter{Counting, Pigeonhole, and Probability}
+\label{ch:counting-php-prob}
+
+\begin{chapterintro}
+  \noindent{\sffamily\bfseries\small\color{olympNavy}MOTIVATION.}\enspace
+  Counting is far more than plugging numbers into formulas: in Olympiad combinatorics, we count objects \emph{twice} to discover hidden identities, map ugly sets bijectively onto simple ones, pack too many pigeons into too few holes to guarantee structure, and turn deterministic existence proofs into one-line \emph{expected value} calculations.
+
+  \medskip
+  \noindent{\sffamily\bfseries\small\color{olympNavy}LEARNING OBJECTIVES.}\enspace
+  After studying this chapter, you will be able to:
+  \begin{enumerate}[leftmargin=1.8em, itemsep=1pt, topsep=3pt]
+    \item Apply bijections, permutations, combinations, and stars-and-bars fluently.
+    \item Prove combinatorial identities via double counting and use the Principle of Inclusion--Exclusion (PIE).
+    \item Apply the Pigeonhole Principle in non-obvious geometric, modular, and subset-sum settings.
+    \item Compute probabilities and deploy \emph{linearity of expectation} to prove existence results effortlessly.
+  \end{enumerate}
+
+  \medskip
+  \noindent{\sffamily\bfseries\small\color{olympNavy}PREREQUISITES.}\enspace
+  Chapters~1--2 (sets, bijections, basic pigeonhole principle) and Chapter~7 ($\sum$ notation).
+
+  \medskip
+  \noindent{\sffamily\bfseries\small\color{olympNavy}MOTIVATING PROBLEM.}\enspace
+  A $100$-question exam is taken by $n$ students. Suppose each student's answer sheet is submitted, and on a random permutation of $n$ hats returned to their $n$ owners, what is the \emph{expected} number of people who receive their own hat? Surprisingly, the answer does not depend on $n$ at all! (Solved in \cref{exmp:ch12-hats}.)
+\end{chapterintro}
+
+% ============================================================================
+\section{Counting Principles, Bijections, and Stars and Bars \texorpdfstring{\reqtag}{[Required]}}
+\label{sec:counting-basics}
+
+Every counting formula rests on two axioms for finite sets:
+\begin{itemize}[leftmargin=1.6em, itemsep=2pt]
+  \item \textbf{Addition Principle:} If $A$ and $B$ are disjoint finite sets, then $\abs{A \cup B} = \abs{A} + \abs{B}$.
+  \item \textbf{Multiplication Principle:} If a task consists of $k$ sequential choices with $n_i$ options at step $i$ (independent of earlier choices), there are $n_1 n_2 \cdots n_k$ outcomes.
+  \item \textbf{Bijection Principle:} If there exists a bijection $f : A \to B$, then $\abs{A} = \abs{B}$.
+\end{itemize}
+From these follow the core toolkit:
+\begin{itemize}[leftmargin=1.6em, itemsep=2pt]
+  \item Subsets of an $n$-element set: $2^n$.
+  \item Ordered $k$-tuples of distinct elements from $n$: $n(n - 1)\cdots(n - k + 1) = \dfrac{n!}{(n - k)!}$.
+  \item Unordered $k$-subsets of an $n$-element set: $\displaystyle\binom{n}{k} = \frac{n!}{k!(n - k)!}$ ($0 \le k \le n$; $0$ otherwise).
+  \item \textbf{Multinomials:} Permutations of $n$ objects of $r$ types with counts $n_1, \dots, n_r$ ($\sum n_i = n$): $\dfrac{n!}{n_1! n_2! \cdots n_r!}$.
+\end{itemize}
+
+\begin{theorem}[Stars and Bars]
+  \label{thm:stars-bars}
+  Let $n \ge 0$ and $k \ge 1$ be integers.
+  \begin{enumerate}[leftmargin=1.8em, itemsep=1.5pt]
+    \item The number of solutions to $x_1 + x_2 + \dots + x_k = n$ in \emph{non-negative} integers ($x_i \ge 0$) is $\displaystyle\binom{n + k - 1}{k - 1}$.
+    \item For $n \ge k$, the number of solutions in \emph{positive} integers ($x_i \ge 1$) is $\displaystyle\binom{n - 1}{k - 1}$.
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+  For (1), map each solution $(x_1, \dots, x_k)$ to a string of $n$ stars ($\star$) and $k - 1$ bars ($\mid$): put $x_1$ stars, then a bar, then $x_2$ stars, then a bar, and so on, ending with $x_k$ stars. This is a bijection onto the set of all binary strings of length $n + k - 1$ with exactly $k - 1$ bars, of which there are $\binom{n + k - 1}{k - 1}$.
+
+  For (2), substitute $y_i = x_i - 1 \ge 0$. Then $y_1 + \dots + y_k = n - k$ in non-negative integers, so by (1) the count is $\binom{(n - k) + k - 1}{k - 1} = \binom{n - 1}{k - 1}$.
+\end{proof}
+
+% ============================================================================
+\section{Binomial Identities, Double Counting, and Inclusion--Exclusion \texorpdfstring{\reqtag}{[Required]}}
+\label{sec:double-count-pie}
+
+\begin{theorem}[Core Binomial Identities]
+  \label{thm:binom-ids}
+  For all non-negative integers $n, k, r$:
+  \begin{enumerate}[leftmargin=1.8em, itemsep=1.5pt]
+    \item \textbf{Binomial Theorem:} $(x + y)^n = \sum_{k=0}^n \binom{n}{k} x^k y^{n-k}$.
+    \item \textbf{Pascal's Identity:} $\binom{n}{k} = \binom{n-1}{k-1} + \binom{n-1}{k}$ ($1 \le k \le n - 1$).
+    \item \textbf{Hockey-Stick Identity:} $\sum_{i=k}^{n} \binom{i}{k} = \binom{n+1}{k+1}$ ($0 \le k \le n$).
+    \item \textbf{Vandermonde's Identity:} $\sum_{j=0}^{r} \binom{m}{j}\binom{n}{r-j} = \binom{m+n}{r}$.
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+  (1) Choosing $x$ from $k$ factors and $y$ from $n - k$ factors gives $\binom{n}{k} x^k y^{n-k}$. (2) Count $k$-subsets of $\{1, \dots, n\}$ by whether they contain $n$ ($\binom{n-1}{k-1}$) or not ($\binom{n-1}{k}$). (3) Count $(k+1)$-subsets of $\{1, \dots, n+1\}$ by their largest element $i + 1$ ($k \le i \le n$): choosing the remaining $k$ elements from $\{1, \dots, i\}$ gives $\binom{i}{k}$. (4) Count $r$-subsets of a disjoint union of an $m$-set and an $n$-set by choosing $j$ elements from the first and $r - j$ from the second.
+\end{proof}
+
+\noindent\textbf{Double counting (Fubini's Principle for finite sets):} Given finite sets $A, B$ and a relation $R \subseteq A \times B$ (visualized as dots in a grid, \cref{fig:double-count-grid}), summing row counts equals summing column counts:
+\[
+  \sum_{a \in A} \abs{\{b \in B : (a, b) \in R\}} = \abs{R} = \sum_{b \in B} \abs{\{a \in A : (a, b) \in R\}}.
+\]
+Even more powerfully, we often double-count \emph{pairs of pairs} (like cherries $(a, \{b_1, b_2\})$) and apply Cauchy--Schwarz or AM--GM to one side!
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/ch12/double-count-grid}
+  \caption{Visualizing double counting on a bipartite incidence grid: summing the row degrees ($3+2+3+2$) equals summing the column degrees ($2+2+2+2+2$).}
+  \label{fig:double-count-grid}
+\end{figure}
+
+\begin{theorem}[Principle of Inclusion--Exclusion (PIE)]
+  \label{thm:pie}
+  For any finite sets $A_1, A_2, \dots, A_n$,
+  \[
+    \abs[\Bigg]{\bigcup_{i=1}^n A_i}
+    = \sum_{k=1}^n (-1)^{k-1} \sum_{1 \le i_1 < \dots < i_k \le n} \abs{A_{i_1} \cap \dots \cap A_{i_k}}.
+  \]
+\end{theorem}
+
+\begin{proof}
+  Let $x$ be any element belonging to exactly $m \ge 1$ of the sets $A_1, \dots, A_n$. On the left-hand side, $x$ is counted exactly $1$ time. On the right-hand side, $x$ is counted $\binom{m}{k}$ times in the $k$-th sum (for $1 \le k \le m$), so its total contribution is
+  \[
+    \sum_{k=1}^m (-1)^{k-1} \binom{m}{k} = 1 - \sum_{k=0}^m (-1)^k \binom{m}{k} = 1 - (1 - 1)^m = 1,
+  \]
+  by the Binomial Theorem (since $m \ge 1$). Elements in none of the $A_i$ contribute $0$ to both sides.
+\end{proof}
+
+\noindent\textbf{Classic application — Derangements:} Let $D_n$ be the number of permutations of $\{1, \dots, n\}$ with \emph{no fixed points}. Let $A_i$ be permutations fixing $i$; then $\abs{A_{i_1} \cap \dots \cap A_{i_k}} = (n - k)!$. By \cref{thm:pie}:
+\[
+  D_n = n! - \sum_{k=1}^n (-1)^{k-1} \binom{n}{k}(n - k)! = n! \sum_{k=0}^n \frac{(-1)^k}{k!}.
+\]
+
+% ============================================================================
+\section{Advanced Pigeonhole Principle \texorpdfstring{\reqtag}{[Required]}}
+\label{sec:adv-php}
+
+Beyond placing $n + 1$ pigeons into $n$ holes (introduced in Chapter~2), the \term{Generalized Pigeonhole Principle} states: if $N$ objects are distributed into $k$ boxes, some box contains at least $\ceil{N/k}$ objects (and some box contains at most $\floor{N/k}$ objects).
+
+Olympiad pigeonhole problems hide the \emph{boxes} inside one of four structures:
+\begin{enumerate}[leftmargin=1.8em, itemsep=1.5pt]
+  \item \textbf{Residue classes mod $m$:} differences of two elements in the same class are divisible by $m$.
+  \item \textbf{Geometric partitions:} subdividing a square/triangle/circle into regions of bounded diameter or area.
+  \item \textbf{Half-open intervals for fractional parts:} partitioning $[0, 1)$ into $n$ intervals $\bigl[\frac{i}{n}, \frac{i+1}{n}\bigr)$ (Dirichlet's Approximation Theorem!).
+  \item \textbf{Subset sums or pairings:} pairing elements into $\{x, y\}$ or taking all $2^m$ subsets and comparing their sums.
+\end{enumerate}
+
+% ============================================================================
+\section{Elementary Probability and Linearity of Expectation}
+\label{sec:prob-expectation}
+
+For a finite sample space $\Omega$ of equally likely outcomes, the \term{probability} of an event $E \subseteq \Omega$ is $\PP(E) = \abs{E} / \abs{\Omega}$. More generally, a \term{random variable} $X : \Omega \to \R$ assigns a real number to each outcome, and its \term{expected value} is
+\[
+  \EE[X] = \sum_{\omega \in \Omega} X(\omega)\,\PP(\omega) = \sum_{x} x\,\PP(X = x).
+\]
+For an \term{indicator random variable} $I_E$ (equal to $1$ if $E$ occurs and $0$ otherwise), we have $\EE[I_E] = \PP(E)$.
+
+\begin{theorem}[Linearity of Expectation]
+  \label{thm:linearity-exp}
+  For \emph{any} random variables $X_1, X_2, \dots, X_n$ on a finite probability space—\textbf{whether independent or not}—and any real constants $c_1, \dots, c_n$:
+  \[
+    \EE\!\left[\sum_{i=1}^n c_i X_i\right] = \sum_{i=1}^n c_i \EE[X_i].
+  \]
+\end{theorem}
+
+\begin{proof}
+  Expand the definition directly and exchange finite sums:
+  \[
+    \EE\!\left[\sum_{i=1}^n c_i X_i\right]
+    = \sum_{\omega \in \Omega} \left(\sum_{i=1}^n c_i X_i(\omega)\right)\PP(\omega)
+    = \sum_{i=1}^n c_i \sum_{\omega \in \Omega} X_i(\omega)\,\PP(\omega)
+    = \sum_{i=1}^n c_i \EE[X_i]. \qedhere
+  \]
+\end{proof}
+
+\noindent\textbf{Probabilistic Method (Averaging Principle):} Because $\EE[X]$ is a weighted average of the values of $X$, there always exists an outcome $\omega_1$ with $X(\omega_1) \ge \EE[X]$ and an outcome $\omega_2$ with $X(\omega_2) \le \EE[X]$! In particular, if $\PP(E) > 0$, then the event $E$ \emph{must} be non-empty (an object with the desired property exists).
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \renewcommand{\arraystretch}{1.3}
+  \begin{tabular}{@{}p{0.34\textwidth}p{0.62\textwidth}@{}}
+    \toprule
+    \textbf{Signal in the Problem} & \textbf{Combinatorial Tool to Try} \\
+    \midrule
+    ``Count non-negative integer solutions'' & \textbf{Stars and Bars} (\cref{thm:stars-bars}). \\
+    ``Count objects avoiding \emph{all} bad properties'' & \textbf{PIE} (\cref{thm:pie}) — subtract bad, add doubly bad, \dots \\
+    Binomial sum identity $\sum f(k)\binom{n}{k} = g(n)$ & \textbf{Double counting} or compare coeff.\ in $(1+x)^n$. \\
+    ``Prove two elements satisfy a relation'' & \textbf{Pigeonhole}: design boxes where two items force the relation. \\
+    ``Find the average/expected count of hits'' & Break into \textbf{indicators} + \textbf{Linearity of Expectation} (\cref{thm:linearity-exp}). \\
+    ``Prove a good configuration exists'' & Pick randomly and show $\EE[\text{score}] \ge T$ or $\PP(\text{bad}) < 1$. \\
+    \bottomrule
+  \end{tabular}
+  \caption{Recognition guide for counting, pigeonhole, and probability problems.}
+  \label{tab:ch12-strategy}
+\end{table}
+
+% ============================================================================
+\section{Worked Examples}
+\label{sec:ch12-examples}
+
+\begin{workedexample}[label=exmp:ch12-hats]{The Hat-Check Problem (Linearity of Expectation)}
+  $n$ guests check their hats at a coatroom, and the hats are returned in a uniformly random permutation. Find the expected number of guests who receive their own hat.
+  \obs
+  The events ``guest $i$ gets their own hat'' are \emph{not} independent (if $n - 1$ guests get their own hat, the $n$-th automatically does!). That would make computing $\PP(X = k)$ via PIE messy—unless we use linearity of expectation!
+  \solution
+  For each $i \in \{1, 2, \dots, n\}$, define the indicator variable
+  \[
+    X_i = \begin{cases} 1 & \text{if guest } i \text{ receives their own hat,} \\ 0 & \text{otherwise.} \end{cases}
+  \]
+  Then the total number of fixed points is $X = X_1 + X_2 + \dots + X_n$. For any fixed $i$, guest $i$'s hat is equally likely to be any of the $n$ hats, so $\EE[X_i] = \PP(X_i = 1) = \frac{1}{n}$. By linearity of expectation (\cref{thm:linearity-exp})—which requires \emph{no independence}—we get
+  \[
+    \EE[X] = \sum_{i=1}^n \EE[X_i] = \sum_{i=1}^n \frac{1}{n} = 1!
+  \]
+  Regardless of whether $n = 2$ or $n = 1{,}000{,}000$, the expected number of fixed points is always exactly $1$.
+  \lesson
+  Whenever you want the expected count of events, write $X = \sum I_{E_i}$ and sum $\PP(E_i)$—never compute the full distribution of $X$ unless forced!
+\end{workedexample}
+
+\begin{workedexample}[label=exmp:ch12-dirichlet]{Dirichlet's Simultaneous/Single Approximation Theorem}
+  Let $\alpha \in \R$ be any real number and let $N \in \N$. Prove that there exist integers $p, q$ with $1 \le q \le N$ such that
+  \[
+    \abs{q\alpha - p} < \frac{1}{N}.
+  \]
+  \solution
+  Consider the $N + 1$ fractional parts $\fracpart{0\alpha}, \fracpart{1\alpha}, \fracpart{2\alpha}, \dots, \fracpart{N\alpha} \in [0, 1)$, where $\fracpart{x} = x - \floor{x}$. Partition $[0, 1)$ into $N$ half-open intervals of length $\frac{1}{N}$:
+  \[
+    I_k = \left[\frac{k}{N}, \frac{k + 1}{N}\right) \qquad (k = 0, 1, \dots, N - 1).
+  \]
+  By the Pigeonhole Principle, since we have $N + 1$ numbers and only $N$ intervals, some interval $I_k$ contains two distinct elements $\fracpart{i\alpha}$ and $\fracpart{j\alpha}$ with $0 \le i < j \le N$. Because $I_k$ is half-open on the right, the distance between any two points inside it is \emph{strictly} less than $\frac{1}{N}$:
+  \[
+    \abs[\big]{\fracpart{j\alpha} - \fracpart{i\alpha}} < \frac{1}{N}.
+  \]
+  Let $q = j - i$ (so $1 \le q \le N$) and $p = \floor{j\alpha} - \floor{i\alpha} \in \Z$. Then
+  \[
+    \abs{q\alpha - p} = \abs[\big]{(j\alpha - \floor{j\alpha}) - (i\alpha - \floor{i\alpha})} = \abs[\big]{\fracpart{j\alpha} - \fracpart{i\alpha}} < \frac{1}{N}. \qedhere
+  \]
+  \lesson
+  Using half-open boxes $\bigl[\frac{k}{N}, \frac{k+1}{N}\bigr)$ gives a \emph{strict} inequality $< \frac{1}{N}$ for free!
+\end{workedexample}
+
+\begin{workedexample}[label=exmp:ch12-double-count]{Double Counting with Cauchy--Schwarz (The Cori/Party Bound)}
+  In a group of $n$ students, each student belongs to some clubs. Suppose there are $m$ clubs, each having at least $k$ members, and no two distinct clubs share more than one member. Prove that
+  \[
+    \binom{n}{2} \ge m \binom{k}{2}.
+  \]
+  \solution
+  Count the set $T$ of pairs $(c, \{u, v\})$ where $c$ is a club and $\{u, v\}$ is an unordered pair of distinct students both belonging to club $c$.
+  \begin{itemize}[leftmargin=1.5em, itemsep=1.5pt]
+    \item \emph{Count by club $c$:} Each of the $m$ clubs has $s_c \ge k$ members, so it contains $\binom{s_c}{2} \ge \binom{k}{2}$ pairs of members. Hence $\abs{T} = \sum_c \binom{s_c}{2} \ge m\binom{k}{2}$.
+    \item \emph{Count by pair $\{u, v\}$:} There are $\binom{n}{2}$ unordered pairs of distinct students, and by hypothesis each pair belongs to \emph{at most $1$} club! Hence $\abs{T} \le \binom{n}{2}$.
+  \end{itemize}
+  Combining both bounds gives $m\binom{k}{2} \le \abs{T} \le \binom{n}{2}$.
+  \lesson
+  The phrase ``no two X share more than one Y'' is an unmistakable neon sign screaming: \emph{double-count pairs of Y inside X}!
+\end{workedexample}
+
+\begin{workedexample}[label=exmp:ch12-prob-method]{Finding a Large Bipartite Cut via Expectation}
+  Every edge of a finite graph $G = (V, E)$ connects two distinct vertices. Prove that one can color each vertex of $V$ either red or blue so that at least $\frac{\abs{E}}{2}$ edges have endpoints of \emph{opposite} colors.
+  \solution
+  Independently color each vertex $v \in V$ red or blue with probability $\frac{1}{2}$ each. For every edge $e = uv \in E$, define the indicator $X_e = 1$ if $u$ and $v$ receive different colors, and $X_e = 0$ otherwise. Out of the $4$ equally likely colorings of $(u, v)$—(R,R), (R,B), (B,R), (B,B)—exactly $2$ give opposite colors, so $\EE[X_e] = \PP(X_e = 1) = \frac{1}{2}$.
+
+  Let $X = \sum_{e \in E} X_e$ be the total number of bichromatic edges. By linearity of expectation (\cref{thm:linearity-exp}):
+  \[
+    \EE[X] = \sum_{e \in E} \EE[X_e] = \frac{\abs{E}}{2}.
+  \]
+  Because the average of $X$ over all colorings equals $\frac{\abs{E}}{2}$, there must exist at least one coloring achieving $X \ge \frac{\abs{E}}{2}$.
+  \lesson
+  When asked to prove ``there exists a partition achieving at least half,'' color randomly and take expectation—three lines replace pages of casework!
+\end{workedexample}
+
+\begin{commonmistakes}[Common Counting and Probability Errors]
+  \begin{itemize}[leftmargin=1.5em, itemsep=2.5pt, topsep=2pt]
+    \item \textbf{Overcounting by ignoring order/symmetry.} Always check whether dividing by $k!$ is valid—it works only when every unordered configuration corresponds to \emph{exactly} $k!$ ordered ones.
+    \item \textbf{Confusing ``non-negative'' and ``positive'' in Stars and Bars.} $x_i \ge 0$ gives $\binom{n+k-1}{k-1}$; $x_i \ge 1$ gives $\binom{n-1}{k-1}$.
+    \item \textbf{Forgetting that PIE alternates signs.} The $k$-th term has sign $(-1)^{k-1}$ for unions, and $(-1)^k$ for ``none of the bad properties.''
+    \item \textbf{Assuming independence is needed for $\EE[X+Y] = \EE[X]+\EE[Y]$.} It is \emph{never} needed! (Independence \emph{is} needed for $\EE[XY] = \EE[X]\EE[Y]$.)
+  \end{itemize}
+\end{commonmistakes}
+
+% ============================================================================
+\section{Exercises}
+\label{sec:ch12-exercises}
+
+\begin{exercises}
+  \exitem{1}{ch12-01}{Original}
+  How many solutions in non-negative integers does $x_1 + x_2 + x_3 + x_4 = 12$ have? How many in positive integers?
+  \hfill\hintref{ch12-01}
+
+  \exitem{1}{ch12-02}{Original}
+  How many integers in $\{1, 2, \dots, 1000\}$ are divisible by at least one of $2, 3,$ or $5$? How many are coprime to $30$?
+  \hfill\hintref{ch12-02}
+
+  \exitem{1}{ch12-03}{Original}
+  Prove that $\sum_{k=0}^n \binom{n}{k}^2 = \binom{2n}{n}$ by a direct combinatorial (bijection or double-counting) argument.
+  \hfill\hintref{ch12-03}
+
+  \exitem{2}{ch12-04}{Original}
+  How many ways are there to arrange the letters of the word $\text{COMBINATORICS}$? How many arrangements keep all vowels separate (no two vowels adjacent)?
+  \hfill\hintref{ch12-04}
+
+  \exitem{2}{ch12-05}{Original}
+  Show that among any $n + 1$ integers chosen from $\{1, 2, \dots, 2n\}$, there exist two such that one divides the other.
+  \hfill\hintref{ch12-05}
+
+  \exitem{2}{ch12-06}{Original}
+  Prove the identity $\sum_{k=1}^n k \binom{n}{k} = n \cdot 2^{n-1}$ by double counting committees with a chosen captain (and verify it using the Binomial Theorem).
+  \hfill\hintref{ch12-06}
+
+  \exitem{2}{ch12-07}{Original}
+  A fair six-sided die is rolled $n$ times. What is the expected number of times a $6$ is immediately followed by another $6$?
+  \hfill\hintref{ch12-07}
+
+  \exitem{3}{ch12-08}{Classical}
+  How many onto (surjective) functions exist from a $5$-element set to a $3$-element set? Give the general formula for surjections from an $n$-element set to a $k$-element set.
+  \hfill\hintref{ch12-08}
+
+  \exitem{3}{ch12-09}{Classical}
+  Nine points are placed inside a square of side length $2$. Prove that some three of them form a triangle of area at most $\frac{1}{2}$ (allowing degenerate collinear triangles of area $0$).
+  \hfill\hintref{ch12-09}
+
+  \exitem{3}{ch12-10}{Classical}
+  Prove that from any set of $10$ distinct two-digit positive integers, one can choose two disjoint non-empty subsets with the same sum.
+  \hfill\hintref{ch12-10}
+
+  \exitem{3}{ch12-11}{Original}
+  A circular table has $10$ seats, and $5$ couples sit down uniformly at random. What is the expected number of couples sitting in adjacent seats?
+  \hfill\hintref{ch12-11}
+
+  \exitem{3}{ch12-12}{Classical}
+  Suppose $n \ge 1$ points are placed on a circle in general position (no three chords concur inside). Prove that the chords joining all pairs of points divide the interior of the disk into exactly
+  \[
+    1 + \binom{n}{2} + \binom{n}{4}
+  \]
+  regions.
+  \hfill\hintref{ch12-12}
+
+  \exitem{4}{ch12-13}{Classical}
+  In a round-robin tournament of $n$ teams (every pair plays once, no ties), let $w_i$ and $\ell_i$ be the numbers of wins and losses of team $i$. Prove that
+  \[
+    \sum_{i=1}^n w_i^2 = \sum_{i=1}^n \ell_i^2,
+  \]
+  and prove that the number of \emph{cyclic triangles} (triples $\{A, B, C\}$ where $A$ beats $B$, $B$ beats $C$, and $C$ beats $A$) equals
+  \[
+    \binom{n}{3} - \sum_{i=1}^n \binom{w_i}{2}.
+  \]
+  \hfill\hintref{ch12-13}
+
+  \exitem{4}{ch12-14}{Classical}
+  A set $A$ of integers is called \emph{sum-free} if there are no $x, y, z \in A$ (not necessarily distinct) with $x + y = z$. Using the probabilistic method, prove that every set $S$ of $n$ nonzero integers contains a sum-free subset of size strictly greater than $\frac{n}{3}$.
+  \hfill\hintref{ch12-14}
+
+  \exitem{4}{ch12-15}{Classical}
+  Suppose a $10 \times 10$ binary matrix (entries in $\{0, 1\}$) contains no $2 \times 2$ submatrix of all $1$'s (i.e., no rectangle of four $1$'s). Prove that it contains at most $35$ ones.
+  \hfill\hintref{ch12-15}
+\end{exercises}
+
+\subsection*{Challenge Problem}
+\begin{exercises}
+  \exitem{5}{ch12-16}{Classical}
+  \textbf{(Erd\H{o}s's Probabilistic Lower Bound for Ramsey Numbers.)} Using the probabilistic method, prove that for every integer $k \ge 3$, if $n$ is a positive integer satisfying
+  \[
+    \binom{n}{k} \cdot 2^{1 - \binom{k}{2}} < 1,
+  \]
+  then it is possible to color every edge of the complete graph $K_n$ red or blue without creating any monochromatic complete subgraph $K_k$. Deduce that the Ramsey number satisfies $R(k, k) > \floor{2^{k/2}}$ for all $k \ge 3$.
+  \hfill\hintref{ch12-16}
+\end{exercises}
+
+% ============================================================================
+\begin{chaptersummary}
+  \begin{itemize}[leftmargin=1.5em, itemsep=2pt]
+    \item \textbf{Stars and Bars (\cref{thm:stars-bars}):} $x_1 + \dots + x_k = n$ has $\binom{n+k-1}{k-1}$ solutions in $\Znn$ and $\binom{n-1}{k-1}$ in $\N$.
+    \item \textbf{Double Counting \& PIE (\cref{thm:binom-ids,thm:pie}):} Count incidences from both sides; alternate intersection sizes to avoid bad properties (e.g., derangements $D_n = n!\sum_{k=0}^n (-1)^k/k!$).
+    \item \textbf{Advanced Pigeonhole:} Use residue classes, geometric subdivisions, half-open intervals $\bigl[\frac{k}{N}, \frac{k+1}{N}\bigr)$, or subset sums as boxes.
+    \item \textbf{Linearity of Expectation (\cref{thm:linearity-exp}):} $\EE[\sum X_i] = \sum \EE[X_i]$ holds \emph{without independence}, powering both exact averages and existence proofs via the probabilistic method.
+  \end{itemize}
+\end{chaptersummary}

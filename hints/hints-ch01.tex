@@ -1,0 +1,53 @@
+% ============================================================================
+% hints/hints-ch01.tex — Three-tier progressive hints for Chapter 1
+% ============================================================================
+
+\section*{Chapter 1: Proof, Sets, Functions, and Induction}
+
+\subsection*{Tier 1 Hints (Direction)}
+\hintentry{1}{ch01-01}{1.1}{For (a), write an odd integer as $2k+1$; for (b), expand $(2k+1)^2 - 1$.}
+\hintentry{1}{ch01-02}{1.2}{For the induction step, split subsets of an $(n+1)$-element set according to whether they contain the newest element.}
+\hintentry{1}{ch01-03}{1.3}{Mirror the proof of \cref{prop:sqrt2-irrational} for $\sqrt{3}$; for the second part, compare any candidate $r > 0$ with $r/2$.}
+\hintentry{1}{ch01-04}{1.4}{For (a), suppose $f(x_1) = f(x_2)$ and apply $g$. For (c), try small finite sets of size $1, 2, 3$.}
+\hintentry{1}{ch01-05}{1.5}{Compute $\left(\frac{k(k+1)}{2}\right)^2 + (k+1)^3$ and factor out $(k+1)^2$.}
+\hintentry{1}{ch01-06}{1.6}{Check $n = 12, 13, 14, 15$ by hand before jumping by $+4$.}
+\hintentry{1}{ch01-07}{1.7}{For the induction step, expand $(k+1)^3 + 5(k+1) - (k^3 + 5k)$. For the direct proof, rewrite $n^3 + 5n$ as $(n^3 - n) + 6n$.}
+\hintentry{1}{ch01-08}{1.8}{Notice the naive induction step fails with $\frac{1}{\sqrt{3n}}$. Try a slightly smaller upper bound like $\frac{1}{\sqrt{3n+1}}$.}
+\hintentry{1}{ch01-09}{1.9}{Suppose some integers $\ge 2$ cannot be factored into primes, and pick the smallest one.}
+\hintentry{1}{ch01-10}{1.10}{Subtract the largest Fibonacci number $F_m$ that does not exceed $n$, and see how big the remainder can be.}
+\hintentry{1}{ch01-11}{1.11}{First prove $n = 2$ by squaring, then jump to powers of $2$, then pad with the arithmetic mean to step from $k$ down to $k-1$.}
+\hintentry{1}{ch01-12}{1.12}{Analyze the parity of $x, y, z$ when $x^2 + y^2 + z^2 = 2xyz$.}
+\hintentry{1}{ch01-13}{1.13}{Use the second worked example of Chapter~1 to get a period $k_x$ for each $x \in S$.}
+\hintentry{1}{ch01-14}{1.14}{Divide $k$ by $n$ with remainder: $k = qn + r$ where $0 \le r \le n - 1$.}
+
+\subsection*{Tier 2 Hints (Technique)}
+\hintentry{2}{ch01-01}{1.1}{In (b), notice that $k(k+1)$ is a product of two consecutive integers.}
+\hintentry{2}{ch01-02}{1.2}{If $S = S' \cup \{x\}$ with $x \notin S'$, the subsets of $S$ split into two disjoint families of equal size.}
+\hintentry{2}{ch01-03}{1.3}{Show that if $3 \mid a^2$, then $3 \mid a$ (using the contrapositive on $3q+1, 3q+2$).}
+\hintentry{2}{ch01-04}{1.4}{For (b), given any $z \in Z$, use surjectivity of $g \circ f$ to find $x \in X$, then set $y = f(x)$.}
+\hintentry{2}{ch01-05}{1.5}{Factor $\frac{k^2}{4} + (k+1) = \frac{k^2 + 4k + 4}{4}$.}
+\hintentry{2}{ch01-06}{1.6}{Use four base cases ($n = 12, 13, 14, 15$) and deduce $P(k+1)$ from $P(k-3)$ by adding one $4$.}
+\hintentry{2}{ch01-07}{1.7}{$(k+1)^3 + 5(k+1) - (k^3 + 5k) = 3k(k+1) + 6$.}
+\hintentry{2}{ch01-08}{1.8}{Prove the stronger statement $\prod_{j=1}^n \frac{2j-1}{2j} \le \frac{1}{\sqrt{3n+1}}$ by squaring both sides in the inductive step.}
+\hintentry{2}{ch01-09}{1.9}{The least counterexample $m$ cannot be prime, so $m = ab$ with $2 \le a, b < m$.}
+\hintentry{2}{ch01-10}{1.10}{Since $F_m \le n < F_{m+1} = F_m + F_{m-1}$, the remainder $r = n - F_m$ satisfies $r < F_{m-1}$.}
+\hintentry{2}{ch01-11}{1.11}{For the backward step from $n$ to $n-1$, set $a_n = A = \frac{a_1+\dots+a_{n-1}}{n-1}$ in the $n$-variable inequality.}
+\hintentry{2}{ch01-12}{1.12}{Show that squares leave remainder $0$ or $1$ modulo $4$; deduce all three of $x, y, z$ must be even.}
+\hintentry{2}{ch01-13}{1.13}{Take a common multiple of all individual periods $k_1, k_2, \dots, k_n$ (for example, their product or $\lcm$).}
+\hintentry{2}{ch01-14}{1.14}{Apply the inductive hypothesis for $n-1$ to the quotient $q$, and multiply every resulting divisor of $(n-1)!$ by $n$.}
+
+\subsection*{Tier 3 Hints (Key Insight)}
+\hintentry{3}{ch01-01}{1.1}{$(2k+1)^2 - 1 = 4k(k+1)$, and since $2 \mid k(k+1)$, we get $8 \mid 4k(k+1)$.}
+\hintentry{3}{ch01-02}{1.2}{Example: $f(1)=f(2)=f(3)=1$. For induction: $\abs{\mathcal{P}(S)} = 2\abs{\mathcal{P}(S')} = 2\cdot 2^n = 2^{n+1}$.}
+\hintentry{3}{ch01-03}{1.3}{From $a^2 = 3b^2$ with $\gcd(a,b)=1$, both $a$ and $b$ are multiples of $3$, contradiction.}
+\hintentry{3}{ch01-04}{1.4}{For (c1): $X=\{1\}, Y=\{1,2\}, Z=\{1\}$, $f(1)=1$, $g(1)=g(2)=1$. For (c2): $X=\{1\}, Y=\{1,2\}, Z=\{1\}$, $f(1)=1$, $g(1)=g(2)=1$ (works for both!).}
+\hintentry{3}{ch01-05}{1.5}{$(k+1)^2\cdot\frac{k^2+4k+4}{4} = \left(\frac{(k+1)(k+2)}{2}\right)^2$.}
+\hintentry{3}{ch01-06}{1.6}{$12=3\cdot 4,\; 13=2\cdot 4+5,\; 14=4+2\cdot 5,\; 15=3\cdot 5$. For $m \ge 16$, $m-4 \ge 12$ works, so add $1$ to $a$.}
+\hintentry{3}{ch01-07}{1.7}{Direct: $n^3 + 5n = (n-1)n(n+1) + 6n$; among three consecutive integers, one is divisible by $3$ and at least one is even.}
+\hintentry{3}{ch01-08}{1.8}{$(2k+1)^2(3k+4) = 12k^3+28k^2+19k+4 < 12k^3+28k^2+20k+4 = (2k+2)^2(3k+1)$, and $\frac{1}{\sqrt{3n+1}} < \frac{1}{\sqrt{3n}}$.}
+\hintentry{3}{ch01-09}{1.9}{Both $a$ and $b$ are smaller than $m$, so both are products of primes; multiplying their factorizations factors $m$.}
+\hintentry{3}{ch01-10}{1.10}{If $r = 0$, $n = F_m$. If $r > 0$, by strong induction $r$ is a sum of distinct non-consecutive Fibonacci numbers all strictly less than $F_{m-1}$, so none equals $F_{m-1}$ or $F_m$; adding $F_m$ preserves non-consecutiveness.}
+\hintentry{3}{ch01-11}{1.11}{In the backward step, $A^n \ge a_1\cdots a_{n-1} A \implies A^{n-1} \ge a_1\cdots a_{n-1}$; track equality strictly at every step (for $n=2^m$, equality at $2^m$ forces pair averages equal, which descends to all $a_i$ equal).}
+\hintentry{3}{ch01-12}{1.12}{If $x,y,z$ are all even, write $x=2x_1, y=2y_1, z=2z_1$ to get $x_1^2+y_1^2+z_1^2 = 4x_1 y_1 z_1$; repeat by descent on $\abs{x}+\abs{y}+\abs{z}$ (generalize to $x^2+y^2+z^2 = 2^t xyz$ or notice RHS gains a factor of $2$ each time!).}
+\hintentry{3}{ch01-13}{1.13}{Let $K = \lcm(k_1, \dots, k_n)$. Writing $K = q_x k_x$, repeated application gives $f^K(x) = (f^{k_x})^{q_x}(x) = x$.}
+\hintentry{3}{ch01-14}{1.14}{If $q = 0$, then $k = r \in \{1,\dots,n-1\}$ is a single divisor of $n!$. If $q \ge 1$, write $q = d_1+\dots+d_m$ ($m \le n-1$ distinct divisors of $(n-1)!$); then $k = nd_1 + \dots + nd_m (+ r \text{ if } r>0)$ uses at most $n$ divisors of $n!$, all distinct since $r < n \le nd_i$.}

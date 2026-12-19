@@ -1,0 +1,21 @@
+# LaTeX build output (regenerate with make)
+*.aux
+*.bbl
+*.bcf
+*.blg
+*.fdb_latexmk
+*.fls
+*.idx
+*.ilg
+*.ind
+*.log
+*.out
+*.run.xml
+*.synctex.gz
+*.toc
+*.xdv
+*-SAVE-ERROR
+*.pdf
+
+# Python
+__pycache__/

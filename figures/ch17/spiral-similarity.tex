@@ -1,0 +1,46 @@
+% ============================================================================
+% figures/ch17/spiral-similarity.tex — Spiral similarity sending AB -> CD
+% ============================================================================
+\begin{tikzpicture}[scale=0.78]
+  \tkzDefPoint(0.0, 0.0){M}
+  \tkzDefPoint(-2.5, 0.6){A}
+  \tkzDefPoint(-1.0, 2.3){B}
+
+  % Exact spiral similarity centered at M: rotate by -68 deg, scale by 1.25
+  \tkzDefPointBy[rotation=center M angle -68](A) \tkzGetPoint{Ap}
+  \tkzDefPointBy[homothety=center M ratio 1.25](Ap) \tkzGetPoint{C}
+  \tkzDefPointBy[rotation=center M angle -68](B) \tkzGetPoint{Bp}
+  \tkzDefPointBy[homothety=center M ratio 1.25](Bp) \tkzGetPoint{D}
+
+  % Intersection P = AC cap BD
+  \tkzInterLL(A,C)(B,D) \tkzGetPoint{P}
+
+  % Circumcircles (PAB) and (PCD) — both pass through M!
+  \tkzDefCircle[circum](P,A,B) \tkzGetPoint{O1}
+  \tkzDefCircle[circum](P,C,D) \tkzGetPoint{O2}
+
+  \tkzDrawCircle[draw=olympTeal, line width=0.7pt, densely dashed](O1,P)
+  \tkzDrawCircle[draw=olympTeal, line width=0.7pt, densely dashed](O2,P)
+
+  % Similar triangles MAB and MCD
+  \tkzFillPolygon[fill=olympBgNavy, opacity=0.65](M,A,B)
+  \tkzFillPolygon[fill=olympBgTeal, opacity=0.65](M,C,D)
+  \tkzDrawPolygon[draw=olympNavy, line width=0.95pt](M,A,B)
+  \tkzDrawPolygon[draw=olympNavy, line width=0.95pt](M,C,D)
+
+  % Lines AC and BD meeting at P
+  \tkzDrawSegments[draw=olympSlate, line width=0.65pt](A,P B,P C,P D,P)
+
+  % Points
+  \tkzDrawPoints[size=3.0, fill=olympNavy, draw=white, line width=0.5pt](A,B,C,D)
+  \tkzDrawPoint[size=3.2, fill=olympBurgundy, draw=white, line width=0.5pt](M)
+  \tkzDrawPoint[size=2.8, fill=olympTeal, draw=white, line width=0.5pt](P)
+
+  % Labels
+  \node[below=4pt, font=\footnotesize, text=olympBurgundy, fill=white, inner sep=0.7pt] at (M) {$M$};
+  \tkzLabelPoint[left=3pt](A){$A$}
+  \tkzLabelPoint[above left=2pt](B){$B$}
+  \tkzLabelPoint[above right=2pt](C){$C$}
+  \tkzLabelPoint[below right=2pt](D){$D$}
+  \node[below left=2pt, font=\footnotesize, text=olympTeal, fill=white, inner sep=0.6pt] at (P) {$P$};
+\end{tikzpicture}

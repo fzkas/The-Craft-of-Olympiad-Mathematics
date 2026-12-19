@@ -1,0 +1,52 @@
+% ============================================================================
+% figures/ch01/tromino.tex — Inductive L-tromino tiling of a 2^n x 2^n grid
+% ============================================================================
+\begin{tikzpicture}[scale=0.6]
+  % Grid dimensions: 8 x 8 representing 2^n x 2^n (each quadrant is 2^{n-1} x 2^{n-1})
+  \fill[olympBgGray] (0,0) rectangle (8,8);
+
+  % Missing square in top-right quadrant
+  \fill[olympBurgundy!30] (6,5) rectangle (7,6);
+  \draw[olympBurgundy, line width=0.8pt] (6,5) -- (7,6) (6,6) -- (7,5);
+
+  % Central bridging L-tromino covering one corner of each of the other 3 quadrants
+  \fill[olympTeal!35] (3,3) rectangle (4,5);
+  \fill[olympTeal!35] (4,3) rectangle (5,4);
+  \draw[olympTeal, line width=1.1pt]
+    (3,3) -- (5,3) -- (5,4) -- (4,4) -- (4,5) -- (3,5) -- cycle;
+
+  % Subtle unit grid lines
+  \draw[olympRule, line width=0.4pt] (0,0) grid (8,8);
+
+  % Heavy quadrant dividers
+  \draw[olympNavy, line width=1.2pt] (4,0) -- (4,8) (0,4) -- (8,4);
+  \draw[olympNavy, line width=1.3pt] (0,0) rectangle (8,8);
+
+  % Quadrant labels (size 2^{n-1} x 2^{n-1})
+  \node[font=\footnotesize\sffamily\color{olympNavy}] at (2, 6.3) {$Q_2$};
+  \node[font=\footnotesize\sffamily\color{olympNavy}] at (2, 1.7) {$Q_3$};
+  \node[font=\footnotesize\sffamily\color{olympNavy}] at (6, 1.7) {$Q_4$};
+  \node[font=\footnotesize\sffamily\color{olympBurgundy}] at (6.5, 6.55) {$Q_1$};
+
+  % Dimension braces
+  \draw[decorate, decoration={brace, amplitude=4pt}, olympSlate, line width=0.6pt]
+    (-0.25, 4) -- (-0.25, 8) node[midway, left=6pt, font=\footnotesize] {$2^{n-1}$};
+  \draw[decorate, decoration={brace, amplitude=4pt}, olympSlate, line width=0.6pt]
+    (-0.25, 0) -- (-0.25, 4) node[midway, left=6pt, font=\footnotesize] {$2^{n-1}$};
+  \draw[decorate, decoration={brace, mirror, amplitude=4pt}, olympSlate, line width=0.6pt]
+    (0, -0.25) -- (8, -0.25) node[midway, below=6pt, font=\footnotesize] {$2^{n}$};
+
+  % Legend on right
+  \begin{scope}[xshift=9.2cm, yshift=5.6cm]
+    \fill[olympBurgundy!30] (0,0) rectangle (0.55,0.55);
+    \draw[olympBurgundy, line width=0.6pt] (0,0) -- (0.55,0.55) (0,0.55) -- (0.55,0);
+    \node[right, font=\footnotesize, text=olympSlate] at (0.7, 0.275) {Removed square};
+
+    \fill[olympTeal!35] (0,-1.1) rectangle (0.55,-0.55);
+    \draw[olympTeal, line width=0.7pt] (0,-1.1) rectangle (0.55,-0.55);
+    \node[right, font=\footnotesize, text=olympSlate, align=left] at (0.7, -0.825) {Central $L$-tromino};
+
+    \node[right, font=\scriptsize, text=olympSlate, align=left] at (0, -2.1)
+      {Each quadrant $Q_i$ becomes\\a $2^{n-1}\!\times\!2^{n-1}$ board with\\one square unavailable.};
+  \end{scope}
+\end{tikzpicture}

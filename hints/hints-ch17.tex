@@ -1,0 +1,59 @@
+% ============================================================================
+% hints/hints-ch17.tex — Three-tier progressive hints for Chapter 17
+% ============================================================================
+
+\section*{Chapter 17: Synthetic Geometry II}
+
+\subsection*{Tier 1 Hints (Direction)}
+\hintentry{1}{ch17-01}{17.1}{Plug into $\Pow(P, \omega) = OP^2 - r^2 = PT^2$.}
+\hintentry{1}{ch17-02}{17.2}{Apply Ceva's Theorem (\cref{thm:ceva-menelaus}).}
+\hintentry{1}{ch17-03}{17.3}{Compute the three ratios $\frac{BD}{DC}, \frac{CE}{EA}, \frac{AF}{FB}$ and multiply them.}
+\hintentry{1}{ch17-04}{17.4}{Use the external Angle Bisector Theorem (\cref{thm:angle-bisector}) with signed ratios (all three are negative!).}
+\hintentry{1}{ch17-05}{17.5}{Let the radical axis meet $T_1 T_2$ at $M$. Compare $\Pow(M, \omega_1)$ and $\Pow(M, \omega_2)$!}
+\hintentry{1}{ch17-06}{17.6}{Apply the homothety $\mathcal{H}(G, -\frac{1}{2})$ to $\triangle ABC$ and trace the image of the Nagel point $N_a$ (using Ex.~16.15).}
+\hintentry{1}{ch17-07}{17.7}{The common internal tangent at $A$ is the radical axis of $\omega_2$ and $\omega_3$! Apply \cref{thm:radical-axis}(2).}
+\hintentry{1}{ch17-08}{17.8}{Each of $X, Y, Z$ has equal power to $(ABC)$ and the nine-point circle $\omega_9$! (Think of the cyclic quads $BFEC, CDHE$!)}
+\hintentry{1}{ch17-09}{17.9}{Prove $BD \cdot DC = AD \cdot DH$ using similar right triangles $\triangle BDH \sim \triangle ADC$!}
+\hintentry{1}{ch17-10}{17.10}{Define $M$ as the second intersection of $(QAD)$ and $(QBC)$ and apply \cref{thm:spiral-sim}!}
+\hintentry{1}{ch17-11}{17.11}{Apply Menelaus's Theorem (\cref{thm:ceva-menelaus}) to $\triangle O_1 O_2 O_3$ with the three points $P_{12}, P_{23}, P_{31}$!}
+\hintentry{1}{ch17-12}{17.12}{Apply the homothety centered at $T$ that maps the mixtilinear incircle $\omega_1$ to the circumcircle $\omega$!}
+\hintentry{1}{ch17-13}{17.13}{Let the tangent at $A$ meet $BC$ at $X$. Use similar triangles $\triangle XAB \sim \triangle XCA$ to compute $\frac{BX}{XC}$!}
+\hintentry{1}{ch17-14}{17.14}{Drop perpendiculars from $O$ (center of $\omega$) to $CE$ and $DF$ (say $P, Q$), OR reflect $C$ across $OM$ and prove cyclic quadrilaterals $OMPX$ and $OMQY$!}
+\hintentry{1}{ch17-15}{17.15}{Use the identity $\vec{OH} = \vec{OA} + \vec{OB} + \vec{OC}$ (which follows from $\vec{OG} = \frac{1}{3}(\vec{OA}+\vec{OB}+\vec{OC})$ and $\vec{OH} = 3\vec{OG}$)!}
+\hintentry{1}{ch17-16}{17.16}{Chase directed angles $\dang QAB$ and $\dang QBA$ using the fixed chord $PQ$! Then notice $M$ is the image of $A$ under a spiral similarity centered at $Q$!}
+
+\subsection*{Tier 2 Hints (Technique)}
+\hintentry{2}{ch17-01}{17.1}{$\Pow(P, \omega) = 10^2 - 6^2 = 64$; $PT = \sqrt{64} = 8$.}
+\hintentry{2}{ch17-02}{17.2}{$\frac{2}{3} \cdot \frac{4}{6} \cdot \frac{AF}{FB} = 1 \implies \frac{4}{9} \cdot \frac{AF}{FB} = 1$.}
+\hintentry{2}{ch17-03}{17.3}{Medians: $1 \cdot 1 \cdot 1 = 1$. Angle bisectors: $\frac{c}{b} \cdot \frac{a}{c} \cdot \frac{b}{a} = 1$.}
+\hintentry{2}{ch17-04}{17.4}{$\frac{BD}{DC} = -\frac{c}{b}$, $\frac{CE}{EA} = -\frac{a}{c}$, $\frac{AF}{FB} = -\frac{b}{a}$. Multiply all three!}
+\hintentry{2}{ch17-05}{17.5}{$MT_1^2 = \Pow(M, \omega_1) = \Pow(M, \omega_2) = MT_2^2 \implies MT_1 = MT_2$.}
+\hintentry{2}{ch17-06}{17.6}{Under $\mathcal{H}(G, -\frac{1}{2})$, the line $AN_a$ maps to the line through $M_A$ (midpoint of $BC$) parallel to $AN_a$. Since $P$ (antipode of incircle touchpoint $D$) is collinear with $A, Q$ (Ex.~16.15), and $M_A$ is the midpoint of $DQ$ while $I$ is the midpoint of $DP$, $M_A I$ is a midline of $\triangle DPQ$—hence parallel to $AQ = AN_a$!}
+\hintentry{2}{ch17-07}{17.7}{Their concurrency point $K$ satisfies $KA = KB = KC$ (equal tangents to $\omega_1, \omega_2, \omega_3$), and the tangents at $A, B, C$ are perpendicular to the sides of $\triangle O_1 O_2 O_3$!}
+\hintentry{2}{ch17-08}{17.8}{Since $BFEC$ is cyclic, $XB \cdot XC = XF \cdot XE$, meaning $\Pow(X, (ABC)) = \Pow(X, \omega_9)$! Repeat for $Y, Z$!}
+\hintentry{2}{ch17-09}{17.9}{In right $\triangle BDH$ and $\triangle ADC$: $\angle DBH = 90^\circ - C = \angle DAC$, so $\frac{BD}{DH} = \frac{AD}{DC} \implies BD \cdot DC = AD \cdot DH = AD \cdot DH_A$! By converse of Power of a Point, $A, B, H_A, C$ are concyclic!}
+\hintentry{2}{ch17-10}{17.10}{Since $M = (QAD) \cap (QBC)$ (with $Q = AB \cap CD$), by \cref{thm:spiral-sim} $M$ is the spiral similarity center sending $AD \to BC$ and $AB \to DC$.}
+\hintentry{2}{ch17-11}{17.11}{For each pair, $\frac{O_1 P_{12}}{P_{12} O_2} = -\frac{r_1}{r_2}$ (external homothetic center divides $O_1 O_2$ externally in ratio $r_1 : r_2$!). Multiply all three signed ratios!}
+\hintentry{2}{ch17-12}{17.12}{$\mathcal{H}(T, R/r_1)$ maps $\omega_1$ to $\omega$, and maps tangent line $AB$ to the line parallel to $AB$ and tangent to $\omega$! That tangent touches $\omega$ at the midpoint $M_C$ of minor arc $AB$!}
+\hintentry{2}{ch17-13}{17.13}{$\triangle XAB \sim \triangle XCA$ gives $\frac{XB}{XC} = \frac{XB}{XA}\cdot\frac{XA}{XC} = \left(\frac{AB}{AC}\right)^2 = \frac{c^2}{b^2}$ (with minus sign since $X$ is external!). Apply Menelaus!}
+\hintentry{2}{ch17-14}{17.14}{Let $P$ and $Q$ be the midpoints of $CE$ and $DF$. Use Power of a Point ($MC \cdot MD = ME \cdot MF$) to establish the oppositely oriented similarity $\triangle MCE \sim \triangle MFD$.}
+\hintentry{2}{ch17-15}{17.15}{Expand $OH^2 = \abs{\vec{OA} + \vec{OB} + \vec{OC}}^2 = 3R^2 + 2(\vec{OA}\cdot\vec{OB} + \vec{OB}\cdot\vec{OC} + \vec{OC}\cdot\vec{OA})$ and use $a^2 = \abs{\vec{OB} - \vec{OC}}^2 = 2R^2 - 2\vec{OB}\cdot\vec{OC}$!}
+\hintentry{2}{ch17-16}{17.16}{In $\omega_1$, $\dang QAP = \text{const}$; in $\omega_2$, $\dang QBP = \text{const}$. Thus all triangles $\triangle QAB$ are directly similar! Consequently the ratio $QM/QA$ and angle $\dang(QA, QM)$ are constant!}
+
+\subsection*{Tier 3 Hints (Key Insight)}
+\hintentry{3}{ch17-01}{17.1}{$\Pow(P, \omega) = 64$; tangent length $= 8$.}
+\hintentry{3}{ch17-02}{17.2}{$\frac{AF}{FB} = \frac{9}{4}$ (i.e., $AF : FB = 9 : 4$).}
+\hintentry{3}{ch17-03}{17.3}{Both products equal $+1$, so Ceva's converse guarantees concurrency.}
+\hintentry{3}{ch17-04}{17.4}{$\left(-\frac{c}{b}\right)\left(-\frac{a}{c}\right)\left(-\frac{b}{a}\right) = -1$, so $D, E, F$ are collinear by Menelaus!}
+\hintentry{3}{ch17-05}{17.5}{Hence $M$ is the midpoint of $T_1 T_2$ (and likewise of $S_1 S_2$).}
+\hintentry{3}{ch17-06}{17.6}{By homothety $\mathcal{H}(G, -\frac{1}{2})$, the Nagel point $N_a$ maps to $I$, so $I, G, N_a$ are collinear with $GN_a = 2\,IG$!}
+\hintentry{3}{ch17-07}{17.7}{The three radical axes concur at $K$, which is the unique point at distance $r = KA = KB = KC$ from the three sides $O_1 O_2, O_2 O_3, O_3 O_1$ (since $O_1 A \perp KA$ etc.), i.e., the incenter of $\triangle O_1 O_2 O_3$!}
+\hintentry{3}{ch17-08}{17.8}{All three points $X, Y, Z$ lie on the unique radical axis of $(ABC)$ and $\omega_9$, so they are collinear!}
+\hintentry{3}{ch17-09}{17.9}{Since $B, H_A, C$ satisfy $BD \cdot DC = AD \cdot DH_A$ with $A, H_A$ on opposite sides of $BC$, $A, B, H_A, C$ are concyclic!}
+\hintentry{3}{ch17-10}{17.10}{Notice $M$ is unique (second intersection of $(QAD)$ and $(QBC)$), and also equals $(RAB) \cap (RCD)$ — the Miquel point of the complete quadrilateral!}
+\hintentry{3}{ch17-11}{17.11}{$\left(-\frac{r_1}{r_2}\right)\left(-\frac{r_2}{r_3}\right)\left(-\frac{r_3}{r_1}\right) = -1$, so $P_{12}, P_{23}, P_{31}$ are collinear by Menelaus!}
+\hintentry{3}{ch17-12}{17.12}{Because $\mathcal{H}$ sends $E \mapsto M_C$ (and $F \mapsto M_B$), $T, E, M_C$ are collinear and $T, F, M_B$ are collinear!}
+\hintentry{3}{ch17-13}{17.13}{Multiplying $\left(-\frac{c^2}{b^2}\right)\left(-\frac{a^2}{c^2}\right)\left(-\frac{b^2}{a^2}\right) = -1$ proves the three tangent--side intersections are collinear by Menelaus!}
+\hintentry{3}{ch17-14}{17.14}{The oppositely oriented similarity $\triangle MCE \sim \triangle MFD$ maps $P \mapsto Q$, so $\dang MPC = -\dang MQF$. Since $OP \perp CE$, $OM \perp AB$, and $OQ \perp DF$, both $O, P, M, X$ and $O, Q, M, Y$ are cyclic, yielding $\dang MOX = \dang MPX = \dang MPC = -\dang MQF = -\dang MQY = -\dang MOY$. Right triangles $\triangle OMX \cong \triangle OMY$ follow immediately, giving $MX = MY$!}
+\hintentry{3}{ch17-15}{17.15}{Adding $a^2 + b^2 + c^2 = 6R^2 - 2\sum \vec{OA}\cdot\vec{OB}$ to $OH^2 = 3R^2 + 2\sum \vec{OA}\cdot\vec{OB}$ immediately yields $OH^2 = 9R^2 - (a^2 + b^2 + c^2) \ge 0$!}
+\hintentry{3}{ch17-16}{17.16}{Since $M$ is the image of $A$ under a fixed spiral similarity centered at $Q$, as $A$ traces circle $\omega_1$, the midpoint $M$ traces the image circle of $\omega_1$ under that same spiral similarity!}

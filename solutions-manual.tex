@@ -1,0 +1,51 @@
+% ============================================================================
+% solutions-manual.tex — Volume II: Companion Solutions Manual
+% Shares preamble, macros, and environments with Volume I.
+% Compile with: latexmk -lualatex solutions-manual.tex
+% ============================================================================
+
+\input{preamble.tex}
+
+\begin{document}
+
+\frontmatter
+\begin{titlepage}
+  \thispagestyle{empty}
+  \vspace*{45mm}
+  \begin{center}
+    {\sffamily\footnotesize\bfseries\color{olympTeal}%
+      VOLUME II \enspace$\cdot$\enspace COMPANION SOLUTIONS MANUAL}
+    \vspace{12mm}
+
+    {\sffamily\bfseries\fontsize{32}{38}\selectfont\color{olympNavy}%
+      The Craft of\\
+      Olympiad Mathematics\par}
+    \vspace{6mm}
+    {\color{olympTeal}\rule{34mm}{1.8pt}}
+    \vspace{6mm}
+    {\Large\color{olympSlate}Complete Pedagogical Solutions\par}
+    \vspace{30mm}
+    {\sffamily\small\color{olympSlate}Phase 2 Architecture Skeleton \enspace$\cdot$\enspace December 2026}
+  \end{center}
+\end{titlepage}
+\tableofcontents
+
+\mainmatter
+\part{Foundations of Olympiad Thinking}
+\input{solutions/sol-ch01}
+\input{solutions/sol-ch02}
+
+\part{Number Theory}
+\input{solutions/sol-ch03}
+\input{solutions/sol-ch04}
+\input{solutions/sol-ch05}
+\input{solutions/sol-ch06}
+
+\part{Algebra}
+\input{solutions/sol-ch07}
+\input{solutions/sol-ch08}
+\input{solutions/sol-ch09}
+\input{solutions/sol-ch10}
+\input{solutions/sol-ch11}
+
+\end{document}

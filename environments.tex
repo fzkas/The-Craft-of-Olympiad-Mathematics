@@ -1,0 +1,204 @@
+% ============================================================================
+% environments.tex — Reusable mathematical, pedagogical, and exercise styles
+% Built on amsthm + tcolorbox (breakable, grayscale-distinct borders)
+% ============================================================================
+
+% --- Shared thmtools numbering within sections (distinct cleveref names!) ---
+\declaretheorem[name=Theorem, numberwithin=section, style=plain]{theorem}
+\declaretheorem[name=Lemma, sibling=theorem, style=plain]{lemma}
+\declaretheorem[name=Proposition, sibling=theorem, style=plain]{proposition}
+\declaretheorem[name=Corollary, sibling=theorem, style=plain]{corollary}
+\declaretheorem[name=Definition, sibling=theorem, style=definition]{definition}
+\declaretheorem[name=Remark, sibling=theorem, style=remark]{remark}
+
+% --- Cleveref names ---
+\crefname{theorem}{Theorem}{Theorems}
+\Crefname{theorem}{Theorem}{Theorems}
+\crefname{lemma}{Lemma}{Lemmas}
+\Crefname{lemma}{Lemma}{Lemmas}
+\crefname{proposition}{Proposition}{Propositions}
+\Crefname{proposition}{Proposition}{Propositions}
+\crefname{corollary}{Corollary}{Corollaries}
+\Crefname{corollary}{Corollary}{Corollaries}
+\crefname{definition}{Definition}{Definitions}
+\Crefname{definition}{Definition}{Definitions}
+\crefname{remark}{Remark}{Remarks}
+\Crefname{remark}{Remark}{Remarks}
+
+% --- Visual Wrapping: Solid 2.2pt Navy left bar, subtle tint ---
+\tcbset{
+  olympTheoremStyle/.style={
+    enhanced,
+    breakable,
+    frame hidden,
+    boxrule=0pt,
+    borderline west={2.2pt}{0pt}{olympNavy},
+    colback=olympBgNavy,
+    left=10pt, right=9pt, top=6pt, bottom=6pt,
+    before skip=10pt, after skip=10pt,
+    sharp corners
+  },
+  olympDefinitionStyle/.style={
+    enhanced,
+    breakable,
+    frame hidden,
+    boxrule=0pt,
+    borderline west={2.2pt}{0pt}{olympSlate},
+    colback=olympBgGray,
+    left=10pt, right=9pt, top=6pt, bottom=6pt,
+    before skip=10pt, after skip=10pt,
+    sharp corners
+  }
+}
+
+\tcolorboxenvironment{theorem}{olympTheoremStyle}
+\tcolorboxenvironment{lemma}{olympTheoremStyle}
+\tcolorboxenvironment{proposition}{olympTheoremStyle}
+\tcolorboxenvironment{corollary}{olympTheoremStyle}
+\tcolorboxenvironment{definition}{olympDefinitionStyle}
+
+% --- Worked Example Environment (distinct teal header bar, breakable) ---
+\newtcolorbox[auto counter, number within=chapter, crefname={Example}{Examples}, Crefname={Example}{Examples}]{workedexample}[2][]{%
+  enhanced,
+  breakable,
+  sharp corners,
+  boxrule=0.5pt,
+  colframe=olympRule,
+  colback=white,
+  colbacktitle=olympTeal,
+  coltitle=white,
+  fonttitle=\sffamily\bfseries\small,
+  attach boxed title to top left={yshift=-1pt, xshift=0pt},
+  boxed title style={sharp corners, boxrule=0pt, colback=olympTeal, left=8pt, right=8pt, top=3pt, bottom=3pt},
+  title={Example~\thetcbcounter\if\relax\detokenize{#2}\relax\else\enspace---\enspace#2\fi},
+  borderline west={2.2pt}{0pt}{olympTeal},
+  left=10pt, right=10pt, top=9pt, bottom=8pt,
+  before skip=14pt, after skip=14pt,
+  #1
+}
+
+\crefname{workedexample}{Example}{Examples}
+\Crefname{workedexample}{Example}{Examples}
+\makeatletter
+\providecommand{\theHtcb@cnt@workedexample}{}
+\renewcommand{\theHtcb@cnt@workedexample}{\thechapter.\arabic{tcb@cnt@workedexample}}
+\makeatother
+
+% --- Chapter Introduction Box ---
+\newtcolorbox{chapterintro}[1][]{%
+  enhanced,
+  breakable,
+  sharp corners,
+  frame hidden,
+  borderline north={0.8pt}{0pt}{olympRule},
+  borderline south={0.8pt}{0pt}{olympRule},
+  colback=olympBgGray,
+  left=12pt, right=12pt, top=10pt, bottom=10pt,
+  before skip=8pt, after skip=16pt,
+  #1
+}
+
+% --- Strategy / Recognition Technique Box (solid teal bar + tint) ---
+\newtcolorbox{strategy}[1][Problem-Solving Technique]{%
+  enhanced,
+  breakable,
+  sharp corners,
+  frame hidden,
+  borderline west={2.2pt}{0pt}{olympTeal},
+  colback=olympBgTeal,
+  coltitle=olympTeal,
+  fonttitle=\sffamily\bfseries\small,
+  title={#1},
+  attach title to upper={\par\medskip},
+  left=10pt, right=10pt, top=7pt, bottom=7pt,
+  before skip=12pt, after skip=12pt
+}
+
+% --- Common Mistakes Box (double/dashed burgundy bar — grayscale distinct!) ---
+\newtcolorbox{commonmistakes}[1][Common Mistakes and Pitfalls]{%
+  enhanced,
+  breakable,
+  sharp corners,
+  frame hidden,
+  borderline west={2.0pt}{0pt}{olympBurgundy, dashed},
+  borderline west={0.6pt}{3.2pt}{olympBurgundy},
+  colback=olympBgBurgundy,
+  coltitle=olympBurgundy,
+  fonttitle=\sffamily\bfseries\small,
+  title={#1},
+  attach title to upper={\par\medskip},
+  left=12pt, right=10pt, top=7pt, bottom=7pt,
+  before skip=12pt, after skip=12pt
+}
+
+% --- Chapter Summary Box ---
+\newtcolorbox{chaptersummary}[1][Chapter Summary]{%
+  enhanced,
+  breakable,
+  sharp corners,
+  boxrule=0.6pt,
+  colframe=olympNavy,
+  colback=white,
+  colbacktitle=olympNavy,
+  coltitle=white,
+  fonttitle=\sffamily\bfseries\small,
+  title={#1},
+  left=10pt, right=10pt, top=8pt, bottom=8pt,
+  before skip=14pt, after skip=12pt
+}
+
+% --- Exercises Environment ---
+\newcounter{exercise}[chapter]
+\renewcommand{\theexercise}{\thechapter.\arabic{exercise}}
+\renewcommand{\theHexercise}{\thechapter.\arabic{exercise}}
+\crefname{exercise}{Exercise}{Exercises}
+\Crefname{exercise}{Exercise}{Exercises}
+
+\newenvironment{exercises}{%
+  \begin{list}{}{%
+    \setlength{\leftmargin}{3.2em}%
+    \setlength{\labelwidth}{2.6em}%
+    \setlength{\labelsep}{0.6em}%
+    \setlength{\itemsep}{0.65\baselineskip}%
+    \setlength{\parsep}{0.2\baselineskip}%
+    \setlength{\topsep}{0.6\baselineskip}%
+  }%
+}{%
+  \end{list}%
+}
+
+% \exitem{difficulty 1-5}{label}{source tag (optional)}
+\newcommand{\exitem}[3]{%
+  \refstepcounter{exercise}%
+  \item[\textbf{\sffamily\color{olympNavy}\theexercise}]%
+  \phantomsection\label{ex:#2}%
+  \diff{#1}\hspace{4pt}%
+  \if\relax\detokenize{#3}\relax\else\exsource{#3}\hspace{4pt}\fi%
+  \ignorespaces
+}
+
+% Compact inline trailing links at end of exercise statement
+\newcommand{\exlinks}[1]{\hfill\mbox{\hintref{#1}\hspace{3pt}\solref{#1}}}
+
+% --- Hint & Solution Entry Macros ---
+% Usage: \hintentry{tier 1-3}{ex-label}{displayed num}{text}
+\newcommand{\hintentry}[4]{%
+  \par\noindent\phantomsection\label{hint#1:#2}%
+  \textbf{\sffamily\color{olympTeal}#3.}\enspace #4\hspace{3pt}\exbackref{#2}\par\smallskip
+}
+
+\newtcolorbox{solblock}[3]{%
+  enhanced,
+  breakable,
+  sharp corners,
+  frame hidden,
+  borderline west={1.5pt}{0pt}{olympRule},
+  colback=white,
+  left=10pt, right=4pt, top=3pt, bottom=5pt,
+  before skip=8pt, after skip=10pt,
+  lines before break=4,
+  title={\phantomsection\label{sol:#1}\sffamily\bfseries\color{olympNavy}Solution~#2\quad{\normalfont\small\color{olympSlate}#3}},
+  coltitle=olympNavy,
+  colbacktitle=white,
+  attach title to upper={\par\smallskip\noindent{\color{olympRule}\hrule height 0.4pt}\medskip}
+}

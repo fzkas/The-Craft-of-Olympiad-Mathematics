@@ -1,0 +1,65 @@
+% ============================================================================
+% figures/ch02/extremal-crossing.tex — Uncrossing two intersecting segments
+% ============================================================================
+\begin{tikzpicture}[
+  scale=0.95,
+  redpt/.style={circle, fill=olympBurgundy, draw=white, line width=0.6pt,
+                inner sep=0pt, minimum size=6pt},
+  bluept/.style={circle, fill=olympNavy, draw=white, line width=0.6pt,
+                 inner sep=0pt, minimum size=6pt},
+  xpt/.style={circle, fill=olympTeal, draw=white, line width=0.5pt,
+              inner sep=0pt, minimum size=4pt}
+]
+  % --- Panel 1: Crossing segments ---
+  \begin{scope}[xshift=0cm]
+    \coordinate (R1) at (0, 2.3);
+    \coordinate (B1) at (3.2, 0.2);
+    \coordinate (R2) at (0.2, 0.2);
+    \coordinate (B2) at (3.0, 2.3);
+    % Exact intersection X of R1-B1 and R2-B2
+    \path[name path=l1] (R1) -- (B1);
+    \path[name path=l2] (R2) -- (B2);
+    \path[name intersections={of=l1 and l2, by=X}];
+
+    \draw[olympBurgundy, line width=0.95pt, densely dashed] (R1) -- (B1);
+    \draw[olympBurgundy, line width=0.95pt, densely dashed] (R2) -- (B2);
+
+    \node[redpt]  at (R1) {}; \node[above left=2pt, font=\small] at (R1) {$R_1$};
+    \node[bluept] at (B1) {}; \node[below right=2pt, font=\small] at (B1) {$B_1$};
+    \node[redpt]  at (R2) {}; \node[below left=2pt, font=\small] at (R2) {$R_2$};
+    \node[bluept] at (B2) {}; \node[above right=2pt, font=\small] at (B2) {$B_2$};
+    \node[xpt]    at (X)  {}; \node[above=4pt, font=\small, text=olympTeal] at (X) {$X$};
+
+    \node[font=\sffamily\footnotesize\bfseries, text=olympBurgundy] at (1.6, -0.65)
+      {Crossing: $R_1 B_1 + R_2 B_2$};
+  \end{scope}
+
+  % Arrow between panels
+  \draw[-{Latex[length=5pt]}, olympTeal, line width=1.0pt]
+    (4.0, 1.25) -- (5.1, 1.25)
+    node[midway, above=3pt, font=\sffamily\scriptsize\bfseries, text=olympTeal] {swap};
+
+  % --- Panel 2: Uncrossed segments (strictly shorter) ---
+  \begin{scope}[xshift=5.9cm]
+    \coordinate (R1) at (0, 2.3);
+    \coordinate (B1) at (3.2, 0.2);
+    \coordinate (R2) at (0.2, 0.2);
+    \coordinate (B2) at (3.0, 2.3);
+    \path[name path=m1] (R1) -- (B1);
+    \path[name path=m2] (R2) -- (B2);
+    \path[name intersections={of=m1 and m2, by=X}];
+
+    \draw[olympRule, line width=0.55pt, densely dotted] (R1) -- (B1) (R2) -- (B2);
+    \draw[olympTeal, line width=1.15pt] (R1) -- (B2);
+    \draw[olympTeal, line width=1.15pt] (R2) -- (B1);
+
+    \node[redpt]  at (R1) {}; \node[above left=2pt, font=\small] at (R1) {$R_1$};
+    \node[bluept] at (B1) {}; \node[below right=2pt, font=\small] at (B1) {$B_1$};
+    \node[redpt]  at (R2) {}; \node[below left=2pt, font=\small] at (R2) {$R_2$};
+    \node[bluept] at (B2) {}; \node[above right=2pt, font=\small] at (B2) {$B_2$};
+    \node[xpt]    at (X)  {}; \node[above=4pt, font=\small, text=olympSlate] at (X) {$X$};
+
+    \node[font=\sffamily\footnotesize\bfseries, text=olympTeal] at (1.6, -0.65)
+      {Uncrossed: $R_1 B_2 + R_2 B_1$};
+  \end{scope}
+\end{tikzpicture}

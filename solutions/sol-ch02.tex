@@ -1,0 +1,222 @@
+% ============================================================================
+% solutions/sol-ch02.tex — Complete pedagogical solutions for Chapter 2
+% ============================================================================
+
+\section*{Chapter 2: Universal Problem-Solving Heuristics}
+
+\begin{solblock}{ch02-01}{2.1}{\diff{1}\enspace\origtag}
+  \noindent{\sffamily\bfseries\small\color{olympNavy}Proof.}\enspace
+  \textbf{Part 1 ($8 \times 8$ missing two corners on the same side): Yes.} Orient the board so the two removed corners are $(1,1)$ and $(1,8)$, at opposite ends of row~$1$. The remaining $6$ squares of row~$1$ can be tiled by $3$ horizontal dominoes, and each of the remaining $7$ full rows ($8$ squares each) can be tiled by $4$ horizontal dominoes (for a total of $3 + 7\cdot 4 = 31$ dominoes).
+
+  \textbf{Part 2 ($6 \times 6$ missing two opposite corners): No.} Color the $6 \times 6$ board in the standard alternating black-and-white checkerboard pattern ($18$ black, $18$ white). Two diagonally opposite corners share the same color (say, both white), leaving $18$ black and $16$ white squares. Every $2 \times 1$ domino covers exactly one black and one white square, so $17$ dominoes must cover $17$ of each color. Since $18 \neq 17$, no tiling exists.
+  \hfill\qedsymbol
+\end{solblock}
+
+\begin{solblock}{ch02-02}{2.2}{\diff{1}\enspace\origtag}
+  \noindent{\sffamily\bfseries\small\color{olympNavy}Proof.}\enspace
+  There are $6$ possible remainders when an integer is divided by $6$: namely $0, 1, 2, 3, 4, 5$. Treat these $6$ remainders as boxes and place each of the $7$ given integers into the box corresponding to its remainder. By the Pigeonhole Principle (Volume~I, Theorem~2.3.1), at least one box contains at least $2$ integers $x$ and $y$. Writing $x = 6q_1 + r$ and $y = 6q_2 + r$ gives $x - y = 6(q_1 - q_2)$, which is divisible by $6$.
+  \hfill\qedsymbol
+\end{solblock}
+
+\begin{solblock}{ch02-03}{2.3}{\diff{2}\enspace\exsource{Classical}}
+  \noindent{\sffamily\bfseries\small\color{olympNavy}Proof.}\enspace
+  \textbf{Answer:} Bob (the second player) has a winning strategy.
+
+  Working backwards from $100$:
+  \begin{itemize}[leftmargin=1.5em, itemsep=1.5pt]
+    \item If Alice leaves the total in $\{96, 97, 98, 99\}$, Bob adds $100 - t \in \{1, 2, 3, 4\}$ and wins immediately.
+    \item To force Alice into $\{96, 97, 98, 99\}$, Bob wants to hand her the total $95$: from $95$, any legal move lands in $\{96, 97, 98, 99\}$.
+    \item By induction backwards, every multiple of $5$ ($95, 90, 85, \dots, 5, 0$) is a \emph{losing position} for the player about to move.
+  \end{itemize}
+  \textbf{Explicit strategy:} Whenever Alice adds $a \in \{1, 2, 3, 4\}$, Bob responds by adding $5 - a \in \{1, 2, 3, 4\}$. Each pair of turns advances the total by exactly $5$. Since the game starts at $0$, after Alice's and Bob's $k$th turns the total is $5k$. Thus after $20$ rounds, Bob lands exactly on $100$ and wins.
+  \hfill\qedsymbol
+\end{solblock}
+
+\begin{solblock}{ch02-04}{2.4}{\diff{2}\enspace\exsource{Classical}}
+  \noindent{\sffamily\bfseries\small\color{olympTeal}Discovery Note.}\enspace
+  A standard checkerboard coloring fails because every $1 \times 4$ tile covers $2$ black and $2$ white squares, matching $50 = 50$. Scaling the checkerboard up to $2 \times 2$ blocks breaks the symmetry!
+
+  \medskip
+  \noindent{\sffamily\bfseries\small\color{olympNavy}Proof.}\enspace
+  Partition the $10 \times 10$ board into a $5 \times 5$ array of $2 \times 2$ blocks, and color these blocks alternately black and white like a giant checkerboard, with the top-left $2 \times 2$ block colored black. Because $5 \times 5 = 25$ is odd, there are $13$ black blocks and $12$ white blocks. Thus the board contains:
+  \[
+    13 \times 4 = 52 \text{ black unit squares} \qquad \text{and} \qquad 12 \times 4 = 48 \text{ white unit squares}.
+  \]
+  Now consider any $1 \times 4$ tile placed horizontally or vertically anywhere on the board. Since blocks alternate every $2$ squares along both rows and columns, any $4$ consecutive squares in a row or column always follow one of the patterns $\mathrm{BBWW}$, $\mathrm{BWWB}$, $\mathrm{WWBB}$, or $\mathrm{WBBW}$. In \emph{every} case, each tile covers exactly $2$ black squares and $2$ white squares. Therefore $25$ tiles must cover $50$ black and $50$ white squares. Since $52 \neq 50$, no tiling exists.
+  \hfill\qedsymbol
+\end{solblock}
+
+\begin{solblock}{ch02-05}{2.5}{\diff{2}\enspace\exsource{Classical}}
+  \noindent{\sffamily\bfseries\small\color{olympNavy}Proof.}\enspace
+  Divide the unit square into $4$ congruent $\frac{1}{2} \times \frac{1}{2}$ sub-squares (assigning shared boundary points arbitrarily to one of the adjacent sub-squares so every point belongs to exactly one box). By the Pigeonhole Principle (Volume~I, Theorem~2.3.1), since $5$ points lie in $4$ sub-squares, at least one sub-square contains at least $2$ points, say $P$ and $Q$. The maximum possible distance between two points in a $\frac{1}{2} \times \frac{1}{2}$ square is the length of its diagonal:
+  \[
+    PQ \le \sqrt{\left(\frac{1}{2}\right)^2 + \left(\frac{1}{2}\right)^2} = \sqrt{\frac{1}{2}} = \frac{\sqrt{2}}{2}.
+  \]
+  \hfill\qedsymbol
+\end{solblock}
+
+\begin{solblock}{ch02-06}{2.6}{\diff{2}\enspace\exsource{Classical}}
+  \noindent{\sffamily\bfseries\small\color{olympNavy}Proof.}\enspace
+  Let $S$ be the sum of all numbers currently on the board. When we erase $a$ and $b$ and write $\abs{a - b}$, the sum changes by
+  \[
+    \Delta S = \abs{a - b} - (a + b).
+  \]
+  Let $M = \max(a, b)$ and $m = \min(a, b)$. Then $\abs{a - b} = M - m$ and $a + b = M + m$, so
+  \[
+    \Delta S = (M - m) - (M + m) = -2m,
+  \]
+  which is always an even integer! Thus the parity of $S$ (even vs.\ odd) is an invariant. Initially,
+  \[
+    S_0 = 1 + 2 + \dots + 2025 = \frac{2025 \cdot 2026}{2} = 2025 \cdot 1013.
+  \]
+  Since both $2025$ and $1013$ are odd, $S_0$ is odd. Therefore the sum remains odd after every move, and the final remaining number must be odd.
+  \hfill\qedsymbol
+\end{solblock}
+
+\begin{solblock}{ch02-07}{2.7}{\diff{3}\enspace\exsource{Classical}}
+  \noindent{\sffamily\bfseries\small\color{olympNavy}Proof.}\enspace
+  For any positive integer $n$ (in particular, $n = 2027$), consider the $n + 1$ repunits:
+  \[
+    R_1 = 1,\quad R_2 = 11,\quad R_3 = 111,\quad \dots,\quad R_{n+1} = \underbrace{11\cdots 1}_{n+1\text{ ones}}.
+  \]
+  There are only $n$ possible remainders when an integer is divided by $n$ (namely $0, 1, \dots, n-1$). By the Pigeonhole Principle, two distinct repunits $R_a$ and $R_b$ with $1 \le b < a \le n + 1$ leave the same remainder upon division by $n$. Therefore their difference
+  \[
+    R_a - R_b = \underbrace{11\cdots 1}_{a-b\text{ ones}}\underbrace{00\cdots 0}_{b\text{ zeros}}
+  \]
+  is a positive integer, divisible by $n$, and consists solely of the digits $0$ and $1$ in base $10$.
+  \hfill\qedsymbol
+\end{solblock}
+
+\begin{solblock}{ch02-08}{2.8}{\diff{3}\enspace\exsource{Classical}}
+  \noindent{\sffamily\bfseries\small\color{olympNavy}Proof.}\enspace
+  Label the six positions in cyclic order as $x_1, x_2, x_3, x_4, x_5, x_6$, initially $(1, 0, 1, 0, 0, 0)$. Define the alternating sum
+  \[
+    I = x_1 - x_2 + x_3 - x_4 + x_5 - x_6.
+  \]
+  Because the cycle has even length $6$, every pair of adjacent positions consists of one odd-indexed position (contributing $+1$ to $I$) and one even-indexed position (contributing $-1$ to $I$). Adding $1$ to both changes $I$ by $+1 + (-1) = 0$. Hence $I$ is an invariant.
+
+  Initially, $I = 1 - 0 + 1 - 0 + 0 - 0 = 2$. If all six numbers ever became equal to some common value $c$, then we would have $I = c - c + c - c + c - c = 0 \neq 2$, a contradiction. Thus it is impossible.
+  \hfill\qedsymbol
+\end{solblock}
+
+\begin{solblock}{ch02-09}{2.9}{\diff{3}\enspace\origtag}
+  \noindent{\sffamily\bfseries\small\color{olympNavy}Proof.}\enspace
+  Since the grid has only finitely many cells ($64$), there exists a maximum value $M$ appearing in the grid. We prove that whenever a cell $u$ contains $M$, \emph{every} orthogonally adjacent neighbor of $u$ must also contain $M$.
+
+  Let $u$ have $k \in \{2, 3, 4\}$ neighbors holding values $x_1, \dots, x_k$. By maximality of $M$, we have $x_i \le M$ for all $i$. Since $M$ equals the average of its neighbors,
+  \[
+    \frac{x_1 + \dots + x_k}{k} = M \implies \sum_{i=1}^k (M - x_i) = 0.
+  \]
+  Each summand $M - x_i$ is non-negative, so their sum is zero if and only if $M - x_i = 0$ for every $i$, i.e., $x_1 = \dots = x_k = M$.
+
+  Now start from any cell containing $M$. All its neighbors hold $M$; then all neighbors of those cells hold $M$; repeating this step propagates the value $M$ horizontally and vertically to every single cell of the connected $8 \times 8$ grid. Therefore all $64$ numbers are equal to $M$.
+  \hfill\qedsymbol
+\end{solblock}
+
+\begin{solblock}{ch02-10}{2.10}{\diff{3}\enspace\origtag}
+  \noindent{\sffamily\bfseries\small\color{olympNavy}Proof.}\enspace
+  Call an ordered pair of positions $(i, j)$ an \emph{inversion} if $1 \le i < j \le n$, coin $i$ shows $\mathrm{H}$, and coin $j$ shows $\mathrm{T}$. Let $I$ be the total number of inversions in the row. Note that $I \in \Znn$ (in fact, $0 \le I \le \binom{n}{2}$).
+
+  Consider a legal move that swaps an adjacent pair $\mathrm{H}\mathrm{T}$ at positions $(k, k+1)$ into $\mathrm{T}\mathrm{H}$:
+  \begin{itemize}[leftmargin=1.5em, itemsep=1.5pt]
+    \item The pair $(k, k+1)$ itself ceases to be an inversion (decrease by $1$).
+    \item Any pair $(i, j)$ with neither index in $\{k, k+1\}$ is completely unchanged.
+    \item Any pair $(i, k)$ or $(i, k+1)$ with $i < k$ merely exchanges roles with each other, leaving the total count of inversions involving $i$ unchanged; the same holds for pairs with $j > k+1$.
+  \end{itemize}
+  Hence \emph{every single legal move} reduces $I$ by \emph{exactly $1$}. Because $I \ge 0$ and the process can continue as long as some adjacent $\mathrm{H}\mathrm{T}$ exists (which happens iff $I > 0$: if no adjacent $\mathrm{H}\mathrm{T}$ exists, all $\mathrm{T}$s must precede all $\mathrm{H}$s, giving $I = 0$), the process terminates in \emph{exactly $I_0$ moves}, where $I_0$ is the initial number of $(\mathrm{H}, \mathrm{T})$ inversions.
+  \hfill\qedsymbol
+\end{solblock}
+
+\begin{solblock}{ch02-11}{2.11}{\diff{4}\enspace\exsource{Classical}}
+  \noindent{\sffamily\bfseries\small\color{olympNavy}Proof.}\enspace
+  Define the $n + 1$ prefix sums
+  \[
+    S_0 = 0, \qquad S_k = a_1 + a_2 + \dots + a_k \quad (k = 1, 2, \dots, n).
+  \]
+  There are only $n$ possible remainders upon division by $n$ (namely $0, 1, \dots, n-1$). Since we have $n + 1$ integers $S_0, S_1, \dots, S_n$, the Pigeonhole Principle guarantees two distinct indices $0 \le p < q \le n$ such that $S_p$ and $S_q$ leave the same remainder when divided by $n$. Therefore $n$ divides their difference:
+  \[
+    S_q - S_p = a_{p+1} + a_{p+2} + \dots + a_q.
+  \]
+  Since $p < q$, this is a non-empty contiguous block of the given integers whose sum is divisible by $n$.
+  \hfill\qedsymbol
+\end{solblock}
+
+\begin{solblock}{ch02-12}{2.12}{\diff{4}\enspace\exsource{Classical --- Sylvester--Gallai Theorem}}
+  \noindent{\sffamily\bfseries\small\color{olympTeal}Discovery Note.}\enspace
+  This celebrated argument, discovered by Leroy Milton Kelly, is one of the shortest and cleanest Extremal Principle proofs in all of mathematics.
+
+  \medskip
+  \noindent{\sffamily\bfseries\small\color{olympNavy}Proof.}\enspace
+  Let $\mathcal{L}$ be the set of all lines passing through at least two points of $S$. Because $S$ is finite and not all points of $S$ are collinear, the collection $\mathcal{P}$ of all pairs $(P, \ell)$ such that $P \in S$, $\ell \in \mathcal{L}$, and $P \notin \ell$ is finite and non-empty.
+
+  By the Extremal Principle, choose a pair $(P, \ell) \in \mathcal{P}$ that \emph{minimizes} the perpendicular distance $d(P, \ell) > 0$ from $P$ to $\ell$. We claim that $\ell$ contains exactly two points of $S$.
+
+  Suppose for contradiction that $\ell$ contains at least three distinct points of $S$. Let $Q$ be the foot of the perpendicular from $P$ to $\ell$. Removing $Q$ splits $\ell$ into two opposite rays. Among the three (or more) points of $S$ on $\ell$, at least two distinct points—say $A$ and $B$—lie on the same closed ray from $Q$. Labeling them so that $A$ is closer to $Q$ than $B$, we have $0 \le QA < QB$.
+
+  Now consider the line $\ell' = PB \in \mathcal{L}$ and the point $A \in S$. Note that $A \notin \ell'$ (since $A, B \in \ell$ are distinct and $P \notin \ell$). Let $H$ be the foot of the perpendicular from $A$ to $\ell'$, and let $K$ be the foot of the perpendicular from $Q$ to $\ell'$. Because $A$ lies on the segment $QB$ (possibly with $A = Q$), right triangles $\triangle AHB$ and $\triangle QKB$ are similar, giving
+  \[
+    d(A, \ell') = AH = QK \cdot \frac{AB}{QB} \le QK,
+  \]
+  with $AB/QB \le 1$ (equality only if $A = Q$). On the other hand, in right triangle $\triangle PQB$ with altitude $QK$ to hypotenuse $PB$, the leg $QK$ is strictly shorter than the leg $PQ$ (since $Q \neq B \implies QB > 0$, and $QK = \frac{PQ \cdot QB}{PB} < PQ$ as $PB = \sqrt{PQ^2 + QB^2} > QB$). Therefore
+  \[
+    0 < d(A, \ell') \le QK < PQ = d(P, \ell).
+  \]
+  The pair $(A, \ell') \in \mathcal{P}$ has strictly smaller distance than $(P, \ell)$, contradicting minimality! Hence $\ell$ passes through exactly two points of $S$.
+  \hfill\qedsymbol
+\end{solblock}
+
+\begin{solblock}{ch02-13}{2.13}{\diff{4}\enspace\exsource{Classical --- Erd\H{o}s--Szekeres Theorem}}
+  \noindent{\sffamily\bfseries\small\color{olympNavy}Proof.}\enspace
+  Let the sequence be $a_1, a_2, \dots, a_{mn+1}$ (all distinct real numbers). For each index $k \in \{1, 2, \dots, mn+1\}$, define an ordered pair $(i_k, d_k)$ of positive integers by:
+  \begin{itemize}[leftmargin=1.5em, itemsep=1.5pt]
+    \item $i_k$ = maximum length of a strictly \emph{increasing} subsequence ending at $a_k$;
+    \item $d_k$ = maximum length of a strictly \emph{decreasing} subsequence ending at $a_k$.
+  \end{itemize}
+  (Both are at least $1$, since the single term $a_k$ counts.)
+
+  Suppose for contradiction that the sequence contains no strictly increasing subsequence of length $m + 1$ and no strictly decreasing subsequence of length $n + 1$. Then for every $k$, we have $1 \le i_k \le m$ and $1 \le d_k \le n$. Thus there are only $mn$ possible ordered pairs $(i_k, d_k)$.
+
+  Since there are $mn + 1$ terms in the sequence, the Pigeonhole Principle guarantees two indices $1 \le r < s \le mn + 1$ with $(i_r, d_r) = (i_s, d_s)$. Because all terms are distinct, either $a_r < a_s$ or $a_r > a_s$:
+  \begin{itemize}[leftmargin=1.5em, itemsep=1.5pt]
+    \item If $a_r < a_s$, appending $a_s$ to a strictly increasing subsequence of length $i_r$ ending at $a_r$ produces a strictly increasing subsequence of length $i_r + 1$ ending at $a_s$, so $i_s \ge i_r + 1$, contradicting $i_s = i_r$.
+    \item If $a_r > a_s$, appending $a_s$ to a strictly decreasing subsequence of length $d_r$ ending at $a_r$ produces a strictly decreasing subsequence of length $d_r + 1$ ending at $a_s$, so $d_s \ge d_r + 1$, contradicting $d_s = d_r$.
+  \end{itemize}
+  In both cases we reach a contradiction. Therefore the sequence contains either a strictly increasing subsequence of length $m + 1$ or a strictly decreasing subsequence of length $n + 1$.
+  \hfill\qedsymbol
+\end{solblock}
+
+\begin{solblock}{ch02-14}{2.14}{\diff{5}\enspace\exsource{IMO 1986/3}}
+  \noindent{\sffamily\bfseries\small\color{olympTeal}Discovery Note.}\enspace
+  Because the total sum $S = x_1 + x_2 + x_3 + x_4 + x_5 > 0$ is invariant, we want a non-negative integer potential $f$ whose change after flipping a negative entry $x_k < 0$ is a positive multiple of $x_k S$ (which is strictly negative since $x_k < 0$ and $S > 0$). Summing squared differences of non-adjacent vertices cancels every cross-term except $2x_k S$!
+
+  \medskip
+  \noindent{\sffamily\bfseries\small\color{olympNavy}Proof.}\enspace
+  Label the five integers in cyclic order as $(x_1, x_2, x_3, x_4, x_5)$ with indices taken modulo $5$. First observe that the total sum $S = x_1 + x_2 + x_3 + x_4 + x_5$ is invariant:
+  \[
+    (x_{k-1} + x_k) + (-x_k) + (x_{k+1} + x_k) = x_{k-1} + x_k + x_{k+1}.
+  \]
+  Since $S$ is initially a positive integer, we have $S \ge 1$ throughout the entire procedure.
+
+  Now define the non-negative integer function
+  \[
+    f(x_1, x_2, x_3, x_4, x_5)
+    = (x_1 - x_3)^2 + (x_2 - x_4)^2 + (x_3 - x_5)^2 + (x_4 - x_1)^2 + (x_5 - x_2)^2.
+  \]
+  By cyclic symmetry, assume we apply a legal move at vertex $2$ with $x_2 < 0$, replacing $(x_1, x_2, x_3, x_4, x_5)$ by $(x_1 + x_2, -x_2, x_3 + x_2, x_4, x_5)$. Compute how each of the five terms changes:
+  \begin{align*}
+    (x_1 - x_3)^2 &: \text{becomes } ((x_1+x_2) - (x_3+x_2))^2 = (x_1 - x_3)^2 && (\Delta = 0), \\
+    (x_2 - x_4)^2 &: \text{becomes } (-x_2 - x_4)^2 && (\Delta = 4x_2 x_4), \\
+    (x_3 - x_5)^2 &: \text{becomes } (x_3 + x_2 - x_5)^2 && (\Delta = 2x_2(x_3 - x_5) + x_2^2), \\
+    (x_4 - x_1)^2 &: \text{becomes } (x_4 - x_1 - x_2)^2 && (\Delta = -2x_2(x_4 - x_1) + x_2^2), \\
+    (x_5 - x_2)^2 &: \text{becomes } (x_5 + x_2)^2 && (\Delta = 4x_2 x_5).
+  \end{align*}
+  Summing all five changes yields
+  \begin{align*}
+    \Delta f
+    &= 4x_2 x_4 + 2x_2(x_3 - x_5) + x_2^2 - 2x_2(x_4 - x_1) + x_2^2 + 4x_2 x_5 \\
+    &= 2x_2^2 + 2x_2 x_1 + 2x_2 x_3 + 2x_2 x_4 + 2x_2 x_5 \\
+    &= 2x_2 (x_1 + x_2 + x_3 + x_4 + x_5) = 2x_2 S.
+  \end{align*}
+  Because $x_2 \le -1$ and $S \ge 1$, we have $\Delta f = 2x_2 S \le -2 < 0$. Thus $f$ is a strictly decreasing monovariant taking values in $\Znn$. By the Well-Ordering Principle, $f$ can decrease only finitely many times, so the procedure must terminate after finitely many steps!
+  \hfill\qedsymbol
+\end{solblock}

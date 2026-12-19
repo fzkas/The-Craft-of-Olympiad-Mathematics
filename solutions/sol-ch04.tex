@@ -1,0 +1,223 @@
+% ============================================================================
+% solutions/sol-ch04.tex — Complete standalone solutions for Chapter 4
+% ============================================================================
+
+\section*{Chapter 4: Modular Arithmetic and Multiplicative Structure}
+
+\begin{solblock}{ch04-01}{4.1}{\diff{1}\enspace\origtag}
+  \noindent{\sffamily\bfseries\small\color{olympNavy}Proof.}\enspace
+  Compute $7^2 = 49$, so $7^4 = 49^2 = 2401 \equiv 1 \pmod{100}$. Dividing $2026$ by $4$ gives $2026 = 4 \cdot 506 + 2$. Therefore
+  \[
+    7^{2026} = (7^4)^{506} \cdot 7^2 \equiv 1^{506} \cdot 49 = 49 \pmod{100}.
+  \]
+  Thus the last two digits of $7^{2026}$ are $49$.
+  \hfill\qedsymbol
+\end{solblock}
+
+\begin{solblock}{ch04-02}{4.2}{\diff{1}\enspace\origtag}
+  \noindent{\sffamily\bfseries\small\color{olympNavy}Proof.}\enspace
+  Notice that $7 \cdot 11 = 77 = 4 \cdot 19 + 1 \equiv 1 \pmod{19}$. (Equivalently, running the Euclidean algorithm gives $19 = 2\cdot 7 + 5$, $7 = 1\cdot 5 + 2$, $5 = 2\cdot 2 + 1$, and back-substituting gives $1 = 3\cdot 19 - 8\cdot 7$, so $7^{-1} \equiv -8 \equiv 11 \pmod{19}$.)
+
+  Multiplying $7x \equiv 5 \pmod{19}$ by $11$ gives
+  \[
+    x \equiv 11 \cdot 5 = 55 = 2 \cdot 19 + 17 \equiv 17 \pmod{19}.
+  \]
+  Check: $7 \cdot 17 = 119 = 6 \cdot 19 + 5 \equiv 5 \pmod{19}$.
+  \hfill\qedsymbol
+\end{solblock}
+
+\begin{solblock}{ch04-03}{4.3}{\diff{1}\enspace\origtag}
+  \noindent{\sffamily\bfseries\small\color{olympNavy}Proof.}\enspace
+  Since $1000 = 2^3 \cdot 5^3$, Euler's totient formula gives
+  \[
+    \varphi(1000) = 1000\left(1 - \frac{1}{2}\right)\left(1 - \frac{1}{5}\right) = 1000 \cdot \frac{1}{2} \cdot \frac{4}{5} = 400.
+  \]
+  For the last digit of $3^{4001}$, we work modulo $10$. Since $\gcd(3, 10) = 1$ and $\varphi(10) = 4$, Euler's Theorem gives $3^4 \equiv 1 \pmod{10}$. Thus
+  \[
+    3^{4001} = (3^4)^{1000} \cdot 3 \equiv 1^{1000} \cdot 3 = 3 \pmod{10}.
+  \]
+  The last digit is $3$.
+  \hfill\qedsymbol
+\end{solblock}
+
+\begin{solblock}{ch04-04}{4.4}{\diff{2}\enspace\exsource{Classical}}
+  \noindent{\sffamily\bfseries\small\color{olympNavy}Proof.}\enspace
+  Since $3, 5, 7$ are pairwise coprime, CRT guarantees a unique solution modulo $3 \cdot 5 \cdot 7 = 105$. From $x \equiv 2 \pmod{7}$, write $x = 7k + 2$ for $k \in \Z$. Substitute into the second congruence:
+  \[
+    7k + 2 \equiv 3 \pmod{5} \implies 2k \equiv 1 \equiv 6 \pmod{5} \implies k \equiv 3 \pmod{5}.
+  \]
+  Write $k = 5t + 3$, so $x = 7(5t + 3) + 2 = 35t + 23$. Substitute into the first congruence:
+  \[
+    35t + 23 \equiv 2 \pmod{3} \implies 2t + 2 \equiv 2 \pmod{3} \implies t \equiv 0 \pmod{3}.
+  \]
+  Hence $x \equiv 23 \pmod{105}$. Check: $23 \equiv 2 \pmod{3}$, $23 \equiv 3 \pmod{5}$, and $23 \equiv 2 \pmod{7}$.
+  \hfill\qedsymbol
+\end{solblock}
+
+\begin{solblock}{ch04-05}{4.5}{\diff{2}\enspace\origtag}
+  \noindent{\sffamily\bfseries\small\color{olympNavy}Proof.}\enspace
+  Write any non-negative integer $N$ in base $10$ as $N = \sum_{j=0}^d c_j 10^j$, where $c_j \in \{0, 1, \dots, 9\}$ are its decimal digits.
+  \begin{itemize}[leftmargin=1.5em, itemsep=2pt]
+    \item Since $10 \equiv 1 \pmod{9}$, we have $10^j \equiv 1^j = 1 \pmod{9}$ for every $j \ge 0$. Thus $N \equiv \sum_{j=0}^d c_j \pmod{9}$, so $9 \mid N \iff 9 \mid \sum_{j=0}^d c_j$.
+    \item Since $10 \equiv -1 \pmod{11}$, we have $10^j \equiv (-1)^j \pmod{11}$ for every $j \ge 0$. Thus $N \equiv \sum_{j=0}^d (-1)^j c_j \pmod{11}$, so $11 \mid N \iff 11 \mid \sum_{j=0}^d (-1)^j c_j$.
+  \end{itemize}
+  \hfill\qedsymbol
+\end{solblock}
+
+\begin{solblock}{ch04-06}{4.6}{\diff{2}\enspace\origtag}
+  \noindent{\sffamily\bfseries\small\color{olympNavy}Proof.}\enspace
+  Since $30 = 2 \cdot 3 \cdot 5$ is a product of distinct primes, it suffices to show $n^5 \equiv n \pmod{p}$ for each $p \in \{2, 3, 5\}$. If $p \mid n$, both sides are $0 \pmod{p}$. If $p \nmid n$, then by Fermat's Little Theorem, $n^{p-1} \equiv 1 \pmod{p}$. Since $p - 1 \in \{1, 2, 4\}$ divides $4$ in all three cases, raising to the power $\frac{4}{p-1}$ gives $n^4 \equiv 1 \pmod{p}$, and multiplying by $n$ gives $n^5 \equiv n \pmod{p}$. Therefore $30 \mid (n^5 - n)$.
+  \hfill\qedsymbol
+\end{solblock}
+
+\begin{solblock}{ch04-07}{4.7}{\diff{2}\enspace\exsource{Classical}}
+  \noindent{\sffamily\bfseries\small\color{olympNavy}Proof.}\enspace
+  By Wilson's Theorem, $(p - 1)! \equiv -1 \pmod{p}$. Writing $(p-1)! = (p-1)(p-2)!$ and using $p - 1 \equiv -1 \pmod{p}$, we get
+  \[
+    -(p - 2)! \equiv -1 \pmod{p} \implies (p - 2)! \equiv 1 \pmod{p}.
+  \]
+  Next, write $(p-2)! = (p-2)(p-3)! \equiv -2(p-3)! \pmod{p}$, so $-2(p-3)! \equiv 1 \pmod{p}$. Since $p$ is odd, $\gcd(2, p) = 1$, and noting $-2 \cdot \frac{p-1}{2} = -(p-1) \equiv 1 \pmod{p}$, the modular inverse of $-2$ modulo $p$ is $\frac{p-1}{2}$. Therefore
+  \[
+    (p - 3)! \equiv \frac{p - 1}{2} \pmod{p}.
+  \]
+  \hfill\qedsymbol
+\end{solblock}
+
+\begin{solblock}{ch04-08}{4.8}{\diff{3}\enspace\exsource{Classical}}
+  \noindent{\sffamily\bfseries\small\color{olympNavy}Proof.}\enspace
+  \textbf{First system:} Since $\gcd(6, 15) = 3$, check compatibility modulo $3$: $4 \equiv 1 \equiv 13 \pmod{3}$, compatible! Write $x = 15k + 13$ from the second congruence and plug into the first:
+  \[
+    15k + 13 \equiv 4 \pmod{6} \implies 3k + 1 \equiv 4 \pmod{6} \implies 3k \equiv 3 \pmod{6} \implies k \equiv 1 \pmod{2}.
+  \]
+  Writing $k = 2t + 1$ gives $x = 15(2t + 1) + 13 = 30t + 28$, i.e., $x \equiv 28 \pmod{30}$. Check: $28 \equiv 4 \pmod{6}$ and $28 \equiv 13 \pmod{15}$.
+
+  \textbf{Second system:} If $x \equiv 4 \pmod{6}$, then $x \equiv 4 \equiv 1 \pmod{3}$. If $x \equiv 12 \pmod{15}$, then $x \equiv 12 \equiv 0 \pmod{3}$. Since $1 \not\equiv 0 \pmod{3}$, no integer $x$ satisfies both congruences.
+  \hfill\qedsymbol
+\end{solblock}
+
+\begin{solblock}{ch04-09}{4.9}{\diff{3}\enspace\origtag}
+  \noindent{\sffamily\bfseries\small\color{olympNavy}Proof.}\enspace
+  \textbf{Order of $2$ mod $13$:} By Order Divisibility, $\ord_{13}(2) \mid 12$. Checking proper divisors $1, 2, 3, 4, 6$:
+  \[
+    2^1 \equiv 2,\quad 2^2 \equiv 4,\quad 2^3 \equiv 8,\quad 2^4 = 16 \equiv 3,\quad 2^6 = 64 \equiv -1 \pmod{13}.
+  \]
+  None of these is $1 \pmod{13}$, while $2^{12} = (2^6)^2 \equiv 1 \pmod{13}$. Hence $\ord_{13}(2) = 12$. By definition of order, $13 \mid (2^{12} - 1)$ and $13 \nmid (2^k - 1)$ for every $1 \le k < 12$.
+
+  \textbf{Order of $2$ mod $17$:} $\ord_{17}(2) \mid 16$. Powers of $2$: $2^1 \equiv 2$, $2^2 \equiv 4$, $2^4 = 16 \equiv -1 \pmod{17}$, so $2^8 \equiv 1 \pmod{17}$. Thus $\ord_{17}(2) = 8$.
+  \hfill\qedsymbol
+\end{solblock}
+
+\begin{solblock}{ch04-10}{4.10}{\diff{3}\enspace\exsource{Classical}}
+  \noindent{\sffamily\bfseries\small\color{olympNavy}Proof.}\enspace
+  \emph{($\Rightarrow$)} Suppose $p \mid (a^2 + 1)$ for some $a \in \Z$. Then $a^2 \equiv -1 \pmod{p}$, so in particular $p \nmid a$ and $a^4 \equiv (-1)^2 = 1 \pmod{p}$. Let $d = \ord_p(a)$. Since $a^4 \equiv 1 \pmod{p}$, we have $d \mid 4$, so $d \in \{1, 2, 4\}$. Because $p$ is odd, $-1 \not\equiv 1 \pmod{p}$, so $a^2 \not\equiv 1 \pmod{p}$, ruling out $d = 1$ and $d = 2$. Hence $d = 4$. By Order Divisibility, $4 \mid (p - 1)$, i.e., $p \equiv 1 \pmod{4}$.
+
+  \emph{($\Leftarrow$)} If $p \equiv 1 \pmod{4}$, then by the first worked example of Chapter~4, $a = \left(\frac{p-1}{2}\right)!$ satisfies $a^2 \equiv -1 \pmod{p}$, i.e., $p \mid (a^2 + 1)$.
+  \hfill\qedsymbol
+\end{solblock}
+
+\begin{solblock}{ch04-11}{4.11}{\diff{3}\enspace\exsource{Classical}}
+  \noindent{\sffamily\bfseries\small\color{olympNavy}Proof.}\enspace
+  Suppose for contradiction that there are only finitely many primes congruent to $1$ modulo $4$, say $p_1, p_2, \dots, p_k$ (note $k \ge 1$ since $5$ is such a prime). Set
+  \[
+    a = 2 p_1 p_2 \cdots p_k, \qquad N = a^2 + 1.
+  \]
+  Since $N \ge 10^2 + 1 = 101 > 1$, $N$ has some prime divisor $q$. Notice that $N$ is odd, so $q$ is an odd prime. Moreover, $q \mid (a^2 + 1)$, so by Exercise~4.10 we must have $q \equiv 1 \pmod{4}$.
+
+  By assumption, $q$ must be one of $p_1, \dots, p_k$, so $q \mid a$, hence $q \mid a^2$. Since also $q \mid (a^2 + 1)$, we obtain $q \mid ((a^2 + 1) - a^2) = 1$, a contradiction. Therefore infinitely many primes are congruent to $1$ modulo $4$.
+  \hfill\qedsymbol
+\end{solblock}
+
+\begin{solblock}{ch04-12}{4.12}{\diff{3}\enspace\exsource{Classical}}
+  \noindent{\sffamily\bfseries\small\color{olympNavy}Proof.}\enspace
+  \textbf{Part 1:} Let $d = \gcd(n! + 1, (n+1)! + 1) \ge 1$. Since $d$ divides both $n! + 1$ and $(n+1)! + 1$, it divides their combination
+  \[
+    (n+1)(n! + 1) - \bigl((n+1)! + 1\bigr) = (n+1)! + (n+1) - (n+1)! - 1 = n.
+  \]
+  So $d \mid n$. Also $d \mid (n! + 1)$. Since $n \mid n!$, we get $d \mid n!$, hence $d \mid ((n!+1) - n!) = 1$. Therefore $d = 1$.
+
+  \textbf{Part 2:} For $1 \le k \le p - 1$, rewrite the definition of the binomial coefficient as
+  \[
+    k! (p - k)! \binom{p}{k} = p!.
+  \]
+  The prime $p$ divides $p!$. Since every factor of $k!$ and $(p-k)!$ is a positive integer strictly less than $p$, Euclid's Lemma implies $p \nmid k!(p-k)!$, so $\gcd(p, k!(p-k)!) = 1$. Therefore $p \mid \binom{p}{k}$, i.e., $\binom{p}{k} \equiv 0 \pmod{p}$.
+  \hfill\qedsymbol
+\end{solblock}
+
+\begin{solblock}{ch04-13}{4.13}{\diff{4}\enspace\exsource{Classical}}
+  \noindent{\sffamily\bfseries\small\color{olympNavy}Proof.}\enspace
+  Suppose for contradiction that there are only finitely many primes of the form $2^k m + 1$, say $p_1, \dots, p_r$ (if the list were empty, set $P = 2$ below—the argument still works and immediately produces a contradiction!). Set
+  \[
+    P = 2 p_1 p_2 \cdots p_r, \qquad N = P^{2^{k-1}} + 1.
+  \]
+  (Note $2^{k-1} \in \N$ since $k \ge 1$.) Because $N \ge 2^1 + 1 = 3 > 1$, let $q$ be any prime divisor of $N$. Since $P$ is even, $N$ is odd, so $q$ is an odd prime and $q \nmid P$.
+
+  From $q \mid N$, we get $P^{2^{k-1}} \equiv -1 \pmod{q}$, and squaring gives $P^{2^k} \equiv 1 \pmod{q}$. Let $d = \ord_q(P)$. Then $d \mid 2^k$, so $d = 2^t$ for some $0 \le t \le k$. If $t \le k - 1$, then $d \mid 2^{k-1}$, forcing $P^{2^{k-1}} \equiv 1 \pmod{q}$. Combined with $P^{2^{k-1}} \equiv -1 \pmod{q}$, this gives $q \mid 2$, contradicting that $q$ is odd!
+
+  Therefore $d = 2^k$. By Order Divisibility, $2^k \mid (q - 1)$, so $q$ has the form $2^k m + 1$. Thus $q$ must be one of $p_1, \dots, p_r$, implying $q \mid P$, which contradicts $q \nmid P$. Hence infinitely many primes of the form $2^k m + 1$ exist.
+  \hfill\qedsymbol
+\end{solblock}
+
+\begin{solblock}{ch04-14}{4.14}{\diff{4}\enspace\exsource{Classical --- Euler}}
+  \noindent{\sffamily\bfseries\small\color{olympNavy}Proof.}\enspace
+  Let $q$ be a prime divisor of $F_n = 2^{2^n} + 1$. Since $F_n$ is odd, $q$ is an odd prime. From $q \mid F_n$, we obtain $2^{2^n} \equiv -1 \pmod{q}$, and squaring yields $2^{2^{n+1}} \equiv 1 \pmod{q}$.
+
+  Let $d = \ord_q(2)$. Then $d \mid 2^{n+1}$, so $d = 2^t$ for some $0 \le t \le n + 1$. If $t \le n$, then $d \mid 2^n$, which forces $2^{2^n} \equiv 1 \pmod{q}$. Together with $2^{2^n} \equiv -1 \pmod{q}$, this gives $q \mid 2$, impossible since $q$ is odd. Thus $d = 2^{n+1}$. By Order Divisibility, $2^{n+1} \mid (q - 1)$, i.e., $q \equiv 1 \pmod{2^{n+1}}$.
+
+  \emph{Bonus (pairwise coprimality):} We prove by induction on $m \ge 1$ that $F_m - 2 = F_0 F_1 \cdots F_{m-1}$. Base case $m = 1$: $F_1 - 2 = 5 - 2 = 3 = F_0$. Step: if $F_m - 2 = F_0 \cdots F_{m-1}$, then
+  \[
+    F_0 \cdots F_{m-1} F_m = (F_m - 2) F_m = (2^{2^m} - 1)(2^{2^m} + 1) = 2^{2^{m+1}} - 1 = F_{m+1} - 2.
+  \]
+  Thus for any $0 \le n < m$, any common divisor $d$ of $F_n$ and $F_m$ divides $F_m - F_0 \cdots F_{m-1} = 2$. Since $F_n$ is odd, $d = 1$.
+  \hfill\qedsymbol
+\end{solblock}
+
+\begin{solblock}{ch04-15}{4.15}{\diff{4}\enspace\exsource{Classical}}
+  \noindent{\sffamily\bfseries\small\color{olympNavy}Proof.}\enspace
+  Let $S = 1^k + 2^k + \dots + (p - 1)^k$.
+
+  \textbf{Case 1: $(p - 1) \mid k$.} Write $k = t(p - 1)$ with $t \in \N$. For every $a \in \{1, 2, \dots, p-1\}$, Fermat's Little Theorem gives $a^{p-1} \equiv 1 \pmod{p}$, hence $a^k = (a^{p-1})^t \equiv 1 \pmod{p}$. Summing over all $p - 1$ terms gives
+  \[
+    S \equiv \underbrace{1 + 1 + \dots + 1}_{p - 1} = p - 1 \equiv -1 \pmod{p}.
+  \]
+
+  \textbf{Case 2: $(p - 1) \nmid k$.} Let $g$ be a primitive root modulo $p$, so $\ord_p(g) = p - 1$. By Order Divisibility, since $(p - 1) \nmid k$, we have $g^k \not\equiv 1 \pmod{p}$. On the other hand, since $\gcd(g, p) = 1$, Lemma~4.2.1 tells us that $\{g, 2g, \dots, (p-1)g\}$ is a permutation of $\{1, 2, \dots, p-1\}$ modulo $p$. Raising each element to the $k$-th power and summing gives
+  \[
+    g^k S = \sum_{a=1}^{p-1} (ga)^k \equiv \sum_{a=1}^{p-1} a^k = S \pmod{p}.
+  \]
+  Hence $(g^k - 1)S \equiv 0 \pmod{p}$. Because $p$ is prime and $p \nmid (g^k - 1)$, Euclid's Lemma forces $p \mid S$, i.e., $S \equiv 0 \pmod{p}$.
+  \hfill\qedsymbol
+\end{solblock}
+
+\begin{solblock}{ch04-16}{4.16}{\diff{5}\enspace\exsource{Classical --- Wolstenholme's Theorem}}
+  \noindent{\sffamily\bfseries\small\color{olympTeal}Discovery Note.}\enspace
+  Folding the sum by pairing $j$ with $p - j$ immediately pulls out one factor of $p$ in the numerator! The second factor of $p$ emerges by evaluating the leftover sum of inverse squares modulo $p$.
+
+  \medskip
+  \noindent{\sffamily\bfseries\small\color{olympNavy}Proof.}\enspace
+  Let $m = \frac{p-1}{2}$ (an integer since $p \ge 5$ is odd). Pair the terms $j$ and $p - j$ for $j = 1, 2, \dots, m$:
+  \[
+    \frac{a}{b} = \sum_{j=1}^m \left(\frac{1}{j} + \frac{1}{p - j}\right) = \sum_{j=1}^m \frac{p}{j(p - j)} = p \sum_{j=1}^m \frac{1}{j(p - j)}.
+  \]
+  Let $D = (p - 1)! = \prod_{j=1}^m j(p - j)$. Multiplying both sides by $b D$ gives
+  \[
+    a D = p b \sum_{j=1}^m \frac{D}{j(p - j)}.
+  \]
+  Note that $p \nmid D$ (all factors of $(p-1)!$ are less than $p$) and $p \nmid b$ (since $D$ clears all denominators of $\sum_{j=1}^{p-1} \frac{1}{j}$, we have $b \mid D$). To prove $p^2 \mid a$, it suffices to show that
+  \[
+    T := \sum_{j=1}^m \frac{D}{j(p - j)} \equiv 0 \pmod{p}.
+  \]
+  In modular inverse notation modulo $p$, $D^{-1} \frac{D}{j(p-j)} \equiv j^{-1}(p-j)^{-1} \equiv -j^{-2} \pmod{p}$. Thus, since $\gcd(D, p) = 1$, it is equivalent to prove
+  \[
+    \sum_{j=1}^m (j^{-1})^2 \equiv 0 \pmod{p}.
+  \]
+  Because $(p - j)^2 \equiv j^2 \pmod{p}$, we have $((p - j)^{-1})^2 \equiv (j^{-1})^2 \pmod{p}$, so multiplying by $2$ folds the half-sum back into the full sum:
+  \[
+    2 \sum_{j=1}^m (j^{-1})^2 \equiv \sum_{j=1}^{p-1} (j^{-1})^2 \pmod{p}.
+  \]
+  As $j$ runs over all nonzero residues $\{1, 2, \dots, p-1\}$, its unique inverse $t = j^{-1}$ also runs over $\{1, 2, \dots, p-1\}$ (since taking inverses is a bijection on the reduced residues modulo $p$). Therefore
+  \[
+    2 \sum_{j=1}^m (j^{-1})^2 \equiv \sum_{t=1}^{p-1} t^2 = \frac{(p - 1)p(2p - 1)}{6} \pmod{p}.
+  \]
+  Because $p \ge 5$ is prime, $\gcd(p, 6) = 1$, so $\frac{(p-1)(2p-1)}{6}$ is an integer and $\frac{(p-1)p(2p-1)}{6} \equiv 0 \pmod{p}$! Since $\gcd(2, p) = 1$, we can cancel $2$ to conclude $\sum_{j=1}^m (j^{-1})^2 \equiv 0 \pmod{p}$. Hence $p \mid T$, so $p^2 \mid a D$, and because $\gcd(p, D) = 1$, we obtain $p^2 \mid a$.
+  \hfill\qedsymbol
+\end{solblock}

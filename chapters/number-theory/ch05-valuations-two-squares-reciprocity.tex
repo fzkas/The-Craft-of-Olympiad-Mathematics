@@ -1,0 +1,465 @@
+% ============================================================================
+% chapters/number-theory/ch05-valuations-two-squares-reciprocity.tex
+% Part II, Chapter 5 — Covers Syllabus N3 (✔), N6 (O), N7 (!!)
+% ============================================================================
+
+\chapter{Prime Valuations, Sums of Two Squares, and Quadratic Residues}
+\label{ch:valuations-qr}
+
+\begin{chapterintro}
+  \noindent{\sffamily\bfseries\small\color{olympNavy}MOTIVATION.}\enspace
+  Often it is not enough to ask \emph{whether} a prime $p$ divides an integer $n$—we need to know the \emph{exact power} of $p$ inside $n$. That single number, $\vp{p}{n}$, unlocks Legendre's formula for factorials, the Lifting the Exponent (LTE) Lemma for exponential expressions $x^n \pm y^n$, and some of the sharpest Olympiad proofs of the last thirty years. We also develop Fermat's classic theorem on sums of two squares and introduce Quadratic Reciprocity for advanced readers.
+
+  \medskip
+  \noindent{\sffamily\bfseries\small\color{olympNavy}LEARNING OBJECTIVES.}\enspace
+  After studying this chapter, you will be able to:
+  \begin{enumerate}[leftmargin=1.8em, itemsep=1pt, topsep=3pt]
+    \item Manipulate the $p$-adic valuation $\vp{p}{n}$ fluently, including the ultrametric inequality and equality condition.
+    \item Apply Legendre's formula (and base-$p$ digit sum form) to factorials and binomial coefficients.
+    \item State, prove, and apply the Lifting the Exponent (LTE) Lemma for odd primes and for $p = 2$.
+    \item Prove and use Fermat's characterization of integers representable as a sum of two squares.
+    \item \emph{(Advanced)} Compute Legendre symbols using Euler's criterion and the Law of Quadratic Reciprocity.
+  \end{enumerate}
+
+  \medskip
+  \noindent{\sffamily\bfseries\small\color{olympNavy}PREREQUISITES.}\enspace
+  Chapters~3 and~4 (unique prime factorization, modular arithmetic, Fermat's Little Theorem, orders).
+
+  \medskip
+  \noindent{\sffamily\bfseries\small\color{olympNavy}MOTIVATING PROBLEM.}\enspace
+  Find all positive integers $n$ such that $2^n$ divides $3^n - 1$. (Solved with LTE in \cref{exmp:ch05-lte}.)
+\end{chapterintro}
+
+% ============================================================================
+\section{The \texorpdfstring{$p$-adic}{p-adic} Valuation \texorpdfstring{\reqtag}{[Required]}}
+\label{sec:vp}
+
+\begin{definition}[$p$-adic Valuation]
+  Let $p$ be a prime number. For any nonzero integer $n \in \Z \setminus \{0\}$, the \term{$p$-adic valuation} $\vp{p}{n}$ is the unique non-negative integer $e$ such that $p^e \mid n$ and $p^{e+1} \nmid n$ (written $p^e \parallel n$). We set $\vp{p}{0} = +\infty$. For a nonzero rational number $r = a/b$ ($a, b \in \Z \setminus \{0\}$), we extend the definition by $\vp{p}{a/b} = \vp{p}{a} - \vp{p}{b}$.
+\end{definition}
+
+The following properties follow immediately from the Fundamental Theorem of Arithmetic:
+\begin{enumerate}[leftmargin=1.6em, itemsep=2pt, topsep=2pt]
+  \item \textbf{Additivity on products:} $\vp{p}{xy} = \vp{p}{x} + \vp{p}{y}$, and $\vp{p}{x^k} = k\vp{p}{x}$ for $k \in \Znn$.
+  \item \textbf{Divisibility criterion:} For $a, b \in \N$, $a \mid b \iff \vp{p}{a} \le \vp{p}{b}$ for every prime $p$.
+  \item \textbf{Ultrametric inequality:} For all $x, y \in \Z$,
+  \[
+    \vp{p}{x + y} \ge \min\bigl\{\vp{p}{x},\; \vp{p}{y}\bigr\},
+  \]
+  with \textbf{equality whenever $\vp{p}{x} \neq \vp{p}{y}$}!
+\end{enumerate}
+
+Let us verify the equality case of (3): suppose without loss of generality that $\alpha = \vp{p}{x} < \beta = \vp{p}{y}$. Factoring out $p^\alpha$ gives $x + y = p^\alpha(x' + p^{\beta - \alpha} y')$, where $p \nmid x'$ and $\beta - \alpha \ge 1$. Then $x' + p^{\beta - \alpha} y' \equiv x' \not\equiv 0 \pmod{p}$, so $\vp{p}{x + y} = \alpha = \min\{\alpha, \beta\}$. This simple equality rule is pure gold for rational sums (see \cref{exmp:ch05-harmonic}).
+
+% ============================================================================
+\section{Legendre's Formula and Lifting the Exponent \texorpdfstring{\reqtag}{[Required]}}
+\label{sec:legendre-lte}
+
+\begin{theorem}[Legendre's Formula]\label{thm:legendre}
+  Let $p$ be a prime and $n \in \N$. Then
+  \[
+    \vp{p}{n!} = \sum_{k=1}^{\infty} \floor*{\frac{n}{p^k}} = \frac{n - s_p(n)}{p - 1},
+  \]
+  where $s_p(n)$ denotes the sum of the digits of $n$ written in base $p$. (The sum has only finitely many nonzero terms since $\floor{n/p^k} = 0$ for $p^k > n$.)
+\end{theorem}
+
+\begin{proof}
+  For the first equality, among the integers $1, 2, \dots, n$, each integer $m$ contributes $\vp{p}{m}$ to $\vp{p}{n!} = \sum_{m=1}^n \vp{p}{m}$. Equivalently, count $m$ once for every power $p^k$ ($k \ge 1$) that divides $m$: there are exactly $\floor{n/p^k}$ multiples of $p^k$ in $\{1, 2, \dots, n\}$. Summing over all $k \ge 1$ gives $\vp{p}{n!} = \sum_{k=1}^\infty \floor{n/p^k}$.
+
+  For the second equality, write $n$ in base $p$ as $n = \sum_{j=0}^d c_j p^j$ with $0 \le c_j \le p - 1$. Then for each $1 \le k \le d$, dividing by $p^k$ drops the lower $k$ digits:
+  \[
+    \floor*{\frac{n}{p^k}} = \sum_{j=k}^d c_j p^{j-k}.
+  \]
+  Summing over $k = 1, \dots, d$ and swapping the order of summation yields
+  \[
+    \sum_{k=1}^d \floor*{\frac{n}{p^k}}
+    = \sum_{j=1}^d c_j \left(1 + p + p^2 + \dots + p^{j-1}\right)
+    = \sum_{j=0}^d c_j \frac{p^j - 1}{p - 1}
+    = \frac{n - s_p(n)}{p - 1}. \qedhere
+  \]
+\end{proof}
+
+\textbf{Kummer's Theorem (immediate corollary):} For $0 \le k \le n$, $\vp{p}{\binom{n}{k}} = \frac{s_p(k) + s_p(n-k) - s_p(n)}{p - 1}$, which equals the exact number of carries when adding $k$ and $n - k$ in base $p$.
+
+\begin{theorem}[Lifting the Exponent (LTE) Lemma]\label{thm:lte}
+  Let $x, y \in \Z$ and $n \in \N$, and let $p$ be a prime with $p \nmid x$ and $p \nmid y$.
+  \begin{enumerate}[leftmargin=1.6em, itemsep=2.5pt, topsep=2pt]
+    \item \textbf{Odd prime, difference:} If $p$ is odd and $p \mid (x - y)$, then
+    \[
+      \vp{p}{x^n - y^n} = \vp{p}{x - y} + \vp{p}{n}.
+    \]
+    \item \textbf{Odd prime, sum:} If $p$ is odd, $n$ is \emph{odd}, and $p \mid (x + y)$, then
+    \[
+      \vp{p}{x^n + y^n} = \vp{p}{x + y} + \vp{p}{n}.
+    \]
+    \item \textbf{Prime $p = 2$, strong form:} If $4 \mid (x - y)$ (with $x, y$ odd), then
+    \[
+      \vp{2}{x^n - y^n} = \vp{2}{x - y} + \vp{2}{n}.
+    \]
+    \item \textbf{Prime $p = 2$, general even $n$:} If $x, y$ are odd and $n$ is \emph{even}, then
+    \[
+      \vp{2}{x^n - y^n} = \vp{2}{x - y} + \vp{2}{x + y} + \vp{2}{n} - 1.
+    \]
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+  We prove (1), then deduce (2), (3), and (4). (Assume $x \neq y$ so all valuations are finite; if $x = y$, both sides are $+\infty$.)
+
+  \emph{Key case of (1) ($n = p$):} We show $\vp{p}{x^p - y^p} = \vp{p}{x - y} + 1$, i.e., $\vp{p}{\frac{x^p - y^p}{x - y}} = 1$. Since $p \mid (x - y)$, write $y = x + kp$ for some $k \in \Z$, or more cleanly examine
+  \[
+    Q = \frac{x^p - y^p}{x - y} = x^{p-1} + x^{p-2}y + \dots + xy^{p-2} + y^{p-1}.
+  \]
+  Write $x = y + d$ with $p \mid d$ and $d = p^t u$ ($t \ge 1$, $p \nmid u$). By the binomial theorem,
+  \[
+    x^p - y^p = (y + d)^p - y^p = p y^{p-1} d + \binom{p}{2} y^{p-2} d^2 + \sum_{j=3}^p \binom{p}{j} y^{p-j} d^j.
+  \]
+  Dividing by $d$ gives
+  \[
+    Q = p y^{p-1} + \binom{p}{2} y^{p-2} d + \sum_{j=3}^p \binom{p}{j} y^{p-j} d^{j-1}.
+  \]
+  Check the $p$-adic valuation of every term:
+  \begin{itemize}[leftmargin=1.5em, itemsep=1pt]
+    \item First term: since $p \nmid y$, $\vp{p}{p y^{p-1}} = 1$.
+    \item Second term: since $p$ is odd, $\binom{p}{2} = p \cdot \frac{p-1}{2}$ is divisible by $p$, and $p \mid d$, so $p^2 \mid \binom{p}{2} y^{p-2} d$.
+    \item Remaining terms ($j \ge 3$): $d^{j-1}$ is divisible by $d^2$, hence by $p^2$!
+  \end{itemize}
+  Thus $Q \equiv p y^{p-1} \not\equiv 0 \pmod{p^2}$ while $p \mid Q$, so $\vp{p}{Q} = 1$, proving $\vp{p}{x^p - y^p} = \vp{p}{x - y} + 1$.
+
+  \emph{Coprime case of (1) ($p \nmid m$):} Since $x \equiv y \pmod{p}$, each term $x^{m-1-j} y^j$ is congruent to $x^{m-1} \pmod{p}$, so
+  \[
+    \frac{x^m - y^m}{x - y} = \sum_{j=0}^{m-1} x^{m-1-j} y^j \equiv m x^{m-1} \not\equiv 0 \pmod{p},
+  \]
+  because $p \nmid m$ and $p \nmid x$. Hence $\vp{p}{x^m - y^m} = \vp{p}{x - y}$.
+
+  \emph{General (1):} Write $n = p^e m$ with $p \nmid m$. Applying the coprime case once gives
+  \[
+    \vp{p}{x^n - y^n} = \vp{p}{(x^{p^e})^m - (y^{p^e})^m} = \vp{p}{x^{p^e} - y^{p^e}}.
+  \]
+  Applying the key case $e$ times by induction yields $\vp{p}{x^{p^e} - y^{p^e}} = \vp{p}{x - y} + e = \vp{p}{x - y} + \vp{p}{n}$.
+
+  \emph{Proof of (2):} Replace $y$ by $-y$ in (1). Since $n$ is odd, $(-y)^n = -y^n$, giving $\vp{p}{x^n + y^n} = \vp{p}{x + y} + \vp{p}{n}$.
+
+  \emph{Proof of (3):} When $4 \mid (x - y)$ with $x, y$ odd, the key case $n = 2$ gives $\vp{2}{x^2 - y^2} = \vp{2}{x - y} + \vp{2}{x + y}$. Because $4 \mid (x - y)$, we have $x + y = (x - y) + 2y \equiv 2 \pmod{4}$ (as $y$ is odd), so $\vp{2}{x + y} = 1$! And for odd $m$, $\frac{x^m - y^m}{x - y}$ is a sum of $m$ odd numbers, hence odd. Repeating the exact same decomposition $n = 2^e m$ gives $\vp{2}{x^n - y^n} = \vp{2}{x - y} + e = \vp{2}{x - y} + \vp{2}{n}$.
+
+  \emph{Proof of (4):} If $n = 2k$ is even and $x, y$ are odd, then $4 \mid (x^2 - y^2)$ (since every odd square is $1 \pmod{4}$). Apply (3) to $(x^2)^k - (y^2)^k$:
+  \[
+    \vp{2}{x^n - y^n} = \vp{2}{(x^2)^k - (y^2)^k} = \vp{2}{x^2 - y^2} + \vp{2}{k} = \vp{2}{x - y} + \vp{2}{x + y} + \vp{2}{n} - 1. \qedhere
+  \]
+\end{proof}
+
+% ============================================================================
+\section{Fermat's Theorem on Sums of Two Squares}
+\label{sec:two-squares}
+
+Which positive integers $n$ can be written as $n = a^2 + b^2$ for integers $a, b \in \Z$? A key algebraic helper is the \term{Brahmagupta--Fibonacci identity}:
+\begin{equation}\label{eq:brahmagupta}
+  (a^2 + b^2)(c^2 + d^2) = (ac - bd)^2 + (ad + bc)^2,
+\end{equation}
+which proves that the set of sums of two squares is \emph{closed under multiplication}.
+
+\begin{lemma}[Thue's Lemma]\label{lem:thue}
+  Let $p$ be a prime and let $a \in \Z$ with $p \nmid a$. Then there exist integers $x, y$ with $1 \le \abs{x}, \abs{y} < \sqrt{p}$ (or $0 \le \abs{x}, \abs{y} < \sqrt{p}$, not both $0$) such that $ax \equiv y \pmod{p}$.
+\end{lemma}
+
+\begin{proof}
+  Let $m = \floor{\sqrt{p}}$, so $(m + 1)^2 > p$. Consider all pairs $(u, v)$ with $0 \le u, v \le m$. There are $(m + 1)^2 > p$ such pairs, and only $p$ residue classes modulo $p$. By the Pigeonhole Principle, two distinct pairs $(u_1, v_1) \neq (u_2, v_2)$ satisfy $au_1 - v_1 \equiv au_2 - v_2 \pmod{p}$. Setting $x = u_1 - u_2$ and $y = v_1 - v_2$ yields $ax \equiv y \pmod{p}$ with $(x, y) \neq (0, 0)$ and $\abs{x}, \abs{y} \le m < \sqrt{p}$ (since $p$ is prime, $\sqrt{p}$ is irrational).
+\end{proof}
+
+\begin{theorem}[Fermat's Theorem on Sums of Two Squares]\label{thm:two-squares}
+  A positive integer $n$ can be expressed as a sum of two integer squares ($n = a^2 + b^2$, $a, b \in \Z$) if and only if in the prime factorization of $n$, every prime factor $p \equiv 3 \pmod{4}$ appears with an \emph{even} exponent (i.e., $\vp{p}{n}$ is even for all primes $p \equiv 3 \pmod{4}$).
+\end{theorem}
+
+\begin{proof}
+  First prove the prime building blocks:
+  \begin{itemize}[leftmargin=1.5em, itemsep=2pt]
+    \item $2 = 1^2 + 1^2$ is a sum of two squares.
+    \item If $p \equiv 1 \pmod{4}$ is prime, then by Exercise~4.10 there exists $a \in \Z$ with $a^2 \equiv -1 \pmod{p}$. By Thue's Lemma (\cref{lem:thue}), choose integers $x, y$ not both $0$ with $\abs{x}, \abs{y} < \sqrt{p}$ such that $ax \equiv y \pmod{p}$. Then
+    \[
+      x^2 + y^2 \equiv x^2 + a^2 x^2 = x^2(1 + a^2) \equiv 0 \pmod{p}.
+    \]
+    Moreover, $0 < x^2 + y^2 < (\sqrt{p})^2 + (\sqrt{p})^2 = 2p$. The only multiple of $p$ strictly between $0$ and $2p$ is $p$ itself! Therefore $x^2 + y^2 = p$.
+    \item If $p \equiv 3 \pmod{4}$ is prime and $p \mid (a^2 + b^2)$, then $p \mid a$ and $p \mid b$. Indeed, if $p \nmid b$, let $c = a b^{-1} \pmod{p}$; then $c^2 + 1 \equiv 0 \pmod{p}$, contradicting Exercise~4.10!
+  \end{itemize}
+  \emph{($\Leftarrow$)} Factor $n = \left(\prod_{p \equiv 3} p^{\vp{p}{n}/2}\right)^2 \cdot 2^{\vp{2}{n}} \cdot \prod_{p \equiv 1} p^{\vp{p}{n}}$. The first factor is a square $k^2$; every prime in the remaining product is a sum of two squares, so repeated application of \eqref{eq:brahmagupta} writes the remaining product as $u^2 + v^2$. Hence $n = (ku)^2 + (kv)^2$.
+
+  \emph{($\Rightarrow$)} Suppose $n = a^2 + b^2$ and let $p \equiv 3 \pmod{4}$ be any prime dividing $n$. By the third bullet, $p \mid a$ and $p \mid b$, so $p^2 \mid n$ and $(a/p)^2 + (b/p)^2 = n/p^2$. Repeating this division strips off pairs of $p$'s until $p \nmid (n / p^{2t})$, proving $\vp{p}{n} = 2t$ is even.
+\end{proof}
+
+% ============================================================================
+\section{Quadratic Residues and Quadratic Reciprocity \texorpdfstring{\advanced}{[Advanced]}}
+\label{sec:qr}
+
+Let $p$ be an odd prime and $a \in \Z$ with $p \nmid a$. We call $a$ a \term{quadratic residue} modulo $p$ if the congruence $x^2 \equiv a \pmod{p}$ has an integer solution, and a \term{quadratic non-residue} otherwise. The \term{Legendre symbol} is defined by
+\[
+  \leg{a}{p} =
+  \begin{cases}
+    +1 & \text{if } p \nmid a \text{ and } a \text{ is a quadratic residue mod } p, \\
+    -1 & \text{if } p \nmid a \text{ and } a \text{ is a quadratic non-residue mod } p, \\
+    0  & \text{if } p \mid a.
+  \end{cases}
+\]
+
+\begin{theorem}[Euler's Criterion, Supplements, and Quadratic Reciprocity]\label{thm:qr}
+  Let $p$ and $q$ be distinct odd primes, and let $a, b \in \Z$.
+  \begin{enumerate}[leftmargin=1.6em, itemsep=2.5pt, topsep=2pt]
+    \item \textbf{Euler's Criterion:} $\displaystyle\leg{a}{p} \equiv a^{(p-1)/2} \pmod{p}$.
+    \item \textbf{Multiplicativity:} $\displaystyle\leg{ab}{p} = \leg{a}{p}\leg{b}{p}$.
+    \item \textbf{First Supplement:} $\displaystyle\leg{-1}{p} = (-1)^{(p-1)/2} = \begin{cases} +1 & p \equiv 1 \pmod 4, \\ -1 & p \equiv 3 \pmod 4. \end{cases}$
+    \item \textbf{Second Supplement:} $\displaystyle\leg{2}{p} = (-1)^{(p^2-1)/8} = \begin{cases} +1 & p \equiv 1, 7 \pmod 8, \\ -1 & p \equiv 3, 5 \pmod 8. \end{cases}$
+    \item \textbf{Law of Quadratic Reciprocity (Gauss):}
+    \[
+      \leg{p}{q}\leg{q}{p} = (-1)^{\frac{p-1}{2}\cdot\frac{q-1}{2}}.
+    \]
+    Equivalently, $\leg{p}{q} = \leg{q}{p}$ unless \emph{both} $p \equiv q \equiv 3 \pmod{4}$, in which case $\leg{p}{q} = -\leg{q}{p}$.
+  \end{enumerate}
+\end{theorem}
+
+\emph{Proof note:} (1) follows immediately from a primitive root $g \bmod p$: writing $a \equiv g^t \pmod{p}$, $a$ is a square iff $t$ is even iff $g^{t(p-1)/2} \equiv 1 \pmod{p}$; (2) and (3) are instant corollaries of (1). (4) and (5) are proved classically via Gauss's Lemma or Eisenstein's lattice-point count; in Olympiad solutions, \cref{thm:qr} may be cited cleanly as a standard theorem.
+
+\begin{strategy}[Valuations, LTE, and Quadratic Residues Trigger Table]
+  \begin{tabularx}{\linewidth}{@{}l X@{}}
+    \toprule
+    \textbf{Problem Feature} & \textbf{First Tool to Try} \\
+    \midrule
+    Sum of fractions $\sum \frac{1}{k}$ claimed non-integer & Take $\nu_2$ (or $\nu_3$) and find the \emph{unique} term with minimum valuation. \\
+    $p^n \mid (a^n \pm b^n)$ or exact power of $p$ dividing $a^n \pm b^n$ & \textbf{LTE Lemma} (\cref{thm:lte}) — check $p \mid (a\mp b)$ and $p = 2$ rules! \\
+    Factorial $n!$ or binomial coefficient $\binom{2n}{n}$ & \textbf{Legendre's Formula} (\cref{thm:legendre}) or Kummer's Theorem. \\
+    $a^2 + b^2 = n$ or $p \mid (a^2 + b^2)$ & \textbf{Fermat Two-Squares} (\cref{thm:two-squares}): check $\vp{p}{n}$ for $p \equiv 3 \pmod{4}$. \\
+    Prime divisors of $x^2 - D$ (e.g., $n^2 + 2$, $n^2 - 5$) & Compute $\leg{D}{p}$ via \textbf{Quadratic Reciprocity} (\cref{thm:qr}). \\
+    \bottomrule
+  \end{tabularx}
+\end{strategy}
+
+% ============================================================================
+\section{Worked Examples}
+\label{sec:ch05-examples}
+
+\begin{workedexample}[label=exmp:ch05-harmonic]{The Harmonic Sum Is Never an Integer}
+  Prove that for every integer $n \ge 2$, the harmonic number
+  \[
+    H_n = 1 + \frac{1}{2} + \frac{1}{3} + \dots + \frac{1}{n}
+  \]
+  is not an integer.
+  \obs
+  Check $n = 2$: $\frac{3}{2}$ (denominator has $2^1$). Check $n = 3$: $\frac{11}{6}$ ($2^1$). Check $n = 4$: $\frac{25}{12}$ ($2^2$!). Look at the denominator's power of $2$: the largest power of $2$ in $\{1, \dots, n\}$ always dominates!
+  \insight
+  Among $\{1, 2, \dots, n\}$, there is a \emph{unique} element achieving the maximum value of $\vp{2}{k}$—namely $2^m$, where $2^m \le n < 2^{m+1}$!
+  \solution
+  Let $m \in \N$ be the unique integer such that $2^m \le n < 2^{m+1}$ (such an $m \ge 1$ exists since $n \ge 2$). Consider the $2$-adic valuation of every term $\frac{1}{k}$ for $1 \le k \le n$:
+  \begin{itemize}[leftmargin=1.5em, itemsep=1.5pt]
+    \item For $k = 2^m$, we have $\vp{2}{1/2^m} = -m$.
+    \item For any other $k \in \{1, 2, \dots, n\}$ with $k \neq 2^m$, we must have $\vp{2}{k} \le m - 1$ (because the next multiple of $2^m$ is $2 \cdot 2^m = 2^{m+1} > n$). Thus $\vp{2}{1/k} \ge -(m - 1) > -m$.
+  \end{itemize}
+  By the ultrametric inequality, letting $R = \sum_{k \neq 2^m} \frac{1}{k}$, we obtain $\vp{2}{R} \ge -(m - 1)$. Since $\vp{2}{1/2^m} = -m < -(m - 1) \le \vp{2}{R}$, the equality case of the ultrametric inequality gives
+  \[
+    \vp{2}{H_n} = \vp{2}{\frac{1}{2^m} + R} = -m < 0.
+  \]
+  Every integer has non-negative $2$-adic valuation ($\ge 0$), so $H_n$ cannot be an integer!
+  \whyworks
+  Because $2$ is the smallest prime, doubling jumps over $n$, making the highest power of $2$ in $\{1, \dots, n\}$ strictly unique.
+  \lesson
+  To prove a sum of unit fractions is not an integer, find the largest prime power $p^m$ in the denominators and check whether it appears only \emph{once} (use $p = 2$ for consecutive denominators, and $p = 3$ for consecutive odd denominators, \cref{ex:ch05-14}).
+\end{workedexample}
+
+\begin{workedexample}{Legendre's Formula and Powers of $2$ in $\binom{2n}{n}$}
+  Prove that for every positive integer $n$, $\vp{2}{\binom{2n}{n}} = s_2(n)$ (the number of $1$'s in the binary representation of $n$).
+  \obs
+  Test $n = 1$: $\binom{2}{1} = 2$, $\nu_2 = 1 = s_2(1)$. $n = 2$: $\binom{4}{2} = 6$, $\nu_2 = 1 = s_2(2)$. $n = 3$: $\binom{6}{3} = 20$, $\nu_2 = 2 = s_2(3)$!
+  \insight
+  Plug $\binom{2n}{n} = \frac{(2n)!}{(n!)^2}$ directly into the binary digit-sum version of Legendre's formula (\cref{thm:legendre})!
+  \solution
+  By \cref{thm:legendre} with $p = 2$, $\vp{2}{m!} = m - s_2(m)$ for every $m \in \N$. Therefore
+  \[
+    \vp{2}{\binom{2n}{n}} = \vp{2}{(2n)!} - 2\vp{2}{n!} = \bigl(2n - s_2(2n)\bigr) - 2\bigl(n - s_2(n)\bigr) = 2s_2(n) - s_2(2n).
+  \]
+  Multiplying a positive integer $n$ by $2$ in binary simply appends a single trailing $0$, leaving its sum of binary digits completely unchanged: $s_2(2n) = s_2(n)$. Hence
+  \[
+    \vp{2}{\binom{2n}{n}} = 2s_2(n) - s_2(n) = s_2(n).
+  \]
+  \whyworks
+  The linear $2n - 2n$ cancels identically, isolating the exact digit-sum term $s_2(n)$.
+  \lesson
+  Whenever you face $\vp{p}{n!}$ or $\vp{p}{\binom{a}{b}}$, immediately test the digit-sum formula $\frac{n - s_p(n)}{p-1}$ alongside the floor-sum formula!
+\end{workedexample}
+
+\begin{workedexample}[label=exmp:ch05-lte]{LTE at $p = 2$: Find All $n \in \N$ with $2^n \mid (3^n - 1)$}
+  Find all positive integers $n$ such that $2^n \mid (3^n - 1)$.
+  \obs
+  Test small values: $n = 1: 2 \mid 2$ (yes); $n = 2: 4 \mid 8$ (yes); $n = 3: 8 \nmid 26$ (no); $n = 4: 16 \mid 80$ (yes); $n = 5: 32 \nmid 242$ (no); $n = 6: 64 \nmid 728$ (no).
+  \insight
+  Notice $3 - 1 = 2$ is \emph{not} divisible by $4$! So for odd $n$ we get $\vp{2}{3^n - 1} = 1$, and for even $n$ we must use the **general even-$n$ form** of LTE at $p = 2$ (\cref{thm:lte}(4))!
+  \solution
+  The solutions are $n = 1, 2, 4$.
+
+  \textbf{Case 1: $n$ is odd.} Since $3^n \equiv 3 \pmod{4}$ for odd $n$, we have $3^n - 1 \equiv 2 \pmod{4}$, so $\vp{2}{3^n - 1} = 1$. The condition $2^n \mid (3^n - 1)$ becomes $n \le 1$, yielding $n = 1$.
+
+  \textbf{Case 2: $n$ is even.} Apply \cref{thm:lte}(4) with $x = 3$, $y = 1$:
+  \[
+    \vp{2}{3^n - 1} = \vp{2}{3 - 1} + \vp{2}{3 + 1} + \vp{2}{n} - 1 = 1 + 2 + \vp{2}{n} - 1 = \vp{2}{n} + 2.
+  \]
+  Thus $2^n \mid (3^n - 1)$ holds if and only if
+  \[
+    n \le \vp{2}{n} + 2.
+  \]
+  Let $t = \vp{2}{n} \ge 1$. Then $n \ge 2^t$, so $2^t \le n \le t + 2$. Check $t$:
+  \begin{itemize}[leftmargin=1.5em, itemsep=1pt]
+    \item $t = 1$: $n \le 3$ and $2 \parallel n \implies n = 2$ (works!).
+    \item $t = 2$: $n \le 4$ and $4 \parallel n \implies n = 4$ (works!).
+    \item $t \ge 3$: we have $2^t > t + 2$ (base $t=3: 8 > 5$; step: $2^{t+1} = 2\cdot 2^t > 2t + 4 > t + 3$), impossible!
+  \end{itemize}
+  Hence the only solutions are $n = 1, 2, 4$.
+  \whyworks
+  Bounding $2^{\vp{2}{n}} \le n$ pits exponential growth ($2^t$) against linear growth ($t + 2$), instantly terminating the search at $t \le 2$!
+  \lesson
+  Forgetting that $4 \nmid (3 - 1)$ is the \#1 LTE mistake—always check whether $4 \mid (x - y)$ before invoking \cref{thm:lte}(3)!
+\end{workedexample}
+
+\begin{workedexample}{Applying Fermat's Two-Squares Characterization}
+  Prove that $2026$ can be written as a sum of two squares, whereas $2027$ and $2028$ cannot. Find an explicit representation of $2026 = a^2 + b^2$ with $a, b \in \N$.
+  \obs
+  Factor each integer into primes and inspect every prime factor congruent to $3$ modulo $4$.
+  \solution
+  \begin{itemize}[leftmargin=1.5em, itemsep=2pt]
+    \item $2026 = 2 \cdot 1013$. Since $1013$ is prime (check: not divisible by primes $\le 31$: $2,3,5,7,11,13,17,19,23,29,31$) and $1013 = 4(253) + 1 \equiv 1 \pmod{4}$, there are \emph{no} prime factors $\equiv 3 \pmod{4}$. By \cref{thm:two-squares}, $2026$ is a sum of two squares! In fact, $45^2 = 2025$, so
+    \[
+      2026 = 45^2 + 1^2.
+    \]
+    \item $2027 \equiv 3 \pmod{4}$. Any sum of two squares is $0, 1,$ or $2 \pmod{4}$, so $2027$ cannot be a sum of two squares.
+    \item $2028 = 4 \cdot 507 = 4 \cdot 3 \cdot 169 = 2^2 \cdot 3 \cdot 13^2$. Here $\vp{3}{2028} = 1$ is \emph{odd}, and $3 \equiv 3 \pmod{4}$. By \cref{thm:two-squares}, $2028$ cannot be a sum of two squares.
+  \end{itemize}
+  \whyworks
+  Check: $1013 = 23^2 + 22^2$ ($529 + 484 = 1013$). By Brahmagupta with $2 = 1^2 + 1^2$, $(1^2+1^2)(23^2+22^2) = (23-22)^2 + (23+22)^2 = 1^2 + 45^2$.
+  \lesson
+  Check mod $4$ first; when $n \equiv 0, 1, 2 \pmod{4}$, factor $n$ and inspect $\vp{p}{n}$ at primes $p \equiv 3 \pmod{4}$.
+\end{workedexample}
+
+\begin{workedexample}{Quadratic Reciprocity: Prime Divisors of $n^2 + 2$}
+  \emph{[\advanced]} Prove that every odd prime divisor $p$ of $n^2 + 2$ (for some $n \in \Z$) satisfies $p \equiv 1$ or $3 \pmod{8}$.
+  \obs
+  $p \mid (n^2 + 2)$ means $n^2 \equiv -2 \pmod{p}$, which means $-2$ is a quadratic residue modulo $p$!
+  \insight
+  By multiplicativity of the Legendre symbol, $\leg{-2}{p} = \leg{-1}{p}\leg{2}{p}$! Combine the First and Second Supplements (\cref{thm:qr}(3)--(4)) modulo $8$!
+  \solution
+  If $p$ is an odd prime dividing $n^2 + 2$, then $n^2 \equiv -2 \pmod{p}$. Since $p \neq 2$, we have $p \nmid (-2)$, so $\leg{-2}{p} = +1$. By \cref{thm:qr},
+  \[
+    \leg{-2}{p} = \leg{-1}{p}\leg{2}{p}.
+  \]
+  Evaluate both factors for the four possible odd residues of $p$ modulo $8$:
+  \begin{center}
+  \begin{tabular}{@{}cccc@{}}
+    \toprule
+    $p \bmod 8$ & $\leg{-1}{p}$ & $\leg{2}{p}$ & $\leg{-2}{p}$ \\
+    \midrule
+    $1$ & $+1$ & $+1$ & $\mathbf{+1}$ \\
+    $3$ & $-1$ & $-1$ & $\mathbf{+1}$ \\
+    $5$ & $+1$ & $-1$ & $-1$ \\
+    $7$ & $-1$ & $+1$ & $-1$ \\
+    \bottomrule
+  \end{tabular}
+  \end{center}
+  Thus $\leg{-2}{p} = +1 \iff p \equiv 1$ or $3 \pmod{8}$.
+  \whyworks
+  For $p \equiv 3 \pmod{8}$, \emph{neither} $-1$ nor $2$ is a quadratic residue, yet the product of two non-residues is a residue!
+  \lesson
+  Whenever you face $p \mid (n^2 - D)$, immediately translate it to $\leg{D}{p} = +1$, factor $D$ into primes and $-1$, and read off the residue classes via \cref{thm:qr}.
+\end{workedexample}
+
+\begin{commonmistakes}[Typical Valuation, LTE, and QR Errors]
+  \begin{itemize}[leftmargin=1.5em, itemsep=2.5pt, topsep=2pt]
+    \item \textbf{Applying LTE without checking hypotheses.} Always verify: (i) $p \nmid x, p \nmid y$; (ii) $p \mid (x - y)$ for differences, or $p \mid (x + y)$ \emph{and $n$ odd} for sums; (iii) for $p = 2$, $4 \mid (x - y)$ before using $\vp{2}{x-y} + \vp{2}{n}$.
+    \item \textbf{Claiming $\vp{p}{x+y} = \min\{\vp{p}{x}, \vp{p}{y}\}$ when they are equal.} False! When $\vp{p}{x} = \vp{p}{y}$, cancellation can make $\vp{p}{x+y}$ strictly \emph{larger} (e.g., $\vp{2}{3 + 5} = 3 > 0$).
+    \item \textbf{Flipping signs carelessly in Quadratic Reciprocity.} $\leg{p}{q} = -\leg{q}{p}$ \emph{only} when both $p \equiv 3$ and $q \equiv 3 \pmod{4}$; in all other three cases the symbols are equal!
+  \end{itemize}
+\end{commonmistakes}
+
+% ============================================================================
+\section{Exercises}
+\label{sec:ch05-exercises}
+
+\begin{exercises}
+  \exitem{1}{ch05-01}{Original}
+  Compute $\vp{2}{100!}$ and determine the number of trailing zeros at the end of $100!$ in base $10$.
+  \hfill\hintref{ch05-01}
+
+  \exitem{1}{ch05-02}{Original}
+  Prove that for any prime $p$, $a, b \in \N$, and $k \in \Znn$: (a) $\vp{p}{a^k} = k\vp{p}{a}$; (b) $a \mid b \iff \vp{p}{a} \le \vp{p}{b}$ for every prime $p$.
+  \hfill\hintref{ch05-02}
+
+  \exitem{2}{ch05-03}{Original}
+  Using the LTE Lemma (\cref{thm:lte}), compute $\vp{3}{2^{18} - 1}$ and $\vp{2}{5^{12} - 1}$.
+  \hfill\hintref{ch05-03}
+
+  \exitem{2}{ch05-04}{Original}
+  Use the formula $\vp{2}{\binom{2n}{n}} = s_2(n)$ (from the second worked example of Chapter~5) to prove that $\binom{2n}{n}$ is always even for $n \ge 1$, and determine the exact condition on $n$ for $4 \mid \binom{2n}{n}$.
+  \hfill\hintref{ch05-04}
+
+  \exitem{2}{ch05-05}{Original}
+  Determine which of the integers $45, 50, 54, 65, 98, 99$ can be expressed as a sum of two integer squares $a^2 + b^2$. For each one that can, give an explicit representation.
+  \hfill\hintref{ch05-05}
+
+  \exitem{2}{ch05-06}{Original}
+  Prove that no integer of the form $4k + 3$ is a sum of two squares. Then explain why $21$ is not congruent to $3 \pmod{4}$ yet is still not a sum of two squares.
+  \hfill\hintref{ch05-06}
+
+  \exitem{3}{ch05-07}{Classical}
+  Prove that for every prime $p$ and every positive integer $n$, $\vp{p}{n!} < \frac{n}{p - 1}$.
+  \hfill\hintref{ch05-07}
+
+  \exitem{3}{ch05-08}{Original}
+  Let $p$ be an odd prime and $n \in \N$. Prove using LTE that $\vp{p}{(p+1)^{p^n} - 1} = n + 1$.
+  \hfill\hintref{ch05-08}
+
+  \exitem{3}{ch05-09}{Original}
+  Find all positive integers $n$ such that $2^{n-1} \mid (5^n - 1)$.
+  \hfill\hintref{ch05-09}
+
+  \exitem{3}{ch05-10}{Classical}
+  Prove that the Diophantine equation $x^2 + y^2 = 7z^2$ has no solutions in integers other than $(0, 0, 0)$.
+  \hfill\hintref{ch05-10}
+
+  \exitem{3}{ch05-11}{Original}
+  \advanced\enspace Using Quadratic Reciprocity (\cref{thm:qr}), evaluate $\leg{7}{19}$ and $\leg{15}{37}$, and determine all odd primes $p \neq 3$ for which $x^2 \equiv 3 \pmod{p}$ has a solution.
+  \hfill\hintref{ch05-11}
+\end{exercises}
+
+\subsection*{Challenge Problems}
+
+\begin{exercises}
+  \exitem{4}{ch05-12}{Classical}
+  Prove that for every odd prime $p$ and any integers $a, b$ with $p \nmid a$, $p \nmid b$, if $a^p \equiv b^p \pmod{p}$, then $a^p \equiv b^p \pmod{p^2}$.
+  \hfill\hintref{ch05-12}
+
+  \exitem{4}{ch05-13}{Classical}
+  \advanced\enspace Using Quadratic Reciprocity, prove that for every prime $p \ge 5$, there exists an integer $x$ such that $p \mid (x^2 + x + 1)$ if and only if $p \equiv 1 \pmod{3}$.
+  \hfill\hintref{ch05-13}
+
+  \exitem{4}{ch05-14}{Classical}
+  Prove that for every integer $n \ge 2$, the odd harmonic sum
+  \[
+    1 + \frac{1}{3} + \frac{1}{5} + \dots + \frac{1}{2n - 1}
+  \]
+  is not an integer.
+  \hfill\hintref{ch05-14}
+
+  \exitem{5}{ch05-15}{Classical — LTE}
+  Find all quadruples of positive integers $(a, b, c, p)$ with $p \ge 3$ prime and $\gcd(a, b) = 1$ such that
+  \[
+    a^p + b^p = p^c.
+  \]
+  \hfill\hintref{ch05-15}
+
+  \exitem{5}{ch05-16}{IMO 1990/3}
+  Find all integers $n > 1$ such that $n^2$ divides $2^n + 1$.
+  \hfill\hintref{ch05-16}
+\end{exercises}
+
+\begin{chaptersummary}
+  \begin{itemize}[leftmargin=1.5em, itemsep=2pt, topsep=2pt]
+    \item \textbf{Valuations:} $\vp{p}{xy} = \vp{p}{x} + \vp{p}{y}$ and $\vp{p}{x+y} \ge \min\{\vp{p}{x},\vp{p}{y}\}$ (equality whenever $\vp{p}{x} \neq \vp{p}{y}$).
+    \item \textbf{Legendre (\cref{thm:legendre}):} $\vp{p}{n!} = \sum_{k\ge 1} \floor{n/p^k} = \frac{n - s_p(n)}{p - 1}$.
+    \item \textbf{LTE (\cref{thm:lte}):} For odd $p$, $\vp{p}{x^n \mp y^n} = \vp{p}{x \mp y} + \vp{p}{n}$ (with $n$ odd for $+$); for $p = 2$, check $4 \mid (x - y)$ vs.\ general even $n$.
+    \item \textbf{Two Squares (\cref{thm:two-squares}):} $n = a^2 + b^2 \iff \vp{p}{n}$ is even for every prime $p \equiv 3 \pmod{4}$.
+    \item \textbf{Quadratic Reciprocity (\cref{thm:qr}):} $\leg{p}{q}\leg{q}{p} = (-1)^{\frac{p-1}{2}\cdot\frac{q-1}{2}}$ with supplements for $-1$ and $2$.
+  \end{itemize}
+\end{chaptersummary}

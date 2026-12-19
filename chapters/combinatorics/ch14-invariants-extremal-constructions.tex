@@ -1,0 +1,280 @@
+% ============================================================================
+% chapters/combinatorics/ch14-invariants-extremal-constructions.tex
+% Part IV, Chapter 14 — Olympiad Combinatorics Synthesis
+% ============================================================================
+
+\chapter{Invariants, Extremal Principle, and Constructions}
+\label{ch:invariants-extremal}
+
+\begin{chapterintro}
+  \noindent{\sffamily\bfseries\small\color{olympNavy}MOTIVATION.}\enspace
+  Not every combinatorics problem asks ``how many?'' Many Olympiad favorites ask: \emph{can this state be reached? Must this process terminate? Who wins this game? Does such an arrangement exist?} Chapter~2 introduced baby versions of invariants, monovariants, and the extremal principle. Now we push them to full Olympiad strength—adding modular and polynomial invariants, sophisticated colorings, pairing/symmetry game strategies, and inductive or algorithmic constructions.
+
+  \medskip
+  \noindent{\sffamily\bfseries\small\color{olympNavy}LEARNING OBJECTIVES.}\enspace
+  After studying this chapter, you will be able to:
+  \begin{enumerate}[leftmargin=1.8em, itemsep=1pt, topsep=3pt]
+    \item Invent multi-color, diagonal, and modular invariants (and recognize \emph{non-abelian} order/parity obstructions).
+    \item Design monovariants (energy, weighted distance, inversion count) to prove termination and bound step counts.
+    \item Apply the Extremal Principle in combinatorial configurations to force local structure.
+    \item Construct winning game strategies (symmetry, pairing, strategy stealing) and explicit extremal examples.
+  \end{enumerate}
+
+  \medskip
+  \noindent{\sffamily\bfseries\small\color{olympNavy}PREREQUISITES.}\enspace
+  Chapter~2 (basic invariants, monovariants, extremal principle), Chapter~4 (modular arithmetic), and Chapter~12 (basic counting).
+
+  \medskip
+  \noindent{\sffamily\bfseries\small\color{olympNavy}MOTIVATING PROBLEM.}\enspace
+  On a chessboard, a single coin sits at the bottom-left corner $(0, 0)$. A move replaces a coin at $(x, y)$ with two coins at $(x + 1, y)$ and $(x, y + 1)$ (provided those squares are empty). Can you ever clear the entire $10$-square corner triangle $\{(i, j) : i + j \le 3\}$? No—not in any finite number of moves! (Solved with a geometric-series invariant in \cref{exmp:ch14-cloning}.)
+\end{chapterintro}
+
+% ============================================================================
+\section{Advanced Invariants and Coloring}
+\label{sec:adv-invariants}
+
+An \term{invariant} is a function $I(S)$ of the current state $S$ that remains unchanged under every legal move. If $I(S_{\text{start}}) \neq I(S_{\text{target}})$, then $S_{\text{target}}$ is \emph{unreachable}!
+
+When plain parity ($\bmod\,2$) fails to block an impossible move, escalate through this ladder of invariants:
+\begin{enumerate}[leftmargin=1.8em, itemsep=1.5pt]
+  \item \textbf{Weighted modular sum:} assign weights $w_k \in \Z_m$ to each cell/position (e.g., $w_{i,j} = i + j \bmod 3$ or powers of a root of unity $\omega$) so each move changes $\sum w_k$ by $0 \pmod{m}$.
+  \item \textbf{Diagonal / $k$-coloring:} color grid cell $(i, j)$ by $(i + j) \bmod k$, $(i - j) \bmod k$, or even by a \emph{pair} of colorings (one for horizontal tiles, one for vertical!).
+  \item \textbf{Product / algebraic invariant:} compute $\prod (x_i + c)$ or the sign of a permutation (parity of inversions).
+  \item \textbf{Real-valued / convergent-series invariant:} assign weight $2^{-(i+j)}$ to cell $(i, j)$ so splitting one coin into two halves preserves total weight!
+\end{enumerate}
+
+\noindent\textbf{Beware the converse trap:} Matching invariants do \emph{not} prove reachability—they only prove impossibility! To prove a target state \emph{is} reachable, you must supply an explicit sequence of moves or algorithm.
+
+% ============================================================================
+\section{Monovariants and Termination}
+\label{sec:adv-monovariants}
+
+A \term{monovariant} is a function $M(S)$ that strictly increases (or strictly decreases) on every legal move. If $M(S)$ takes values in a \emph{finite} set (or in $\Znn$ while strictly decreasing), then the process \textbf{must terminate}—and the initial value bounds the maximum number of moves!
+
+Powerful Olympiad monovariants include:
+\begin{itemize}[leftmargin=1.6em, itemsep=2pt]
+  \item \textbf{Sum of squares / energy:} $\sum x_i^2$ (often jumps when averaging or swapping unequal quantities).
+  \item \textbf{Inversion count:} number of pairs $(i < j)$ with $a_i > a_j$ (strictly drops on every adjacent sorting swap).
+  \item \textbf{Weighted sum / center of mass:} $\sum i \cdot x_i$ (tracks directional drift).
+  \item \textbf{Total perimeter / sum of distances:} strictly drops on uncrossing or reflection moves (recall the red--blue matching in Chapter~2).
+  \item \textbf{Potential with a boundary:} when two processes fight (one merges, one splits), weight one quantity heavily ($M = C \cdot A + B$) so the dominant term always wins.
+\end{itemize}
+
+% ============================================================================
+\section{The Extremal Principle in Combinatorics}
+\label{sec:comb-extremal}
+
+To exploit the \term{Extremal Principle} on a finite non-empty set of states or objects, pick the object maximizing or minimizing a key parameter:
+\begin{itemize}[leftmargin=1.6em, itemsep=2pt]
+  \item The person with the \emph{most} friends (or the \emph{fewest});
+  \item The subset of \emph{maximum} size or \emph{minimum} element sum;
+  \item The \emph{smallest} counterexample (minimal criminal) to an inductive claim;
+  \item Two points at \emph{minimum} (or \emph{maximum}) distance, or a circle/line separating the fewest points.
+\end{itemize}
+Because no object beats the extremal one, any legal operation that improves it yields an immediate contradiction—locking in rigid local structure!
+
+% ============================================================================
+\section{Combinatorial Games and Explicit Constructions}
+\label{sec:games-constructions}
+
+Most Olympiad two-player games (no chance, perfect information, finite) yield to one of four weapons:
+\begin{enumerate}[leftmargin=1.8em, itemsep=1.5pt]
+  \item \textbf{Winning/losing positions (working backwards):} Label every terminal state W or L; a state is \emph{L} iff all its moves lead to W states, and \emph{W} iff at least one move leads to an L state.
+  \item \textbf{Symmetry (copycat strategy):} Mirror every move of your opponent across a center or axis (making sure your mirrored cell never collides with theirs!).
+  \item \textbf{Pairing strategy:} Partition the board/moves into disjoint pairs $\{a, b\}$; whenever your opponent plays $a$, respond immediately with $b$.
+  \item \textbf{Strategy stealing (non-constructive):} In a symmetric game where having an extra move can never hurt, suppose for contradiction Player~2 has a winning strategy; Player~1 makes an arbitrary first move and pretends to be Player~2! (Warning: proves Player~1 wins, without telling you what first move to play!)
+\end{enumerate}
+
+\noindent\textbf{Explicit constructions:} When proving an extremal bound $M$ is sharp, \emph{always build a concrete example achieving $M$}. Think modularly (grids, cyclic shifts, residues), recursively (build size $2n$ from two copies of size $n$), or greedily (take the locally optimal legal choice at each step).
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \renewcommand{\arraystretch}{1.3}
+  \begin{tabular}{@{}p{0.35\textwidth}p{0.61\textwidth}@{}}
+    \toprule
+    \textbf{Signal in the Problem} & \textbf{First Strategy to Try} \\
+    \midrule
+    ``Prove target state is unreachable'' & Invent a mod-$m$ \textbf{invariant} or multi-color tiling. \\
+    Infinite board / cloning process & Geometric weight invariant $2^{-(i+j)}$ (or golden ratio $\phi^{-(i+j)}$). \\
+    ``Prove the process always stops'' & \textbf{Monovariant} in $\Znn$: sum of squares, inversions, or perimeter. \\
+    ``Prove some element has property $P$'' & Take the \textbf{extremal} element (max/min degree, distance, sum). \\
+    Symmetric two-player board game & \textbf{Symmetry} (copycat), \textbf{pairing}, or \textbf{strategy stealing}. \\
+    ``Find the maximum $k$ such that\dots'' & Prove bound (invariant/extremal/counting) \textbf{+} explicit construction. \\
+    \bottomrule
+  \end{tabular}
+  \caption{Recognition guide for invariants, monovariants, extremal arguments, and games.}
+  \label{tab:ch14-strategy}
+\end{table}
+
+% ============================================================================
+\section{Worked Examples}
+\label{sec:ch14-examples}
+
+\begin{workedexample}[label=exmp:ch14-cloning]{The Coin-Cloning Invariant on an Infinite Board}
+  The first quadrant of an infinite grid has squares indexed by $(i, j) \in \Znn^2$. Initially one coin sits at $(0, 0)$. A legal move removes a coin from $(i, j)$ and places two coins at $(i + 1, j)$ and $(i, j + 1)$ (provided both target squares are currently empty). Prove that after any finite number of moves, at least one coin remains inside the $10$-square triangle $T_4 = \{(i, j) : i + j \le 3\}$.
+  \obs
+  When a coin at $(i, j)$ splits into $(i + 1, j)$ and $(i, j + 1)$, its coordinate sum $i + j$ increases by $1$, and the number of coins doubles!
+  \insight
+  Assign weight $2^{-(i+j)}$ to every coin at $(i, j)$.
+  \solution
+  Define the total weight $W = \sum_{(i,j)} 2^{-(i+j)}$ over all occupied squares. On any move replacing $(i, j)$ by $(i+1, j)$ and $(i, j+1)$, the change in weight is
+  \[
+    \Delta W = 2^{-(i+j+1)} + 2^{-(i+j+1)} - 2^{-(i+j)} = 2^{-(i+j)} - 2^{-(i+j)} = 0.
+  \]
+  Thus $W$ is an exact \emph{invariant}: since initially $W = 2^0 = 1$, we have $W = 1$ after every finite sequence of moves.
+
+  Now bound the maximum possible weight of any finite set of coins lying entirely \emph{outside} $T_4$ (i.e., with $i + j \ge 4$). On diagonal $i + j = s$, there are exactly $s + 1$ squares, each with weight $2^{-s}$. Using $\sum_{s=0}^{\infty} (s + 1) x^s = \frac{1}{(1 - x)^2}$ at $x = \frac{1}{2}$ (which gives $4$), the sum of weights of \emph{all} squares outside $T_4$ is
+  \[
+    \sum_{s=4}^{\infty} (s + 1)2^{-s}
+    = 4 - \left(1 \cdot 1 + 2 \cdot \frac{1}{2} + 3 \cdot \frac{1}{4} + 4 \cdot \frac{1}{8}\right)
+    = 4 - \frac{13}{4} = \frac{3}{4} < 1.
+  \]
+  Since any finite configuration outside $T_4$ has total weight strictly less than $\frac{3}{4} < 1$, it can never match the invariant $W = 1$. Therefore at least one coin must remain inside $T_4$ after any finite number of moves!
+  \lesson
+  Geometric weights $2^{-(i+j)}$ turn cloning moves into exact conservation laws; check the tail sum carefully to find the tightest impossible region!
+\end{workedexample}
+
+\begin{workedexample}[label=exmp:ch14-tiling-1x4]{Coloring Obstruction for $1 \times 4$ Tiles}
+  Can a $10 \times 10$ chessboard be tiled by twenty-five $1 \times 4$ rectangles (placed horizontally or vertically)?
+  \obs
+  Try a standard $2$-coloring (black/white): every $1 \times 4$ tile covers $2$ black and $2$ white squares, and the board has $50$ of each—no contradiction! Escalate to a $4$-coloring!
+  \solution
+  Color square $(i, j)$ ($1 \le i, j \le 10$) with color $(i + j) \bmod 4 \in \{0, 1, 2, 3\}$. Every $1 \times 4$ tile (horizontal or vertical) covers four consecutive values of $i + j$, hence exactly \emph{one} square of each color! So if a tiling exists, all four colors must appear equally often ($25$ times each).
+
+  Count the colors on the $10 \times 10$ board directly: decompose into an $8 \times 8$ square (balanced: $16$ of each color), two $2 \times 8$ strips (each balanced: $4$ of each color), and one $2 \times 2$ corner $\{(9,9), (9,10), (10,9), (10,10)\}$. On that $2 \times 2$ corner, the values of $(i + j) \bmod 4$ are:
+  \[
+    (9+9)\equiv 2,\qquad (9+10)\equiv 3,\qquad (10+9)\equiv 3,\qquad (10+10)\equiv 0.
+  \]
+  Color $1$ appears $0$ times (and color $3$ appears $2$ times)! Total counts are $(25, 24, 25, 26)$—not equal! Hence no tiling exists.
+  \lesson
+  For $1 \times k$ tiles, try the diagonal $k$-coloring $(i + j) \bmod k$, and peel off balanced $k \times n$ strips to count the leftover corner in two seconds!
+\end{workedexample}
+
+\begin{workedexample}[label=exmp:ch14-lights-seats]{A Sorting/Seating Monovariant}
+  In a parliament, every senator has at most $3$ enemies (enemies are mutual). Prove that the senators can be split into two chambers so that every senator has at most $1$ enemy in their own chamber.
+  \obs
+  Instead of building the split from scratch, start with \emph{any} split and try to fix unhappy senators one at a time!
+  \solution
+  Assign the senators arbitrarily to two chambers, $A$ and $B$. Define the \term{monovariant} $M$ to be the total number of \emph{same-chamber enemy pairs} (pairs of enemies sitting in the same chamber). Clearly $M \in \Znn$ is a finite non-negative integer.
+
+  Suppose some senator $s$ is ``unhappy,'' meaning $s$ has at least $2$ enemies in their own chamber. Since $s$ has at most $3$ enemies in total, $s$ has at most $1$ enemy in the \emph{other} chamber! Move $s$ to the other chamber:
+  \begin{itemize}[leftmargin=1.5em, itemsep=1pt]
+    \item $s$ loses at least $2$ same-chamber enemy pairs;
+    \item $s$ gains at most $1$ same-chamber enemy pair.
+  \end{itemize}
+  Thus $M$ \emph{strictly decreases} (by at least $1$)! Because $M \ge 0$ cannot decrease forever, this process must terminate. At termination, no senator is unhappy—so every senator has at most $1$ enemy in their own chamber!
+  \lesson
+  Whenever a local improvement decreases a non-negative integer energy $M$, start arbitrarily and run until it stops! (Notice this is simultaneously a monovariant \emph{and} an extremal principle: simply pick a split minimizing $M$!)
+\end{workedexample}
+
+\begin{workedexample}[label=exmp:ch14-game-sym]{The Round-Table Coin Game (Copycat Symmetry)}
+  Two players take turns placing identical circular coins on a round table (no overlapping allowed, coins must lie completely on the table). The last player able to place a coin wins. Prove that Player~1 has a winning strategy.
+  \solution
+  \textbf{First move:} Player~1 places a coin \emph{directly at the center $O$} of the table.
+
+  \textbf{Response strategy:} Whenever Player~2 places a coin centered at some point $P$ (necessarily $P \neq O$ since it cannot overlap the center coin), Player~1 places a coin centered at the reflection $P'$ of $P$ across $O$ (i.e., the point symmetric to $P$ with respect to the center).
+
+  \emph{Why this always works:}
+  \begin{enumerate}[leftmargin=1.8em, itemsep=1pt]
+    \item Since $P$ lies strictly inside the table boundary, so does $P'$ (by rotational symmetry of the circle).
+    \item The coin at $P'$ cannot overlap Player~1's center coin (same distance from $O$ as $P$).
+    \item Could the coin at $P'$ overlap the coin just placed at $P$? Two coins of radius $r$ don't overlap iff their centers are at distance $\ge 2r$. Since Player~2's coin at $P$ doesn't overlap the center coin at $O$, we have $OP \ge 2r$, so $PP' = 2\,OP \ge 4r > 2r$! No overlap!
+    \item Could the coin at $P'$ overlap an \emph{older} coin at $Q$? By induction, the coin at $Q'$ is also already on the table; since $P$ didn't overlap $Q'$, reflecting across $O$ proves $P'$ doesn't overlap $Q$!
+  \end{enumerate}
+  Thus Player~1 always has a legal reply, and since the table has finite area (only finitely many disjoint coins fit), Player~2 must eventually run out of moves and lose!
+  \lesson
+  Always verify all three copycat invariants: (1) symmetric move stays inside the board, (2) never collides with the opponent's \emph{just-played} move, and (3) never collides with earlier paired moves!
+\end{workedexample}
+
+\begin{commonmistakes}[Common Invariant and Game Errors]
+  \begin{itemize}[leftmargin=1.5em, itemsep=2.5pt, topsep=2pt]
+    \item \textbf{Confusing necessary and sufficient.} Showing $I(\text{start}) = I(\text{end})$ does \emph{not} prove the end state is reachable.
+    \item \textbf{Using a real-valued monovariant that decreases to a limit.} Strictly decreasing in $\Rpos$ does \emph{not} guarantee termination (e.g., $1, \frac{1}{2}, \frac{1}{4}, \dots$)! Always ensure a discrete step ($\Delta M \le -\varepsilon$) or a finite state space.
+    \item \textbf{Forgetting self-collision in copycat strategies.} On a board with a symmetric move, check explicitly that the opponent's move and its reflection do not interfere with each other.
+    \item \textbf{Missing the construction in ``find the maximum'' problems.} Proving $k \le M$ without exhibiting an example with $k = M$ earns only partial credit.
+  \end{itemize}
+\end{commonmistakes}
+
+% ============================================================================
+\section{Exercises}
+\label{sec:ch14-exercises}
+
+\begin{exercises}
+  \exitem{1}{ch14-01}{Original}
+  The numbers $1, 2, 3, \dots, 2027$ are written on a board. Each move erases two numbers $a, b$ and writes $a + b$ or $\abs{a - b}$. Can the final remaining number be $0$?
+  \hfill\hintref{ch14-01}
+
+  \exitem{1}{ch14-02}{Original}
+  In a pile of $100$ stones, two players alternate removing $1, 2,$ or $3$ stones. The player who takes the last stone wins. Who has a winning strategy, and what is it?
+  \hfill\hintref{ch14-02}
+
+  \exitem{2}{ch14-03}{Classical}
+  A $8 \times 8$ chessboard has its top-left and bottom-right corners removed (leaving $62$ squares). Prove it cannot be tiled by $1 \times 2$ dominoes. What if instead a $1 \times 4$ tile replaces one corner—prove a $6 \times 6$ board cannot be tiled by nine $1 \times 4$ tiles!
+  \hfill\hintref{ch14-03}
+
+  \exitem{2}{ch14-04}{Classical}
+  On a blackboard are written the numbers $1, 2, \dots, n$. Each minute, you erase two numbers $a, b$ and replace them with $ab + a + b$. What is the final number left on the board after $n - 1$ moves (independent of the choices made)?
+  \hfill\hintref{ch14-04}
+
+  \exitem{2}{ch14-05}{Classical}
+  A $7 \times 7$ square is divided into $49$ unit cells, and a knight starts at some cell. Can the knight visit every single cell exactly once and return to its starting cell?
+  \hfill\hintref{ch14-05}
+
+  \exitem{3}{ch14-06}{Classical}
+  Around a circle sit $n \ge 3$ lamps. Each move picks $3$ consecutive lamps and toggles all three (on $\leftrightarrow$ off).
+  \begin{enumerate}[label=(\alph*), leftmargin=2em, itemsep=1pt, topsep=2pt]
+    \item Starting from all lamps off, prove you can turn all $n$ lamps on.
+    \item For $n = 2025$, starting from \emph{exactly one} lamp on, prove it is impossible to turn all lamps on or all lamps off.
+  \end{enumerate}
+  \hfill\hintref{ch14-06}
+
+  \exitem{3}{ch14-07}{Classical}
+  An infinite row of squares indexed by $\Z$ initially has $N$ chips on square $0$ and no chips elsewhere. A legal move selects a square with at least $2$ chips, removes $2$ chips from it, and places $1$ chip on each of its two neighboring squares. Prove that the process must terminate in finitely many moves.
+  \hfill\hintref{ch14-07}
+
+  \exitem{3}{ch14-08}{Classical}
+  A finite set of $2n$ points in the plane consists of $n$ red and $n$ blue points, with no three collinear. Prove that there exists a pairing connecting each red point to a unique blue point by a straight line segment such that no two segments intersect.
+  \hfill\hintref{ch14-08}
+
+  \exitem{3}{ch14-09}{Classical}
+  Two players take turns placing a bishop on a previously unoccupied square of an $8 \times 8$ chessboard so that no two bishops attack each other. The last player able to move wins. Prove that Player~2 has a winning strategy.
+  \hfill\hintref{ch14-09}
+
+  \exitem{3}{ch14-10}{Original}
+  Start with a row of $n$ integers. Each move swaps two adjacent integers that are out of order ($a_i > a_{i+1}$). Prove that the process terminates in at most $\binom{n}{2}$ moves, and exhibit an initial ordering that takes \emph{exactly} $\binom{n}{2}$ moves.
+  \hfill\hintref{ch14-10}
+
+  \exitem{4}{ch14-11}{Classical}
+  In the game of \textbf{Chomp}, two players alternate eating from an $m \times n$ chocolate bar ($m, n \ge 1$, not $1 \times 1$) whose bottom-left square $(1, 1)$ is poisoned. A move chooses any remaining square $(i, j)$ and eats it together with all squares $(i', j')$ with $i' \ge i$ and $j' \ge j$. Whoever eats the poisoned square loses. Using \emph{strategy stealing}, prove that Player~1 has a winning strategy.
+  \hfill\hintref{ch14-11}
+
+  \exitem{4}{ch14-12}{Classical}
+  Integers $a_1, a_2, \dots, a_n$ sit in a circle with total sum $S = a_1 + \dots + a_n > 0$. Whenever some $a_i < 0$, perform the move
+  \[
+    (a_{i-1}, a_i, a_{i+1}) \mapsto (a_{i-1} + a_i,\; -a_i,\; a_{i+1} + a_i),
+  \]
+  with indices taken modulo $n$. Prove that this process always terminates in finitely many steps.
+  \hfill\hintref{ch14-12}
+
+  \exitem{4}{ch14-13}{Original}
+  What is the minimum number of $1 \times 1$ squares that must be colored black in an $n \times n$ grid ($n \ge 2$) so that every $2 \times 2$ subgrid contains at least one black square? Prove your answer with both a lower bound and an explicit construction.
+  \hfill\hintref{ch14-13}
+\end{exercises}
+
+\subsection*{Challenge Problem}
+\begin{exercises}
+  \exitem{5}{ch14-14}{Classical}
+  \textbf{(Conway's Soldiers — Golden-Ratio Invariant.)} An infinite chessboard is divided by a horizontal line $y = 0$. Initially, you may place as many coins (``soldiers'') as you wish in the lower half-plane $y \le 0$. A legal move jumps a coin horizontally or vertically over an adjacent coin into an empty square, removing the jumped coin (like peg solitaire). Prove that \emph{no matter how many coins you start with}, you can never move a coin to row $y = 5$!
+  \hfill\hintref{ch14-14}
+\end{exercises}
+
+% ============================================================================
+\begin{chaptersummary}
+  \begin{itemize}[leftmargin=1.5em, itemsep=2pt]
+    \item \textbf{Invariants:} Parity, weighted modular sums, diagonal $k$-colorings, algebraic products, and convergent geometric weights ($2^{-(i+j)}$ or $\phi^{-d}$) prove impossibility.
+    \item \textbf{Monovariants:} A strictly monotone integer (or bounded discrete) quantity—energy, inversions, same-chamber enemies, segment length—guarantees termination.
+    \item \textbf{Extremal Principle:} Maximize/minimize a parameter to gain local control and kill counterexamples.
+    \item \textbf{Games \& Constructions:} Working backwards (W/L), copycat symmetry, pairing, and non-constructive strategy stealing; always pair every bound with an explicit construction.
+  \end{itemize}
+\end{chaptersummary}

@@ -1,0 +1,59 @@
+% ============================================================================
+% hints/hints-ch16.tex — Three-tier progressive hints for Chapter 16
+% ============================================================================
+
+\section*{Chapter 16: Synthetic Geometry I}
+
+\subsection*{Tier 1 Hints (Direction)}
+\hintentry{1}{ch16-01}{16.1}{Use the standard angle formulas around $O, I, I_A, H$ from §16.3.}
+\hintentry{1}{ch16-02}{16.2}{Apply the Angle Bisector Theorem (\cref{thm:angle-bisector}).}
+\hintentry{1}{ch16-03}{16.3}{Apply Ptolemy's Theorem (\cref{thm:ptolemy}) to cyclic quadrilateral $ABPC$.}
+\hintentry{1}{ch16-04}{16.4}{Look at the right angles $\angle IBI_A$ and $\angle ICI_A$ — and invoke Fact~5 (\cref{lem:fact5}).}
+\hintentry{1}{ch16-05}{16.5}{First show $BFEC$ is cyclic, then compare angles of $\triangle AEF$ and $\triangle ABC$.}
+\hintentry{1}{ch16-06}{16.6}{Express the angles between the two bisectors using $\frac{1}{2}$ of the cyclic angles (ordinary angles!).}
+\hintentry{1}{ch16-07}{16.7}{Use SAS similarity on $\triangle AMN$ and $\triangle ABC$; then use $\triangle BGC \sim \triangle NGM$!}
+\hintentry{1}{ch16-08}{16.8}{Let $H_A$ be the reflection of $H$ across $BC$ (which lies on $(ABC)$ by \cref{thm:ortho-reflections}). Show $PX \parallel AH_A$ and study line $PH_A$!}
+\hintentry{1}{ch16-09}{16.9}{First show $\triangle ABD \sim \triangle AMC$, giving $AB \cdot AC = AD \cdot AM = AD(AD + DM)$; then use intersecting chords $AD \cdot DM = BD \cdot DC$!}
+\hintentry{1}{ch16-10}{16.10}{Let $M$ be the second intersection of $(AEF)$ and $(BFD)$. Chase directed angles $\dang BMD$ and $\dang CMD$ to prove $M \in (CDE)$!}
+\hintentry{1}{ch16-11}{16.11}{Chase $\dang(AO, EF) = \dang OAC + \dang(CA, FE)$ using $BFEC$ cyclic and $\dang OAC = \dang BAH$.}
+\hintentry{1}{ch16-12}{16.12}{Let $K'$ be the foot of $C$ onto line $BI$ (so $\angle CK'I = 90^\circ$). Prove that $K'$ lies on line $EF$!}
+\hintentry{1}{ch16-13}{16.13}{Draw the common chord $AB$ and chase directed angles $\dang ACE$ and $\dang ADF$ across the two circles!}
+\hintentry{1}{ch16-14}{16.14}{Reflect $(ABC)$ across line $BC$! By \cref{thm:ortho-reflections}(1), the reflection of $H$ lies on $(ABC)$, so the reflection of $(ABC)$ passes through $H$!}
+\hintentry{1}{ch16-15}{16.15}{Consider the homothety centered at $A$ that maps the incircle to the $A$-excircle!}
+\hintentry{1}{ch16-16}{16.16}{Extend $AI$ to meet $(ABC)$ at $M$ (arc midpoint), draw the diameter $MN$ of $(ABC)$, and compare right triangles $\triangle MNB$ and $\triangle IAX$ (where $X$ is the foot of $I$ on $AB$)!}
+
+\subsection*{Tier 2 Hints (Technique)}
+\hintentry{2}{ch16-01}{16.1}{$\angle BOC = 2A$, $\angle BIC = 90^\circ + \frac{A}{2}$, $\angle BI_A C = 90^\circ - \frac{A}{2}$, $\angle BHC = 180^\circ - A$.}
+\hintentry{2}{ch16-02}{16.2}{$\frac{BD}{DC} = \frac{6}{10} = \frac{3}{5}$ and $BD + DC = 12$.}
+\hintentry{2}{ch16-03}{16.3}{$AB \cdot PC + AC \cdot PB = BC \cdot PA$; divide by the common side length $s = AB = BC = CA$.}
+\hintentry{2}{ch16-04}{16.4}{Since $\angle IBI_A = \angle ICI_A = 90^\circ$, both $B$ and $C$ lie on the circle with diameter $II_A$, whose center is $M$ (midpoint of arc $BC$ on $(ABC)$).}
+\hintentry{2}{ch16-05}{16.5}{Since $BFEC$ is cyclic, $\angle AEF = \angle ABC$ and $\angle AFE = \angle ACB$, so $\triangle AEF \sim \triangle ABC$ with ratio $\frac{AE}{AB} = \cos A$.}
+\hintentry{2}{ch16-06}{16.6}{Let the bisector of $\angle APB$ meet $AB$ at $X$ and $CD$ at $Y$, and let the bisector of $\angle AQD$ meet $AD$ at $Z$ and $BC$ at $W$; compute the sum of angles in $\triangle$ formed by $P, Q,$ and their intersection $R$!}
+\hintentry{2}{ch16-07}{16.7}{$\frac{AM}{AB} = \frac{AN}{AC} = \frac{1}{2}$ with shared $\angle A$ gives $\triangle AMN \sim \triangle ABC$ ($MN \parallel BC$, $MN = \frac{1}{2}BC$). Alternate interior angles give $\triangle GBC \sim \triangle GNM$ with ratio $2 : 1$.}
+\hintentry{2}{ch16-08}{16.8}{Reflect $P$ across $BC, CA, AB$ to $P_A, P_B, P_C$ (the Steiner line, which is the image of the Simson line under $\mathcal{H}(P, 2)$). Show that $P_A, P_B, P_C$ are collinear with $H$!}
+\hintentry{2}{ch16-09}{16.9}{$\angle BAD = \angle MAC$ and $\angle ABD = \angle AMC$ (arc $AC$) give $\triangle ABD \sim \triangle AMC$, so $AB \cdot AC = AD(AD + DM)$.}
+\hintentry{2}{ch16-10}{16.10}{$\dang FMD = \dang FBD = \dang FBA$ (in $(BFD)$) and $\dang EMF = \dang EAF = \dang EAB$ (in $(AEF)$). Add them to compare $\dang EMD$ with $\dang ECD$!}
+\hintentry{2}{ch16-11}{16.11}{In $BFEC$, $\dang(FE, AC) = \dang FBA$; combined with $\dang OAC = 90^\circ - \dang ABC$, we get $\dang(OA, FE) = \dang OAC + \dang(CA, FE) = 90^\circ$!}
+\hintentry{2}{ch16-12}{16.12}{Since $\angle CEI = \angle CK'I = 90^\circ$, the four points $C, E, I, K'$ lie on the circle with diameter $CI$. Compare $\angle CEK'$ with $\angle AEF$!}
+\hintentry{2}{ch16-13}{16.13}{Draw the common chord $AB$ and use cyclic $ACEB$ and $ABFD$: $\dang ACE = \dang ABE = \dang ABF = \dang ADF$.}
+\hintentry{2}{ch16-14}{16.14}{Reflecting $(ABC)$ across $BC$ gives a circle of radius $R$ passing through $B, C,$ and $H$—hence $(BHC)$! Its center $O_A$ is the reflection of $O$ across $BC$; prove $AHOO_A$ is a parallelogram ($\vec{OO_A} = \vec{AH}$).}
+\hintentry{2}{ch16-15}{16.15}{The homothety centered at $A$ sending the incircle to the $A$-excircle sends the tangent line $BC$ of the $A$-excircle to the parallel tangent line of the incircle—which touches the incircle at $P$ (the antipode of $D$)!}
+\hintentry{2}{ch16-16}{16.16}{Use Power of a Point of $I$ inside $(ABC)$: $IA \cdot IM = R^2 - OI^2$. Then show $\triangle IAX \sim \triangle MNB$ (since $\angle IAX = \angle NBM$ and both are right triangles!), giving $IA \cdot MB = MN \cdot IX = 2Rr$! Apply Fact~5 ($MB = IM$)!}
+
+\subsection*{Tier 3 Hints (Key Insight)}
+\hintentry{3}{ch16-01}{16.1}{$\angle BOC = 104^\circ$, $\angle BIC = 116^\circ$, $\angle BI_A C = 64^\circ$, $\angle BHC = 128^\circ$.}
+\hintentry{3}{ch16-02}{16.2}{$BD = \frac{3}{8}(12) = 4.5$ and $DC = \frac{5}{8}(12) = 7.5$.}
+\hintentry{3}{ch16-03}{16.3}{Dividing $s\cdot PC + s\cdot PB = s\cdot PA$ by $s$ yields $PA = PB + PC$.}
+\hintentry{3}{ch16-04}{16.4}{Follows directly from $\angle IBI_A = \angle ICI_A = 90^\circ$ and \cref{lem:fact5}.}
+\hintentry{3}{ch16-05}{16.5}{In right $\triangle ABE$, $\cos A = \frac{AE}{AB}$, so similarity ratio is $\cos A$.}
+\hintentry{3}{ch16-06}{16.6}{Using arc measures on $(ABCD)$: $\angle APB = \frac{\arc{AB} - \arc{CD}}{2}$ and $\angle AQD = \frac{\arc{AD} - \arc{BC}}{2}$; adding half-angles cancels all arcs to leave $90^\circ$ at $R$!}
+\hintentry{3}{ch16-07}{16.7}{Every median splits into ratio $2 : 1$; all three medians concur at the unique point dividing $AM_A$ in ratio $2 : 1$.}
+\hintentry{3}{ch16-08}{16.8}{Let $H_A, H_C$ be the reflections of $H$ across $BC, AB$ (both lie on $(ABC)$ by \cref{thm:ortho-reflections}(1)). Reflecting across $BC$, using cyclic $B, P, H_A, H_C$, and reflecting across $AB$ gives $\dang B H P_A = -\dang B H_A P = -\dang B H_C P = \dang B H P_C$, so $H, P_A, P_C$ (and symmetrically $P_B$) are collinear! Applying $\mathcal{H}(P, \tfrac{1}{2})$ sends $P_A, P_B, P_C$ to the Simson line $X, Y, Z$ and sends $H$ to the midpoint of $PH$, proving the Simson line bisects $PH$.}
+\hintentry{3}{ch16-09}{16.9}{Since $AD \cdot DM = BD \cdot DC$ (Power of a Point / similar $\triangle ABD \sim \triangle CMD$), $AD^2 = AB \cdot AC - BD \cdot DC$.}
+\hintentry{3}{ch16-10}{16.10}{$\dang(ME, MD) = \dang(ME, MF) + \dang(MF, MD) = \dang(AE, AF) + \dang(BF, BD) = \dang(CE, AB) + \dang(AB, CD) = \dang(CE, CD) = \dang ECD$, so $C, D, E, M$ are concyclic.}
+\hintentry{3}{ch16-11}{16.11}{In cyclic $BFEC$, $\dang(EC, EF) = \dang(BC, BF) = \dang CBA$; hence $\dang(OA, EF) = \dang(OA, EC) + \dang(EC, EF) = (90^\circ - \dang CBA) + \dang CBA = 90^\circ$.}
+\hintentry{3}{ch16-12}{16.12}{In cyclic $CEIK'$, $\angle CIK' = 180^\circ - \angle BIC = 90^\circ - \frac{A}{2}$, so $\angle CEK' = 90^\circ - \frac{A}{2} = \angle AEF$ (since $\triangle AEF$ is isosceles with $AE = AF$). Thus $K' \in EF$, whence $K = K'$ and $\angle BKC = 90^\circ$.}
+\hintentry{3}{ch16-13}{16.13}{$\dang ACE = \dang ABE = \dang ABF = \dang ADF \implies \dang(CE, CA) = \dang(DF, DA)$; since $C, A, D$ are collinear, $CE \parallel DF$!}
+\hintentry{3}{ch16-14}{16.14}{The translation/rotation shows $\vec{O_A O_B} = \vec{AB}$, $\vec{O_B O_C} = \vec{BC}$, $\vec{O_C O_A} = \vec{CA}$ (in fact, $O_A O_B O_C$ is the reflection of $\triangle ABC$ through the nine-point center $N_9$!).}
+\hintentry{3}{ch16-15}{16.15}{Thus the homothety centered at $A$ maps $P$ to the $A$-excircle touchpoint $Q$ on $BC$, so $A, P, Q$ are collinear; tangent lengths give $BD = s - b = CQ$.}
+\hintentry{3}{ch16-16}{16.16}{$R^2 - OI^2 = IA \cdot IM = IA \cdot MB = 2Rr \implies OI^2 = R^2 - 2Rr \ge 0 \implies R \ge 2r$, with equality iff $O = I$ (equilateral).}

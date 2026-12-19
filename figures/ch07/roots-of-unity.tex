@@ -1,0 +1,47 @@
+% ============================================================================
+% figures/ch07/roots-of-unity.tex — 6th roots of unity on the unit circle
+% ============================================================================
+\begin{tikzpicture}[scale=2.05]
+  % Axes
+  \draw[-{Latex[length=4pt]}, olympSlate, line width=0.55pt] (-1.38, 0) -- (1.42, 0)
+    node[right, font=\small, text=olympSlate] {$\operatorname{Re}$};
+  \draw[-{Latex[length=4pt]}, olympSlate, line width=0.55pt] (0, -1.32) -- (0, 1.38)
+    node[above, font=\small, text=olympSlate] {$\operatorname{Im}$};
+
+  % Unit circle
+  \draw[olympRule, line width=0.7pt, densely dashed] (0, 0) circle (1);
+
+  % Regular hexagon connecting 6th roots of unity
+  \foreach \k in {0,1,2,3,4,5} {
+    \coordinate (w\k) at ({60*\k}:1);
+  }
+  \draw[olympNavy, line width=0.8pt] (w0)--(w1)--(w2)--(w3)--(w4)--(w5)--cycle;
+
+  % Spokes from origin
+  \foreach \k in {1,2,3,4,5} {
+    \draw[olympTeal!70, line width=0.5pt, densely dotted] (0,0) -- (w\k);
+  }
+  \draw[-{Latex[length=4pt]}, olympTeal, line width=0.95pt] (0,0) -- (w1);
+
+  % Angle arc for pi/3
+  \draw[olympBurgundy, line width=0.65pt] (0.32, 0) arc (0:60:0.32);
+  \node[font=\scriptsize, text=olympBurgundy] at (30:0.46) {$\frac{\pi}{3}$};
+
+  % Points and labels
+  \foreach \k in {0,1,2,3,4,5} {
+    \fill[olympNavy] (w\k) circle (0.036);
+  }
+  \node[above right=2pt, font=\footnotesize, text=black, fill=white, inner sep=1pt] at (w0) {$1$};
+  \node[above right=2pt, font=\footnotesize, text=black, fill=white, inner sep=1pt] at (w1) {$\omega = e^{i\pi/3}$};
+  \node[above left=2pt,  font=\footnotesize, text=black, fill=white, inner sep=1pt] at (w2) {$\omega^2$};
+  \node[above left=2pt,  font=\footnotesize, text=black, fill=white, inner sep=1pt] at (w3) {$\omega^3 = -1$};
+  \node[below left=2pt,  font=\footnotesize, text=black, fill=white, inner sep=1pt] at (w4) {$\omega^4$};
+  \node[below right=2pt, font=\footnotesize, text=black, fill=white, inner sep=1pt] at (w5) {$\omega^5$};
+  \fill[olympSlate] (0,0) circle (0.025);
+
+  % Subtle center annotation on right
+  \node[right, font=\scriptsize, text=olympSlate, align=left] at (1.82, 0.42)
+    {$1 + \omega + \omega^2 + \omega^3 + \omega^4 + \omega^5 = 0$\\[3pt]
+     Vector sum closes back to $0$\\
+     by rotational symmetry.};
+\end{tikzpicture}

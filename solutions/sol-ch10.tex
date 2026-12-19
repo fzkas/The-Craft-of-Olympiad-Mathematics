@@ -1,0 +1,315 @@
+% ============================================================================
+% solutions/sol-ch10.tex — Complete Solutions for Chapter 10
+% ============================================================================
+
+\section*{Chapter 10: Foundational Inequalities}
+
+\begin{solblock}{ch10-01}{10.1}{\diff{1}\enspace\exsource{Original}}
+  \noindent{\sffamily\bfseries\small\color{olympNavy}Proof.}\enspace
+  Observe the identity
+  \[
+    a^2 + b^2 + c^2 - ab - bc - ca = \frac{1}{2}\Bigl((a - b)^2 + (b - c)^2 + (c - a)^2\Bigr) \ge 0,
+  \]
+  which proves $a^2 + b^2 + c^2 \ge ab + bc + ca$. Adding $2(ab + bc + ca)$ to both sides gives
+  \[
+    (a + b + c)^2 = a^2 + b^2 + c^2 + 2(ab + bc + ca) \ge 3(ab + bc + ca).
+  \]
+  Equality holds in both inequalities if and only if $(a - b)^2 = (b - c)^2 = (c - a)^2 = 0$, i.e., $a = b = c$.
+  \hfill\qedsymbol
+\end{solblock}
+
+\begin{solblock}{ch10-02}{10.2}{\diff{1}\enspace\exsource{Original}}
+  \noindent{\sffamily\bfseries\small\color{olympNavy}Solution.}\enspace
+  Split $\frac{16}{x}$ into $\frac{8}{x} + \frac{8}{x}$ and apply three-variable AM--GM (valid since $x > 0$):
+  \[
+    x^2 + \frac{16}{x} = x^2 + \frac{8}{x} + \frac{8}{x} \ge 3\sqrt[3]{x^2 \cdot \frac{8}{x} \cdot \frac{8}{x}} = 3\sqrt[3]{64} = 12.
+  \]
+  Equality holds if and only if $x^2 = \frac{8}{x} \iff x^3 = 8 \iff x = 2$ (check: $2^2 + \frac{16}{2} = 4 + 8 = 12$). Thus the minimum value is $12$, attained uniquely at $x = 2$.
+  \hfill\qedsymbol
+\end{solblock}
+
+\begin{solblock}{ch10-03}{10.3}{\diff{1}\enspace\exsource{Original}}
+  \noindent{\sffamily\bfseries\small\color{olympNavy}Proof.}\enspace
+  By two-variable AM--GM (valid since $a, b, c > 0$):
+  \[
+    a + b \ge 2\sqrt{ab}, \qquad b + c \ge 2\sqrt{bc}, \qquad c + a \ge 2\sqrt{ca}.
+  \]
+  All sides are positive, so multiplying all three inequalities yields
+  \[
+    (a + b)(b + c)(c + a) \ge 8\sqrt{a^2 b^2 c^2} = 8abc,
+  \]
+  with equality if and only if $a = b = c$.
+  \hfill\qedsymbol
+\end{solblock}
+
+\begin{solblock}{ch10-04}{10.4}{\diff{2}\enspace\exsource{Original}}
+  \noindent{\sffamily\bfseries\small\color{olympNavy}Proof.}\enspace
+  Pair $\frac{a^3}{bc}$ with $b$ and $c$ and apply three-variable AM--GM:
+  \[
+    \frac{a^3}{bc} + b + c \ge 3\sqrt[3]{\frac{a^3}{bc} \cdot b \cdot c} = 3a.
+  \]
+  Similarly, $\frac{b^3}{ca} + c + a \ge 3b$ and $\frac{c^3}{ab} + a + b \ge 3c$. Adding all three gives
+  \[
+    \left(\frac{a^3}{bc} + \frac{b^3}{ca} + \frac{c^3}{ab}\right) + 2(a + b + c) \ge 3(a + b + c).
+  \]
+  Subtracting $2(a + b + c)$ yields $\frac{a^3}{bc} + \frac{b^3}{ca} + \frac{c^3}{ab} \ge a + b + c$, with equality iff $a = b = c$.
+  \hfill\qedsymbol
+\end{solblock}
+
+\begin{solblock}{ch10-05}{10.5}{\diff{2}\enspace\exsource{Original}}
+  \noindent{\sffamily\bfseries\small\color{olympNavy}Proof.}\enspace
+  \textbf{(a)} By Titu's Lemma (or Cauchy--Schwarz on $(\sqrt{a}, \sqrt{b}, \sqrt{c})$ and $(1/\sqrt{a}, 1/\sqrt{b}, 1/\sqrt{c})$):
+  \[
+    \frac{1}{a} + \frac{1}{b} + \frac{1}{c} = \frac{1^2}{a} + \frac{1^2}{b} + \frac{1^2}{c} \ge \frac{(1 + 1 + 1)^2}{a + b + c} = \frac{9}{1} = 9,
+  \]
+  with equality iff $a = b = c = \frac{1}{3}$.
+
+  \textbf{(b)} By QM--AM (or Cauchy--Schwarz with $(1, 1, 1)$):
+  \[
+    \left(a + \frac{1}{a}\right)^2 + \left(b + \frac{1}{b}\right)^2 + \left(c + \frac{1}{c}\right)^2
+    \ge \frac{1}{3}\left(a + b + c + \frac{1}{a} + \frac{1}{b} + \frac{1}{c}\right)^2.
+  \]
+  Using $a + b + c = 1$ and part (a), the right-hand side is at least $\frac{1}{3}(1 + 9)^2 = \frac{100}{3}$. Equality holds iff $a = b = c = \frac{1}{3}$ (check: $3\bigl(\frac{1}{3} + 3\bigr)^2 = 3 \cdot \frac{100}{9} = \frac{100}{3}$).
+  \hfill\qedsymbol
+\end{solblock}
+
+\begin{solblock}{ch10-06}{10.6}{\diff{2}\enspace\exsource{Original}}
+  \noindent{\sffamily\bfseries\small\color{olympNavy}Proof.}\enspace
+  For each cyclic triple, apply two-variable AM--GM:
+  \[
+    \frac{a}{b^2} + \frac{1}{a} \ge 2\sqrt{\frac{a}{b^2} \cdot \frac{1}{a}} = \frac{2}{b},
+    \qquad
+    \frac{b}{c^2} + \frac{1}{b} \ge \frac{2}{c},
+    \qquad
+    \frac{c}{a^2} + \frac{1}{c} \ge \frac{2}{a}.
+  \]
+  Adding all three inequalities gives
+  \[
+    \left(\frac{a}{b^2} + \frac{b}{c^2} + \frac{c}{a^2}\right) + \left(\frac{1}{a} + \frac{1}{b} + \frac{1}{c}\right) \ge 2\left(\frac{1}{a} + \frac{1}{b} + \frac{1}{c}\right).
+  \]
+  Subtracting $\frac{1}{a} + \frac{1}{b} + \frac{1}{c}$ gives the result, with equality iff $a = b = c$.
+  \hfill\qedsymbol
+\end{solblock}
+
+\begin{solblock}{ch10-07}{10.7}{\diff{2}\enspace\exsource{Original}}
+  \noindent{\sffamily\bfseries\small\color{olympNavy}Proof.}\enspace
+  By QM--AM (or $a^2 + b^2 - \frac{(a+b)^2}{2} = \frac{(a-b)^2}{2} \ge 0$), we have $a^2 + b^2 \ge \frac{(a+b)^2}{2}$, so dividing by $a + b > 0$ gives
+  \[
+    \frac{a^2 + b^2}{a + b} \ge \frac{a + b}{2}.
+  \]
+  Summing cyclically yields
+  \[
+    \frac{a^2 + b^2}{a + b} + \frac{b^2 + c^2}{b + c} + \frac{c^2 + a^2}{c + a}
+    \ge \frac{a + b}{2} + \frac{b + c}{2} + \frac{c + a}{2} = a + b + c,
+  \]
+  with equality iff $a = b = c$.
+  \hfill\qedsymbol
+\end{solblock}
+
+\begin{solblock}{ch10-08}{10.8}{\diff{3}\enspace\exsource{Classical}}
+  \noindent{\sffamily\bfseries\small\color{olympNavy}Proof.}\enspace
+  \textbf{(a)} By Titu's Lemma:
+  \[
+    \frac{a^2}{b + c} + \frac{b^2}{c + a} + \frac{c^2}{a + b}
+    \ge \frac{(a + b + c)^2}{(b + c) + (c + a) + (a + b)}
+    = \frac{(a + b + c)^2}{2(a + b + c)} = \frac{a + b + c}{2},
+  \]
+  with equality iff $a = b = c$.
+
+  \textbf{(b)} Notice that
+  \[
+    \cyc \frac{a^3 - b^3}{a^2 + ab + b^2} = \cyc (a - b) = (a - b) + (b - c) + (c - a) = 0,
+  \]
+  so $\cyc \frac{a^3}{a^2 + ab + b^2} = \cyc \frac{b^3}{a^2 + ab + b^2}$. Averaging the two expressions gives
+  \[
+    \cyc \frac{a^3}{a^2 + ab + b^2} = \frac{1}{2}\cyc \frac{a^3 + b^3}{a^2 + ab + b^2}.
+  \]
+  Now compare each summand with $\frac{a + b}{3}$:
+  \[
+    \frac{a^3 + b^3}{a^2 + ab + b^2} - \frac{a + b}{3}
+    = \frac{a + b}{3(a^2 + ab + b^2)}\Bigl(3(a^2 - ab + b^2) - (a^2 + ab + b^2)\Bigr)
+    = \frac{2(a + b)(a - b)^2}{3(a^2 + ab + b^2)} \ge 0.
+  \]
+  Therefore $\frac{a^3 + b^3}{a^2 + ab + b^2} \ge \frac{a + b}{3}$. Summing cyclically and multiplying by $\frac{1}{2}$ yields
+  \[
+    \cyc \frac{a^3}{a^2 + ab + b^2} \ge \frac{1}{2}\cyc \frac{a + b}{3} = \frac{a + b + c}{3},
+  \]
+  with equality iff $a = b = c$.
+  \hfill\qedsymbol
+\end{solblock}
+
+\begin{solblock}{ch10-09}{10.9}{\diff{3}\enspace\exsource{Classical}}
+  \noindent{\sffamily\bfseries\small\color{olympNavy}Proof.}\enspace
+  Substitute $a = x^3$, $b = y^3$, $c = z^3$ with $x, y, z > 0$ (unique positive cube roots), so $xyz = 1$. Recall the elementary inequality
+  \[
+    x^3 + y^3 - xy(x + y) = (x + y)(x - y)^2 \ge 0 \implies x^3 + y^3 \ge xy(x + y).
+  \]
+  Therefore, using $1 = xyz$,
+  \[
+    a + b + 1 = x^3 + y^3 + xyz \ge xy(x + y) + xyz = xy(x + y + z) = \frac{x + y + z}{z},
+  \]
+  since $xy = 1/z$. Taking reciprocals (both sides are positive) gives
+  \[
+    \frac{1}{a + b + 1} \le \frac{z}{x + y + z}.
+  \]
+  Summing cyclically yields
+  \[
+    \frac{1}{a + b + 1} + \frac{1}{b + c + 1} + \frac{1}{c + a + 1}
+    \le \frac{z + x + y}{x + y + z} = 1,
+  \]
+  with equality iff $x = y = z = 1$, i.e., $a = b = c = 1$.
+  \hfill\qedsymbol
+\end{solblock}
+
+\begin{solblock}{ch10-10}{10.10}{\diff{3}\enspace\exsource{Classical}}
+  \noindent{\sffamily\bfseries\small\color{olympNavy}Proof.}\enspace
+  For the first term, apply two-variable AM--GM to $\frac{b + c}{a}$ and $1$:
+  \[
+    \sqrt{\frac{b + c}{a}} = \sqrt{\frac{b + c}{a} \cdot 1} \le \frac{\frac{b + c}{a} + 1}{2} = \frac{a + b + c}{2a}.
+  \]
+  Taking reciprocals (all quantities are positive) yields
+  \[
+    \sqrt{\frac{a}{b + c}} \ge \frac{2a}{a + b + c}.
+  \]
+  Adding the three cyclic inequalities gives
+  \[
+    \sqrt{\frac{a}{b + c}} + \sqrt{\frac{b}{c + a}} + \sqrt{\frac{c}{a + b}}
+    \ge \frac{2(a + b + c)}{a + b + c} = 2.
+  \]
+  Equality would require equality in all three AM--GM steps simultaneously:
+  \[
+    b + c = a, \qquad c + a = b, \qquad a + b = c.
+  \]
+  Adding all three gives $2(a + b + c) = a + b + c \implies a + b + c = 0$, impossible for $a, b, c > 0$. Thus the inequality is strictly greater than $2$.
+  \hfill\qedsymbol
+\end{solblock}
+
+\begin{solblock}{ch10-11}{10.11}{\diff{3}\enspace\exsource{Classical}}
+  \noindent{\sffamily\bfseries\small\color{olympNavy}Proof.}\enspace
+  Apply the Ravi substitution: set $a = y + z$, $b = z + x$, $c = x + y$, where $x, y, z > 0$ by the triangle inequalities. Then $b + c - a = 2x$, $c + a - b = 2y$, and $a + b - c = 2z$.
+
+  \textbf{(a)} The inequality transforms into
+  \[
+    (y + z)(z + x)(x + y) \ge 8xyz,
+  \]
+  which holds by Exercise~10.3 (multiplying $y + z \ge 2\sqrt{yz}$ cyclically). Equality holds iff $x = y = z$, i.e., $a = b = c$.
+
+  \textbf{(b)} The inequality transforms into
+  \[
+    \frac{1}{2x} + \frac{1}{2y} + \frac{1}{2z} \ge \frac{1}{y + z} + \frac{1}{z + x} + \frac{1}{x + y}.
+  \]
+  For any $x, y > 0$, AM--HM (or $(x - y)^2 \ge 0$) gives
+  \[
+    \frac{1}{x} + \frac{1}{y} \ge \frac{4}{x + y}.
+  \]
+  Summing this over the three pairs $(x, y)$, $(y, z)$, $(z, x)$ gives
+  \[
+    2\left(\frac{1}{x} + \frac{1}{y} + \frac{1}{z}\right) \ge 4\left(\frac{1}{x + y} + \frac{1}{y + z} + \frac{1}{z + x}\right).
+  \]
+  Dividing both sides by $4$ yields the desired inequality, with equality iff $x = y = z$, i.e., $a = b = c$.
+  \hfill\qedsymbol
+\end{solblock}
+
+\begin{solblock}{ch10-12}{10.12}{\diff{3}\enspace\exsource{Classical}}
+  \noindent{\sffamily\bfseries\small\color{olympNavy}Proof.}\enspace
+  Apply Titu's Lemma (Volume~I, Corollary~10.3.2):
+  \[
+    \frac{1}{a} + \frac{1}{b} + \frac{4}{c} + \frac{16}{d}
+    = \frac{1^2}{a} + \frac{1^2}{b} + \frac{2^2}{c} + \frac{4^2}{d}
+    \ge \frac{(1 + 1 + 2 + 4)^2}{a + b + c + d}
+    = \frac{64}{a + b + c + d}.
+  \]
+  Equality holds if and only if $\frac{1}{a} = \frac{1}{b} = \frac{2}{c} = \frac{4}{d}$, i.e., $(a, b, c, d) = (t, t, 2t, 4t)$ for some $t > 0$.
+  \hfill\qedsymbol
+\end{solblock}
+
+\begin{solblock}{ch10-13}{10.13}{\diff{4}\enspace\exsource{Classical}}
+  \noindent{\sffamily\bfseries\small\color{olympNavy}Proof.}\enspace
+  Substitute $x = \frac{1}{a}$, $y = \frac{1}{b}$, $z = \frac{1}{c}$. Then $x, y, z > 0$ and $xyz = 1$. Since $b + c = \frac{1}{y} + \frac{1}{z} = \frac{y + z}{yz} = x(y + z)$, the first term simplifies to
+  \[
+    \frac{1}{a^3(b + c)} = \frac{x^3}{x(y + z)} = \frac{x^2}{y + z}.
+  \]
+  Applying Titu's Lemma (just as in Exercise~10.8(a)) followed by three-variable AM--GM gives
+  \[
+    \frac{x^2}{y + z} + \frac{y^2}{z + x} + \frac{z^2}{x + y}
+    \ge \frac{(x + y + z)^2}{2(x + y + z)}
+    = \frac{x + y + z}{2}
+    \ge \frac{3\sqrt[3]{xyz}}{2} = \frac{3}{2}.
+  \]
+  Equality holds iff $x = y = z = 1$, i.e., $a = b = c = 1$.
+  \hfill\qedsymbol
+\end{solblock}
+
+\begin{solblock}{ch10-14}{10.14}{\diff{4}\enspace\exsource{Classical}}
+  \noindent{\sffamily\bfseries\small\color{olympNavy}Proof.}\enspace
+  Multiply numerator and denominator of each term by the square of its numerator ($a^2$, $b^2$, $c^2$ respectively) and apply Titu's Lemma:
+  \[
+    \cyc \frac{a^2}{b^2 + bc + c^2}
+    = \cyc \frac{a^4}{a^2 b^2 + a^2 bc + a^2 c^2}
+    \ge \frac{(a^2 + b^2 + c^2)^2}{2(a^2 b^2 + b^2 c^2 + c^2 a^2) + abc(a + b + c)}.
+  \]
+  Expand the numerator: $(a^2 + b^2 + c^2)^2 = a^4 + b^4 + c^4 + 2(a^2 b^2 + b^2 c^2 + c^2 a^2)$. Thus it suffices to show
+  \[
+    a^4 + b^4 + c^4 \ge abc(a + b + c).
+  \]
+  Apply Exercise~10.1 ($u^2 + v^2 + w^2 \ge uv + vw + wu$) twice:
+  \begin{enumerate}[leftmargin=1.8em, itemsep=1pt]
+    \item With $(u, v, w) = (a^2, b^2, c^2)$: $a^4 + b^4 + c^4 \ge a^2 b^2 + b^2 c^2 + c^2 a^2$.
+    \item With $(u, v, w) = (ab, bc, ca)$: $a^2 b^2 + b^2 c^2 + c^2 a^2 \ge (ab)(bc) + (bc)(ca) + (ca)(ab) = abc(a + b + c)$.
+  \end{enumerate}
+  Combining both yields $a^4 + b^4 + c^4 \ge abc(a + b + c)$, completing the proof. Equality holds iff $a = b = c$.
+  \hfill\qedsymbol
+\end{solblock}
+
+\begin{solblock}{ch10-15}{10.15}{\diff{4}\enspace\exsource{Classical}}
+  \noindent{\sffamily\bfseries\small\color{olympNavy}Proof.}\enspace
+  Consider the three real numbers $a - 1$, $b - 1$, $c - 1$. By the Pigeonhole Principle, at least two of them share the same sign (both $\ge 0$ or both $\le 0$). By symmetry, assume without loss of generality that $(a - 1)(b - 1) \ge 0$. Expanding gives
+  \[
+    ab \ge a + b - 1 = (3 - c) - 1 = 2 - c.
+  \]
+  Multiplying by $c > 0$ yields $abc \ge c(2 - c) = 2c - c^2$. Furthermore, by QM--AM (or $(a - b)^2 \ge 0$),
+  \[
+    a^2 + b^2 \ge \frac{(a + b)^2}{2} = \frac{(3 - c)^2}{2}.
+  \]
+  Substituting both bounds into the left-hand side gives
+  \[
+    a^2 + b^2 + c^2 + abc
+    \ge \frac{(3 - c)^2}{2} + c^2 + (2c - c^2)
+    = \frac{9 - 6c + c^2 + 4c}{2}
+    = \frac{c^2 - 2c + 9}{2}
+    = \frac{(c - 1)^2}{2} + 4 \ge 4.
+  \]
+  Equality holds iff $c = 1$ and $a = b$, i.e., $a = b = c = 1$.
+  \hfill\qedsymbol
+\end{solblock}
+
+\begin{solblock}{ch10-16}{10.16}{\diff{5}\enspace\exsource{Classical}}
+  \noindent{\sffamily\bfseries\small\color{olympNavy}Proof.}\enspace
+  Because $a, b, c > 0$ and $abc = 1$, apply the ratio substitution: set
+  \[
+    a = \frac{x}{y}, \qquad b = \frac{y}{z}, \qquad c = \frac{z}{x}
+  \]
+  for positive real numbers $x, y, z > 0$ (e.g., take $x = a$, $y = 1$, $z = 1/b$). Then
+  \[
+    a - 1 + \frac{1}{b} = \frac{x}{y} - 1 + \frac{z}{y} = \frac{x + z - y}{y},
+  \]
+  and cyclically for the other two factors. Multiplying all three and clearing the positive denominator $xyz$, the desired inequality is equivalent to
+  \[
+    (x + z - y)(x + y - z)(y + z - x) \le xyz.
+  \]
+  Let $u = y + z - x$, $v = z + x - y$, and $w = x + y - z$. Notice that any two of $u, v, w$ sum to a strictly positive quantity:
+  \[
+    u + v = 2z > 0, \qquad v + w = 2x > 0, \qquad w + u = 2y > 0.
+  \]
+  Therefore at most \emph{one} of $u, v, w$ can be negative!
+  \begin{itemize}[leftmargin=1.5em, itemsep=1.5pt]
+    \item \emph{Case 1:} One of $u, v, w$ is negative. Then the other two are strictly positive, so $uvw < 0 < xyz$, and the inequality holds strictly.
+    \item \emph{Case 2:} All three of $u, v, w$ are non-negative. Apply two-variable AM--GM to each pair:
+    \[
+      \sqrt{uv} \le \frac{u + v}{2} = z, \qquad \sqrt{vw} \le \frac{v + w}{2} = x, \qquad \sqrt{wu} \le \frac{w + u}{2} = y.
+    \]
+    All quantities are non-negative, so multiplying all three gives $uvw \le xyz$!
+  \end{itemize}
+  Equality holds iff $u = v = w$, i.e., $x = y = z$, i.e., $a = b = c = 1$.
+  \hfill\qedsymbol
+\end{solblock}

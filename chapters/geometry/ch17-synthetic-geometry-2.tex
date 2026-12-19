@@ -1,0 +1,357 @@
+% ============================================================================
+% chapters/geometry/ch17-synthetic-geometry-2.tex
+% Part V, Chapter 17 — Covers Syllabus G1 (✔), G4 (✔), G5 (✔), G6 (✔), G11 (O)
+% ============================================================================
+
+\chapter{Synthetic Geometry II: Power, Transformations, and Concurrency}
+\label{ch:synth-geom-2}
+
+\begin{chapterintro}
+  \noindent{\sffamily\bfseries\small\color{olympNavy}MOTIVATION.}\enspace
+  Angle chasing handles circles and similarities beautifully, but concurrency, collinearity, and tangent circles demand heavier artillery. Four theorems form the backbone of modern Olympiad synthetic geometry: \emph{Power of a Point and the Radical Axis} (concurrency of lines), \emph{Homothety} (linking the Euler line, nine-point circle, and touchpoints), \emph{Spiral Similarity} (turning pairs of segments into cyclic quads), and \emph{Ceva/Menelaus} (ratio-based concurrency and collinearity).
+
+  \medskip
+  \noindent{\sffamily\bfseries\small\color{olympNavy}LEARNING OBJECTIVES.}\enspace
+  After studying this chapter, you will be able to:
+  \begin{enumerate}[leftmargin=1.8em, itemsep=1pt, topsep=3pt]
+    \item Compute Power of a Point and prove concurrency via the Radical Axis Theorem.
+    \item Apply homotheties to prove the Euler line ($O, G, H$), the nine-point circle, and tangent-circle results.
+    \item Construct and exploit spiral similarities and the Miquel point of a complete quadrilateral.
+    \item Apply Ceva's and Menelaus's theorems (with signed ratios) to prove concurrency and collinearity.
+  \end{enumerate}
+
+  \medskip
+  \noindent{\sffamily\bfseries\small\color{olympNavy}PREREQUISITES.}\enspace
+  Chapter~16 (directed angles, cyclic quadrilaterals, triangle centers, orthocenter reflections).
+
+  \medskip
+  \noindent{\sffamily\bfseries\small\color{olympNavy}MOTIVATING PROBLEM.}\enspace
+  Let $\triangle ABC$ have circumcenter $O$, centroid $G$, orthocenter $H$, and altitude feet $D, E, F$. Prove that all nine points—the three side midpoints, the three altitude feet, and the three midpoints of $HA, HB, HC$—lie on a single circle of radius $R/2$ centered at the midpoint $N_9$ of $OH$! (Proved in \cref{thm:nine-point}.)
+\end{chapterintro}
+
+% ============================================================================
+\section{Power of a Point, Radical Axis, and Radical Center \texorpdfstring{\reqtag}{[Required]}}
+\label{sec:pop-radical}
+
+Given a circle $\omega(O, r)$ and a point $P$ in the plane, the \term{power} of $P$ with respect to $\omega$ is
+\[
+  \Pow(P, \omega) = OP^2 - r^2.
+\]
+It is positive outside $\omega$, zero on $\omega$, and negative inside $\omega$. For \emph{any} line through $P$ meeting $\omega$ at $A, B$ (with $A = B = T$ for a tangent), signed lengths satisfy
+\[
+  \Pow(P, \omega) = \seg{PA} \cdot \seg{PB} = PT^2 \qquad \text{(when } P \text{ is outside)}.
+\]
+(Proof: draw the diameter through $P$ or use AA similarity on $\triangle PAC \sim \triangle PDB$ for two secants; for tangent $PT$, $\triangle PTA \sim \triangle PBT$ gives $PT^2 = PA \cdot PB$.)
+
+\begin{theorem}[Radical Axis and Radical Center]
+  \label{thm:radical-axis}
+  \leavevmode
+  \begin{enumerate}[leftmargin=1.8em, itemsep=1.5pt]
+    \item Let $\omega_1(O_1, r_1)$ and $\omega_2(O_2, r_2)$ be two circles with \emph{distinct} centers ($O_1 \neq O_2$). The locus of points $P$ with $\Pow(P, \omega_1) = \Pow(P, \omega_2)$ is a straight line perpendicular to $O_1 O_2$, called their \term{radical axis}.
+    \begin{itemize}[leftmargin=1.4em, itemsep=1pt]
+      \item If $\omega_1, \omega_2$ intersect at $A, B$, their radical axis is the common chord line $AB$.
+      \item If $\omega_1, \omega_2$ are tangent at $T$, their radical axis is their common tangent at $T$.
+      \item Every common external/internal tangent segment $T_1 T_2$ is \emph{bisected} by the radical axis!
+    \end{itemize}
+    \item \textbf{Radical Center:} Given three circles $\omega_1, \omega_2, \omega_3$ whose centers are not collinear, their three pairwise radical axes concur at a single point $K$ (\cref{fig:radical-axis}), called the \term{radical center}. (If the centers are collinear, the radical axes are parallel or coincide.)
+  \end{enumerate}
+\end{theorem}
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/ch17/radical-axis}
+  \caption{The Radical Center Theorem: the three pairwise radical axes of circles $\omega_1, \omega_2, \omega_3$ (dashed teal) concur at the unique point $K$ satisfying $\Pow(K, \omega_1) = \Pow(K, \omega_2) = \Pow(K, \omega_3)$.}
+  \label{fig:radical-axis}
+\end{figure}
+
+\begin{proof}
+  For (1), set $P = (x, y)$, $O_1 = (x_1, y_1)$, $O_2 = (x_2, y_2)$. Expanding $\Pow(P, \omega_1) = \Pow(P, \omega_2)$ gives
+  \[
+    (x - x_1)^2 + (y - y_1)^2 - r_1^2 = (x - x_2)^2 + (y - y_2)^2 - r_2^2.
+  \]
+  The $x^2$ and $y^2$ terms cancel identically, leaving the linear equation
+  \[
+    2(x_2 - x_1)x + 2(y_2 - y_1)y = (x_2^2 + y_2^2 - r_2^2) - (x_1^2 + y_1^2 - r_1^2).
+  \]
+  Because $(x_2 - x_1, y_2 - y_1) \neq (0, 0)$, this defines a straight line with normal vector $\vec{O_1 O_2}$—hence perpendicular to $O_1 O_2$! Since any point on both circles has power $0$ to both, the radical axis passes through any intersection points $A, B$.
+
+  For (2), let $\ell_{12}$ and $\ell_{23}$ be the radical axes of $(\omega_1, \omega_2)$ and $(\omega_2, \omega_3)$. Since $O_1, O_2, O_3$ are not collinear, their normals $O_1 O_2$ and $O_2 O_3$ are not parallel, so $\ell_{12}$ and $\ell_{23}$ intersect at a unique point $K$. Then $\Pow(K, \omega_1) = \Pow(K, \omega_2) = \Pow(K, \omega_3)$, so $K$ also lies on the third radical axis $\ell_{31}$!
+\end{proof}
+
+% ============================================================================
+\section{Homothety, Euler Line, and the Nine-Point Circle \texorpdfstring{\reqtag}{[Required]}}
+\label{sec:homothety-ninepoint}
+
+A \term{homothety} $\mathcal{H}(O, k)$ centered at $O$ with nonzero scale factor $k \in \R \setminus \{0\}$ sends every point $P$ to the point $P'$ such that $\vec{OP'} = k\,\vec{OP}$. Key properties:
+\begin{itemize}[leftmargin=1.6em, itemsep=1.5pt]
+  \item Sends every line $\ell$ to a \emph{parallel} line $\ell'$ (scaling all lengths by $\abs{k}$).
+  \item Sends every circle $\omega(C, r)$ to the circle $\omega'(\mathcal{H}(C), \abs{k}r)$.
+  \item Conversely, any two circles of \emph{unequal} radii are homothetic in \emph{two} ways: one positive ($k = +r_2/r_1$, center on the external common tangents) and one negative ($k = -r_2/r_1$, center on the internal common tangents).
+  \item If two circles are tangent at $T$, the homothety centered at $T$ with factor $\pm r_2/r_1$ maps one directly onto the other!
+\end{itemize}
+
+\begin{theorem}[Euler Line and Nine-Point Circle]
+  \label{thm:nine-point}
+  In any triangle $\triangle ABC$ with circumcenter $O$, centroid $G$, orthocenter $H$, and circumradius $R$:
+  \begin{enumerate}[leftmargin=1.8em, itemsep=1.5pt]
+    \item \textbf{Euler Line:} $O, G, H$ are collinear with $GH = 2\,OG$ (and $G$ lies between $O$ and $H$).
+    \item \textbf{Nine-Point Circle:} Let $M_A, M_B, M_C$ be the side midpoints, $D, E, F$ the altitude feet, and $P_A, P_B, P_C$ the midpoints of $HA, HB, HC$. All \emph{nine} points lie on a single circle of radius $R/2$ centered at the midpoint $N_9$ of $OH$.
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+  For (1), consider the homothety $\mathcal{H}_1 = \mathcal{H}(G, -\frac{1}{2})$. It maps $A \mapsto M_A$, $B \mapsto M_B$, $C \mapsto M_C$, so it maps $\triangle ABC$ to the \emph{medial triangle} $\triangle M_A M_B M_C$. Where does it send the orthocenter $H$ of $\triangle ABC$? To the orthocenter of $\triangle M_A M_B M_C$! Yet the altitudes of $\triangle M_A M_B M_C$ are perpendicular to its sides (parallel to $BC, CA, AB$) through $M_A, M_B, M_C$—which are precisely the perpendicular bisectors of $\triangle ABC$! Their intersection is $O$! Thus $\mathcal{H}(G, -\frac{1}{2})(H) = O$, proving $O, G, H$ are collinear with $\vec{GO} = -\frac{1}{2}\vec{GH}$, i.e., $GH = 2\,OG$!
+
+  For (2), apply the homothety $\mathcal{H}_2 = \mathcal{H}(H, \frac{1}{2})$ to the circumcircle $(ABC)$:
+  \begin{itemize}[leftmargin=1.5em, itemsep=1pt]
+    \item Its image is a circle $\omega_9$ of radius $\frac{R}{2}$ centered at the midpoint $N_9$ of $OH$.
+    \item Clearly $\mathcal{H}_2$ sends $A, B, C \in (ABC)$ to $P_A, P_B, P_C \in \omega_9$.
+    \item By \cref{thm:ortho-reflections}(1), the reflection $H_A$ of $H$ across $BC$ lies on $(ABC)$; $\mathcal{H}_2$ maps $H_A$ to its midpoint with $H$, which is the altitude foot $D \in \omega_9$! (Similarly $E, F \in \omega_9$.)
+    \item By \cref{thm:ortho-reflections}(2), the reflection $H'_A$ of $H$ across $M_A$ lies on $(ABC)$; $\mathcal{H}_2$ maps $H'_A$ to $M_A \in \omega_9$! (Similarly $M_B, M_C \in \omega_9$.)
+  \end{itemize}
+  All nine points lie on $\omega_9$!
+\end{proof}
+
+% ============================================================================
+\section{Spiral Similarity and the Miquel Point}
+\label{sec:spiral-similarity}
+
+A \term{spiral similarity} $\mathcal{S}(M, k, \theta)$ is the composition of a rotation around $M$ by angle $\theta$ and a homothety centered at $M$ by factor $k > 0$ (which commute!). In complex numbers, it is simply $z \mapsto m + k e^{i\theta}(z - m)$.
+
+\begin{theorem}[Spiral Similarity of Two Segments]
+  \label{thm:spiral-sim}
+  Given two segments $AB$ and $CD$ (not parallel, with $AC \cap BD = P$, and $AB \neq CD$ or not forming a parallelogram), there exists a \emph{unique} spiral similarity centered at some point $M$ sending $A \mapsto C$ and $B \mapsto D$ (i.e., $\triangle MAB \sim \triangle MCD$ with the same orientation). Moreover:
+  \begin{enumerate}[leftmargin=1.8em, itemsep=1.5pt]
+    \item $M$ is the second intersection of circumcircles $(PAB)$ and $(PCD)$ (\cref{fig:spiral-similarity}).
+    \item The same center $M$ sends $A \mapsto B$ and $C \mapsto D$ ($\triangle MAC \sim \triangle MBD$, same orientation)!
+  \end{enumerate}
+\end{theorem}
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/ch17/spiral-similarity}
+  \caption{The spiral similarity sending $AB \to CD$ is centered at $M$, the second intersection of $(PAB)$ and $(PCD)$ (where $P = AC \cap BD$). Automatically $\triangle MAB \sim \triangle MCD$ and $\triangle MAC \sim \triangle MBD$!}
+  \label{fig:spiral-similarity}
+\end{figure}
+
+\begin{proof}
+  Let $M$ be the second intersection of $(PAB)$ and $(PCD)$ (if they are tangent at $P$, take $M = P$). Chase directed angles:
+  \[
+    \dang MAB = \dang MPB = \dang MPD = \dang MCD,
+    \qquad
+    \dang MBA = \dang MPA = \dang MPC = \dang MDC.
+  \]
+  Hence $\triangle MAB \sim \triangle MCD$ with the \emph{same orientation}, meaning the spiral similarity centered at $M$ with ratio $\frac{CD}{AB}$ and angle $\dang(AB, CD)$ sends $A \mapsto C$ and $B \mapsto D$!
+
+  For (2), note $\dang AMC = \dang BMD$ (add/subtract $\dang BMC$ from $\dang AMB = \dang CMD$) and $\frac{MA}{MC} = \frac{MB}{MD}$, giving $\triangle MAC \sim \triangle MBD$ by SAS!
+\end{proof}
+
+\noindent\textbf{Miquel Point of a Complete Quadrilateral:} Four lines in general position determine four triangles; their four circumcircles all pass through a single point $M$—the spiral similarity center sending $AB \to CD$! (This follows instantly from \cref{thm:spiral-sim} or Exercise~16.10!)
+
+% ============================================================================
+\section{Ceva's and Menelaus's Theorems \texorpdfstring{\reqtag}{[Required]}}
+\label{sec:ceva-menelaus}
+
+Using \emph{directed (signed) ratios} $\frac{BD}{DC}$ (positive if $D$ lies internally on segment $BC$, negative if externally on line $BC$):
+
+\begin{theorem}[Ceva's and Menelaus's Theorems]
+  \label{thm:ceva-menelaus}
+  Let $D, E, F$ be points on lines $BC, CA, AB$ of $\triangle ABC$, respectively (distinct from the vertices).
+  \begin{enumerate}[leftmargin=1.8em, itemsep=1.5pt]
+    \item \textbf{Ceva's Theorem:} The three cevians $AD, BE, CF$ are concurrent (or mutually parallel) if and only if
+    \[
+      \frac{BD}{DC} \cdot \frac{CE}{EA} \cdot \frac{AF}{FB} = +1.
+    \]
+    \item \textbf{Menelaus's Theorem:} The three points $D, E, F$ are collinear if and only if
+    \[
+      \frac{BD}{DC} \cdot \frac{CE}{EA} \cdot \frac{AF}{FB} = -1.
+    \]
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+  \emph{Menelaus ($\implies$):} Suppose line $\ell$ passes through $D, E, F$. Drop perpendiculars of signed lengths $h_A, h_B, h_C$ from $A, B, C$ onto $\ell$ (positive on one side, negative on the other). By similar right triangles,
+  \[
+    \frac{BD}{DC} = -\frac{h_B}{h_C}, \qquad \frac{CE}{EA} = -\frac{h_C}{h_A}, \qquad \frac{AF}{FB} = -\frac{h_A}{h_B}.
+  \]
+  (Check sign: if $D$ lies between $B$ and $C$, then $B, C$ lie on opposite sides of $\ell$, so $-h_B/h_C > 0$, matching $BD/DC > 0$!) Multiplying all three gives $(-1)^3 = -1$!
+
+  \emph{Ceva ($\implies$):} If $AD, BE, CF$ concur at $P$, use signed area ratios:
+  \[
+    \frac{BD}{DC} = \frac{\area{PAB}}{\area{PCA}}, \qquad \frac{CE}{EA} = \frac{\area{PBC}}{\area{PAB}}, \qquad \frac{AF}{FB} = \frac{\area{PCA}}{\area{PBC}},
+  \]
+  whose product is $+1$! (For the parallel case, apply Thales's theorem directly.)
+
+  \emph{Converses ($\Longleftarrow$):} Let $D'$ be the intersection of $BC$ with $EF$ (for Menelaus) or with $AP$ where $P = BE \cap CF$ (for Ceva). Applying the forward direction forces $\frac{BD'}{D'C} = \frac{BD}{DC}$, which uniquely determines $D' = D$!
+\end{proof}
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \renewcommand{\arraystretch}{1.3}
+  \begin{tabular}{@{}p{0.34\textwidth}p{0.62\textwidth}@{}}
+    \toprule
+    \textbf{Diagram Feature} & \textbf{Best Synthetic Tool} \\
+    \midrule
+    Three lines tied to pairs of circles / tangents & \textbf{Radical Center Theorem} (\cref{thm:radical-axis}). \\
+    Tangent circles or ratios like $2:1$ from $G, H$ & \textbf{Homothety} centered at tangency point or $G, H$. \\
+    Midpoints, altitude feet, $O, G, H$ together & \textbf{Euler line / Nine-point circle} (\cref{thm:nine-point}). \\
+    Two segments/circles rotated + scaled & \textbf{Spiral similarity} (\cref{thm:spiral-sim}) — find $M$! \\
+    Three cevians concurrent / three side pts collinear & \textbf{Ceva / Menelaus} (\cref{thm:ceva-menelaus})! \\
+    \bottomrule
+  \end{tabular}
+  \caption{Recognition guide for synthetic geometry II.}
+  \label{tab:ch17-strategy}
+\end{table}
+
+% ============================================================================
+\section{Worked Examples}
+\label{sec:ch17-examples}
+
+\begin{workedexample}[label=exmp:ch17-radical-ortho]{Concurrency of Altitudes via the Radical Center}
+  Prove in four lines that the three altitudes of a non-right triangle $\triangle ABC$ are concurrent!
+  \solution
+  Let $D, E, F$ be the feet of the altitudes on $BC, CA, AB$. Consider the three circles $\omega_A, \omega_B, \omega_C$ with diameters $BC$, $CA$, and $AB$, respectively:
+  \begin{itemize}[leftmargin=1.5em, itemsep=1pt]
+    \item By Thales's Theorem, $\omega_B$ (diameter $CA$) and $\omega_C$ (diameter $AB$) both pass through $A$ and $D$ ($\angle ADC = \angle ADB = 90^\circ$)! So their radical axis is the altitude $AD$!
+    \item Symmetrically, the radical axis of $\omega_C$ and $\omega_A$ is the altitude $BE$, and that of $\omega_A$ and $\omega_B$ is $CF$.
+  \end{itemize}
+  The centers of $\omega_A, \omega_B, \omega_C$ are the midpoints of the triangle sides—clearly non-collinear! By the Radical Center Theorem (\cref{thm:radical-axis}), the three radical axes $AD, BE, CF$ concur at a single point (the orthocenter $H$)!
+  \lesson
+  Whenever you see three lines passing through pairs of right angles, check whether they are the pairwise radical axes of three diameter circles!
+\end{workedexample}
+
+\begin{workedexample}[label=exmp:ch17-homothety-touch]{Homothety Proving $A$, $D$, and $Q$ Are Collinear (Excircle Lemma)}
+  Let $\triangle ABC$ have incircle $\omega$ touching $BC$ at $D$ and $A$-excircle $\omega_A$ touching $BC$ at $Q$. Let $P$ be the point on $\omega$ diametrically opposite $D$. Prove that $A, P, Q$ are collinear!
+  \solution
+  Consider the positive homothety $\mathcal{H}$ centered at $A$ that maps $\omega$ onto $\omega_A$ (this exists because both circles are inscribed in the angle $\angle BAC$, so $A$ is their external homothetic center!).
+  \begin{itemize}[leftmargin=1.5em, itemsep=1pt]
+    \item The line $BC$ is tangent to $\omega_A$ at $Q$.
+    \item Under $\mathcal{H}^{-1}$, the line $BC$ maps to a line $\ell$ \emph{parallel} to $BC$ and tangent to $\omega$ (on the side of $\omega$ closer to $A$, since $\omega$ lies inside $\triangle ABC$ while $\omega_A$ lies outside!).
+    \item Since $D$ is the tangency point of $BC$ with $\omega$, the unique tangent to $\omega$ parallel to $BC$ touches $\omega$ at the antipode $P$ of $D$!
+  \end{itemize}
+  Therefore $\mathcal{H}^{-1}(Q) = P$, meaning $A, P, Q$ are collinear!
+  \lesson
+  Homothety turns ``prove three points are collinear'' into a two-sentence observation about parallel tangents!
+\end{workedexample}
+
+\begin{workedexample}[label=exmp:ch17-ceva-incenter]{Gergonne Point via Ceva's Theorem}
+  Let the incircle of $\triangle ABC$ touch $BC, CA, AB$ at $D, E, F$, respectively. Prove that lines $AD, BE, CF$ are concurrent (their intersection is called the \emph{Gergonne point}).
+  \solution
+  By equal tangents from each vertex, let $x = AF = AE$, $y = BD = BF$, and $z = CD = CE$ (all positive). Plug directly into Ceva's Theorem (\cref{thm:ceva-menelaus}):
+  \[
+    \frac{BD}{DC} \cdot \frac{CE}{EA} \cdot \frac{AF}{FB}
+    = \frac{y}{z} \cdot \frac{z}{x} \cdot \frac{x}{y} = +1!
+  \]
+  By the converse of Ceva's Theorem, $AD, BE, CF$ concur!
+  \lesson
+  Similarly, the $A$-, $B$-, $C$-excircle touchpoints yield the \emph{Nagel point} via the exact same telescoping product!
+\end{workedexample}
+
+\begin{workedexample}[label=exmp:ch17-spiral-mid]{The Spiral Similarity Midpoint Property}
+  In the setup of \cref{thm:spiral-sim} (with $M$ the center of the spiral similarity sending $AB \to CD$), let $X$ and $Y$ be the midpoints of segments $AB$ and $CD$, and let $Q = AB \cap CD$. Prove that $M, Q, X, Y$ are concyclic!
+  \solution
+  Because the spiral similarity $\mathcal{S}(M, k, \theta)$ preserves midpoints and sends $A \mapsto C$ and $B \mapsto D$, it automatically sends midpoint $X \mapsto Y$. In particular, $\triangle MXB \sim \triangle MYD$ with the \emph{same orientation}, so
+  \[
+    \dang MXQ = \dang MXB = \dang MYD = \dang MYQ.
+  \]
+  (Notice $X, B, Q$ are collinear on line $AB$, and $Y, D, Q$ are collinear on line $CD$.) By the cyclic quadrilateral criterion, $M, Q, X, Y$ are concyclic!
+  \lesson
+  Always match the intersection vertex with the segments being mapped: for spiral similarity $AB \to CD$, $P = AC \cap BD$ lies on $(MAB)$ and $(MCD)$, while $Q = AB \cap CD$ lies on $(MAC)$, $(MBD)$, and $(MXY)$!
+\end{workedexample}
+
+\begin{commonmistakes}[Common Synthetic Geometry II Errors]
+  \begin{itemize}[leftmargin=1.5em, itemsep=2.5pt, topsep=2pt]
+    \item \textbf{Dropping minus signs in Ceva/Menelaus.} Always check $+1$ (Ceva) vs.\ $-1$ (Menelaus); an even number of external points gives $+1$, an odd number gives $-1$.
+    \item \textbf{Claiming two circles have a radical axis when they are concentric.} Concentric distinct circles have \emph{no} radical axis (the normal vector is zero!).
+    \item \textbf{Using the wrong circle in spiral similarity.} If $AB \to CD$, then $P = AC \cap BD$ gives $(PAB) \cap (PCD) = M$, and $Q = AB \cap CD$ gives $(QAC) \cap (QBD) = M$.
+    \item \textbf{Assuming homothety preserves orientation.} Negative factor $k < 0$ flips rays by $180^\circ$ (parallel, opposite direction!).
+  \end{itemize}
+\end{commonmistakes}
+
+% ============================================================================
+\section{Exercises}
+\label{sec:ch17-exercises}
+
+\begin{exercises}
+  \exitem{1}{ch17-01}{Original}
+  A point $P$ lies at distance $10$ from the center of a circle $\omega$ of radius $6$. Find $\Pow(P, \omega)$ and the length of a tangent segment from $P$ to $\omega$.
+  \hfill\hintref{ch17-01}
+
+  \exitem{1}{ch17-02}{Original}
+  In $\triangle ABC$, $D$ is on $BC$ with $BD = 2, DC = 3$, and $E$ is on $CA$ with $CE = 4, EA = 6$. If $AD, BE, CF$ are concurrent, find the ratio $AF : FB$.
+  \hfill\hintref{ch17-02}
+
+  \exitem{2}{ch17-03}{Classical}
+  Prove that the three medians of $\triangle ABC$ are concurrent (using Ceva's Theorem) and prove that the internal angle bisectors are concurrent (using Ceva + Angle Bisector Theorem).
+  \hfill\hintref{ch17-03}
+
+  \exitem{2}{ch17-04}{Classical}
+  In a scalene triangle $\triangle ABC$, let the external angle bisectors of $\angle A, \angle B, \angle C$ meet the opposite sidelines $BC, CA, AB$ at $D, E, F$. Using Menelaus's Theorem, prove that $D, E, F$ are collinear.
+  \hfill\hintref{ch17-04}
+
+  \exitem{2}{ch17-05}{Classical}
+  Prove that the radical axis of two disjoint circles $\omega_1, \omega_2$ bisects every common external tangent segment $T_1 T_2$ and every common internal tangent segment $S_1 S_2$.
+  \hfill\hintref{ch17-05}
+
+  \exitem{2}{ch17-06}{Classical}
+  Prove that in any triangle $\triangle ABC$, the incenter $I$, the centroid $G$, and the Nagel point $N_a$ (concurrency of cevians to excircle touchpoints) are collinear with $GN_a = 2\,IG$! (Hint: use a homothety centered at $G$ of ratio $-\frac{1}{2}$!)
+  \hfill\hintref{ch17-06}
+
+  \exitem{3}{ch17-07}{Classical}
+  \textbf{(Radical Axis of Three Tangent Circles.)} Three circles $\omega_1, \omega_2, \omega_3$ are pairwise externally tangent at $A, B, C$. Prove that the three common internal tangents at $A, B, C$ concur at the incenter of $\triangle O_1 O_2 O_3$!
+  \hfill\hintref{ch17-07}
+
+  \exitem{3}{ch17-08}{Classical}
+  Let $\triangle ABC$ have altitude feet $D, E, F$. Suppose lines $EF$ and $BC$ meet at $X$, $FD$ and $CA$ meet at $Y$, and $DE$ and $AB$ meet at $Z$. Using Menelaus's Theorem (or Radical Axis!), prove that $X, Y, Z$ are collinear (and lie on the radical axis of $(ABC)$ and the nine-point circle!).
+  \hfill\hintref{ch17-08}
+
+  \exitem{3}{ch17-09}{Classical}
+  Let $D$ be the foot of the altitude from $A$ to $BC$ in acute $\triangle ABC$, and let $E, F$ be the other feet. Using Power of a Point, prove that the reflection of $H$ across $D$ lies on $(ABC)$ (a second proof of \cref{thm:ortho-reflections}(1))!
+  \hfill\hintref{ch17-09}
+
+  \exitem{3}{ch17-10}{Classical}
+  Let $ABCD$ be a convex quadrilateral that is \emph{not} cyclic, with $AB \cap CD = Q$ and $AD \cap BC = R$. Let $M$ be the Miquel point of the four lines $AB, BC, CD, DA$. Prove that $M$ is the center of the spiral similarity sending $AB \to DC$ and also $AD \to BC$.
+  \hfill\hintref{ch17-10}
+
+  \exitem{3}{ch17-11}{Classical}
+  \textbf{(Monge's Theorem.)} Three circles $\omega_1, \omega_2, \omega_3$ have distinct radii and lie completely outside one another. For each pair, let $P_{ij}$ be the intersection of their two common \emph{external} tangents (their external homothetic center). Prove that $P_{12}, P_{23}, P_{31}$ are collinear!
+  \hfill\hintref{ch17-11}
+
+  \exitem{4}{ch17-12}{Classical}
+  Let $\triangle ABC$ have circumcircle $\omega$, and let $\omega_1$ be the \emph{$A$-mixtilinear incircle}—the circle tangent to $AB$ at $E$, tangent to $AC$ at $F$, and internally tangent to $\omega$ at $T$. Prove that line $TE$ passes through the midpoint $M_C$ of minor arc $AB$, and line $TF$ passes through the midpoint $M_B$ of minor arc $AC$.
+  \hfill\hintref{ch17-12}
+
+  \exitem{4}{ch17-13}{Classical}
+  Let $\triangle ABC$ be a scalene triangle with circumcircle $\omega$. Prove that the tangents to $\omega$ at $A, B, C$ meet the opposite sidelines $BC, CA, AB$ at three collinear points.
+  \hfill\hintref{ch17-13}
+
+  \exitem{4}{ch17-14}{Classical}
+  \textbf{(Butterfly Theorem.)} Let $AB$ be a chord of circle $\omega$ with midpoint $M$, and let $CD$ and $EF$ be two other chords passing through $M$. Suppose $CE$ meets $AB$ at $X$, and $DF$ meets $AB$ at $Y$. Prove that $MX = MY$.
+  \hfill\hintref{ch17-14}
+\end{exercises}
+
+\subsection*{Challenge Problems}
+\begin{exercises}
+  \exitem{5}{ch17-15}{Classical}
+  \textbf{(Euler's Formula for $OH$.)} For any triangle $\triangle ABC$ with circumcenter $O$, orthocenter $H$, circumradius $R$, and side lengths $a, b, c$, prove that
+  \[
+    OH^2 = 9R^2 - (a^2 + b^2 + c^2),
+  \]
+  and deduce that $a^2 + b^2 + c^2 \le 9R^2$ (with equality iff $\triangle ABC$ is equilateral).
+  \hfill\hintref{ch17-15}
+
+  \exitem{5}{ch17-16}{Classical}
+  Two circles $\omega_1$ and $\omega_2$ intersect at $P$ and $Q$. A variable line through $P$ meets $\omega_1$ again at $A$ and $\omega_2$ again at $B$. Prove that $\triangle QAB$ is always \emph{directly similar} to a fixed triangle, and show that the locus of the midpoint $M$ of $AB$ lies on a fixed circle.
+  \hfill\hintref{ch17-16}
+\end{exercises}
+
+% ============================================================================
+\begin{chaptersummary}
+  \begin{itemize}[leftmargin=1.5em, itemsep=2pt]
+    \item \textbf{Power \& Radical Axis (\cref{thm:radical-axis}):} $\Pow(P, \omega) = OP^2 - r^2 = \seg{PA}\cdot\seg{PB}$; pairwise radical axes of three non-collinearly centered circles concur at $K$.
+    \item \textbf{Homothety \& Nine-Point Circle (\cref{thm:nine-point}):} $O, G, H$ are collinear ($GH = 2\,OG$); $\mathcal{H}(H, \frac{1}{2})$ maps $(ABC)$ to $\omega_9$ (radius $R/2$, center midpoint of $OH$).
+    \item \textbf{Spiral Similarity (\cref{thm:spiral-sim}):} Sending $AB \to CD$ is centered at $M = (PAB) \cap (PCD)$ ($P = AC \cap BD$); simultaneously sends $AC \to BD$.
+    \item \textbf{Ceva \& Menelaus (\cref{thm:ceva-menelaus}):} $\frac{BD}{DC}\cdot\frac{CE}{EA}\cdot\frac{AF}{FB} = +1$ (concurrent/parallel) vs.\ $-1$ (collinear).
+  \end{itemize}
+\end{chaptersummary}

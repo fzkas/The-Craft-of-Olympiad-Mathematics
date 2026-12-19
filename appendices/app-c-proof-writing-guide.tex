@@ -1,0 +1,54 @@
+% ============================================================================
+% appendices/app-c-proof-writing-guide.tex — Olympiad Proof-Writing & Strategy
+% ============================================================================
+
+\chapter{Olympiad Proof-Writing and Exam Strategy}
+\label{app:proof-writing}
+
+Solving a problem in your head is only half the task; earning $7/7$ requires communicating a complete, airtight argument that a strict grader can verify without guessing a single step. This appendix summarizes the habits that separate full-marks papers from frustrating $4/7$ scripts.
+
+\section{The Seven-Point Full-Marks Checklist}
+\label{sec:app-c-checklist}
+
+Before turning the page on any solution, verify all seven items:
+\begin{enumerate}[leftmargin=1.8em, itemsep=2.5pt]
+  \item \textbf{Answer clearly stated up front.} For ``find all'' or ``determine'' problems, state the exact final answer in the first sentence—then prove \emph{both} necessity and sufficiency.
+  \item \textbf{No hidden division by zero.} Whenever you divide by $x - y$, $a - b$, or $ab - cd$, state why it is nonzero (or handle the zero case separately!).
+  \item \textbf{Exact domains and quantifiers.} Distinguish $\N$ vs.\ $\Znn$, $\R$ vs.\ $\Rpos$, and ``for all $x$'' vs.\ ``there exists $x$.''
+  \item \textbf{Honest \textsc{WLOG} claims.} Invoke ``without loss of generality'' only when the remaining cases follow by exact symmetry (e.g., swapping variables in a symmetric inequality). Never say ``WLOG $a \le b \le c$'' in a \emph{cyclic} inequality—you may only assume $a = \min(a, b, c)$!
+  \item \textbf{Explicit solution verification.} In functional equations and Diophantine equations, always plug your candidate answers back into the \emph{original} statement.
+  \item \textbf{Complete equality cases.} When an inequality asks ``when does equality hold?'', prove both that your conditions achieve equality and that no other point can.
+  \item \textbf{Configuration independence in geometry.} Use directed angles ($\dang$) when points can flip sides, or explicitly note acute/right/obtuse and parallel/limiting degenerate cases.
+\end{enumerate}
+
+\section{Common Deduction Traps (and How Graders Score Them)}
+\label{sec:app-c-traps}
+
+\begin{center}
+  \small
+  \renewcommand{\arraystretch}{1.3}
+  \begin{tabularx}{\textwidth}{@{}p{0.27\textwidth} p{0.34\textwidth} X@{}}
+    \toprule
+    \textbf{Trap} & \textbf{Typical Error} & \textbf{Safe Full-Marks Fix} \\
+    \midrule
+    Fake WLOG & Assuming $a \le b \le c$ in a cyclic expression like $\sum \frac{a}{b+c}$. & Assume only $a = \min(a,b,c)$ (leaves two cases: $b \le c$ or $c \le b$). \\
+    Missing reverse check & Solving $f(x+y) = f(x)+f(y)$ and stopping at ``so $f(x)=cx$.'' & Substitute $f(x) = cx$ back into the original equation and check all $c$! \\
+    Phantom intersection & Saying ``let $P = AB \cap CD$'' when $AB$ and $CD$ might be parallel. & Handle the parallel case separately (usually 1--2 lines) or state you work in $\mathbb{RP}^2$. \\
+    Induction gap & Proving $P(k) \implies P(k+1)$ for $k \ge 2$ while checking only $P(1)$. & Verify $P(1)$ \emph{and} $P(2)$ explicitly so the chain cannot break! \\
+    ``Clearly / obviously'' & Skipping the step that contains the real mathematical claim. & Write the two-line justification: if it really is easy, it takes 15 seconds. \\
+    Unjustified construction & Claiming ``we can clearly arrange the board this way.'' & Give an explicit recipe/pattern and verify every required condition. \\
+    \bottomrule
+  \end{tabularx}
+\end{center}
+
+\section{Pacing a 4.5-Hour Olympiad Paper}
+\label{sec:app-c-pacing}
+
+A standard three-problem Olympiad session (such as an IMO day or national final) lasts $270$ minutes:
+\begin{itemize}[leftmargin=1.6em, itemsep=2pt]
+  \item \textbf{Minutes 0--25 (Reconnaissance):} Read all three problems thoroughly. Test small cases ($n = 1, 2, 3$), test equality points in inequalities, and sketch clean, accurate diagrams for Geometry. Pick the most approachable problem first.
+  \item \textbf{Minutes 25--100 (First Problem):} Drive to a complete solution, write a clean proof immediately while details are fresh, and run the 7-point checklist.
+  \item \textbf{Minutes 100--190 (Second Problem):} Give the middle problem focused, unhurried exploration. If you stall for $35$--$40$ minutes with zero new traction, briefly switch to Problem~3 with fresh eyes before returning.
+  \item \textbf{Minutes 190--255 (Third Problem / Partial Credit):} Hunt for partial progress—special cases, key lemmas, invariants, or clean sub-claims are frequently worth $1$--$3$ valuable points.
+  \item \textbf{Minutes 255--270 (Final Audit):} Re-read every completed proof specifically looking for missing edge cases ($n = 1$, $0$, negative numbers, parallel lines, degenerate triangles). Never leave scratch notes unmarked—cross them out cleanly so graders read only your intended proof.
+\end{itemize}

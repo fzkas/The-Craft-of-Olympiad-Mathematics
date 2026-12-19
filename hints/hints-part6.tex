@@ -1,0 +1,101 @@
+% ============================================================================
+% hints/hints-part6.tex — Three-tier progressive hints for Part VI (Ch. 21)
+% ============================================================================
+
+\section*{Part VI: Mixed Olympiad Problem Sets (Chapter 21)}
+
+\subsection*{Tier 1 Hints (Direction)}
+\hintentry{1}{mix-01}{21.1}{Use the polynomial identity $n^2 + 10 = (n + 2)(n - 2) + 14$ to isolate the constant remainder.}
+\hintentry{1}{mix-02}{21.2}{Apply two-variable AM--GM (\cref{thm:am-gm}) to each factor separately.}
+\hintentry{1}{mix-03}{21.3}{Can the digit $0$ appear in a strictly increasing four-digit number?}
+\hintentry{1}{mix-04}{21.4}{Check the Pythagorean theorem on the side lengths $9, 12, 15$ first!}
+\hintentry{1}{mix-05}{21.5}{Use Simon's Favorite Factoring Trick (SFFT) to factor the left-hand side after adding a constant.}
+\hintentry{1}{mix-06}{21.6}{When does the midpoint of two lattice points $(x_1, y_1)$ and $(x_2, y_2)$ lie in $\Z^2$? Think mod~$2$!}
+\hintentry{1}{mix-07}{21.7}{Write $P(x) = ax^2 + bx + c$ and solve for $a, b, c$; then inspect $P(n) \pmod{3}$.}
+\hintentry{1}{mix-08}{21.8}{Find pairs of similar triangles involving $AB, CD,$ and the segments $XP, PY$.}
+\hintentry{1}{mix-09}{21.9}{Assign each square $(r, c)$ a color according to $(r + c) \bmod 3$ (or $r \bmod 3$).}
+\hintentry{1}{mix-10}{21.10}{Work modulo $100$ and find the smallest positive exponent $k$ with $7^k \equiv 1 \pmod{100}$.}
+\hintentry{1}{mix-11}{21.11}{Define $g(x) = f(x) - x^2$ and rewrite the functional equation in terms of $g$.}
+\hintentry{1}{mix-12}{21.12}{Invoke the Incenter/Excenter Lemma (\cref{lem:fact5}) to determine the length of $MB$ and $MC$.}
+\hintentry{1}{mix-13}{21.13}{For (a), consider $(n + 1)! + 2, \dots, (n + 1)! + (n + 1)$. For (b), adapt Euclid's proof using $N = 6p_1 p_2 \cdots p_k - 1$.}
+\hintentry{1}{mix-14}{21.14}{Rewrite each fraction by subtracting from $a$: $\frac{a}{b^2 + 1} = a - \frac{ab^2}{b^2 + 1}$.}
+\hintentry{1}{mix-15}{21.15}{For (a), use the Pigeonhole Principle (\cref{thm:php}) with care about $0$ and $n - 1$. For (b), fix one vertex $v$ of $K_{17}$ and look at its $16$ incident edges.}
+\hintentry{1}{mix-16}{21.16}{For the bisection, compute the power of $M = AB \cap CD$ with respect to both circles! For the angles, chase angles using tangent--chord.}
+\hintentry{1}{mix-17}{21.17}{Suppose $P(n_0) = p$ is prime for some $n_0 \in \N$. Consider $P(n_0 + kp)$ for integers $k$.}
+\hintentry{1}{mix-18}{21.18}{Compute the parity of the sum $1 + 2 + \dots + n = \frac{n(n+1)}{2}$.}
+\hintentry{1}{mix-19}{21.19}{Apply the Roots-of-Unity Filter to $(1 + x)^n$ using $\omega = e^{2\pi i / 3}$.}
+\hintentry{1}{mix-20}{21.20}{Show that $ME$ and $MF$ make the required tangent--chord angle with $EF$, or locate the center of $(AEF)$ and prove a $90^\circ$ angle.}
+\hintentry{1}{mix-21}{21.21}{Assume $n > 1$ and let $p$ be the \emph{smallest} prime divisor of $n$. Look at $\ord_p(2)$.}
+\hintentry{1}{mix-22}{21.22}{First deduce $f(n) \mid n$ for all $n$ (plug in $m = n$), or choose $m$ so that $m + n$ is a large prime!}
+\hintentry{1}{mix-23}{21.23}{For (a), pick a vertex $u$ of maximum out-degree. For (b), orient every edge uniformly at random and use linearity of expectation (\cref{thm:linearity-exp}).}
+\hintentry{1}{mix-24}{21.24}{Locate the antipode $A'$ of $A$ on $(ABC)$, recall that $BHCA'$ is a parallelogram (\cref{thm:ortho-reflections}(2)), and look at $\angle AKH$ and $\angle AKA'$.}
+\hintentry{1}{mix-25}{21.25}{Substitute $a = 1/x$, $b = 1/y$, $c = 1/z$ (so $xyz = 1$) to eliminate the cubes from the denominators.}
+\hintentry{1}{mix-26}{21.26}{Apply Vieta jumping: fix a minimal solution $(a, b)$ with $a \ge b \ge 1$ and examine the other root of $t^2 - kbt + (b^2 + 1) = 0$.}
+\hintentry{1}{mix-27}{21.27}{Assume only finitely many primes $p_1, \dots, p_r$ divide values of $P$. Reduce to $P(0) \neq 0$ and substitute $x = P(0) \cdot p_1 \cdots p_r \cdot k$.}
+\hintentry{1}{mix-28}{21.28}{Build a dual graph whose vertices are the small triangles plus one ``outside'' region; join two vertices by an edge whenever they share a segment labeled $\{1, 2\}$.}
+\hintentry{1}{mix-29}{21.29}{Apply Brianchon's Theorem (Chapter~20) to degenerate circumscribed hexagons formed by $A, B, C, D$ and the touchpoints $E, F, G, H$ — or use poles and polars with respect to $\omega$!}
+\hintentry{1}{mix-30}{21.30}{Break the proof into three modular lemmas: (1) Euler's four-square identity reduces to primes; (2) for every odd prime $p$, some $mp = x^2 + y^2 + z^2 + w^2$ with $1 \le m < p$; (3) infinite descent drives $m$ down to $1$.}
+
+\subsection*{Tier 2 Hints (Technique)}
+\hintentry{2}{mix-01}{21.1}{$(n + 2) \mid 14$ with $n \ge 1$, so $n + 2 \in \{7, 14\}$ (check divisors of $14$ that are $\ge 3$).}
+\hintentry{2}{mix-02}{21.2}{$a + b \ge 2\sqrt{ab}$, $b + c \ge 2\sqrt{bc}$, and $c + a \ge 2\sqrt{ca}$; multiply the three inequalities.}
+\hintentry{2}{mix-03}{21.3}{Every strictly increasing $4$-digit number corresponds bijectively to a $4$-element subset of $\{1, 2, \dots, 9\}$.}
+\hintentry{2}{mix-04}{21.4}{Since $9^2 + 12^2 = 15^2$, $\angle A = 90^\circ$; use the midpoint of a right triangle's hypotenuse and compute $\area{ABC}$ in two ways.}
+\hintentry{2}{mix-05}{21.5}{Add $6$ to both sides to obtain $(x - 2)(y - 3) = 11$; enumerate all four factor pairs of the prime $11$ in $\Z$.}
+\hintentry{2}{mix-06}{21.6}{There are $4$ parity classes $(\text{even/odd}, \text{even/odd})$ and $2$ colors, giving $8$ total color--parity types. Take any $9$ lattice points!}
+\hintentry{2}{mix-07}{21.7}{$P(x) = 2x^2 + x + 1$; test the three residue classes $n \equiv 0, 1, 2 \pmod{3}$.}
+\hintentry{2}{mix-08}{21.8}{Since $XP \parallel AB \parallel CD$, $\triangle APX \sim \triangle ACD$ gives $\frac{XP}{CD} = \frac{AP}{AC}$, and $\triangle DXP \sim \triangle DAB$ gives $\frac{XP}{AB} = \frac{DP}{DB} = \frac{PC}{AC}$. Add the two equations to obtain $\frac{XP}{CD} + \frac{XP}{AB} = 1$!}
+\hintentry{2}{mix-09}{21.9}{Color square $(r, c)$ by $(r + c) \bmod 3$ ($0 \le r, c \le 6$). Every $1 \times 3$ tromino covers exactly one square of each of the three colors!}
+\hintentry{2}{mix-10}{21.10}{$7^2 = 49$, $7^4 = 2401 \equiv 1 \pmod{100}$. Divide $2026$ by $4$ to find the remainder.}
+\hintentry{2}{mix-11}{21.11}{$g(x + y) = g(x) + g(y)$ and $g(x) \ge -x^2 \ge -1$ for all $x \in [-1, 1]$. Deduce $g(x) = cx$ by \cref{thm:cauchy-r}, then check $g(x) + x^2 \ge 0$ for all $x \in \R$!}
+\hintentry{2}{mix-12}{21.12}{By \cref{lem:fact5}, $MB = MC = MI = 10$. Drop the perpendicular from $M$ to the midpoint $D$ of $BC$ ($BD = 6$).}
+\hintentry{2}{mix-13}{21.13}{For (a), $(n+1)! + j$ is divisible by $j$ for each $2 \le j \le n + 1$. For (b), $N \equiv 5 \pmod 6$ is not divisible by $2$ or $3$; not all its prime factors can be $\equiv 1 \pmod 6$.}
+\hintentry{2}{mix-14}{21.14}{By AM--GM, $b^2 + 1 \ge 2b$, so $\frac{ab^2}{b^2 + 1} \le \frac{ab^2}{2b} = \frac{ab}{2}$. Sum cyclically and bound $ab + bc + ca$!}
+\hintentry{2}{mix-15}{21.15}{For (a), degree $0$ and degree $n - 1$ cannot coexist in a simple graph on $n$ vertices. For (b), by PHP some color has $\ge 6$ edges from $v$; if two of those $6$ neighbors share that color, done—otherwise they form a $2$-colored $K_6$!}
+\hintentry{2}{mix-16}{21.16}{Let $M = AB \cap CD$. Then $MC^2 = \Pow(M, \omega_1) = MA \cdot MB = \Pow(M, \omega_2) = MD^2$. For the angles, $\angle ACD = \angle ABC$ and $\angle ADC = \angle ABD$ (tangent--chord), so sum angles in $\triangle ACD$!}
+\hintentry{2}{mix-17}{21.17}{Write $P(x) = \sum c_j x^j$. By the Factor Theorem/binomial expansion, $P(n_0 + kp) \equiv P(n_0) = p \equiv 0 \pmod{p}$. Since $P$ is non-constant, $\abs{P(n_0 + kp)} \to \infty$ as $k \to \infty$!}
+\hintentry{2}{mix-18}{21.18}{To end at $0$, the jumps partitioned into $+S$ and $-S$ must satisfy $2S = \frac{n(n+1)}{2}$, so $\frac{n(n+1)}{2}$ must be even, forcing $n \equiv 0, 3 \pmod{4}$. For sufficiency, group consecutive jumps into blocks of four: $+(k+1) - (k+2) - (k+3) + (k+4) = 0$!}
+\hintentry{2}{mix-19}{21.19}{$S(n) = \frac{1}{3}\bigl((1+1)^n + (1+\omega)^n + (1+\omega^2)^n\bigr)$. Note $1 + \omega = -\omega^2 = e^{i\pi/3}$ and $1 + \omega^2 = e^{-i\pi/3}$!}
+\hintentry{2}{mix-20}{21.20}{The circle $(AEF)$ has diameter $AH$ (since $\angle AEH = \angle AFH = 90^\circ$), so its center is the midpoint $P_A$ of $AH$. In right $\triangle BEC$, $M$ is the center of $(BHEC)$, so $ME = MB = MC$. Show $\angle P_A E M = 90^\circ$ by adding $\angle P_A E H + \angle H E M$!}
+\hintentry{2}{mix-21}{21.21}{From $p \mid 2^n - 1$ we get $\ord_p(2) \mid n$. Also by FLT (\cref{thm:euler-flt}), $\ord_p(2) \mid p - 1$. Thus $\ord_p(2) \mid \gcd(n, p - 1) = 1$!}
+\hintentry{2}{mix-22}{21.22}{First, setting $m = n$ gives $f(n) \mid n$. Next, for any $n$ and any prime $p > \max(n, f(n))$, pick $m = p - n$: then $f(m) + f(n) \mid p$. Since $f(m) + f(n) \ge 2$, this forces $f(m) + f(n) = p$! Compare with $f(m) \le m$ and $f(n) \le n$!}
+\hintentry{2}{mix-23}{21.23}{For (a), if $u$ does not reach some $v$ in $1$ or $2$ steps, then $v$ beats $u$ AND beats every vertex beaten by $u$, so $\deg^+(v) \ge \deg^+(u) + 1$! For (b), there are $n!$ permutations; each is a directed Hamiltonian path with probability $2^{-(n-1)}$.}
+\hintentry{2}{mix-24}{21.24}{Since $K \in (AEHF)$ with diameter $AH$, $\angle AKH = 90^\circ$. Since $K \in (ABC)$ with diameter $AA'$, $\angle AKA' = 90^\circ$! Hence $K, H, A'$ are collinear—and $M \in HA'$ since $BHCA'$ is a parallelogram! For (b), look at the radical center of $(ABC)$, $(AEHF)$, and $(BFEC)$!}
+\hintentry{2}{mix-25}{21.25}{Substitute $a = 1/x$, $b = 1/y$, $c = 1/z$ ($xyz = 1$): $\frac{1}{a^3(b+c)} = \frac{x^3 yz}{y+z} = \frac{x^2}{y+z}$. Apply Titu's Lemma (\cref{cor:titu}) and AM--GM!}
+\hintentry{2}{mix-26}{21.26}{By Vieta's formulas, $a' = \frac{b^2 + 1}{a} = kb - a \in \Z$. Check $a' \ge 0$; since $a' = 0 \implies b^2 + 1 = 0$ (impossible), $a' \ge 1$. Minimality forces $a' \ge b$, so $b^2 + 1 \ge ab \ge b^2$, forcing $a = b$ (giving $k = 3$ and $a = b = 1$)!}
+\hintentry{2}{mix-27}{21.27}{Let $Q(t) = \frac{P(c \cdot t)}{c}$ where $c = P(0) \neq 0$. Then $Q(t) \in \Z[t]$ is non-constant with $Q(0) = 1$. Set $t = p_1 \cdots p_r \cdot k$: then $Q(t) \equiv 1 \pmod{p_i}$ for every $i$, so $\gcd(Q(t), p_1 \cdots p_r) = 1$! Choose $k$ large enough that $\abs{Q(t)} > 1$.}
+\hintentry{2}{mix-28}{21.28}{Every vertex in the dual graph has degree equal to its number of $\{1, 2\}$-edges: rainbow $\{1,2,3\}$ triangles have degree $1$, $\{1,1,2\}$ and $\{1,2,2\}$ triangles have degree $2$, and all other triangles have degree $0$. What is the degree of the outside region?}
+\hintentry{2}{mix-29}{21.29}{Apply Brianchon's Theorem (Chapter~20) to the degenerate circumscribed hexagon $AEBCGD$ (treating $E$ and $G$ as degenerate vertices between tangents $AE, EB$ and $CG, GD$, so its main diagonals are $AC, BD, EG$). Repeat on $BFCDHA$ for $BD, CA, FH$!}
+\hintentry{2}{mix-30}{21.30}{For Lemma~2, $\{x^2 : 0 \le x \le \frac{p-1}{2}\}$ and $\{-1 - y^2 : 0 \le y \le \frac{p-1}{2}\}$ each have $\frac{p+1}{2}$ distinct residues mod~$p$, so they overlap by PHP! For Lemma~3, if $m > 1$ is minimal with $mp = \sum x_i^2$, choose $y_i \equiv x_i \pmod{m}$ with $\abs{y_i} \le \frac{m}{2}$ (handle $m$ even separately!) and apply Euler's identity!}
+
+\subsection*{Tier 3 Hints (Key Insight)}
+\hintentry{3}{mix-01}{21.1}{$n + 2 = 7 \implies n = 5$, and $n + 2 = 14 \implies n = 12$. So $n \in \{5, 12\}$.}
+\hintentry{3}{mix-02}{21.2}{Multiplying gives $(a+b)(b+c)(c+a) \ge 8\sqrt{a^2 b^2 c^2} = 8$, with equality iff $a = b = c = 1$.}
+\hintentry{3}{mix-03}{21.3}{The answer is $\binom{9}{4} = 126$.}
+\hintentry{3}{mix-04}{21.4}{$AM = \frac{BC}{2} = \frac{15}{2} = 7.5$, and $AD = \frac{AB \cdot AC}{BC} = \frac{108}{15} = 7.2$.}
+\hintentry{3}{mix-05}{21.5}{$(x - 2, y - 3) \in \{(1, 11), (11, 1), (-1, -11), (-11, -1)\}$, giving $(3, 14), (13, 4), (1, -8), (-9, 2)$.}
+\hintentry{3}{mix-06}{21.6}{Two points sharing the same color and the same parity class $(x \bmod 2, y \bmod 2)$ have even coordinate sums, so their midpoint lies in $\Z^2$.}
+\hintentry{3}{mix-07}{21.7}{$P(x) = 2x^2 + x + 1$; mod~$3$, $P(0) \equiv 1$, $P(1) \equiv 1$, and $P(2) \equiv 2 \pmod{3}$, so $3 \nmid P(n)$ for all $n \in \Z$.}
+\hintentry{3}{mix-08}{21.8}{$\frac{1}{XP} = \frac{1}{AB} + \frac{1}{CD} = \frac{1}{10} + \frac{1}{6} = \frac{4}{15} \implies XP = \frac{15}{4}$; symmetrically $PY = \frac{15}{4}$, so $XY = \frac{15}{2} = 7.5$ (the harmonic mean of $10$ and $6$!).}
+\hintentry{3}{mix-09}{21.9}{The $49$ squares of the $7 \times 7$ grid split into color counts $(17, 16, 16)$. Removing the four corners $(0,0), (0,6), (6,0), (6,6)$—all of color $0$!—leaves counts $(13, 16, 16)$, which are unequal, so no $1 \times 3$ tiling exists.}
+\hintentry{3}{mix-10}{21.10}{$2026 = 4 \cdot 506 + 2$, so $7^{2026} \equiv (7^4)^{506} \cdot 7^2 \equiv 1 \cdot 49 = 49 \pmod{100}$.}
+\hintentry{3}{mix-11}{21.11}{$f(x) = x^2 + cx \ge 0$ for all $x \in \R$ forces $c = 0$ (test $x = -c/2$), leaving $f(x) = x^2$ uniquely.}
+\hintentry{3}{mix-12}{21.12}{In right $\triangle MDB$, $MB = 10$ and $BD = 6$, so $MD = \sqrt{10^2 - 6^2} = 8$.}
+\hintentry{3}{mix-13}{21.13}{In (b), since $N = 6p_1 \cdots p_k - 1 \equiv 5 \pmod 6$, some prime factor $q$ of $N$ must satisfy $q \equiv 5 \pmod 6$ (a product of primes $\equiv 1 \pmod 6$ stays $\equiv 1 \pmod 6$), and $q \notin \{p_1, \dots, p_k\}$.}
+\hintentry{3}{mix-14}{21.14}{$\sum_{\mathrm{cyc}} \frac{a}{b^2 + 1} \ge (a+b+c) - \frac{ab+bc+ca}{2} \ge 3 - \frac{(a+b+c)^2}{6} = 3 - \frac{3}{2} = \frac{3}{2}$, with equality iff $a = b = c = 1$.}
+\hintentry{3}{mix-15}{21.15}{In (b), if $v$ has $6$ red neighbors with no red edge among them, every edge in that $K_6$ is blue or green—guaranteed to contain a monochromatic triangle since $R(3, 3) = 6$!}
+\hintentry{3}{mix-16}{21.16}{In $\triangle ACD$, $\angle CAD = 180^\circ - (\angle ACD + \angle ADC) = 180^\circ - (\angle ABC + \angle ABD) = 180^\circ - \angle CBD$, so $\angle CAD + \angle CBD = 180^\circ$.}
+\hintentry{3}{mix-17}{21.17}{For sufficiently large $k$, $\abs{P(n_0 + kp)} > p$ and $p \mid P(n_0 + kp)$, so $P(n_0 + kp)$ is composite (or negative).}
+\hintentry{3}{mix-18}{21.18}{Answer: $n \equiv 0$ or $3 \pmod{4}$. For $n = 4q + 3$, start with $+1 + 2 - 3 = 0$ and append $q$ zero-sum blocks of length $4$; for $n = 4q$, use $q$ zero-sum blocks of length $4$.}
+\hintentry{3}{mix-19}{21.19}{$S(n) = \frac{2^n + 2\cos(n\pi/3)}{3}$. For $n = 12$: $\cos(4\pi) = 1$, so $S(12) = \frac{4096 + 2}{3} = 1366$.}
+\hintentry{3}{mix-20}{21.20}{In isosceles $\triangle MEB$, $\angle MEB = \angle MBE = 90^\circ - C$; in isosceles $\triangle P_A EH$, $\angle P_A EH = \angle P_A HE = \angle BHD = C$ (since $BDHF$ is cyclic, or $\angle EHA = \angle C$). Their sum is $C + (90^\circ - C) = 90^\circ$, so $ME \perp P_A E$, and symmetrically $MF \perp P_A F$!}
+\hintentry{3}{mix-21}{21.21}{Since $\ord_p(2) = 1$, we get $2 \equiv 1 \pmod{p}$, i.e., $p \mid 1$, contradiction! Therefore the only solution is $n = 1$.}
+\hintentry{3}{mix-22}{21.22}{From $f(m) \le m$, $f(n) \le n$, and $f(m) + f(n) = p = m + n$, equality must hold in both inequalities—giving $f(n) = n$ for all $n \in \N$! (Check: $m + n \mid m + n$ holds identically.)}
+\hintentry{3}{mix-23}{21.23}{In (a), the contradiction shows every maximum-out-degree vertex is a king. In (b), letting $X$ count directed Hamiltonian paths gives $\EE[X] = \frac{n!}{2^{n-1}}$, so some tournament achieves at least the expectation!}
+\hintentry{3}{mix-24}{21.24}{The radical axes of $(ABC)$, $(AEHF)$, and $(BFEC)$ are $AK$, $EF$, and $BC$, respectively! By the Radical Center Theorem (\cref{thm:radical-axis}(2)), these three lines concur (or are parallel, impossible since $\triangle ABC$ is scalene).}
+\hintentry{3}{mix-25}{21.25}{By Titu's Lemma and AM--GM: $\sum_{\mathrm{cyc}} \frac{x^2}{y+z} \ge \frac{(x+y+z)^2}{2(x+y+z)} = \frac{x+y+z}{2} \ge \frac{3\sqrt[3]{xyz}}{2} = \frac{3}{2}$, with equality iff $a = b = c = 1$.}
+\hintentry{3}{mix-26}{21.26}{Hence $k = 3$ uniquely, and reversing the descent generates all solutions from $(1, 1)$ via $(a, b) \mapsto (b, 3b - a)$ (giving $(1, 1), (1, 2), (2, 5), (5, 13), \dots$). Since $F_{2m+3} = 3F_{2m+1} - F_{2m-1}$, the positive integer solutions with $a \le b$ are precisely $(1, 1)$ and $(F_{2m-1}, F_{2m+1})$ for all $m \ge 1$!}
+\hintentry{3}{mix-27}{21.27}{Since $\abs{Q(t)} > 1$, $Q(t)$ has at least one prime divisor $q$, which cannot be among $p_1, \dots, p_r$. As $q \mid Q(t)$ implies $q \mid P(ct)$, this contradicts finiteness!}
+\hintentry{3}{mix-28}{21.28}{The number of $\{1, 2\}$-edges on the boundary side $AB$ is odd (it starts at $1$ and ends at $2$, flipping color an odd number of times), and there are none on $BC$ or $CA$. Thus the outside region has odd degree! By the Handshaking Lemma (\cref{thm:handshaking}), the number of odd-degree inside triangles—precisely the rainbow $\{1, 2, 3\}$ triangles—must be odd!}
+\hintentry{3}{mix-29}{21.29}{By Brianchon on $AEBCGD$, the lines $AC, BD, EG$ concur at $P = AC \cap BD$. By Brianchon on $BFCDHA$, the lines $BD, CA, FH$ also concur at $P$. Thus all four lines $AC, BD, EG, FH$ meet at $P$! (Equivalently, apply Brokard's Theorem, \cref{thm:brokard}, to $EFGH$!)}
+\hintentry{3}{mix-30}{21.30}{If $m$ is even, pair the $x_i$ of equal parity and replace each pair $(u, v)$ by $\bigl(\frac{u+v}{2}, \frac{u-v}{2}\bigr)$ to get $\frac{m}{2} p$. If $m$ is odd, $\sum y_i^2 = km$ with $1 \le k < m$; Euler's identity writes $kp$ as a sum of four squares (after dividing out $m^2$), contradicting minimality of $m$!}

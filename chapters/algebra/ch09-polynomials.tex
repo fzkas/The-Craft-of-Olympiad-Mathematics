@@ -1,0 +1,485 @@
+% ============================================================================
+% chapters/algebra/ch09-polynomials.tex
+% Part III, Chapter 9 — Covers Syllabus A5 (✔), A6 (✔)
+% ============================================================================
+
+\chapter{Polynomials}
+\label{ch:polynomials}
+
+\begin{chapterintro}
+  \noindent{\sffamily\bfseries\small\color{olympNavy}MOTIVATION.}\enspace
+  Polynomials sit at the crossroads of algebra, number theory, and combinatorics. Unlike arbitrary functions, a polynomial of degree $n$ is \emph{rigid}: it is completely pinned down by just $n + 1$ values, its roots govern its coefficients symmetrically via Vieta's formulas, and integer polynomials obey a surprisingly strict divisibility law. These rigid properties turn seemingly intractable algebraic and arithmetic problems into crisp, finite arguments.
+
+  \medskip
+  \noindent{\sffamily\bfseries\small\color{olympNavy}LEARNING OBJECTIVES.}\enspace
+  After studying this chapter, you will be able to:
+  \begin{enumerate}[leftmargin=1.8em, itemsep=1pt, topsep=3pt]
+    \item Apply the Division Algorithm, Remainder/Factor Theorems, root multiplicity, and the Identity Theorem.
+    \item Use Vieta's formulas, Newton's sums, and the Fundamental Theorem of Algebra to relate roots and coefficients.
+    \item Exploit integer-polynomial divisibility $(a - b) \mid \bigl(P(a) - P(b)\bigr)$ and the Rational Root Theorem.
+    \item Construct and apply Lagrange interpolation polynomials and recognize auxiliary polynomial tricks.
+    \item Factor and analyze multivariate, homogeneous, symmetric, and alternating polynomials.
+  \end{enumerate}
+
+  \medskip
+  \noindent{\sffamily\bfseries\small\color{olympNavy}PREREQUISITES.}\enspace
+  Chapter~3 (divisibility), Chapter~7 (complex numbers, De Moivre's theorem, basic factoring), and Chapter~8 (functional equations idea).
+
+  \medskip
+  \noindent{\sffamily\bfseries\small\color{olympNavy}MOTIVATING PROBLEM.}\enspace
+  A polynomial $P(x)$ of degree $n$ satisfies $P(k) = \frac{1}{k}$ for $k = 1, 2, \dots, n + 1$. Find $P(n + 2)$ without expanding a single determinant or solving a single system of equations. (Solved in \cref{exmp:ch09-lagrange}.)
+\end{chapterintro}
+
+% ============================================================================
+\section{Univariate Polynomials, Roots, and Multiplicity \texorpdfstring{\reqtag}{[Required]}}
+\label{sec:poly-basics}
+
+Let $R$ be a number system such as $\Z$, $\Q$, $\R$, or $\C$. The set $R[x]$ consists of all \term{polynomials}
+\[
+  P(x) = a_n x^n + a_{n-1} x^{n-1} + \dots + a_1 x + a_0 \qquad (a_i \in R).
+\]
+If $a_n \neq 0$, then $n = \deg P$ is the \term{degree} of $P$ and $a_n$ is its \term{leading coefficient}; $P$ is \term{monic} if $a_n = 1$. By convention, the zero polynomial $P \equiv 0$ has degree $-\infty$ (so $\deg(PQ) = \deg P + \deg Q$ holds universally).
+
+\begin{theorem}[Division Algorithm, Remainder and Factor Theorems]
+  \label{thm:poly-div}
+  Let $F$ be $\Q$, $\R$, or $\C$, and let $P(x), D(x) \in F[x]$ with $D \not\equiv 0$.
+  \begin{enumerate}[leftmargin=1.8em, itemsep=1.5pt]
+    \item \textbf{Division Algorithm:} There exist \emph{unique} polynomials $Q(x), R(x) \in F[x]$ such that
+    \[
+      P(x) = D(x)Q(x) + R(x) \qquad \text{and} \qquad \deg R < \deg D.
+    \]
+    \item \textbf{Remainder Theorem:} The remainder upon dividing $P(x)$ by $x - r$ is $P(r)$.
+    \item \textbf{Factor Theorem:} $r \in F$ is a root of $P$ if and only if $(x - r) \mid P(x)$ in $F[x]$.
+  \end{enumerate}
+  \emph{Remark:} Statement (1) also holds in $\Z[x]$ whenever $D(x)$ is \emph{monic}.
+\end{theorem}
+
+\begin{proof}
+  For existence in (1), fix $D$ and induct on $\deg P$. If $\deg P < \deg D$, take $Q = 0$ and $R = P$. Otherwise let $P(x) = a_n x^n + \dots$ and $D(x) = b_m x^m + \dots$ with $n \ge m$ and $b_m \neq 0$. Note that $a_n / b_m \in F$ (and lies in $\Z$ if $P, D \in \Z[x]$ and $b_m = 1$). Then $P_1(x) = P(x) - \frac{a_n}{b_m} x^{n-m} D(x)$ has degree strictly less than $n$; by induction, $P_1 = DQ_1 + R$ with $\deg R < \deg D$, so $P = D\bigl(\frac{a_n}{b_m}x^{n-m} + Q_1\bigr) + R$.
+
+  For uniqueness, if $DQ_1 + R_1 = DQ_2 + R_2$, then $D(Q_1 - Q_2) = R_2 - R_1$. If $Q_1 \neq Q_2$, the left-hand side has degree $\ge \deg D$, while the right-hand side has degree $< \deg D$, contradiction. Hence $Q_1 = Q_2$ and $R_1 = R_2$.
+
+  For (2), write $P(x) = (x - r)Q(x) + c$ where $c \in F$ is constant; substituting $x = r$ yields $c = P(r)$. Statement (3) follows immediately from (2).
+\end{proof}
+
+\begin{definition}[Root Multiplicity]
+  A number $r \in \C$ is a root of $P(x) \in \C[x]$ of \term{multiplicity} $m \ge 1$ if $(x - r)^m \mid P(x)$ and $(x - r)^{m+1} \nmid P(x)$. Equivalently, $P(x) = (x - r)^m S(x)$ with $S(r) \neq 0$. (Using derivatives, $r$ has multiplicity $m$ iff $P(r) = P'(r) = \dots = P^{(m-1)}(r) = 0$ and $P^{(m)}(r) \neq 0$.)
+\end{definition}
+
+\begin{theorem}[Root Bound and Identity Theorem]
+  \label{thm:poly-identity}
+  \leavevmode
+  \begin{enumerate}[leftmargin=1.8em, itemsep=1.5pt]
+    \item A nonzero polynomial $P(x) \in \C[x]$ of degree $n$ has at most $n$ complex roots, counted with multiplicity.
+    \item \textbf{Identity Theorem:} If $P(x), Q(x) \in \C[x]$ both have degree at most $n$ and agree at $n + 1$ distinct points, then $P(x) \equiv Q(x)$ (all coefficients match). In particular, a polynomial with infinitely many roots is identically zero.
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+  For (1), induct on $n$. If $n = 0$, $P$ is a nonzero constant and has $0$ roots. If $n \ge 1$ and $P$ has a root $r$ of multiplicity $m \ge 1$, write $P(x) = (x - r)^m S(x)$ with $\deg S = n - m$ and $S(r) \neq 0$. Every other root of $P$ must be a root of $S$ (since $\C$ has no zero divisors), and by induction $S$ has at most $n - m$ roots with multiplicity, so $P$ has at most $m + (n - m) = n$.
+
+  For (2), $D(x) = P(x) - Q(x)$ has degree $\le n$ and at least $n + 1$ distinct roots; by (1), $D$ cannot be nonzero, so $P \equiv Q$.
+\end{proof}
+
+% ============================================================================
+\section{Vieta's Formulas, Newton's Sums, and the Fundamental Theorem \texorpdfstring{\reqtag}{[Required]}}
+\label{sec:vieta-newton-fta}
+
+\begin{theorem}[Fundamental Theorem of Algebra — stated without proof]
+  \label{thm:ftalg}
+  Every non-constant polynomial $P(x) \in \C[x]$ has at least one complex root. Consequently, any $P(x) = a_n x^n + \dots + a_0$ of degree $n \ge 1$ factors uniquely (up to order) as
+  \[
+    P(x) = a_n (x - r_1)(x - r_2)\cdots(x - r_n) \qquad (r_1, \dots, r_n \in \C).
+  \]
+  Moreover, if $P(x) \in \R[x]$, then non-real roots occur in complex-conjugate pairs $\alpha, \bar{\alpha}$ of equal multiplicity, so $P(x)$ factors over $\R[x]$ into linear factors and irreducible quadratics $(x - u)^2 + v^2$ ($v > 0$).
+\end{theorem}
+
+\begin{theorem}[Vieta's Formulas]
+  \label{thm:vieta}
+  Let $P(x) = a_n x^n + a_{n-1} x^{n-1} + \dots + a_0 \in \C[x]$ ($a_n \neq 0$) have complex roots $r_1, r_2, \dots, r_n$ (with multiplicity). Define the \term{elementary symmetric polynomials}
+  \[
+    e_k = \sum_{1 \le i_1 < i_2 < \dots < i_k \le n} r_{i_1} r_{i_2} \cdots r_{i_k} \qquad (1 \le k \le n),
+  \]
+  with $e_0 = 1$. Then for every $k \in \{1, 2, \dots, n\}$,
+  \[
+    e_k = (-1)^k \frac{a_{n-k}}{a_n}.
+  \]
+\end{theorem}
+
+\begin{proof}
+  Expand $P(x) = a_n \prod_{i=1}^n (x - r_i)$. To obtain the coefficient of $x^{n-k}$, we must choose $-r_i$ from exactly $k$ factors and $x$ from the remaining $n - k$ factors. Summing over all $\binom{n}{k}$ choices yields $a_{n-k} = a_n (-1)^k e_k$.
+\end{proof}
+
+\begin{theorem}[Newton's Sums]
+  \label{thm:newton-sums}
+  Let $r_1, \dots, r_n$ be the roots of $P(x) = a_n x^n + a_{n-1} x^{n-1} + \dots + a_0$ ($a_n \neq 0$), and define the \term{power sums} $p_k = r_1^k + r_2^k + \dots + r_n^k$ for $k \ge 0$ (so $p_0 = n$). Setting $e_k = 0$ for $k > n$ (or equivalently $a_j = 0$ for $j < 0$), we have:
+  \begin{enumerate}[leftmargin=1.8em, itemsep=1.5pt]
+    \item \emph{Recurrence for $k \ge n$:}
+    \[
+      a_n p_k + a_{n-1} p_{k-1} + \dots + a_0 p_{k-n} = 0.
+    \]
+    \item \emph{Startup formulas for $1 \le k \le n$:}
+    \[
+      p_k - e_1 p_{k-1} + e_2 p_{k-2} - \dots + (-1)^{k-1} e_{k-1} p_1 + (-1)^k k\, e_k = 0.
+    \]
+  \end{enumerate}
+\end{theorem}
+
+\begin{proof}
+  For (1), since $P(r_i) = 0$, multiplying by $r_i^{k-n}$ gives $a_n r_i^k + a_{n-1} r_i^{k-1} + \dots + a_0 r_i^{k-n} = 0$. Summing over $i = 1, \dots, n$ immediately yields the recurrence.
+
+  For (2), fix $k \in \{1, \dots, n\}$. When we expand $e_j p_{k-j}$ for $1 \le j \le k - 1$, each term is a monomial of the form $r_{i_1}\cdots r_{i_j} \cdot r_m^{k-j}$ (with $i_1 < \dots < i_j$). Split into two types:
+  \begin{itemize}[leftmargin=1.5em, itemsep=1pt]
+    \item \emph{Type A ($m \in \{i_1, \dots, i_j\}$):} the exponent of $r_m$ is $k - j + 1$, and there are $j - 1$ other distinct variables with exponent $1$. Call the sum of all such monomials $A_j$.
+    \item \emph{Type B ($m \notin \{i_1, \dots, i_j\}$):} the exponent of $r_m$ is $k - j$, and there are $j$ other distinct variables with exponent $1$. Call the sum of all such monomials $B_j$.
+  \end{itemize}
+  Notice that $B_j = A_{j+1}$ for every $1 \le j \le k - 2$! Moreover, $A_1 = p_k$ (from $e_1 p_{k-1}$, where choosing $m = i_1$ yields $r_m^k$), and in $e_{k-1} p_1$ Type B consists of products of $k$ distinct variables, each appearing $k$ times (depending on which variable plays the role of $r_m$), so $B_{k-1} = k\,e_k$! Therefore the alternating sum telescopes cleanly:
+  \[
+    p_k - (A_1 + B_1) + (A_2 + B_2) - \dots + (-1)^{k-1}(A_{k-1} + B_{k-1}) + (-1)^k k\,e_k = 0.
+  \]
+  (Check $k = 1$: $p_1 - e_1 = 0$. Check $k = 2$: $p_2 - e_1 p_1 + 2e_2 = 0$, matching $\sum r_i^2 = (\sum r_i)^2 - 2\sum_{i<j} r_i r_j$.)
+\end{proof}
+
+% ============================================================================
+\section{Integer Polynomials \texorpdfstring{\reqtag}{[Required]}}
+\label{sec:int-poly}
+
+Polynomials with integer coefficients obey two powerhouse arithmetic theorems.
+
+\begin{theorem}[Integer Polynomial Divisibility Lemma]
+  \label{thm:int-poly-div}
+  Let $P(x) \in \Z[x]$. For any distinct integers $a, b \in \Z$,
+  \[
+    (a - b) \mid \bigl(P(a) - P(b)\bigr).
+  \]
+\end{theorem}
+
+\begin{proof}
+  Write $P(x) = \sum_{k=0}^n c_k x^k$ with $c_k \in \Z$. Then
+  \[
+    P(a) - P(b) = \sum_{k=1}^n c_k (a^k - b^k).
+  \]
+  For each $k \ge 1$, the identity $a^k - b^k = (a - b)(a^{k-1} + a^{k-2}b + \dots + b^{k-1})$ shows that $(a - b) \mid (a^k - b^k)$. Since $c_k \in \Z$, every term is divisible by $a - b$, so $(a - b) \mid \bigl(P(a) - P(b)\bigr)$.
+\end{proof}
+
+\noindent\textbf{Modular phrasing:} \cref{thm:int-poly-div} is equivalent to saying that for every integer $m \ge 1$, if $a \equiv b \pmod{m}$ then $P(a) \equiv P(b) \pmod{m}$.
+
+\begin{theorem}[Rational Root Theorem]
+  \label{thm:rat-root}
+  Let $P(x) = a_n x^n + a_{n-1} x^{n-1} + \dots + a_0 \in \Z[x]$ with $a_n \neq 0$ and $a_0 \neq 0$. If a rational number $p/q$ (in lowest terms, $\gcd(p, q) = 1$, $q > 0$) is a root of $P$, then
+  \[
+    p \mid a_0 \qquad \text{and} \qquad q \mid a_n.
+  \]
+  In particular, if $P$ is monic, every rational root of $P$ is an integer dividing $a_0$.
+\end{theorem}
+
+\begin{proof}
+  Substitute $x = p/q$ into $P(x) = 0$ and multiply through by $q^n$:
+  \[
+    a_n p^n + a_{n-1} p^{n-1} q + \dots + a_1 p q^{n-1} + a_0 q^n = 0.
+  \]
+  Every term except $a_0 q^n$ is divisible by $p$, so $p \mid a_0 q^n$; since $\gcd(p, q) = 1$, Euclid's Lemma gives $p \mid a_0$. Similarly, every term except $a_n p^n$ is divisible by $q$, so $q \mid a_n p^n$, giving $q \mid a_n$.
+\end{proof}
+
+% ============================================================================
+\section{Lagrange Interpolation \texorpdfstring{\reqtag}{[Required]}}
+\label{sec:lagrange}
+
+By the Identity Theorem (\cref{thm:poly-identity}), at most one polynomial of degree $\le n$ passes through $n + 1$ given points $(x_0, y_0), \dots, (x_n, y_n)$ with distinct $x_i$. Lagrange's formula writes down that unique polynomial explicitly!
+
+\begin{theorem}[Lagrange Interpolation Formula]
+  \label{thm:lagrange}
+  Let $x_0, x_1, \dots, x_n \in \C$ be distinct and let $y_0, y_1, \dots, y_n \in \C$ be arbitrary. The unique polynomial $P(x) \in \C[x]$ of degree at most $n$ such that $P(x_i) = y_i$ for all $i = 0, 1, \dots, n$ is
+  \[
+    P(x) = \sum_{i=0}^n y_i \prod_{\substack{j=0 \\ j \neq i}}^n \frac{x - x_j}{x_i - x_j}.
+  \]
+\end{theorem}
+
+\begin{proof}
+  For each $i$, let $L_i(x) = \prod_{j \neq i} \frac{x - x_j}{x_i - x_j}$. Each $L_i$ is a polynomial of degree $n$ satisfying $L_i(x_i) = 1$ and $L_i(x_k) = 0$ for all $k \neq i$. Therefore $P(x) = \sum_{i=0}^n y_i L_i(x)$ has degree $\le n$ and satisfies $P(x_k) = \sum_{i=0}^n y_i L_i(x_k) = y_k$ for all $k$. Uniqueness holds by \cref{thm:poly-identity}(2).
+\end{proof}
+
+\noindent\textbf{Finite-difference bonus:} If $\deg P \le n$ and $x_i = i$, matching the coefficient of $x^n$ in Lagrange's formula yields the famous identity
+\[
+  \sum_{i=0}^n (-1)^{n-i} \binom{n}{i} P(i) = n! \cdot [x^n] P(x).
+\]
+In particular, if $\deg P < n$, this alternating sum equals $0$!
+
+% ============================================================================
+\section{Multivariate, Symmetric, and Alternating Polynomials \texorpdfstring{\reqtag}{[Required]}}
+\label{sec:multivariate-poly}
+
+A polynomial $P(x_1, \dots, x_n)$ is:
+\begin{itemize}[leftmargin=1.6em, itemsep=2pt]
+  \item \term{homogeneous} of degree $d$ if every monomial has total degree $d$ (equivalently, $P(tx_1, \dots, tx_n) = t^d P(x_1, \dots, x_n)$);
+  \item \term{symmetric} if swapping \emph{any} two variables leaves $P$ unchanged;
+  \item \term{cyclic} if cyclically shifting $(x_1, x_2, \dots, x_n) \mapsto (x_2, \dots, x_n, x_1)$ leaves $P$ unchanged;
+  \item \term{alternating} if swapping \emph{any} two variables negates $P$: e.g., $P(b, a, c) = -P(a, b, c)$.
+\end{itemize}
+
+\begin{proposition}[Divisibility Trick for Alternating Polynomials]
+  \label{prop:alt-poly}
+  If $P(a, b, c) \in \R[a, b, c]$ is alternating, then $(a - b)(b - c)(c - a)$ divides $P(a, b, c)$. More generally, any alternating polynomial in $x_1, \dots, x_n$ is divisible by the \term{Vandermonde polynomial} $\Delta = \prod_{1 \le i < j \le n} (x_i - x_j)$, and the quotient $P / \Delta$ is \emph{symmetric}!
+\end{proposition}
+
+\begin{proof}
+  View $P$ as a polynomial in $x_i$ with coefficients in the other variables. Setting $x_i = x_j$ satisfies $P(\dots, x_j, \dots, x_j, \dots) = -P(\dots, x_j, \dots, x_j, \dots)$, so $P = 0$. By the Factor Theorem, $(x_i - x_j) \mid P$. Because the linear factors $x_i - x_j$ ($i < j$) are pairwise coprime irreducible polynomials, their product $\Delta$ divides $P$. Swapping any two variables negates both $P$ and $\Delta$, so the quotient $P/\Delta$ is unchanged—hence symmetric!
+\end{proof}
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \renewcommand{\arraystretch}{1.3}
+  \begin{tabular}{@{}p{0.34\textwidth}p{0.62\textwidth}@{}}
+    \toprule
+    \textbf{Signal in the Problem} & \textbf{Polynomial Tool to Try} \\
+    \midrule
+    Values of $P$ at $n+1$ points given & Construct auxiliary $Q(x)$ that vanishes at those points (Factor Theorem), or apply \cref{thm:lagrange}. \\
+    Expressions in $r_1^k + \dots + r_n^k$ & Vieta's formulas (\cref{thm:vieta}) + Newton's sums (\cref{thm:newton-sums}). \\
+    $P \in \Z[x]$ and values $P(a), P(b)$ given & $(a - b) \mid (P(a) - P(b))$, or factor $P(x) - c = \prod(x - x_i)\,Q(x)$. \\
+    $P(a, b, c)$ flips sign when swapping $a, b$ & Factor out $(a-b)(b-c)(c-a)$; identify symmetric quotient by degree! \\
+    Polynomial identity holds for all $x \in \Z$ & \cref{thm:poly-identity}: finitely many roots force equality of all coefficients. \\
+    \bottomrule
+  \end{tabular}
+  \caption{Quick recognition guide for polynomial problems.}
+  \label{tab:ch09-strategy}
+\end{table}
+
+% ============================================================================
+\section{Worked Examples}
+\label{sec:ch09-examples}
+
+\begin{workedexample}[label=exmp:ch09-vieta-cubic]{Vieta's Formulas and Newton's Sums on a Cubic}
+  Let $a, b, c \in \C$ be the roots of $x^3 - 3x^2 + 5x - 7 = 0$. Compute $p_3 = a^3 + b^3 + c^3$ and $p_4 = a^4 + b^4 + c^4$.
+  \solution
+  By Vieta's formulas (\cref{thm:vieta}), $e_1 = 3$, $e_2 = 5$, and $e_3 = 7$. Apply Newton's sums (\cref{thm:newton-sums}):
+  \begin{itemize}[leftmargin=1.5em, itemsep=1.5pt]
+    \item $p_0 = 3$, $p_1 = e_1 = 3$.
+    \item $p_2 - e_1 p_1 + 2e_2 = 0 \implies p_2 = 3(3) - 2(5) = -1$.
+    \item Recurrence ($k = 3$): $p_3 - 3p_2 + 5p_1 - 7p_0 = 0 \implies p_3 = 3(-1) - 5(3) + 7(3) = -3 - 15 + 21 = 3$.
+    \item Recurrence ($k = 4$): $p_4 - 3p_3 + 5p_2 - 7p_1 = 0 \implies p_4 = 3(3) - 5(-1) + 7(3) = 9 + 5 + 21 = 35$.
+  \end{itemize}
+  Notice how $p_2 = -1 < 0$ is totally valid because two of the roots are non-real complex conjugates!
+  \lesson
+  Never assume the roots are real when applying Vieta or Newton's sums—a negative value of $a^2 + b^2 + c^2$ is a feature, not a bug, over $\C$.
+\end{workedexample}
+
+\begin{workedexample}[label=exmp:ch09-int-poly]{The Integer Polynomial Value-Avoidance Trick}
+  Let $P(x) \in \Z[x]$ be a polynomial with integer coefficients. Suppose there exist four distinct integers $a, b, c, d$ such that $P(a) = P(b) = P(c) = P(d) = 5$. Prove that there is no integer $k$ with $P(k) = 8$.
+  \obs
+  Define $Q(x) = P(x) - 5 \in \Z[x]$. Then $Q$ has four distinct integer roots $a, b, c, d$, and we want to show $Q(k) = 3$ is impossible.
+  \solution
+  By repeated application of the Factor Theorem (in $\Z[x]$, since each $x - r$ is monic!), there exists a polynomial $R(x) \in \Z[x]$ such that
+  \[
+    P(x) - 5 = (x - a)(x - b)(x - c)(x - d)\,R(x).
+  \]
+  (To see why $R \in \Z[x]$: divide by the monic polynomial $(x-a)(x-b)(x-c)(x-d)$ using \cref{thm:poly-div}, and note the remainder has degree $< 4$ with $4$ distinct roots $a,b,c,d$, so the remainder is identically $0$.)
+
+  Suppose for contradiction that $P(k) = 8$ for some $k \in \Z$. Then
+  \[
+    3 = (k - a)(k - b)(k - c)(k - d)\,R(k).
+  \]
+  Since $a, b, c, d$ are four distinct integers, the four factors $k - a, k - b, k - c, k - d$ are four \emph{distinct} integers dividing $3$. However, the only integer divisors of $3$ are $-3, -1, 1, 3$—whose product is $(-3)(-1)(1)(3) = 9$, whereas any product of four distinct divisors of $3$ has absolute value $9 \neq 3$! (Equivalently, we can pick at most three distinct divisors whose product divides $3$, namely $\{-1, 1, 3\}$ or $\{-3, -1, 1\}$.) Contradiction!
+  \lesson
+  Whenever an integer polynomial takes the same value $v$ at $m$ distinct integers, immediately rewrite $P(x) - v = \prod_{i=1}^m (x - x_i)\,R(x)$ with $R \in \Z[x]$.
+\end{workedexample}
+
+\begin{workedexample}[label=exmp:ch09-lagrange]{Auxiliary Polynomial Trick vs.\ Lagrange Interpolation}
+  Let $P(x) \in \R[x]$ be a polynomial of degree $n$ such that $P(k) = \frac{1}{k}$ for all $k = 1, 2, \dots, n + 1$. Find $P(n + 2)$.
+  \obs
+  Using Lagrange interpolation directly works, but clearing the denominator $k$ makes the problem almost effortless!
+  \insight
+  Define $Q(x) = x P(x) - 1$. Then $\deg Q = n + 1$, and $Q(k) = k \cdot \frac{1}{k} - 1 = 0$ for every $k = 1, 2, \dots, n + 1$!
+  \solution
+  Since $Q(x)$ has degree $n + 1$ and $n + 1$ distinct roots $1, 2, \dots, n + 1$, there exists a nonzero constant $c \in \R$ such that
+  \[
+    x P(x) - 1 = c (x - 1)(x - 2)\cdots(x - n - 1).
+  \]
+  We have one free condition we haven't used yet—the value at $x = 0$! Substituting $x = 0$ yields
+  \[
+    -1 = c (-1)^{n+1} (n + 1)! \implies c = \frac{(-1)^n}{(n + 1)!}.
+  \]
+  Now substitute $x = n + 2$:
+  \[
+    (n + 2) P(n + 2) - 1 = \frac{(-1)^n}{(n + 1)!} \cdot (n + 1)! = (-1)^n.
+  \]
+  Therefore
+  \[
+    P(n + 2) = \frac{1 + (-1)^n}{n + 2} =
+    \begin{cases}
+      \dfrac{2}{n + 2} & \text{if } n \text{ is even}, \\[6pt]
+      0 & \text{if } n \text{ is odd}.
+    \end{cases}
+  \]
+  \whyworks
+  Multiplying by $x$ turned $n + 1$ fractional values into $n + 1$ \emph{zeros}, letting us factor $Q(x)$ in one line and recover the leading constant $c$ from $Q(0) = -1$!
+  \lesson
+  If $\deg P = n$ and $P(k) = f(k)$ at $n + 1$ points, clear denominators and define $Q(x)$ whose roots are those $n + 1$ points; find the missing constant by plugging in a pole/zero you introduced (like $x = 0$).
+\end{workedexample}
+
+\begin{workedexample}[label=exmp:ch09-shift]{A Polynomial Identity: $x P(x - 1) = (x - n) P(x)$}
+  Fix an integer $n \ge 1$. Find all polynomials $P(x) \in \R[x]$ such that
+  \[
+    x P(x - 1) = (x - n) P(x) \qquad \text{for all } x \in \R.
+  \]
+  \obs
+  Plug in values that kill one side! Setting $x = 0$ gives $0 = -n P(0) \implies P(0) = 0$. Now set $x = 1$: $1 \cdot P(0) = (1 - n)P(1)$, so if $n \ge 2$ then $P(1) = 0$! This cascades like dominoes!
+  \solution
+  We obtain $P(0) = P(1) = \dots = P(n - 1) = 0$ by plugging $x = 0, 1, \dots, n - 1$ sequentially: for each $k \in \{0, 1, \dots, n - 1\}$, $k P(k - 1) = (k - n) P(k)$; the left-hand side is $0$ (for $k = 0$ because of the factor $k$; for $k \ge 1$ by induction hypothesis $P(k - 1) = 0$), while $k - n \neq 0$, so $P(k) = 0$.
+
+  Therefore $P(x) = x(x - 1)\cdots(x - n + 1)\,Q(x)$ for some polynomial $Q(x) \in \R[x]$. Substitute this back into the original equation:
+  \[
+    x \cdot (x - 1)(x - 2)\cdots(x - n)\,Q(x - 1) = (x - n) \cdot x(x - 1)\cdots(x - n + 1)\,Q(x).
+  \]
+  For all $x \notin \{0, 1, \dots, n\}$, cancel the nonzero common factor $x(x - 1)\cdots(x - n)$ to obtain $Q(x - 1) = Q(x)$.
+
+  Let $c = Q(0)$. Then $Q(k) = c$ for every integer $k \in \Z$, so the polynomial $Q(x) - c$ has infinitely many roots! By \cref{thm:poly-identity}(2), $Q(x) \equiv c$. Hence the solutions are exactly
+  \[
+    P(x) = c\,x(x - 1)(x - 2)\cdots(x - n + 1) \qquad (c \in \R).
+  \]
+  (Direct substitution confirms every such $P$ works.)
+  \lesson
+  Kill-one-side substitutions uncover a domino chain of roots; factor them out, cancel, and invoke the Identity Theorem on what remains!
+\end{workedexample}
+
+\begin{workedexample}[label=exmp:ch09-sym-alt]{Factoring an Alternating Polynomial by Degree Counting}
+  Factor $P(a, b, c) = a^3(b - c) + b^3(c - a) + c^3(a - b)$ completely over $\Z[a, b, c]$.
+  \solution
+  First check if $P$ is alternating: swap $a$ and $b$:
+  \[
+    P(b, a, c) = b^3(a - c) + a^3(c - b) + c^3(b - a) = -P(a, b, c).
+  \]
+  By symmetry of the cyclic sum, swapping any pair negates $P$, so $P$ is alternating. By \cref{prop:alt-poly}, $\Delta = (a - b)(b - c)(c - a)$ divides $P$, and the quotient $S = P / \Delta$ is \emph{symmetric}!
+
+  Compare degrees: $P$ is homogeneous of degree $4$, and $\Delta$ is homogeneous of degree $3$. Thus $S$ must be a symmetric homogeneous polynomial of degree $1$, so
+  \[
+    S(a, b, c) = k(a + b + c)
+  \]
+  for some constant $k \in \Z$. To find $k$, compare the coefficient of $a^3 b$ on both sides:
+  \begin{itemize}[leftmargin=1.5em, itemsep=1pt]
+    \item In $P(a, b, c)$, the coefficient of $a^3 b$ is $+1$ (from $a^3(b - c)$).
+    \item In $k(a - b)(b - c)(c - a)(a + b + c)$, to get $a^3 b$ we must choose $a$ from $(c - a)$ (giving $-a$), $a$ from $(a + b + c)$, and either $(a, b)$ from $(a - b)(b - c)$ (giving $+ab$): total $-k a^3 b$!
+  \end{itemize}
+  Hence $-k = 1$, i.e., $k = -1$. Therefore
+  \[
+    a^3(b - c) + b^3(c - a) + c^3(a - b) = -(a - b)(b - c)(c - a)(a + b + c).
+  \]
+  (Quick sanity check at $(a, b, c) = (2, 1, 0)$: LHS $= 8(1) + 1(-2) + 0 = 6$; RHS $= -(1)(1)(-2)(3) = 6$!)
+  \lesson
+  Always combine alternating divisibility with degree counting—it replaces pages of expansion with matching a single monomial!
+\end{workedexample}
+
+\begin{commonmistakes}[Common Polynomial Pitfalls]
+  \begin{itemize}[leftmargin=1.5em, itemsep=2.5pt, topsep=2pt]
+    \item \textbf{Assuming integer division always stays in $\Z[x]$.} Dividing by $D(x) \in \Z[x]$ yields $Q, R \in \Z[x]$ only when $D$ is \emph{monic} (or its leading coefficient divides appropriately).
+    \item \textbf{Miscounting multiplicity.} When applying the Identity Theorem or factoring out roots, verify whether roots are \emph{distinct} (e.g., $P(x) = x^2$ agrees with $0$ at $x=0$ to order 2, not at two distinct points).
+    \item \textbf{Sign errors in Vieta's formulas.} Always remember the alternating $(-1)^k$: $e_1 = -a_{n-1}/a_n$, $e_2 = +a_{n-2}/a_n$, $e_3 = -a_{n-3}/a_n$.
+    \item \textbf{Forgetting the degree-0 case.} In polynomial functional equations, always check constant polynomials (and $P \equiv 0$) separately.
+  \end{itemize}
+\end{commonmistakes}
+
+% ============================================================================
+\section{Exercises}
+\label{sec:ch09-exercises}
+
+\begin{exercises}
+  \exitem{1}{ch09-01}{Original}
+  Find the remainder when $P(x) = x^{100} - 2x^{51} + 1$ is divided by $x^2 - 1$.
+  \hfill\hintref{ch09-01}
+
+  \exitem{1}{ch09-02}{Original}
+  Let $a, b, c \in \C$ be the roots of $x^3 + px + q = 0$ ($q \neq 0$). Express $a^2 + b^2 + c^2$, $a^3 + b^3 + c^3$, and $\frac{1}{a} + \frac{1}{b} + \frac{1}{c}$ in terms of $p$ and $q$.
+  \hfill\hintref{ch09-02}
+
+  \exitem{2}{ch09-03}{Original}
+  Prove that $x^2 + x + 1$ divides $x^{3m} + x^{3n+1} + x^{3k+2}$ in $\Z[x]$ for all non-negative integers $m, n, k$.
+  \hfill\hintref{ch09-03}
+
+  \exitem{2}{ch09-04}{Original}
+  Find all rational roots of $2x^4 - 7x^3 + 3x^2 + 8x - 4 = 0$ and factor the polynomial completely over $\Q[x]$.
+  \hfill\hintref{ch09-04}
+
+  \exitem{2}{ch09-05}{Classical}
+  Prove that there is no polynomial $P(x) \in \Z[x]$ such that $P(7) = 5$ and $P(15) = 9$.
+  \hfill\hintref{ch09-05}
+
+  \exitem{2}{ch09-06}{Original}
+  Let $P(x)$ be a monic polynomial of degree $3$ such that $P(1) = 1$, $P(2) = 4$, and $P(3) = 9$. Find $P(4)$.
+  \hfill\hintref{ch09-06}
+
+  \exitem{3}{ch09-07}{Classical}
+  Find all polynomials $P(x) \in \R[x]$ satisfying $P(x^2) = P(x)^2$ for all $x \in \R$.
+  \hfill\hintref{ch09-07}
+
+  \exitem{3}{ch09-08}{Classical}
+  Let $n \ge 0$ be an integer, and let $P(x)$ be the unique polynomial of degree at most $n$ such that $P(k) = \frac{k}{k+1}$ for $k = 0, 1, \dots, n$. Find $P(n + 1)$.
+  \hfill\hintref{ch09-08}
+
+  \exitem{3}{ch09-09}{Original}
+  Let $a, b, c \in \C$ be the roots of $x^3 - 2x^2 - 3x + 5 = 0$. Compute $a^4 + b^4 + c^4$ and $(a + b)(b + c)(c + a)$.
+  \hfill\hintref{ch09-09}
+
+  \exitem{3}{ch09-10}{Classical}
+  Let $a, b, c$ be three distinct integers. Prove that there is no polynomial $P(x) \in \Z[x]$ such that $P(a) = b$, $P(b) = c$, and $P(c) = a$.
+  \hfill\hintref{ch09-10}
+
+  \exitem{3}{ch09-11}{Classical}
+  Factor $\cyc a^2(b - c)$ and $\cyc a^4(b - c)$ completely into irreducible polynomials over $\Z[a, b, c]$.
+  \hfill\hintref{ch09-11}
+
+  \exitem{4}{ch09-12}{Classical}
+  Let $n \ge 2$ and let $x_1, x_2, \dots, x_n \in \C$ be pairwise distinct. Prove that
+  \[
+    \sum_{i=1}^n \frac{x_i^k}{\prod_{j \neq i}(x_i - x_j)} =
+    \begin{cases}
+      0 & \text{if } 0 \le k \le n - 2, \\
+      1 & \text{if } k = n - 1.
+    \end{cases}
+  \]
+  \hfill\hintref{ch09-12}
+
+  \exitem{4}{ch09-13}{Classical}
+  Let $P(x) \in \R[x]$ satisfy $P(x) \ge 0$ for all $x \in \R$. Prove that there exist polynomials $A(x), B(x) \in \R[x]$ such that
+  \[
+    P(x) = A(x)^2 + B(x)^2 \qquad \text{for all } x \in \R.
+  \]
+  \hfill\hintref{ch09-13}
+
+  \exitem{4}{ch09-14}{Classical}
+  Let $a_1, a_2, \dots, a_n$ ($n \ge 1$) be pairwise distinct integers. Prove that the polynomial
+  \[
+    P(x) = (x - a_1)(x - a_2)\cdots(x - a_n) - 1
+  \]
+  is irreducible over $\Z[x]$ (i.e., cannot be written as $Q(x)R(x)$ with non-constant $Q, R \in \Z[x]$).
+  \hfill\hintref{ch09-14}
+
+  \exitem{4}{ch09-15}{Original}
+  Let $n \ge 2$ and let $r_1, r_2, \dots, r_n \in \C$ be the roots of $P(x) = x^n - x - 1$. Evaluate in closed form:
+  \begin{enumerate}[label=(\alph*), leftmargin=2em, itemsep=1pt, topsep=2pt]
+    \item $\displaystyle\sum_{i=1}^n \frac{r_i}{1 - r_i}$;
+    \item $\displaystyle\prod_{i=1}^n (r_i^2 + 1)$ (depending on $n \bmod 4$).
+  \end{enumerate}
+  \hfill\hintref{ch09-15}
+\end{exercises}
+
+\subsection*{Challenge Problem}
+\begin{exercises}
+  \exitem{5}{ch09-16}{Classical}
+  \textbf{(Chebyshev Minimax Theorem.)} Let $n \ge 1$ be an integer, and let $P(x) = x^n + a_{n-1}x^{n-1} + \dots + a_0 \in \R[x]$ be any monic polynomial of degree $n$. Prove that
+  \[
+    \max_{x \in [-1, 1]} \abs{P(x)} \ge \frac{1}{2^{n-1}},
+  \]
+  and prove that equality is attained by a unique monic polynomial $Q_n(x) = 2^{1-n} T_n(x)$, where $T_n(\cos\theta) = \cos(n\theta)$.
+  \hfill\hintref{ch09-16}
+\end{exercises}
+
+% ============================================================================
+\begin{chaptersummary}
+  \begin{itemize}[leftmargin=1.5em, itemsep=2pt]
+    \item \textbf{Division, Roots, Identity (\cref{thm:poly-div,thm:poly-identity}):} Degree-$n$ polynomials have at most $n$ complex roots (with multiplicity); two degree-$\le n$ polynomials agreeing at $n + 1$ points are identical.
+    \item \textbf{Vieta \& Newton (\cref{thm:vieta,thm:newton-sums}):} $e_k = (-1)^k a_{n-k}/a_n$, linking roots symmetrically to coefficients, and Newton's sums compute arbitrary power sums $p_k = \sum r_i^k$ recursively.
+    \item \textbf{Integer Polynomials (\cref{thm:int-poly-div,thm:rat-root}):} $(a - b) \mid (P(a) - P(b))$, and rational roots $p/q$ satisfy $p \mid a_0$, $q \mid a_n$.
+    \item \textbf{Lagrange Interpolation (\cref{thm:lagrange}):} Explicitly reconstructs the unique degree-$\le n$ polynomial through $n + 1$ distinct nodes.
+    \item \textbf{Alternating Polynomials (\cref{prop:alt-poly}):} Every alternating polynomial is divisible by the Vandermonde product $\Delta = \prod_{i<j}(x_i - x_j)$ with symmetric quotient.
+  \end{itemize}
+\end{chaptersummary}

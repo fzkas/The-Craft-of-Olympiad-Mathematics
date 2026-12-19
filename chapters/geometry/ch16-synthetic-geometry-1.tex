@@ -1,0 +1,360 @@
+% ============================================================================
+% chapters/geometry/ch16-synthetic-geometry-1.tex
+% Part V, Chapter 16 — Covers Syllabus G1 (✔), G2 (✔), G3 (✔)
+% ============================================================================
+
+\chapter{Synthetic Geometry I: Angles, Similarity, and Centers}
+\label{ch:synth-geom-1}
+
+\begin{chapterintro}
+  \noindent{\sffamily\bfseries\small\color{olympNavy}MOTIVATION.}\enspace
+  Olympiad geometry is won or lost in the first five minutes of diagram reading. Before any fancy transformation or coordinate bash enters the room, masters chase \emph{directed angles} to unlock hidden cyclic quadrilaterals, spot similar triangles, track the orthocenter's reflections onto the circumcircle, and apply the legendary Incenter/Excenter Lemma (``Fact~5'').
+
+  \medskip
+  \noindent{\sffamily\bfseries\small\color{olympNavy}LEARNING OBJECTIVES.}\enspace
+  After studying this chapter, you will be able to:
+  \begin{enumerate}[leftmargin=1.8em, itemsep=1pt, topsep=3pt]
+    \item Use \emph{directed angles mod $180^\circ$} ($\dang$) to eliminate configuration casework cleanly.
+    \item Apply cyclic-quadrilateral criteria, similar triangles, the Angle Bisector Theorem, and Ptolemy's Theorem.
+    \item Compute key angles around $O, I, G, H, I_A$ and prove that reflections of $H$ across sides and midpoints lie on $(ABC)$.
+    \item Deploy the Incenter/Excenter Lemma (Fact~5) and the Simson Line in Olympiad angle chases.
+  \end{enumerate}
+
+  \medskip
+  \noindent{\sffamily\bfseries\small\color{olympNavy}PREREQUISITES.}\enspace
+  Ordinary Euclidean geometry (parallel lines, triangle congruence/similarity, inscribed angle theorem).
+
+  \medskip
+  \noindent{\sffamily\bfseries\small\color{olympNavy}MOTIVATING PROBLEM.}\enspace
+  Let $\triangle ABC$ have incenter $I$, $A$-excenter $I_A$, and circumcircle $\omega$. Let $M$ be the midpoint of minor arc $BC$ of $\omega$. Prove that $M$ is the exact center of the circle passing through $B, I, C, I_A$—so $MB = MC = MI = MI_A$! (Proved in \cref{lem:fact5} and shown in \cref{fig:fact5}.)
+\end{chapterintro}
+
+% ============================================================================
+\section{Directed Angles and Cyclic Quadrilaterals \texorpdfstring{\reqtag}{[Required]}}
+\label{sec:directed-angles}
+
+Ordinary unsigned angles suffer from configuration nightmares (acute vs.\ obtuse triangles, internal vs.\ external intersections). \term{Directed angles modulo $180^\circ$} eliminate all of them in one stroke: for lines $\ell_1, \ell_2$, $\dang(\ell_1, \ell_2) \in [0^\circ, 180^\circ)$ is the counterclockwise angle from line $\ell_1$ to line $\ell_2$ modulo $180^\circ$ (and we write $\dang ABC = \dang(BA, BC)$).
+
+The complete rulebook of directed angles mod $180^\circ$:
+\begin{enumerate}[leftmargin=1.8em, itemsep=1.5pt]
+  \item \textbf{Antisymmetry:} $\dang(\ell_1, \ell_2) = -\dang(\ell_2, \ell_1)$, and $\dang(\ell_1, \ell_1) = 0^\circ$.
+  \item \textbf{Additivity:} $\dang(\ell_1, \ell_2) + \dang(\ell_2, \ell_3) = \dang(\ell_1, \ell_3)$.
+  \item \textbf{Parallel / Perpendicular:} $\ell_1 \parallel \ell_2 \iff \dang(\ell_1, \ell_2) = 0^\circ$; $\ell_1 \perp \ell_2 \iff \dang(\ell_1, \ell_2) = 90^\circ$.
+  \item \textbf{Collinearity:} $A, B, C$ are collinear $\iff \dang ABX = \dang CBX$ (for any $X$ off line $AB$).
+  \item \textbf{Cyclic Criterion:} Four non-collinear points $A, B, C, D$ are \emph{concyclic} iff
+  \[
+    \dang ABC = \dang ADC \qquad \text{(equivalently } \dang ABD = \dang ACD\text{)}.
+  \]
+  \item \textbf{Tangent--Chord Theorem:} Line $PT$ is tangent to $(TAB)$ at $T$ iff $\dang PTB = \dang TAB$.
+  \item \textbf{Reflection:} If $P'$ is the reflection of $P$ across line $AB$, then $\dang AP'B = -\dang APB$.
+  \item \textbf{Orientation-Preserving Similarity:} If $\triangle ABC \sim \triangle XYZ$ with the \emph{same orientation}, then $\dang ABC = \dang XYZ$ (for opposite orientation, signs negate!).
+\end{enumerate}
+
+\noindent\textbf{Warning:} Never divide a directed angle equation by $2$ without accounting for $90^\circ$! Because $2\theta \equiv 0^\circ \pmod{180^\circ}$ means $\theta \equiv 0^\circ$ \emph{or} $\theta \equiv 90^\circ$! (That's why angle bisectors—which distinguish internal from external—still require ordinary angles or care.)
+
+% ============================================================================
+\section{Similar Triangles, Angle Bisector, and Ptolemy's Theorem \texorpdfstring{\reqtag}{[Required]}}
+\label{sec:similarity-ptolemy}
+
+Two triangles $\triangle ABC$ and $\triangle XYZ$ are \term{similar} ($\triangle ABC \sim \triangle XYZ$) when two pairs of corresponding angles agree (AA), two pairs of sides are proportional with equal included angle (SAS), or all three side ratios match (SSS). Notice that $\area{ABC} / \area{XYZ} = (AB / XY)^2$.
+
+\begin{theorem}[Angle Bisector Theorem]
+  \label{thm:angle-bisector}
+  In $\triangle ABC$, let the internal angle bisector of $\angle A$ meet side $BC$ at $D$, and let the external angle bisector of $\angle A$ meet line $BC$ at $E$ (when $AB \neq AC$). Then
+  \[
+    \frac{BD}{DC} = \frac{AB}{AC} = \frac{BE}{EC}.
+  \]
+\end{theorem}
+
+\begin{proof}
+  For $D$: apply the Law of Sines (or ratio of areas using equal altitudes from $A$ and equal distances from $D$ to lines $AB, AC$). Since $D$ is equidistant from lines $AB$ and $AC$ (say distance $h$),
+  \[
+    \frac{BD}{DC} = \frac{\area{ABD}}{\area{ACD}} = \frac{\frac{1}{2} AB \cdot h}{\frac{1}{2} AC \cdot h} = \frac{AB}{AC}.
+  \]
+  The exact same equidistant property holds for every point $E$ on the external angle bisector of $\angle A$, giving $\frac{BE}{EC} = \frac{\area{ABE}}{\area{ACE}} = \frac{AB}{AC}$!
+\end{proof}
+
+\begin{theorem}[Ptolemy's Theorem and Inequality]
+  \label{thm:ptolemy}
+  For any four points $A, B, C, D$ in the plane,
+  \[
+    AB \cdot CD + AD \cdot BC \ge AC \cdot BD,
+  \]
+  with equality if and only if $A, B, C, D$ lie in that cyclic order on a circle (or on a line).
+\end{theorem}
+
+\begin{proof}
+  We give the classic synthetic similarity proof (and in Chapter~19 we give a 2-line proof via inversion!). Construct point $X$ in the plane such that $\triangle ABX \sim \triangle ACD$ with the \emph{same orientation}, meaning $\angle BAX = \angle CAD$ and $\frac{AX}{AB} = \frac{AD}{AC}$.
+  \begin{enumerate}[leftmargin=1.8em, itemsep=1.5pt]
+    \item From $\triangle ABX \sim \triangle ACD$, we get $\frac{BX}{CD} = \frac{AB}{AC}$, so $BX = \frac{AB \cdot CD}{AC}$.
+    \item Since $\angle BAC = \angle XAD$ (add or subtract $\angle XAC$) and $\frac{AB}{AC} = \frac{AX}{AD}$, we get $\triangle ABC \sim \triangle AXD$! Hence $\frac{DX}{BC} = \frac{AD}{AC}$, so $DX = \frac{AD \cdot BC}{AC}$.
+    \item By the triangle inequality on $B, X, D$, we have $BX + DX \ge BD$. Substituting gives
+    \[
+      \frac{AB \cdot CD}{AC} + \frac{AD \cdot BC}{AC} \ge BD \implies AB \cdot CD + AD \cdot BC \ge AC \cdot BD.
+    \]
+  \end{enumerate}
+  Equality holds iff $X$ lies on segment $BD$, which happens iff $\dang ABX = \dang ABD$ and $\dang ADX = \dang ADB$ with $B, D$ separated by $A, C$. By the two similarities, $\dang ABX = \dang ACD$ and $\dang ADX = \dang ACB$, so equality holds iff $A, B, C, D$ lie in cyclic order on a circle (or line).
+\end{proof}
+
+% ============================================================================
+\section{Classic Triangle Centers and Orthocenter Reflections \texorpdfstring{\reqtag}{[Required]}}
+\label{sec:triangle-centers}
+
+For any triangle $\triangle ABC$ with side lengths $a, b, c$, semiperimeter $s = \frac{a+b+c}{2}$, circumradius $R$, and inradius $r$:
+\begin{itemize}[leftmargin=1.6em, itemsep=2pt]
+  \item \textbf{Circumcenter $O$:} intersection of the perpendicular bisectors; $OA = OB = OC = R$, and $\angle BOC = 2A$ (acute).
+  \item \textbf{Incenter $I$:} intersection of internal angle bisectors; distance $r = \frac{\area{ABC}}{s}$ to all three sides, and $\angle BIC = 90^\circ + \frac{A}{2}$.
+  \item \textbf{$A$-Excenter $I_A$:} intersection of internal bisector of $\angle A$ and external bisectors of $\angle B, \angle C$; tangent to side $BC$ and rays $AB, AC$ with radius $r_A = \frac{\area{ABC}}{s - a}$, and $\angle BI_A C = 90^\circ - \frac{A}{2}$.
+  \item \textbf{Centroid $G$:} intersection of medians; divides each median in ratio $2 : 1$ from vertex to midpoint ($AG : GM_A = 2 : 1$).
+  \item \textbf{Orthocenter $H$:} intersection of altitudes $AD, BE, CF$. Note that $BFEC$, $AFHE$, $BDHF$, $CDHE$ are all cyclic!
+\end{itemize}
+
+\begin{theorem}[Reflections of the Orthocenter]
+  \label{thm:ortho-reflections}
+  Let $H$ be the orthocenter of $\triangle ABC$, with altitude feet $D, E, F$ on $BC, CA, AB$ and midpoint $M_A$ of $BC$. Then:
+  \begin{enumerate}[leftmargin=1.8em, itemsep=1.5pt]
+    \item The reflection $H_A$ of $H$ across side $BC$ lies on the circumcircle $(ABC)$ (\cref{fig:ortho-reflections}).
+    \item The reflection $H'_A$ of $H$ across midpoint $M_A$ lies on $(ABC)$ and is diametrically opposite $A$ (so $AH'_A$ is a diameter of $(ABC)$!).
+    \item $AH = 2\,OM_A$, and $\dang HBA = \dang HCA = \dang OAC$ (so $AO$ and $AH$ are \emph{isogonal conjugates}!).
+  \end{enumerate}
+\end{theorem}
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/ch16/orthocenter-reflections}
+  \caption{The orthocenter $H$ of $\triangle ABC$: its reflection $H_A$ across side $BC$ lies on the circumcircle $(ABC)$, and the three altitude-foot quadrilaterals $AFHE$, $BFEC$, $BDHF$ are cyclic.}
+  \label{fig:ortho-reflections}
+\end{figure}
+
+\begin{proof}
+  For (1), chase directed angles mod $180^\circ$ (no acute/obtuse casework needed!):
+  \[
+    \dang BH_A C = -\dang BHC = \dang CHB = \dang(CF, BE) = \dang(CF, BA) + \dang(BA, CA) + \dang(CA, BE).
+  \]
+  Since $CF \perp AB$ and $BE \perp AC$, we have $\dang(CF, BA) = 90^\circ$ and $\dang(CA, BE) = 90^\circ$, whose sum is $180^\circ \equiv 0^\circ$! Hence $\dang BH_A C = \dang BAC$, proving $B, C, A, H_A$ are concyclic!
+
+  For (2), let $A^*$ be the antipode of $A$ on $(ABC)$. Then $A^*B \perp AB$ (Thales) and $CH \perp AB$, so $A^*B \parallel CH$. Symmetrically, $A^*C \parallel BH$. Thus $BHCA^*$ is a \emph{parallelogram}! Its diagonals $BC$ and $HA^*$ bisect each other, so $A^*$ is the reflection of $H$ across the midpoint $M_A$ of $BC$!
+
+  For (3), in triangle $AHA^*$, $O$ is the midpoint of $AA^*$ and $M_A$ is the midpoint of $HA^*$, so $OM_A$ is a midline: $AH = 2\,OM_A$. For the angle claim: $\dang(AB, AH) = 90^\circ - \dang ABC$, while in isosceles $\triangle AOC$, $\angle OAC = 90^\circ - \frac{1}{2}\angle AOC = 90^\circ - \angle ABC$, so in directed angles $\dang BAH = \dang OAC$!
+\end{proof}
+
+% ============================================================================
+\section{The Incenter/Excenter Lemma (Fact 5) \texorpdfstring{\reqtag}{[Required]}}
+\label{sec:fact5}
+
+\begin{lemma}[Incenter/Excenter Lemma — ``Fact 5'']
+  \label{lem:fact5}
+  Let $\triangle ABC$ have incenter $I$, $A$-excenter $I_A$, and circumcircle $\omega$. Let $M$ be the midpoint of minor arc $BC$ of $\omega$. Then $M$ lies on line $A I I_A$, and
+  \[
+    MB = MC = MI = MI_A.
+  \]
+  Equivalently, $B, I, C, I_A$ lie on a circle centered at $M$ with diameter $I I_A$ (\cref{fig:fact5}).
+\end{lemma}
+
+\begin{figure}[htbp]
+  \centering
+  \input{figures/ch16/fact5-diagram}
+  \caption{The Incenter/Excenter Lemma (Fact~5): the midpoint $M$ of minor arc $BC$ on $(ABC)$ is equidistant from $B, C, I,$ and $I_A$, so $B, I, C, I_A$ lie on the circle centered at $M$ with diameter $II_A$.}
+  \label{fig:fact5}
+\end{figure}
+
+\begin{proof}
+  Because $M$ bisects arc $BC$ not containing $A$, we have $\angle BAM = \angle MAC$, so $M$ lies on the internal angle bisector $AI$ (and hence on line $AII_A$). Also $MB = MC$ by equal arcs.
+
+  To prove $MB = MI$, compute two angles in $\triangle BMI$:
+  \begin{itemize}[leftmargin=1.5em, itemsep=1pt]
+    \item $\angle MBI = \angle MBC + \angle CBI = \angle MAC + \frac{B}{2} = \frac{A}{2} + \frac{B}{2}$ (using inscribed angles on arc $MC$).
+    \item By the Exterior Angle Theorem on $\triangle ABI$: $\angle BIM = \angle BAI + \angle ABI = \frac{A}{2} + \frac{B}{2}$.
+  \end{itemize}
+  Thus $\angle MBI = \angle BIM$, so $\triangle BMI$ is isosceles with $MB = MI$!
+
+  Finally, because internal and external angle bisectors at $B$ are perpendicular, $\angle I B I_A = 90^\circ$. Since $M$ lies on line $II_A$ and $MB = MI$, the right triangle $\triangle IBI_A$ has $M$ as the midpoint of its hypotenuse $II_A$ (check: $\angle MI_A B = 90^\circ - \angle MIB = 90^\circ - \angle MBI = \angle MBI_A$, so $MB = MI_A$!). Hence $MB = MC = MI = MI_A$!
+\end{proof}
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \renewcommand{\arraystretch}{1.3}
+  \begin{tabular}{@{}p{0.34\textwidth}p{0.62\textwidth}@{}}
+    \toprule
+    \textbf{Diagram Feature} & \textbf{First Synthetic Move} \\
+    \midrule
+    Multiple right angles on same segment & Mark the \textbf{cyclic quadrilateral} on that diameter! \\
+    Angles around $H$ or altitude feet $D, E, F$ & Reflect $H$ over sides/midpoints (\cref{thm:ortho-reflections}); use $AFHE, BFEC$. \\
+    Problem involves $I$, $I_A$, and $(ABC)$ & Extend $AI$ to arc midpoint $M$; fire \textbf{Fact~5} (\cref{lem:fact5})! \\
+    Product equality $ab + cd = ef$ on a circle & \textbf{Ptolemy's Theorem} (\cref{thm:ptolemy}). \\
+    Internal/external bisector meets opposite side & \textbf{Angle Bisector Theorem} (\cref{thm:angle-bisector}). \\
+    Collinearity or parallel lines to prove & Chase \textbf{directed angles} $\dang$ mod $180^\circ$! \\
+    \bottomrule
+  \end{tabular}
+  \caption{Recognition guide for synthetic geometry I.}
+  \label{tab:ch16-strategy}
+\end{table}
+
+% ============================================================================
+\section{Worked Examples}
+\label{sec:ch16-examples}
+
+\begin{workedexample}[label=exmp:ch16-simson]{The Simson Line Theorem}
+  Let $P$ be a point on the circumcircle $(ABC)$ of $\triangle ABC$. Let $X, Y, Z$ be the feet of the perpendiculars from $P$ to lines $BC, CA, AB$, respectively. Prove that $X, Y, Z$ are collinear.
+  \solution
+  We prove $\dang PXY = \dang PXZ$ (which forces $X, Y, Z$ to be collinear by Rule~4 of directed angles!). Look at the three cyclic quadrilaterals formed by right angles:
+  \begin{itemize}[leftmargin=1.5em, itemsep=1pt]
+    \item $\dang PXC = \dang PYC = 90^\circ \implies P, X, Y, C$ are concyclic, so $\dang PXY = \dang PCY = \dang PCA$.
+    \item $\dang PXB = \dang PZB = 90^\circ \implies P, X, Z, B$ are concyclic, so $\dang PXZ = \dang PBZ = \dang PBA$.
+    \item Since $P, A, B, C$ all lie on $(ABC)$, we have $\dang PCA = \dang PBA$!
+  \end{itemize}
+  Chain all three together:
+  \[
+    \dang PXY = \dang PCA = \dang PBA = \dang PXZ!
+  \]
+  No acute/obtuse casework, no checking which point lies outside the triangle—four lines prove the entire Simson Line Theorem universally!
+  \lesson
+  Whenever three feet of perpendiculars from a point $P$ are claimed to be collinear, immediately form the two cyclic quadrilaterals containing $P$ and chase $\dang PXY$ vs.\ $\dang PXZ$!
+\end{workedexample}
+
+\begin{workedexample}[label=exmp:ch16-orthic]{Orthic Triangle: $H$ Is the Incenter of $\triangle DEF$}
+  Let $\triangle ABC$ be an acute triangle with altitudes $AD, BE, CF$ and orthocenter $H$. Prove that $H$ is the \emph{incenter} of the orthic triangle $\triangle DEF$.
+  \solution
+  We show $AD$ bisects $\angle FDE$ (by symmetry, $BE$ bisects $\angle DEF$ and $CF$ bisects $\angle EFD$, so their concurrency point $H$ is the incenter of $\triangle DEF$!). Chase directed angles using the cyclic quadrilaterals $BDHF$, $CDHE$, and $BFEC$:
+  \[
+    \dang FDH = \dang FBH = \dang FBE = \dang FCE = \dang HCE = \dang HDE.
+  \]
+  (The first step uses cyclic $BDHF$, the third uses cyclic $BFEC$, and the fifth uses cyclic $CDHE$.)
+  Because $\triangle ABC$ is acute, $H$ lies inside $\triangle DEF$, so $\dang FDH = \dang HDE$ means $DH$ is the \emph{internal} angle bisector of $\angle FDE$! By symmetry, $H$ is the incenter of $\triangle DEF$.
+  \lesson
+  ``Orthic angle chase'' is pure rhythm: \emph{jump from $D$ to $B$ (cyclic $BDHF$), hop to $C$ (cyclic $BFEC$), return to $D$ (cyclic $CDHE$)!}
+\end{workedexample}
+
+\begin{workedexample}[label=exmp:ch16-fact5-app]{A Fact 5 Power Identity: $MI^2 = MD \cdot MA$}
+  Let $\triangle ABC$ have incenter $I$ and circumcircle $\omega$. Let line $AI$ meet side $BC$ at $D$ and meet $\omega$ again at $M$. Prove that $MI^2 = MD \cdot MA$.
+  \solution
+  We prove the classic power identity $MB^2 = MD \cdot MA$ using similarity (a favorite Fact~5 companion!). Check angles in $\triangle MBD$ and $\triangle MAB$:
+  \begin{itemize}[leftmargin=1.5em, itemsep=1pt]
+    \item Shared angle: $\angle BMD = \angle AMB$.
+    \item Since $M$ is the midpoint of arc $BC$, $\angle MBD = \angle MBC = \angle MAC = \angle MAB$ (as $AM$ bisects $\angle BAC$!).
+  \end{itemize}
+  By AA similarity, $\triangle MBD \sim \triangle MAB$. Hence $\frac{MB}{MA} = \frac{MD}{MB}$, giving
+  \[
+    MB^2 = MD \cdot MA!
+  \]
+  Combining with Fact~5 ($MI = MB$) immediately gives $MI^2 = MD \cdot MA$! (Equivalently, $\angle MDI$ and $\triangle MIA$ share the ratio $MD/MI = MI/MA$!)
+  \lesson
+  Whenever you see $AM$ bisecting $\angle A$ and cutting $BC$ at $D$, spot the instant similarity $\triangle MBD \sim \triangle MAB$ (and by symmetry $\triangle MCD \sim \triangle MAC$)!
+\end{workedexample}
+
+\begin{workedexample}[label=exmp:ch16-ptolemy-eq]{Ptolemy on a Regular Heptagon}
+  Let $A_1 A_2 A_3 A_4 A_5 A_6 A_7$ be a regular heptagon of side length $a$, short diagonal $b = A_1 A_3$, and long diagonal $c = A_1 A_4$. Prove that
+  \[
+    \frac{1}{a} = \frac{1}{b} + \frac{1}{c}.
+  \]
+  \solution
+  Apply Ptolemy's Theorem (\cref{thm:ptolemy}) to the cyclic quadrilateral $A_1 A_2 A_3 A_5$:
+  \begin{itemize}[leftmargin=1.5em, itemsep=1pt]
+    \item Sides: $A_1 A_2 = a$, $A_2 A_3 = a$, $A_3 A_5 = b$, $A_5 A_1 = c$.
+    \item Diagonals: $A_1 A_3 = b$, $A_2 A_5 = c$.
+  \end{itemize}
+  Ptolemy gives $A_1 A_2 \cdot A_3 A_5 + A_2 A_3 \cdot A_5 A_1 = A_1 A_3 \cdot A_2 A_5$, i.e.,
+  \[
+    ab + ac = bc.
+  \]
+  Dividing both sides by $abc$ immediately yields $\frac{1}{c} + \frac{1}{b} = \frac{1}{a}$!
+  \lesson
+  Any identity linking side lengths and diagonals of a regular $n$-gon is begging for Ptolemy's Theorem on a well-chosen $4$-tuple of vertices!
+\end{workedexample}
+
+\begin{commonmistakes}[Common Synthetic Geometry Mistakes]
+  \begin{itemize}[leftmargin=1.5em, itemsep=2.5pt, topsep=2pt]
+    \item \textbf{Halving a directed angle mod $180^\circ$.} $2\dang \alpha = 2\dang \beta$ implies $\dang\alpha = \dang\beta$ \emph{or} $\dang\alpha = \dang\beta + 90^\circ$!
+    \item \textbf{Drawing only acute triangles.} Always test whether your angle chase still works when $\triangle ABC$ is obtuse or when an intersection falls outside a segment (directed angles catch this automatically!).
+    \item \textbf{Using Ptolemy in the wrong vertex order.} Match opposite sides carefully: $AB \cdot CD + BC \cdot DA = AC \cdot BD$ for cyclic order $A, B, C, D$.
+    \item \textbf{Forgetting orientation in spiral/directed similarity.} Corresponding vertices must stay in exact order ($\triangle ABC \sim \triangle XYZ$).
+  \end{itemize}
+\end{commonmistakes}
+
+% ============================================================================
+\section{Exercises}
+\label{sec:ch16-exercises}
+
+\begin{exercises}
+  \exitem{1}{ch16-01}{Original}
+  In $\triangle ABC$, $\angle A = 52^\circ$. Compute $\angle BOC$, $\angle BIC$, $\angle BI_A C$, and $\angle BHC$ (assuming $\triangle ABC$ is acute), where $O, I, I_A, H$ are the circumcenter, incenter, $A$-excenter, and orthocenter.
+  \hfill\hintref{ch16-01}
+
+  \exitem{1}{ch16-02}{Original}
+  In $\triangle ABC$, $AB = 6$, $AC = 10$, and $BC = 12$. The internal angle bisector of $\angle A$ meets $BC$ at $D$. Find $BD$ and $DC$.
+  \hfill\hintref{ch16-02}
+
+  \exitem{1}{ch16-03}{Original}
+  Let $ABC$ be an equilateral triangle inscribed in a circle $\omega$, and let $P$ be any point on minor arc $BC$. Using Ptolemy's Theorem, prove that $PA = PB + PC$.
+  \hfill\hintref{ch16-03}
+
+  \exitem{2}{ch16-04}{Classical}
+  Prove that the four points $B, C, I, I_A$ are concyclic, and that the midpoint of $II_A$ lies on $(ABC)$.
+  \hfill\hintref{ch16-04}
+
+  \exitem{2}{ch16-05}{Classical}
+  Let $AD, BE, CF$ be the altitudes of acute $\triangle ABC$, and let $H$ be the orthocenter. Prove that $\triangle AEF \sim \triangle ABC$ (with similarity ratio $\cos A$).
+  \hfill\hintref{ch16-05}
+
+  \exitem{2}{ch16-06}{Classical}
+  Let $ABCD$ be a cyclic quadrilateral. Prove that $\dang(AB, BC) = \dang(AD, DC)$, and deduce that if line $AD$ meets $BC$ at $P$ and $AB$ meets $CD$ at $Q$, then the angle bisectors of $\angle APB$ and $\angle AQD$ are perpendicular!
+  \hfill\hintref{ch16-06}
+
+  \exitem{2}{ch16-07}{Original}
+  Let $M$ and $N$ be the midpoints of sides $AB$ and $AC$ of $\triangle ABC$. Prove using similar triangles that $MN \parallel BC$, $MN = \frac{1}{2} BC$, and that the centroid $G$ divides every median in ratio $2 : 1$.
+  \hfill\hintref{ch16-07}
+
+  \exitem{3}{ch16-08}{Classical}
+  Let $P$ be a point on $(ABC)$ and let $H$ be the orthocenter of $\triangle ABC$. Prove that the Simson line of $P$ bisects the segment $PH$! (Let $X, Y, Z$ be the feet of $P$ onto $BC, CA, AB$.)
+  \hfill\hintref{ch16-08}
+
+  \exitem{3}{ch16-09}{Classical}
+  In $\triangle ABC$ with circumcircle $\omega$, the internal angle bisector of $\angle A$ meets $BC$ at $D$ and $\omega$ again at $M$. Using the Angle Bisector Theorem and Ptolemy/similarity, prove the length formula $AD^2 = AB \cdot AC - BD \cdot DC$.
+  \hfill\hintref{ch16-09}
+
+  \exitem{3}{ch16-10}{Classical}
+  \textbf{(Miquel's Theorem on a Triangle.)} Let $D, E, F$ be points on the lines $BC, CA, AB$ of $\triangle ABC$, respectively (distinct from $A, B, C$). Prove that the three circles $(AEF)$, $(BFD)$, and $(CDE)$ all pass through a single common point $M$ (the \emph{Miquel point}).
+  \hfill\hintref{ch16-10}
+
+  \exitem{3}{ch16-11}{Classical}
+  Let $O$ and $H$ be the circumcenter and orthocenter of acute $\triangle ABC$, and let $D, E, F$ be the feet of the altitudes. Prove that $OA \perp EF$, $OB \perp FD$, and $OC \perp DE$.
+  \hfill\hintref{ch16-11}
+
+  \exitem{3}{ch16-12}{Classical}
+  \textbf{(Iran's Incenter Lemma.)} Let $I$ be the incenter of $\triangle ABC$, and let the incircle touch $CA$ and $AB$ at $E$ and $F$, respectively. Let $K$ be the intersection of lines $BI$ and $EF$. Prove that $\angle BKC = 90^\circ$ (equivalently, $K$ is the foot of $C$ onto $BI$).
+  \hfill\hintref{ch16-12}
+
+  \exitem{4}{ch16-13}{Classical}
+  Let $\omega_1$ and $\omega_2$ be two circles intersecting at $A$ and $B$. A line through $A$ meets $\omega_1$ again at $C$ and $\omega_2$ again at $D$; another line through $B$ meets $\omega_1$ again at $E$ and $\omega_2$ again at $F$. Prove that $CE \parallel DF$!
+  \hfill\hintref{ch16-13}
+
+  \exitem{4}{ch16-14}{Classical}
+  \textbf{(Butterfly-Free Classic: Circumcenter of $\triangle BHC$.)} Let $H$ be the orthocenter of $\triangle ABC$ with circumradius $R$. Prove that the circumcircles of $\triangle BHC$, $\triangle CHA$, and $\triangle AHB$ all have radius equal to $R$! Moreover, if $O_A, O_B, O_C$ are their circumcenters, prove that $\triangle O_A O_B O_C \cong \triangle ABC$.
+  \hfill\hintref{ch16-14}
+
+  \exitem{4}{ch16-15}{Classical}
+  Let $\triangle ABC$ have incenter $I$ and incircle touching $BC, CA, AB$ at $D, E, F$. Let $P$ be the reflection of $D$ across $I$ (the antipode of $D$ on the incircle), and let line $AP$ meet side $BC$ at $Q$. Prove that $Q$ is the tangency point of the $A$-excircle with $BC$, and deduce that $BD = CQ$.
+  \hfill\hintref{ch16-15}
+\end{exercises}
+
+\subsection*{Challenge Problem}
+\begin{exercises}
+  \exitem{5}{ch16-16}{Classical}
+  \textbf{(Euler's Formula for $OI$.)} Let $\triangle ABC$ have circumcenter $O$, circumradius $R$, incenter $I$, and inradius $r$. Using Fact~5 (\cref{lem:fact5}) and Power of a Point, prove that
+  \[
+    OI^2 = R^2 - 2Rr,
+  \]
+  and deduce Euler's inequality $R \ge 2r$ (with equality iff $\triangle ABC$ is equilateral).
+  \hfill\hintref{ch16-16}
+\end{exercises}
+
+% ============================================================================
+\begin{chaptersummary}
+  \begin{itemize}[leftmargin=1.5em, itemsep=2pt]
+    \item \textbf{Directed Angles ($\dang$ mod $180^\circ$):} Eliminate configuration casework; cyclic iff $\dang ABC = \dang ADC$, tangent iff $\dang PTB = \dang TAB$.
+    \item \textbf{Similarity \& Ptolemy (\cref{thm:angle-bisector,thm:ptolemy}):} Angle bisectors divide opposite side in ratio $AB : AC$; cyclic quads satisfy $AB \cdot CD + AD \cdot BC = AC \cdot BD$.
+    \item \textbf{Orthocenter Reflections (\cref{thm:ortho-reflections}):} Reflecting $H$ across side $BC$ or midpoint $M_A$ lands on $(ABC)$, with $AH'_A$ a diameter and $AH = 2\,OM_A$.
+    \item \textbf{Fact 5 (\cref{lem:fact5}):} Arc midpoint $M$ of minor arc $BC$ satisfies $MB = MC = MI = MI_A$, forming the circle on diameter $II_A$.
+  \end{itemize}
+\end{chaptersummary}

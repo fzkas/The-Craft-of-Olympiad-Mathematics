@@ -1,0 +1,53 @@
+% ============================================================================
+% hints/hints-ch14.tex — Three-tier progressive hints for Chapter 14
+% ============================================================================
+
+\section*{Chapter 14: Invariants, Extremal Principle, and Constructions}
+
+\subsection*{Tier 1 Hints (Direction)}
+\hintentry{1}{ch14-01}{14.1}{Track the parity (sum modulo $2$) of all numbers on the board.}
+\hintentry{1}{ch14-02}{14.2}{Work backwards from $0$: mark $0, 4, 8, 12, \dots$ as losing (L) positions for the player to move!}
+\hintentry{1}{ch14-03}{14.3}{Use standard $2$-coloring for the mutilated $8 \times 8$ board, and diagonal $4$-coloring $(i + j) \bmod 4$ for the $6 \times 6$ board.}
+\hintentry{1}{ch14-04}{14.4}{Notice the algebraic factorization $ab + a + b + 1 = (a + 1)(b + 1)$!}
+\hintentry{1}{ch14-05}{14.5}{Color the $7 \times 7$ board like a chessboard: each knight move flips the color of its square!}
+\hintentry{1}{ch14-06}{14.6}{For $n = 2025$, color the lamps $0, 1, 2$ cyclically by position mod $3$ and track the parity of on-lamps of each color.}
+\hintentry{1}{ch14-07}{14.7}{Assign position $i \in \Z$ to each square and examine the moment of inertia $M = \sum i^2 c_i$—and notice all chips stay within a bounded interval!}
+\hintentry{1}{ch14-08}{14.8}{Consider \emph{all} red--blue pairings and pick the one that minimizes the \emph{total sum of segment lengths}!}
+\hintentry{1}{ch14-09}{14.9}{Pair squares by reflection across the vertical midline of the $8 \times 8$ board!}
+\hintentry{1}{ch14-10}{14.10}{Count the number of \emph{inversions} (pairs $i < j$ with $a_i > a_j$).}
+\hintentry{1}{ch14-11}{14.11}{Suppose for contradiction Player~2 has a winning strategy. What happens if Player~1 eats the single \emph{top-right} corner square $(m, n)$ first?}
+\hintentry{1}{ch14-12}{14.12}{Extend $(a_k)$ periodically ($a_{k+n} = a_k$) and examine the bi-infinite sequence of prefix sums $(S_k)$ defined by $S_k - S_{k-1} = a_k$.}
+\hintentry{1}{ch14-13}{14.13}{Partition the $n \times n$ grid into disjoint $2 \times 2$ subgrids (how many fit when $n$ is even vs.\ odd?).}
+\hintentry{1}{ch14-14}{14.14}{Let $\varphi = \frac{\sqrt{5} - 1}{2} \approx 0.618$ satisfy $\varphi^2 + \varphi = 1$! Assign weight $\varphi^{d}$ to a coin at Manhattan distance $d$ from a target square $(0, 5)$!}
+
+\subsection*{Tier 2 Hints (Technique)}
+\hintentry{2}{ch14-01}{14.1}{Since $a + b \equiv \abs{a - b} \pmod{2}$, every move preserves the sum modulo $2$. Compute $1 + 2 + \dots + 2027 \bmod 2$.}
+\hintentry{2}{ch14-02}{14.2}{Since $100 \equiv 0 \pmod{4}$, Player~2 wins! Whenever Player~1 removes $k$ stones, Player~2 removes $4 - k$ stones.}
+\hintentry{2}{ch14-03}{14.3}{On $6 \times 6$, split off a $4 \times 6$ strip and a $2 \times 4$ strip (both balanced), leaving a $2 \times 2$ corner with unbalanced $(i+j) \bmod 4$ counts!}
+\hintentry{2}{ch14-04}{14.4}{The product $P = \prod (x + 1)$ over all numbers $x$ on the board is completely invariant!}
+\hintentry{2}{ch14-05}{14.5}{A closed tour of length $49$ (odd!) alternates colors, so it cannot return to its starting color.}
+\hintentry{2}{ch14-06}{14.6}{For (a), toggle every consecutive triple $\{i, i+1, i+2\}$ once ($i = 1, \dots, n$). For (b), track $(c_0 - c_1) \bmod 2$ where $c_r$ counts on-lamps at indices $\equiv r \pmod{3}$.}
+\hintentry{2}{ch14-07}{14.7}{On each move, $\Delta M = (i-1)^2 + (i+1)^2 - 2i^2 = +2 > 0$. Also notice the invariant property: between any two occupied squares, there are \emph{never} two consecutive empty squares!}
+\hintentry{2}{ch14-08}{14.8}{If two segments $R_1 B_1$ and $R_2 B_2$ intersect at $P$, swap them to $R_1 B_2$ and $R_2 B_1$ and apply the triangle inequality!}
+\hintentry{2}{ch14-09}{14.9}{Reflection across the vertical midline $(r, c) \mapsto (r, 9 - c)$ maps no square to itself, preserves bishop attacks, and never pairs two mutually attacking squares (same row, odd column gap $9 - 2c$).}
+\hintentry{2}{ch14-10}{14.10}{Each legal swap removes exactly $1$ inversion. Maximum possible inversions is $\binom{n}{2}$, achieved by $(n, n-1, \dots, 2, 1)$.}
+\hintentry{2}{ch14-11}{14.11}{Let Player~2's winning reply to eating $(m, n)$ be eating some square $(a, b)$. Notice that eating $(a, b)$ removes $(m, n)$ anyway—so Player~1 could have eaten $(a, b)$ on move~1 and stolen Player~2's winning strategy!}
+\hintentry{2}{ch14-12}{14.12}{Consider the infinite sequence extended periodically: $a_{k+n} = a_k$, and look at the bi-infinite prefix sums $S_k$ ($S_{k+n} = S_k + S$, where $S = \sum a_i > 0$). What does a move at index $i$ do to the sequence $(S_k)$?}
+\hintentry{2}{ch14-13}{14.13}{There are $\floor{n/2}^2$ pairwise disjoint $2 \times 2$ subgrids (in rows $1..2\floor{n/2}$, cols $1..2\floor{n/2}$), so at least $\floor{n/2}^2$ black squares are needed. Construct by coloring all cells $(2r, 2c)$ black!}
+\hintentry{2}{ch14-14}{14.14}{Show every move changes the total weight $W$ by $\le 0$ (moving toward $(0,5)$ changes weight by $\varphi^d - \varphi^{d+1} - \varphi^{d+2} = 0$; sideways or away strictly decreases $W$).}
+
+\subsection*{Tier 3 Hints (Key Insight)}
+\hintentry{3}{ch14-01}{14.1}{$1 + 2 + \dots + 2027 = 2027 \cdot 1014$ is \emph{even}, so parity allows $0$. Construction: combine $(1, 2, 3) \to 0$, and group the remaining $2024$ consecutive integers into $506$ blocks of four, each reducing via $(k, k+1, k+2, k+3) \to (1, 1) \to 0$.}
+\hintentry{3}{ch14-02}{14.2}{Player~2 wins by keeping the pile a multiple of $4$ after every turn.}
+\hintentry{3}{ch14-03}{14.3}{On $6 \times 6$, color counts of $(i+j)\bmod 4$ are $(9, 8, 9, 10)$, not all equal to $9$.}
+\hintentry{3}{ch14-04}{14.4}{$\prod_{k=1}^n (k + 1) - 1 = (n + 1)! - 1$.}
+\hintentry{3}{ch14-05}{14.5}{No—$49$ is odd, so no closed knight's tour exists on a $7 \times 7$ board.}
+\hintentry{3}{ch14-06}{14.6}{(a) Each lamp belongs to $3$ triples (odd), so toggling all $n$ triples turns every lamp on. (b) Since $3 \mid 2025$, toggling preserves $(c_0 - c_1) \bmod 2$; initially $c_0 - c_1 = 1$, while both all-off ($0$) and all-on ($0$) are even—impossible!}
+\hintentry{3}{ch14-07}{14.7}{Firing square $i$ puts chips on both $i-1$ and $i+1$, so no two consecutive empties ever appear between the leftmost ($L$) and rightmost ($R$) occupied squares. Thus $N \ge 2 + \floor{(R-L-1)/2} \implies R - L \le 2N - 2$, bounding $M \le N(2N-2)^2$!}
+\hintentry{3}{ch14-08}{14.8}{By the triangle inequality, $R_1 B_2 + R_2 B_1 < (R_1 P + P B_2) + (R_2 P + P B_1) = R_1 B_1 + R_2 B_2$, contradicting minimality!}
+\hintentry{3}{ch14-09}{14.9}{When Player~1 puts a bishop on $(r, c)$, Player~2 puts one on $(r, 9 - c)$! Since reflection across the vertical midline preserves diagonals and maps no square to itself (8 is even!), this is a perfect non-interfering copycat strategy!}
+\hintentry{3}{ch14-10}{14.10}{Each swap reduces the inversion count by $1$; reverse order $(n, n-1, \dots, 1)$ has $\binom{n}{2}$ inversions and takes exactly $\binom{n}{2}$ moves.}
+\hintentry{3}{ch14-11}{14.11}{Because eating $(a, b)$ leaves the exact same board as eating $(m, n)$ followed by $(a, b)$, Player~1 wins by playing $(a, b)$ directly!}
+\hintentry{3}{ch14-12}{14.12}{A move at $i$ simply \emph{swaps} the two adjacent prefix sums $S_{i-1}$ and $S_i$ (because $S_{i-1}' = S_{i-1} + a_i = S_i$ and $S_i' = S_i - a_i = S_{i-1}$!) whenever $S_{i-1} > S_i$! This strictly decreases the number of inversions of the bi-infinite sequence $(S_k)$ (finite since $S > 0$)!}
+\hintentry{3}{ch14-13}{14.13}{Minimum is $\floor{n/2}^2$; coloring every $(2r, 2c)$ ($1 \le r, c \le \floor{n/2}$) hits every $2 \times 2$ subgrid!}
+\hintentry{3}{ch14-14}{14.14}{Sum of weights of \emph{all} squares in $y \le 0$ is $\sum_{k=0}^{\infty} \varphi^{5+k}\bigl(1 + 2\sum_{j=1}^{\infty} \varphi^j\bigr) = \frac{\varphi^5}{1-\varphi}\left(1 + \frac{2\varphi}{1-\varphi}\right) = \frac{\varphi^5}{\varphi^2}\cdot\frac{1+\varphi}{\varphi^2} = \frac{\varphi^3 \cdot \varphi^{-1}}{\varphi^2} = 1$! (Exact!) With only finitely many coins, total weight is strictly $< 1 = \varphi^0$, so row $y = 5$ is impossible!}
